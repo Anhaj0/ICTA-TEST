@@ -30,6 +30,8 @@ Route::get('/overview', [WebController::class, 'overview'])->name('map.overview'
 
 Route::post('/register', [UserController::class, "user_register"])->name('user.register');
 
+Route::post('/addNewOrg', [UserController::class, 'other_addNewOrg']);
+
 Route::post('/login', [UserController::class, "user_login"])->name('user.login');
 
 Route::get('/users', [UserController::class, "users"])->name('user.pending_users')->middleware('isLoggedIn');
