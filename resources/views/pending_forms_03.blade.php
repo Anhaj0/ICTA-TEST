@@ -1,0 +1,143 @@
+@include('admin_layout.header')
+<div class="wrapper">
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+    <!--   <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Pending Users</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Pending Users</li>
+            </ol>
+          </div>
+        </div>
+      </div> -->
+      <!-- /.container-fluid -->
+
+    </section>
+   <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Application 03 List</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="pending_users" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Institution</th>
+                    <th>System</th>
+                    <th>Focus Area</th>
+                    <th>System Category</th>
+                    <th>System Challenges</th>
+                    <th>Submitted Date</th>
+                    <th>Hospital Status</th>
+                    <th>MOH Status</th>
+                 <th>Action</th>
+                  </tr>
+                  </thead>
+                 <tbody>
+                      @foreach ($form_one_data as $key => $form_one_data)
+
+                  <tr>
+                    <td>{{ $form_one_data->institution_name }}</td>
+                    <td>{{ $form_one_data->system_name }}</td>
+                    <td>{{ $form_one_data->focus_area }}</td>
+                    <td>{{ $form_one_data->system_category }}</td>
+                    <td>{{ $form_one_data->system_challenges }}</td>
+                    <td>{{ date('Y-m-d', strtotime($form_one_data->created_date )) }}</td>
+                    <td>@if($form_one_data->status == 1 ) <label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
+                    <td>
+                       <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1 )   { ?>
+                        <a href="{{ URL::to('/approval_request_moh_three/'.$form_one_data->id) }}">@if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm">Pending</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
+                          <?php        }  else { ?>
+                            @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                       <?php   } ?>
+                    </td>
+                     <td>
+                       <?php  if(session('user_category') != 'MOH - Health Information Unit Users') { ?>
+                         @switch(true)
+                         @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
+                         <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>
+                          @break
+                        @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
+                         <a href="{{ URL::to('/form_three_edit_page/'.$form_one_data->id) }}">
+                         <label class="btn btn-block btn-danger btn-sm">Edit</label> </a>
+                          @break
+                          @default
+                         <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                          @endswitch
+                          <?php  }  else  {  ?>
+                            @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 || $form_one_data->status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                       <?php  }  ?>
+                    </td>
+                  </tr>
+                  @endforeach
+                  </tbody>
+              <!--     <tfoot>
+                  <tr>
+                   <th>Name</th>
+                    <th>Organization</th>
+                    <th>Designation</th>
+                    <th>User Category</th>
+                    <th>Email</th>
+                    <th>Reason</th>
+                    <th>Action</th>
+                  </tr>
+                  </tfoot> -->
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+      </div>
+          </section>
+        </div>
+     </div>
+@include('admin_layout.footer')
+<!-- Bootstrap 4 -->
+<script src="{{asset('admin/plugins/datatables/jquery.dataTables.min.js')}}"></script>
+<!-- DataTables  & Plugins -->
+<script src="{{asset('admin/plugins/datatables/jquery.dataTables.min.js')}}" src="../../plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="{{asset('admin/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-responsive/js/dataTables.responsive.min.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-responsive/js/responsive.bootstrap4.min.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-buttons/js/dataTables.buttons.min.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.bootstrap4.min.js')}}"></script>
+<script src="{{asset('admin/plugins/jszip/jszip.min.js')}}"></script>
+<script src="{{asset('admin/plugins/pdfmake/pdfmake.min.js')}}"></script>
+<script src="{{asset('admin/plugins/pdfmake/vfs_fonts.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.html5.min.js')}}"></script>
+<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.print.min.js')}}"></script>
+<!-- <script src="{{asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js')}}"></script> -->
+
+<!-- Page specific script -->
+<script>
+  $(function () {
+    $("#pending_users").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#pending_users_wrapper .col-md-6:eq(0)');
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+</script>
+</body>
+</html>

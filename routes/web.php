@@ -1,0 +1,120 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WebController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\FormOneController;
+use App\Http\Controllers\FormTwoController;
+use App\Http\Controllers\FormThreeController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', [WebController::class, 'index']);
+
+Route::get('/register', [WebController::class, 'register']);
+
+Route::get('/login', [WebController::class, 'login']);
+
+Route::get('/forgot', [WebController::class, 'forgot_pwd']);
+
+Route::get('/overview', [WebController::class, 'overview'])->name('map.overview');
+
+Route::post('/register', [UserController::class, "user_register"])->name('user.register');
+
+Route::post('/login', [UserController::class, "user_login"])->name('user.login');
+
+Route::get('/users', [UserController::class, "users"])->name('user.pending_users')->middleware('isLoggedIn');
+
+Route::get('/edit_users/{id}', [UserController::class, "edit_users"])->name('user.edit_user')->middleware('isLoggedIn');
+
+Route::post('/update_status', [UserController::class, "update_status"]);
+
+Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot'); 
+
+Route::get('/reset_password/{token}', [UserController::class, "showResetPasswordForm"])->name('user.reset_password');
+
+Route::post('/password_reset', [UserController::class, "submitResetPasswordForm"])->name('user.password_reset'); 
+
+Route::post('logout', [UserController::class, 'user_logout'])->name('logout');
+
+Route::get('/application_one', [WebController::class, 'form_one_new'])->name('application_one')->middleware('isLoggedIn');
+
+Route::get('/user_profile', [UserController::class, "user_profile"])->name('user.profile_user')->middleware('isLoggedIn');
+
+Route::post('/update_profile', [UserController::class, "update_profile"])->name('user.update')->middleware('isLoggedIn'); 
+
+Route::post('/form_one', [FormOneController::class, "form_one"])->name('form.form_one')->middleware('isLoggedIn');
+
+Route::post('/form_one_approval', [FormOneController::class, "form_one_approval"])->name('form.form_one_approval');
+
+Route::post('/form_two_approval', [FormTwoController::class, "form_two_approval"])->name('form.form_two_approval');
+
+Route::post('/form_three_approval', [FormThreeController::class, "form_three_approval"])->name('form.form_three_approval');
+
+Route::get('/get_institution', [WebController::class, "get_institution"]);
+
+Route::get('/load_applications_one', [WebController::class, 'load_submitted_forms_one'])->name('load_applications_one')->middleware('isLoggedIn');
+
+Route::get('/load_applications_two', [WebController::class, 'load_submitted_forms_two'])->name('load_applications_two')->middleware('isLoggedIn');
+
+Route::get('/load_applications_three', [WebController::class, 'load_submitted_forms_three'])->name('load_applications_three')->middleware('isLoggedIn');
+
+Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"]);
+
+Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"]);
+
+Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"]);
+
+Route::post('/downloadfile/{file_path}', [FormOneController::class, "downloadfile"])->name('downloadfile');
+
+Route::get('/approval_request_moh/{id}', [FormOneController::class, "load_request_approval_form_moh"])->name('moh.approve')->middleware('isLoggedIn');
+
+Route::get('/approval_request_moh_two/{id}', [FormTwoController::class, "load_request_approval_form_moh_two"])->name('moh.approve_two')->middleware('isLoggedIn');
+
+Route::get('/approval_request_moh_three/{id}', [FormThreeController::class, "load_request_approval_form_moh_three"])->name('moh.approve_three')->middleware('isLoggedIn');
+
+Route::post('/form_one_approval_moh', [FormOneController::class, "form_one_approval_moh"])->name('form.form_one_approval_moh')->middleware('isLoggedIn');
+
+Route::post('/form_two_approval_moh', [FormTwoController::class, "form_two_approval_moh"])->name('form.form_two_approval_moh')->middleware('isLoggedIn');
+
+Route::post('/form_three_approval_moh', [FormThreeController::class, "form_three_approval_moh"])->name('form.form_three_approval_moh')->middleware('isLoggedIn');
+
+Route::get('/application_two/{id}', [WebController::class, 'form_two_get'])->name('application_two')->middleware('isLoggedIn');
+
+Route::get('/application_three/{id}', [WebController::class, 'form_three_get'])->name('application_three')->middleware('isLoggedIn');
+
+Route::post('/form_two/{id}', [FormTwoController::class, "form_two"])->name('form.form_two')->middleware('isLoggedIn');
+
+Route::post('/form_three/{id}', [FormThreeController::class, "form_three"])->name('form.form_three')->middleware('isLoggedIn');
+
+Route::get('/load_approved_institution_id', [WebController::class, "load_approved_institution_id"]);
+
+Route::get('/FileDownload/{name}/{path}', [FormTwoController::class, "FileDownload"])->name('FileDownload');
+
+Route::get('/edit_form_one/{id}', [FormOneController::class, 'edit_form_one'])->name('edit_form_one')->middleware('isLoggedIn');
+
+// Form one Edit Route
+Route::get('/form_one_edit_page/{id}', [WebController::class, "form_one_edit_page"])->name('form_one_edit_page')->middleware('isLoggedIn');
+
+Route::post('/form_one_edit', [FormOneController::class, "form_one_edit"])->name('form_one_edit')->middleware('isLoggedIn');
+
+// Form two Edit Route
+Route::get('/form_two_edit_page/{id}', [WebController::class, "form_two_edit_page"])->name('form_two_edit_page')->middleware('isLoggedIn');
+
+// Form two Update Route
+Route::post('/form_two_edit', [FormTwoController::class, "form_two_edit"])->name('form_two_edit')->middleware('isLoggedIn');
+
+// Form three Edit Route
+Route::get('/form_three_edit_page/{id}', [WebController::class, "form_three_edit_page"])->name('form_three_edit_page')->middleware('isLoggedIn');
+
+// Form three Update Route
+Route::post('/form_three_edit', [FormThreeController::class, "form_three_edit"])->name('form_three_edit')->middleware('isLoggedIn');

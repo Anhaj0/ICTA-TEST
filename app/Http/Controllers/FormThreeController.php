@@ -1,0 +1,491 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Storage;
+use File;
+use Response;
+
+class FormThreeController extends Controller
+{
+
+     public function form_three(Request $request){
+        // dd($request);
+        $request->validate([
+            'implementation_duration'=>'',
+            'implemented_place'=>'',
+            'geographic_scope'=>'',
+            'developer_designation'=>'',
+            'clients'=>'',
+            'current_users'=>'',
+            'full_users'=>'',
+            'no_of_health_workers'=>'',
+            'developer_date'=>'',
+            'applicant_name'=>'',
+            'applicant_contact'=>'',
+            'applicant_name'=>'required',
+            'applicant_contact'=>'required|numeric|digits:10',
+            'applicant_email'=>'required|email',
+            'applicant_designation'=>'required',
+            'email_of_head'=>'required|email|different:applicant_email',
+            'date'=>'date_format:Y-m-d|required',
+            'signed'=>'required',
+            'outcome'=> 'mimes:docx,pdf|max:5120',
+            'implemented_details'=> 'mimes:docx,pdf|max:5120'
+        ]);
+
+        $status = DB::table('form_three')->updateOrInsert(
+            ['form_two_id' => $request->id],
+            [ 'form_two_id' => $request->id,
+            'implementation_duration'=>$request->implementation_duration,
+            'implemented_place'=>$request->implemented_place,
+            'geographic_scope'=>$request->geographic_scope,
+            'developer_designation'=>$request->developer_designation,
+            'clients'=>$request->clients,
+            'current_users'=>$request->current_users,
+            'full_users'=>$request->full_users,
+            'no_of_health_workers'=>$request->no_of_health_workers,
+            'developer_date'=>$request->developer_date,
+            // 'developer_name'    => $request->developer_name,
+            // 'developer_contact' => $request->developer_contact,
+            // 'developer_email' => $request->developer_email,
+            'applicant_signature' => $request->signed,
+            'applicant_name' => $request->applicant_name,
+            'applicant_contact' => $request->applicant_contact,
+            'applicant_email' => $request->applicant_email,
+            'applicant_designation' => $request->applicant_designation,
+            'email_of_head' => $request->email_of_head,
+            'date' => $request->date,
+            'user_id'=>session('user_id'),
+            'created_date' => now(),
+            'lastupdate'=> now()
+        ]);
+
+        if($status){
+         $form_three_data = DB::table('form_three')->where('form_two_id', $request->id)->first();
+        $id = $form_three_data->id;
+         if($id){
+            if ($request->hasFile('outcome')) {
+                $file1 = $request->file('outcome');
+                $path1 = "uploads/outcome/";
+                $uploaded1 = $file1->move(public_path($path1),'outcome_'.$id.'.'.$file1->getClientOriginalExtension());
+
+                DB::table('form_three_file_upload')->insert([
+                    "form_three_id"=> $id,
+                    "file_type" => $file1->getClientOriginalExtension(),
+                    "file_path" => $path1,
+                    "file_name" => 'outcome_'.$id.'.'.$file1->getClientOriginalExtension(),
+                    "upload_time"=> now(),
+                ]);
+            }
+
+            if ($request->hasFile('implemented_details')) {
+                $file2 = $request->file('implemented_details');
+                $path2 = "uploads/implemented_details/";
+                $uploaded2 = $file2->move(public_path($path2),'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                DB::table('form_three_file_upload')->insert([
+                    "form_three_id"=> $id,
+                    "file_type" => $file2->getClientOriginalExtension(),
+                    "file_path" => $path2,
+                    "file_name" => 'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension(),
+                    "upload_time"=> now(),
+
+
+                ]);
+            }
+
+              $token = Crypt::encryptString($id);
+
+               $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "There was a request to approve Enlistment Application form for SLDHA.
+                        Please visit and approve this application using the below link.",
+                    'token' => $token
+                ];
+
+         Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
+
+            return back()->with('success',"Form Submitted Successfully...!")->withInput();
+        }
+        }else{
+            return back()->with('fail',"Something went wrong..!")->withInput();
+
+        }
+
+    }
+
+    public function getinstitution(Request $request){
+
+        $institutation = DB::table('institution')->where('id', $request->id)->first();
+
+        return response()->json( $institutation);
+    }
+
+      public function form_three_approval(Request $request){
+
+        // dd($request);
+
+        $request->validate([
+            'form_id' => 'required',
+            'applicant_email'=>'required',
+            'name_of_head'=>'required',
+            'designation_of_head'=>'required',
+            'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'approve_revert_date'=>'date_format:Y-m-d|required',
+            'signed'=>'required',
+            'status'=>'required'
+        ]);
+
+        $id = $request->form_id;
+
+       $result = DB::table('form_three')
+            ->where('id', $id)
+            ->update([
+            'signature_of_head' => $request->signed,
+            'name_of_head' => $request->name_of_head,
+            'designation_of_head' => $request->designation_of_head,
+            'approve_revert_date' => $request->approve_revert_date,
+            'status' => $request->status,
+            'lastupdate'=> now()
+        ]);
+
+              if(!$request->comments_of_head ==null){
+                     DB::table('form_three_comment')->insert([
+                        'form_three_id'=> $id,
+                        'comment'=> $request->comments_of_head,
+                        'created_date'=> now()
+                    ]);
+                }
+
+        if($result){
+
+                   if($request->status == 1){
+
+               $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form approved by Head of Institution."
+                ];
+
+               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+
+           } else {
+
+            $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form rejected by Head of Institution.Please try again."
+                ];
+
+               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+
+         }
+
+            return back()->with('success',"Form Submitted Successfully...!")->withInput();
+        }else{
+            return back()->with('fail',"Something went wrong..!")->withInput();
+
+        }
+
+    }
+
+      public function load_request_approval_form_moh_three($id)
+    {
+            // dd($id);
+        $id = $id;
+       $form_one_data =  DB::table('form_one')
+            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+            ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+              ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+            ->where('form_three.id', $id)
+             ->orderBy('form_three_comment.id','desc')
+            ->select('form_one.*','form_two.*','form_three.*','form_three_comment.comment')->first();
+
+              $AllFiles2 = DB::table('form_two_file_upload')
+           ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
+           ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+           ->where('form_two.id',$id)->get();
+
+             $AllFiles = DB::table('form_three_file_upload')
+           ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
+           ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
+            ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+           ->where('form_three.id',$id)->get();
+
+
+           if(!($AllFiles == Null)){
+                $outcomeFile = Null;
+                $outcomeFilePath = Null;
+                $implemented_detailsFile = Null;
+                $implemented_detailsFilePath = Null;
+
+                foreach($AllFiles as $file){
+                    if($file->file_path == 'uploads/outcome/'){
+                        $outcomeFile = $file->file_name;
+                        $outcomeFilePath =  "outcome";
+                    }else if($file->file_path == 'uploads/implemented_details/'){
+                        $implemented_detailsFile = $file->file_name;
+                        $implemented_detailsFilePath = "implemented_details";
+                    }
+                }
+
+                $allFiles = [
+                    "files" => [
+                        "outcomeFile"=> $outcomeFile,
+                        "implemented_detailsFile"=> $implemented_detailsFile,
+                        "outcomeFilePath"=> $outcomeFilePath,
+                        "implemented_detailsFilePath"=> $implemented_detailsFilePath
+                    ]
+                ];
+
+           }
+
+           // dd($form_one_data);
+
+       // DB::table('form_one')->where('id', $id)->get();
+          return view('form_three_pending_moh',compact('form_one_data','allFiles'));
+    }
+
+     public function form_three_approval_moh(Request $request){
+
+        $request->validate([
+            'form_id' => 'required',
+            'moh_status'=>'required'
+        ]);
+
+        $id = $request->form_id;
+
+       $result = DB::table('form_three')
+            ->where('id', $id)
+            ->update([
+            'lastupdate_user' => session('user_id'),
+            'moh_status' => $request->moh_status,
+            'moh_updated'=> now()
+        ]);
+
+        if($result){
+
+        if($request->moh_status == 1){
+
+               $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published.Thank you for using Sri Lanka Digital Health Atlas."
+                ];
+
+               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+
+
+           } else {
+
+              $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form rejected by Ministry of Health.
+                        Please try again."
+                ];
+
+               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+
+           }
+
+            return back()->with('success',"Form Submitted Successfully...!")->withInput();
+        }else{
+            return back()->with('fail',"Something went wrong..!")->withInput();
+
+        }
+
+    }
+
+      //Form three Update
+    public function form_three_edit(Request $request){
+
+         $id = $request->form_id;
+
+        $request->validate([
+            'applicant_signature'=>'',
+            'applicant_name'=>'required',
+            'applicant_contact'=>'required|numeric|digits:10',
+            'applicant_email'=>'required|email',
+            'applicant_designation'=>'required',
+            'email_of_head'=>'required|email',
+            'date'=>'date_format:Y-m-d|required',
+            'signed'=>'required',
+            'outcome_file_new'=> 'mimes:docx,pdf|max:5120',
+            'implemented_details_file_new'=> 'mimes:docx,pdf|max:5120'
+        ]);
+
+        $data = array();
+        $data['implementation_duration'] = $request->implementation_duration;
+        $data['implemented_place'] = $request->implemented_place;
+        $data['geographic_scope'] = $request->geographic_scope;
+        $data['no_of_health_workers'] = $request->no_of_health_workers;
+        $data['clients'] = $request->clients;
+        $data['current_users'] = $request->current_users;
+        $data['full_users'] = $request->full_users;
+        $data['developer_date'] = $request->developer_date;
+        $data['developer_designation'] = $request->developer_designation;
+        $data['applicant_name'] = $request->applicant_name;
+        $data['applicant_contact'] = $request->applicant_contact;
+        $data['applicant_email'] = $request->applicant_email;
+        $data['applicant_designation'] = $request->applicant_designation;
+        $data['email_of_head'] = $request->email_of_head;
+        $data['applicant_signature'] = $request->signed;
+        $data['date'] = $request->date;
+        $data['status'] = NULL;
+        $data['moh_status'] = NULL;
+
+
+        // check if there are new files
+        if ($request->hasFile('outcome_file_new') || $request->hasFile('implemented_details_file_new')) {
+
+            //get already exist files from database
+            $AllFiles = DB::table('form_three_file_upload')->where('form_three_id',$request->form_id)->get();
+
+            if(!($AllFiles == Null)){
+                 $outcomeFile = Null;
+                 $outcomeFilePath = Null;
+                 $implemented_detailsFile = Null;
+                 $implemented_detailsFilePath = Null;
+
+                 foreach($AllFiles as $file){
+                     if($file->file_path == 'uploads/outcome/'){
+                         $outcomeFile = $file->file_name;
+                         $outcomeFilePath =  "outcome";
+                     }else if($file->file_path == 'uploads/implemented_details/'){
+                         $implemented_detailsFile = $file->file_name;
+                         $implemented_detailsFilePath = "implemented_details";
+                     }
+                 }
+
+                 //create array with file names and file paths
+                 $allFiles = [
+                     "files" => [
+                         "outcomeFile"=> $outcomeFile,
+                         "outcomeFilePath"=> $outcomeFilePath,
+                         "implemented_detailsFile"=> $implemented_detailsFile,
+                         "implemented_detailsFilePath"=> $implemented_detailsFilePath
+                     ]
+                 ];
+
+                }
+
+                if($request->hasFile('outcome_file_new')){
+                    if($allFiles['files']['outcomeFile']){
+                        //if already exist file get its public path
+                        $oldfile = public_path('uploads'."\\".$allFiles['files']['outcomeFile']."\\".$allFiles['files']['outcomeFile']);
+                        //delete alredy exists file
+                        if( File::exists($oldfile) ) {
+                            File::delete($oldfile);
+                        }
+
+                        //delete that record from database
+                        $outcomedeleteresult = DB::table('form_three_file_upload')->whereIn('file_name', [$allFiles['files']['outcomeFile']])->delete();
+
+                        //get new file and update
+                        $file2 = $request->file('outcome_file_new');
+                        $path2 = "uploads/outcome/";
+                        $uploaded2 = $file2->move(public_path($path2),'outcome_'.$request->form_id.'.'.$file2->getClientOriginalExtension());
+
+                        DB::table('form_three_file_upload')->insert([
+                            "form_three_id"=> $request->form_id,
+                            "file_type" => $file2->getClientOriginalExtension(),
+                            "file_path" => $path2,
+                            "file_name" => 'outcome_'.$request->form_id.'.'.$file2->getClientOriginalExtension(),
+                            "upload_time"=> now(),
+                        ]);
+                    }else{
+                        //there are no any exist file normally add file to public_path al well as database
+                        $file2 = $request->file('outcome_file_new');
+                        $path2 = "uploads/outcome/";
+                        $uploaded2 = $file2->move(public_path($path2),'outcome_'.$request->form_id.'.'.$file2->getClientOriginalExtension());
+
+                        DB::table('form_three_file_upload')->insert([
+                            "form_three_id"=> $request->form_id,
+                            "file_type" => $file2->getClientOriginalExtension(),
+                            "file_path" => $path2,
+                            "file_name" => 'outcome_'.$request->form_id.'.'.$file2->getClientOriginalExtension(),
+                            "upload_time"=> now(),
+                        ]);
+                    }
+                }
+
+                 if($request->hasFile('implemented_details_file_new')){
+                    if($allFiles['files']['implemented_detailsFile']){
+                        //if already exist file get its public path
+                        $oldfile = public_path('uploads'."\\".$allFiles['files']['implemented_detailsFile']."\\".$allFiles['files']['implemented_detailsFile']);
+                        //delete alredy exists file
+                        if( File::exists($oldfile) ) {
+                            File::delete($oldfile);
+                        }
+
+                        //delete that record from database
+                        $implemented_detailsdeleteresult = DB::table('form_three_file_upload')->whereIn('file_name', [$allFiles['files']['implemented_detailsFile']])->delete();
+
+                        //get new file and update
+                        $file2 = $request->file('implemented_details_file_new');
+                        $path2 = "uploads/implemented_details/";
+                        $uploaded2 = $file2->move(public_path($path2),'implemented_details_'.$request->form_id.'.'.$file2->getClientOriginalExtension());
+
+                        DB::table('form_three_file_upload')->insert([
+                            "form_three_id"=> $request->form_id,
+                            "file_type" => $file2->getClientOriginalExtension(),
+                            "file_path" => $path2,
+                            "file_name" => 'implemented_details_'.$request->form_id.'.'.$file2->getClientOriginalExtension(),
+                            "upload_time"=> now(),
+                        ]);
+                    }else{
+                        //there are no any exist file normally add file to public_path al well as database
+                        $file2 = $request->file('implemented_details_file_new');
+                        $path2 = "uploads/implemented_details/";
+                        $uploaded2 = $file2->move(public_path($path2),'implemented_details_'.$request->form_id.'.'.$file2->getClientOriginalExtension());
+
+                        DB::table('form_three_file_upload')->insert([
+                            "form_three_id"=> $request->form_id,
+                            "file_type" => $file2->getClientOriginalExtension(),
+                            "file_path" => $path2,
+                            "file_name" => 'implemented_details_'.$request->form_id.'.'.$file2->getClientOriginalExtension(),
+                            "upload_time"=> now(),
+                        ]);
+                    }
+                }
+
+        }
+
+        //Update genaral elements
+        $result = DB::table('form_three')
+                ->where('id', '=',$request->form_id )
+                ->update($data);
+
+                $token = Crypt::encryptString($id);
+
+               $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "There was a request to approve Enlistment Application form for SLDHA.
+                        Please visit and approve this application using the below link.",
+                    'token' => $token
+                ];
+
+               Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
+
+        return back()->with('success',"Form Submitted Successfully...!")->withInput();
+
+    }
+
+
+
+}
+
+
