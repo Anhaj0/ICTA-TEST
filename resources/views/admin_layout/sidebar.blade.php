@@ -108,8 +108,8 @@
           </li>
         <?php }  ?>
          <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
-   <?php if(!($form_one_data == Null )) { ?> 
-        
+   <?php if(!($form_one_data == Null )) { ?>
+
            <?php        } else { ?>
 
               <li class="nav-item {{ (request()->is('application*')) ? 'active menu-is-opening menu-open' : '' }}">
@@ -129,6 +129,13 @@
                   <p>Application Form 1</p>
                 </a>
               </li>
+
+                <li class="nav-item">
+                    <a href="{{ URL::to('/application_two') }}" class="nav-link {{ (request()->is('application_two*')) ? 'active' : '' }}">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Application Form 2</p>
+                    </a>
+                </li>
 
 
             </ul>

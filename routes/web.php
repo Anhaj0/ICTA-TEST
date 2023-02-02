@@ -38,11 +38,11 @@ Route::get('/edit_users/{id}', [UserController::class, "edit_users"])->name('use
 
 Route::post('/update_status', [UserController::class, "update_status"]);
 
-Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot'); 
+Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot');
 
 Route::get('/reset_password/{token}', [UserController::class, "showResetPasswordForm"])->name('user.reset_password');
 
-Route::post('/password_reset', [UserController::class, "submitResetPasswordForm"])->name('user.password_reset'); 
+Route::post('/password_reset', [UserController::class, "submitResetPasswordForm"])->name('user.password_reset');
 
 Route::post('logout', [UserController::class, 'user_logout'])->name('logout');
 
@@ -50,7 +50,7 @@ Route::get('/application_one', [WebController::class, 'form_one_new'])->name('ap
 
 Route::get('/user_profile', [UserController::class, "user_profile"])->name('user.profile_user')->middleware('isLoggedIn');
 
-Route::post('/update_profile', [UserController::class, "update_profile"])->name('user.update')->middleware('isLoggedIn'); 
+Route::post('/update_profile', [UserController::class, "update_profile"])->name('user.update')->middleware('isLoggedIn');
 
 Route::post('/form_one', [FormOneController::class, "form_one"])->name('form.form_one')->middleware('isLoggedIn');
 
@@ -118,3 +118,9 @@ Route::get('/form_three_edit_page/{id}', [WebController::class, "form_three_edit
 
 // Form three Update Route
 Route::post('/form_three_edit', [FormThreeController::class, "form_three_edit"])->name('form_three_edit')->middleware('isLoggedIn');
+
+// Form two without id post
+Route::post('/form_two', [FormTwoController::class, "form_two_without_id"])->name('form.form_two_without_id')->middleware('isLoggedIn');
+
+// Form two display without submit the Form 1
+Route::get('/application_two', [WebController::class, 'form_two_without_id'])->name('application_two_without_id')->middleware('isLoggedIn');

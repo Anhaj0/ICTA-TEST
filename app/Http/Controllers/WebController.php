@@ -1219,7 +1219,7 @@ class WebController extends Controller
 
          $institution_id = $user_details->organization_id;
 
-       $form_one_id = DB::table('form_one')        
+       $form_one_id = DB::table('form_one')
          ->select('form_one.*')
          ->where('form_one.institution_id', $institution_id)
          ->where('form_one.moh_status', '1')
@@ -2114,7 +2114,7 @@ class WebController extends Controller
                $AllFiles = DB::table('form_one_file_upload')
                ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
                ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-               ->where('form_two.id',$id)->get();              
+               ->where('form_two.id',$id)->get();
 
 
                if(!($AllFiles == Null)){
@@ -2489,6 +2489,44 @@ class WebController extends Controller
            // DB::table('form_one')->where('id', $id)->get();
               return view('form_three_update',compact('form_one_data','form_one_deliverables','ownerCategories','userCategories','deliverables', 'funding_sources','allFiles3'));
         }
+
+    public function form_two_without_id()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $institutions_list = json_decode($response, true);
+            // dd($institutions_list);
+
+            $allInstitutions = $institutions_list["features"];
+        }
+
+        $systems = DB::select('select * from health_system where status= 1');
+        // $allInstitution =curl_exec($curl)->distinct();
+        // dd($allInstitution);
+
+        // return view('form_two', compact('allInstitutions'));
+        return view('form_two_without_id', compact('allInstitutions','systems'));
+    }
 
 
 }

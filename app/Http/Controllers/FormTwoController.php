@@ -169,6 +169,11 @@ class FormTwoController extends Controller
 
     }
 
+    public function form_two_without_id(Request $request)
+    {
+
+    }
+
     public function getinstitution(Request $request){
 
         $institutation = DB::table('institution')->where('id', $request->id)->first();
