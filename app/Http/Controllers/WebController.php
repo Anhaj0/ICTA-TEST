@@ -1417,6 +1417,42 @@ class WebController extends Controller
     }
 
 
+    public function form_three_without_id()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $institutions_list = json_decode($response, true);
+            // dd($institutions_list);
+
+            $allInstitutions = $institutions_list["features"];
+        }
+        $systems = DB::select('select * from health_system where status= 1');
+
+        return view('form_three_without_id', compact('allInstitutions', 'systems'));
+        // return view('form_three_without_id');
+    }
+
+
     public function load_request_approval_form_three($token)
     {
         if ($token) {
