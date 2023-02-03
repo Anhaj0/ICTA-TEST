@@ -252,18 +252,22 @@ class UserController extends Controller
 
         // dd($tag[0],$tag[1]);
 
-        $other_name = DB::table("other_institution")
+        $other_inst_id = DB::table("other_institution")
             ->select("id")
             ->where("institution_name", "=", $request->other_org)
             ->limit(1)
             ->get();
+
+        foreach ($other_inst_id as $item) {
+            $inst_id = $item -> id;
+        }
 
 
         if ($request->organization_type == 'ministry') {
             $data['organization_id'] = $ministry_org[0];
             $data['organisation'] = $ministry_org[1];
         } else if ($request->organization_type == 'other') {
-            $data['organization_id'] = $other_name->id;
+            $data['organization_id'] = $inst_id;
             $data['organisation'] = $request->other_org;
         }
 
