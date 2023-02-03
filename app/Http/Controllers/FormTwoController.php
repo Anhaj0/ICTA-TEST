@@ -171,20 +171,189 @@ class FormTwoController extends Controller
 
     public function form_two_without_id(Request $request)
     {
+        $devArray = json_decode($request->developer);
 
+        $request->validate([
+            'security_certificates_file'=>'mimes:docx,pdf|max:5120',
+            'techAndinteratibility_file'=>'mimes:docx,pdf|max:5120',
+            'database_structure_file'=>'mimes:docx,pdf|max:5120',
+            'software_architecture_file'=>'mimes:docx,pdf|max:5120',
+            'developer_name'=>'',
+            'developer_contact'=>'',
+            'developer_email'=>'',
+            'principal_contact'=>'',
+            'principal_email'=>'',
+            'piloting_duration'=>'',
+            'piloted_institution'=>'',
+            'applicant_signature'=>'',
+            'applicant_name'=>'required',
+            'applicant_contact'=>'required|numeric|digits:10',
+            'applicant_email'=>'required|email',
+            'applicant_designation'=>'required',
+            'email_of_head'=>'required|email|different:applicant_email',
+            'date'=>'date_format:Y-m-d|required',
+          //  'signed'=>'required'
+        ]);
+
+        $status = DB::table('form_two')->updateOrInsert(
+            ['form_one_id' => 1],
+            [ 'form_one_id' => 1,
+
+                'institution_id'    => $request->HIN,
+                'institution_type' => $request->institution_type,
+                'institution_location' => $request->institution_location,
+                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges' => $request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+
+                'developer_name'    => $request->developer_name,
+                'developer_contact' => $request->developer_contact,
+                'developer_email' => $request->developer_email,
+                'principal_contact' => $request->principal_contact,
+                'principal_email' => $request->principal_email,
+                'piloting_duration' => $request->piloting_duration,
+                'piloted_institution'=>$request->piloted_institution,
+                // 'software_architecture' => $request->software_architecture_file,
+                // 'database_structure' => $request->database_structure_file,
+                // 'technical_standards' => $request->techAndinteratibility_file,
+                // 'security_certificates' => $request->security_certificates_file,
+                'applicant_signature' => $request->user_agree,
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
+                'user_id'=>session('user_id'),
+                'created_date' => now(),
+                'lastupdate'=> now()]
+        );
+
+
+        if($status){
+            $form_two_data = DB::table('form_two')->where('form_one_id', 1)->first();
+            $id = $form_two_data->id;
+
+            if($id){
+                if($devArray != null){
+                    $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
+                    foreach($devArray as $dev){
+                        if(!$dev ==null){
+                            // dd($dev->name);
+                            DB::table('developer_team')->insert([
+                                'member_name'=> $dev->member_name,
+                                'form_two_id'=> $id,
+                                'member_email'=> $dev->member_email
+                            ]);
+                        }
+                    }
+                }
+
+                if ($request->hasFile('software_architecture_file')) {
+                    $file1 = $request->file('software_architecture_file');
+                    $path1 = "uploads/software_architecture/";
+                    $uploaded1 = $file1->move(public_path($path1),'software_architecture_'.$id.'.'.$file1->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file1->getClientOriginalExtension(),
+                        "file_path" => $path1,
+                        "file_name" => 'software_architecture_'.$id.'.'.$file1->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+                    ]);
+                }
+
+                if ($request->hasFile('database_structure_file')) {
+                    $file2 = $request->file('database_structure_file');
+                    $path2 = "uploads/database_structure/";
+                    $uploaded2 = $file2->move(public_path($path2),'database_structure_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file2->getClientOriginalExtension(),
+                        "file_path" => $path2,
+                        "file_name" => 'database_structure_'.$id.'.'.$file2->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+
+
+                    ]);
+                }
+
+                if ($request->hasFile('techAndinteratibility_file')) {
+                    $file2 = $request->file('techAndinteratibility_file');
+                    $path2 = "uploads/techAndinteratibility/";
+                    $uploaded2 = $file2->move(public_path($path2),'techAndinteratibility_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file2->getClientOriginalExtension(),
+                        "file_path" => $path2,
+                        "file_name" => 'techAndinteratibility_'.$id.'.'.$file2->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+
+
+                    ]);
+                }
+
+                if ($request->hasFile('security_certificates_file')) {
+                    $file2 = $request->file('security_certificates_file');
+                    $path2 = "uploads/security_certificates/";
+                    $uploaded2 = $file2->move(public_path($path2),'security_certificates_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file2->getClientOriginalExtension(),
+                        "file_path" => $path2,
+                        "file_name" => 'security_certificates_'.$id.'.'.$file2->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+
+
+                    ]);
+                }
+
+            }
+
+            $token = Crypt::encryptString($id);
+
+            $details = [
+                'title' => "Enlistment Application Status for SLDHA",
+                'user' => "Dear sir,",
+                'body' => "There was a request to approve Enlistment Application form for SLDHA.
+                        Please visit and approve this application using the below link.",
+                'token' => $token
+            ];
+
+            Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationtwo($details));
+
+            return back()->with('success',"Form Submitted Successfully...!")->withInput();
+        }else{
+            return back()->with('fail',"Something went wrong..!")->withInput();
+
+        }
     }
 
-    public function getinstitution(Request $request){
 
-        $institutation = DB::table('institution')->where('id', $request->id)->first();
-
-        return response()->json( $institutation);
-    }
-
-     public function FileDownload($name, $path){
-        $filepath = public_path('uploads/'.$path.'/'.$name);
-        return Response::download($filepath);
-    }
 
      public function form_two_approval(Request $request){
 

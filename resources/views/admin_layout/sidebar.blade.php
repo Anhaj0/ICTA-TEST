@@ -137,6 +137,15 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{ URL::to('/application_three') }}" class="nav-link {{ (request()->is('application_three*')) ? 'active' : '' }}">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>Application Form 3</p>
+                    </a>
+                </li>
+
+
+
 
             </ul>
           </li>
