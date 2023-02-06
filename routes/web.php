@@ -92,11 +92,15 @@ Route::post('/form_three_approval_moh', [FormThreeController::class, "form_three
 
 Route::get('/application_two/{id}', [WebController::class, 'form_two_get'])->name('application_two')->middleware('isLoggedIn');
 
+Route::get('/application_two', [WebController::class, 'form_two_without_id'])->name('application_two_without_id')->middleware('isLoggedIn');
+
 Route::get('/application_three/{id}', [WebController::class, 'form_three_get'])->name('application_three')->middleware('isLoggedIn');
 
 Route::get('/application_three', [WebController::class, 'form_three_without_id'])->name('application_three_without_id')->middleware('isLoggedIn');
 
 Route::post('/form_two/{id}', [FormTwoController::class, "form_two"])->name('form.form_two')->middleware('isLoggedIn');
+
+Route::post('/form_two', [FormTwoController::class, "form_two_without_id"])->name('form.form_two_without_id')->middleware('isLoggedIn');
 
 Route::post('/form_three/{id}', [FormThreeController::class, "form_three"])->name('form.form_three')->middleware('isLoggedIn');
 
