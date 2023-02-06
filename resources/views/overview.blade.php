@@ -20,7 +20,6 @@
         <div class="container-fluid p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;">
                 @if ($formOneData)
-                    <h1>Have form data</h1>
                     <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
                         <div class="d-flex justify-content-between">
                             <h4 class="font-weight-bold p-2">General Overview</h4>

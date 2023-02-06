@@ -446,7 +446,7 @@ class WebController extends Controller
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-             CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => array(
                 // Set Here Your Requesred Headers
                 'Content-Type: application/json',
@@ -466,33 +466,41 @@ class WebController extends Controller
         $formOneData = null;
         $formTwoData = null;
         $formThreeData = null;
-        // $formOneData = DB::table('form_one')->where('form_one.id', '=', 1)->first();
+
+
+        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id);
+        $two_status = DB::table('form_one')->where('form_two.institution_id', '=', $id);
+        $three_status = DB::table('form_one')->where('form_three.institution_id', '=', $id);
 
         // form one data
 
-        $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
+        if ($one_status != null) {
+            $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
 
-        $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
 
-        $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
 
-        $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+        }
 
-        //form two data 
+        // form two data 
 
-        $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_one_id', '=', 1)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
-        
-        $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+        if ($two_status != null) {
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_two.institution_id', '=', $id)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
 
-        $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+            $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
-        $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+            $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
+            $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+        }
 
-        // form three data
+        //  form_three_Data
 
-        $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_one.institution_id', '=', $id)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
-        dd($formThreeData);
+        if ($three_status != null) {
+            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.institution_id', '=', $id)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
+        }
 
         $AllFiles2 = DB::table('form_two_file_upload')
             ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
