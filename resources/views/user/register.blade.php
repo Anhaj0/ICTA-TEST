@@ -248,7 +248,7 @@
                         <div class="form-group row p-2 center">
                             <div class="col-10">
                                 <input type="text" name="contact_num" value="{{ old('contact_num') }}"
-                                    class="form-control" placeholder="Telephone">
+                                    class="form-control" placeholder="Telephone" maxlength="10">
                                 @if ($errors->has('contact_num'))
                                     <span class="text-danger">{{ $errors->first('contact_num') }}</span>
                                 @endif
