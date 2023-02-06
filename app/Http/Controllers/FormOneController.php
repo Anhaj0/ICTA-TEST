@@ -66,7 +66,8 @@ class FormOneController extends Controller
             'applicant_designation'=>'required|regex:/^[\pL\s]+$/u|string|max:255',
             'email_of_head'=>'required|email|different:applicant_email',
             'date'=>'nullable|date_format:Y-m-d|required',
-            'signed'=>'',
+            // 'signed'=>'required',
+            'user_agree' => 'required',
             'rationale_of_proposed_solution_file'=> 'mimes:docx,pdf|max:5120',
             'licensing_type_file'=> 'mimes:docx,pdf|max:5120',
             'owners_category_05'=> 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -144,7 +145,8 @@ class FormOneController extends Controller
             'implementing_partner'=> $request->implementing_partner,
             'implementor_contact' => $request->implementor_contact,
             'implementor_email' => $request->implementor_email,
-            'applicant_signature' => $request->signed,
+            // 'applicant_signature' => $request->signed,
+            // 'user_agree' => $request -> user_agree,
             'applicant_name' => $request->applicant_name,
             'applicant_contact' => $request->applicant_contact,
             'applicant_email' => $request->applicant_email,
@@ -237,6 +239,8 @@ class FormOneController extends Controller
                     'token' => $token
                 ];
 
+                
+
                Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplication($details));
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
@@ -246,6 +250,7 @@ class FormOneController extends Controller
         }
 
     }
+
 
     public function form_one_approval(Request $request){
 
