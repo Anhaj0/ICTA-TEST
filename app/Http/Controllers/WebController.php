@@ -356,6 +356,44 @@ class WebController extends Controller
         return view('form_two', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'form_two_developer'));
     }
 
+    public function form_two_without_id()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $institutions_list = json_decode($response, true);
+            // dd($institutions_list);
+
+            $allInstitutions = $institutions_list["features"];
+        }
+
+        $systems = DB::select('select * from health_system where status= 1');
+        // $allInstitution =curl_exec($curl)->distinct();
+        // dd($allInstitution);
+
+        // return view('form_two', compact('allInstitutions'));
+        return view('form_two_without_id', compact('allInstitutions', 'systems'));
+    }
+
     public function form_three_new()
     {
 
@@ -404,7 +442,7 @@ class WebController extends Controller
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "GET",
+             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => array(
                 // Set Here Your Requesred Headers
                 'Content-Type: application/json',
@@ -424,6 +462,9 @@ class WebController extends Controller
         $formOneData = null;
         $formTwoData = null;
         $formThreeData = null;
+        // $formOneData = DB::table('form_one')->where('form_one.id', '=', 1)->first();
+
+        // form one data
 
         $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
 
@@ -433,17 +474,19 @@ class WebController extends Controller
 
         $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
 
+        // form two data 
+        // $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_one_id', '=', 1)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
 
-        if ($formOneData) {
-            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_one_id', '=', $formOneData->form_one_id)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
-        }
+        // $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
-        // dd($formTwoData);
+        // $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
-        if ($formTwoData) {
-            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_two_id', '=', $formTwoData->id)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
-        }
+        // $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
+
+        // form three data
+
+        $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('moh_status', '=', '1')->where('status', '=', '1')->first();
 
 
         $AllFiles2 = DB::table('form_two_file_upload')
@@ -532,8 +575,163 @@ class WebController extends Controller
             ];
         }
 
-        return view('overview', compact('allFiles2', 'form_two_developer', 'institution', 'formOneData', 'formTwoData', 'formThreeData', 'funding_source', 'owner_category', 'user_category', 'allFiles'));
+        return view('overview', compact(
+            'allFiles2',
+            'form_two_developer',
+            'institution',
+            'formOneData',
+            'formTwoData',
+            'formThreeData',
+            'funding_source',
+            'owner_category',
+            'user_category',
+            'allFiles'
+        ));
     }
+
+    // public function overview(Request $request)
+    // {
+
+    //     $id = request()->query('d');
+
+    //     $curl = curl_init();
+
+    //     curl_setopt_array($curl, array(
+    //         CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/" . $id . "?f=json", // your preferred link
+    //         CURLOPT_RETURNTRANSFER => true,
+    //         CURLOPT_ENCODING => "",
+    //         CURLOPT_TIMEOUT => 30000,
+    //         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+    //         CURLOPT_CUSTOMREQUEST => "GET",
+    //         CURLOPT_HTTPHEADER => array(
+    //             // Set Here Your Requesred Headers
+    //             'Content-Type: application/json',
+    //         ),
+    //     ));
+    //     $response = curl_exec($curl);
+    //     $err = curl_error($curl);
+    //     curl_close($curl);
+
+    //     if ($err) {
+    //         echo "cURL Error #:" . $err;
+    //     } else {
+
+    //         $institution = json_decode($response, true);
+    //     }
+
+    //     $formOneData = null;
+    //     $formTwoData = null;
+    //     $formThreeData = null;
+
+    //     $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
+
+    //     $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+
+    //     $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+
+    //     $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+
+
+    //     if ($formOneData) {
+    //         $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_one_id', '=', $formOneData->form_one_id)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
+    //     }
+
+    //     // dd($formTwoData);
+
+    //     if ($formTwoData) {
+    //         $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_two_id', '=', $formTwoData->id)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
+    //     }
+
+
+
+    //     $AllFiles2 = DB::table('form_two_file_upload')
+    //         ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
+    //         ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //         ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+    //     $form_two_developer = DB::table('developer_team')
+    //         ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+    //         ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //         ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+    //     // ->where('form_two.id',$id)
+    //     // ->select('developer_team.*')->get();
+
+    //     // dd($form_two_developer);
+
+    //     if (!($AllFiles2 == Null)) {
+    //         $software_architectureFile = Null;
+    //         $software_architecturePath = Null;
+    //         $database_structureFile = Null;
+    //         $database_structurePath = Null;
+    //         $technical_standardsFile = Null;
+    //         $technical_standardsPath = Null;
+    //         $security_certificatesFile = Null;
+    //         $security_certificatesPath = Null;
+
+    //         foreach ($AllFiles2 as $file) {
+    //             if ($file->file_path == 'uploads/software_architecture/') {
+    //                 $software_architectureFile = $file->file_name;
+    //                 $software_architecturePath =  "software_architecture";
+    //             } else if ($file->file_path == 'uploads/database_structure/') {
+    //                 $database_structureFile = $file->file_name;
+    //                 $database_structurePath = "database_structure";
+    //             } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+    //                 $technical_standardsFile = $file->file_name;
+    //                 $technical_standardsPath = "techAndinteratibility";
+    //             } else if ($file->file_path == 'uploads/security_certificates/') {
+    //                 $security_certificatesFile = $file->file_name;
+    //                 $security_certificatesPath = "security_certificates";
+    //             }
+    //         }
+
+    //         $allFiles2 = [
+    //             "files" => [
+    //                 "software_architectureFile" => $software_architectureFile,
+    //                 "database_structureFile" => $database_structureFile,
+    //                 "technical_standardsFile" => $technical_standardsFile,
+    //                 "security_certificatesFile" => $security_certificatesFile,
+    //                 "software_architecturePath" => $software_architecturePath,
+    //                 "database_structurePath" => $database_structurePath,
+    //                 "technical_standardsPath" => $technical_standardsPath,
+    //                 "security_certificatesPath" => $security_certificatesPath
+    //             ]
+    //         ];
+    //     }
+
+    //     $AllFiles = DB::table('form_three_file_upload')
+    //         ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
+    //         ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
+    //         ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //         ->where('form_one.institution_id', $id)->get();
+
+    //     if (!($AllFiles == Null)) {
+    //         $outcomeFile = Null;
+    //         $outcomeFilePath = Null;
+    //         $implemented_detailsFile = Null;
+    //         $implemented_detailsFilePath = Null;
+
+    //         foreach ($AllFiles as $file) {
+    //             if ($file->file_path == 'uploads/outcome/') {
+    //                 $outcomeFile = $file->file_name;
+    //                 $outcomeFilePath =  "outcome";
+    //             } else if ($file->file_path == 'uploads/implemented_details/') {
+    //                 $implemented_detailsFile = $file->file_name;
+    //                 $implemented_detailsFilePath = "implemented_details";
+    //             }
+    //         }
+
+    //         $allFiles = [
+    //             "files" => [
+    //                 "outcomeFile" => $outcomeFile,
+    //                 "implemented_detailsFile" => $implemented_detailsFile,
+    //                 "outcomeFilePath" => $outcomeFilePath,
+    //                 "implemented_detailsFilePath" => $implemented_detailsFilePath
+    //             ]
+    //         ];
+    //     }
+
+    //     return view('overview', compact('allFiles2', 'form_two_developer', 'institution', 'formOneData', 'formTwoData', 'formThreeData', 'funding_source', 'owner_category', 'user_category', 'allFiles'));
+    // }
 
     function application_one_load()
     {
