@@ -126,11 +126,11 @@ class FormThreeController extends Controller
     {
         $implemented_places = $request->implemented_places_copy;
         $request->validate([
-                'institution_type' => '',
-                'institution_name' => '',
-                'long' => '',
-                'lat' => '',
-                'system_name'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'institution_type' => 'required',
+                'institution_name' => 'required',
+                'long' => 'required',
+                'lat' => 'required',
+                'system_name'=>'required',
                 'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -161,15 +161,12 @@ class FormThreeController extends Controller
                 'outcome'=> 'mimes:docx,pdf|max:5120',
                 'implemented_details'=> 'mimes:docx,pdf|max:5120'
             ]
-//            ,
-//        [
-//            'long.required'=> 'The Longitude field is Required',
-//            'lat.required'=> 'The Latitude field is Required',
-//            'focus_area.regex'=> 'Health Focus Area field may only contain letters.',
-//            'system_category.regex'=> 'Health System Category field may only contain letters.',
-//            'system_challenges.regex'=> 'Health System Challenges field may only contain letters.',
-//            'main_scope.regex'=> 'Main Scope field may only contain letters.'
-//        ]
+           ,
+       [
+           'long.required'=> 'The Longitude field is Required',
+           'lat.required'=> 'The Latitude field is Required',
+           'system_name.required' => 'Health Information System field is required'
+       ]
         );
         $status = DB::table('form_three')->updateOrInsert(
             [
