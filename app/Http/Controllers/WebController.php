@@ -845,7 +845,7 @@ class WebController extends Controller
 //        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
         if ($form_one_data -> isEmpty())
         {
-            $form_one_data = DB::table('form_two')->where('user_id', $id)->get();
+            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
         }
 
 
@@ -884,7 +884,7 @@ class WebController extends Controller
 
         if ($form_one_data->isEmpty())
         {
-            $form_one_data = DB::table('form_three')->where('user_id', $id)->get();
+            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
         }
 
         // $form_one_data = DB::table('form_one')
