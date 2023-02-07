@@ -1389,15 +1389,17 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-                                campaign : *</label
+                                campaign : </label
                             >
                             <?php if($form_one_data->status == Null) { ?>
-                            <div id="sig"></div>
-                            <textarea id="signature" name="signed" style="display: none"></textarea>
+
+                            <input type="radio" id="signature" value="approver_agree" name="signed">
+                            <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
+{{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
                             <br>
-                            <button id="clear" class="btn btn-danger">Clear Signature</button>
+
                             <?php }  else { ?>
-                            <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
+                            <label class="text-success">Approver approved</label>
 
                             <?php }  ?>
 
@@ -1572,10 +1574,5 @@
             autoclose:true
         });
     });
-    var sig = $('#sig').signature({syncField: '#signature', syncFormat: 'PNG'});
-    $('#clear').click(function(e) {
-        e.preventDefault();
-        sig.signature('clear');
-        $("#signature").val('');
-    });
+
 </script>

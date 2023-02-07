@@ -1149,6 +1149,7 @@ class WebController extends Controller
                     ->orderBy('form_two_comment.id', 'desc')
                     ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_two_comment.comment')->first();
 
+
                 $form_two_developer = DB::table('developer_team')
                     ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
                     ->where('form_two.id', $id)
