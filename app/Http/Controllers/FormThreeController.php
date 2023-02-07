@@ -26,8 +26,8 @@ class FormThreeController extends Controller
             'full_users'=>'',
             'no_of_health_workers'=>'',
             'developer_date'=>'',
-            'applicant_name'=>'',
-            'applicant_contact'=>'',
+          //  'applicant_name'=>'',
+         //   'applicant_contact'=>'',
             'applicant_name'=>'required',
             'applicant_contact'=>'required|numeric|digits:10',
             'applicant_email'=>'required|email',
@@ -125,46 +125,42 @@ class FormThreeController extends Controller
     public function form_three_without_id(Request $request)
     {
         $implemented_places = $request->implemented_places_copy;
-
-
         $request->validate([
-
-            'institution_type' => '',
-            'institution_name' => '',
-            'long' => '',
-            'lat' => '',
-            'system_name'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'version'=>'nullable|numeric',
-            'release_year'=>'nullable|date_format:Y',
-            'no_of_workers'=>'nullable|integer',
-            'no_of_facilities'=>'nullable|integer',
-            'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-
-            'implementation_duration'=>'',
-            'implemented_place'=>'',
-            'geographic_scope'=>'',
-            'developer_designation'=>'',
-            'clients'=>'',
-            'current_users'=>'',
-            'full_users'=>'',
-            'no_of_health_workers'=>'',
-            'developer_date'=>'',
+                'institution_type' => '',
+                'institution_name' => '',
+                'long' => '',
+                'lat' => '',
+                'system_name'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'version'=>'nullable|numeric',
+                'release_year'=>'nullable|date_format:Y',
+                'no_of_workers'=>'nullable|integer',
+                'no_of_facilities'=>'nullable|integer',
+                'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'implementation_duration'=>'',
+                'implemented_place'=>'',
+                'geographic_scope'=>'',
+                'developer_designation'=>'',
+                'clients'=>'',
+                'current_users'=>'',
+                'full_users'=>'',
+                'no_of_health_workers'=>'',
+                'developer_date'=>'',
 //            'applicant_name'=>'',
 //            'applicant_contact'=>'',
-            'user_agree' => 'required',
-            'applicant_name'=>'required',
-            'applicant_contact'=>'required|numeric|digits:10',
-            'applicant_email'=>'required|email',
-            'applicant_designation'=>'required',
-            'email_of_head'=>'required|email|different:applicant_email',
-            'date'=>'date_format:Y-m-d|required',
+                'user_agree' => 'required',
+                'applicant_name'=>'required',
+                'applicant_contact'=>'required|numeric|digits:10',
+                'applicant_email'=>'required|email',
+                'applicant_designation'=>'required',
+                'email_of_head'=>'required|email|different:applicant_email',
+                'date'=>'date_format:Y-m-d|required',
 //            'signed'=>'required',
-            'outcome'=> 'mimes:docx,pdf|max:5120',
-            'implemented_details'=> 'mimes:docx,pdf|max:5120'
-        ]
+                'outcome'=> 'mimes:docx,pdf|max:5120',
+                'implemented_details'=> 'mimes:docx,pdf|max:5120'
+            ]
 //            ,
 //        [
 //            'long.required'=> 'The Longitude field is Required',
@@ -175,14 +171,9 @@ class FormThreeController extends Controller
 //            'main_scope.regex'=> 'Main Scope field may only contain letters.'
 //        ]
         );
-
-
-
         $status = DB::table('form_three')->updateOrInsert(
-
             [
                 'form_two_id' => 1,
-
                 'institution_id' => $request->HIN,
                 'institution_type' => $request->institution_type,
                 'institution_location' => $request->institution_location,
@@ -198,10 +189,8 @@ class FormThreeController extends Controller
                 'no_of_workers' => $request->no_of_workers,
                 'no_of_facilities' => $request->no_of_facilities,
                 'main_scope' => $request->main_scope,
-
                 'implementation_duration'=>$request->implementation_duration,
-
-               // 'implemented_place'=> json_decode($request->getContent()),
+                // 'implemented_place'=> json_decode($request->getContent()),
                 //'implemented_place'=> $request->selectValue,
                 'implemented_place'=> $request->implemented_places_copy,
                 'geographic_scope'=>$request->geographic_scope,
@@ -225,13 +214,9 @@ class FormThreeController extends Controller
                 'created_date' => now(),
                 'lastupdate'=> now()
             ]);
-
         //save the implemented place to another table
-
         $latestId = DB::getPdo()->lastInsertId();
-
         $places = explode(',', $implemented_places);
-
         foreach ($places as $place)
         {
             DB::table('form_three_implemented_place')->insert([
@@ -241,14 +226,10 @@ class FormThreeController extends Controller
                 "implemented_places"=> $place,
             ]);
         }
-
-
-
         if($status){
             $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
             $id = $form_three_data->id;
             if($id){
-
                 if ($request->has('implemented_places_copy')){
 //                    DB::table('form_three_implemented_place')->insert([
 //                        "form_three_id"=> $id,
@@ -256,13 +237,11 @@ class FormThreeController extends Controller
 //                        "status"=>0,
 //                        "implemented_places"=> $implemented_places,
 //                    ]);
-
                 }
                 if ($request->hasFile('outcome')) {
                     $file1 = $request->file('outcome');
                     $path1 = "uploads/outcome/";
                     $uploaded1 = $file1->move(public_path($path1),'outcome_'.$id.'.'.$file1->getClientOriginalExtension());
-
                     DB::table('form_three_file_upload')->insert([
                         "form_three_id"=> $id,
                         "file_type" => $file1->getClientOriginalExtension(),
@@ -271,26 +250,19 @@ class FormThreeController extends Controller
                         "upload_time"=> now(),
                     ]);
                 }
-
                 if ($request->hasFile('implemented_details')) {
                     $file2 = $request->file('implemented_details');
                     $path2 = "uploads/implemented_details/";
                     $uploaded2 = $file2->move(public_path($path2),'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension());
-
                     DB::table('form_three_file_upload')->insert([
                         "form_three_id"=> $id,
                         "file_type" => $file2->getClientOriginalExtension(),
                         "file_path" => $path2,
                         "file_name" => 'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension(),
                         "upload_time"=> now(),
-
-
                     ]);
-
                 }
-
                 $token = Crypt::encryptString($id);
-
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
@@ -298,17 +270,11 @@ class FormThreeController extends Controller
                         Please visit and approve this application using the below link.",
                     'token' => $token
                 ];
-
                 Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
-
                 return back()->with('success',"Form Submitted Successfully...!")->withInput();
             }
-
-
-
         }else{
             return back()->with('fail',"Something went wrong..!")->withInput();
-
         }
     }
 

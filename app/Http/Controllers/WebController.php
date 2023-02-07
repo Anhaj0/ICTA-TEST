@@ -484,7 +484,7 @@ class WebController extends Controller
             $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
         }
 
-        // form two data 
+        // form two data
 
         if ($two_status != null) {
             $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_two.institution_id', '=', $id)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
@@ -842,6 +842,13 @@ class WebController extends Controller
                 ->get();
         }
 
+//        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
+        if ($form_one_data -> isEmpty())
+        {
+            $form_one_data = DB::table('form_two')->where('user_id', $id)->get();
+        }
+
+
         $formThreeCheck = DB::table('form_three')->where('user_id', '=', $id)->first();
 
         return view('pending_forms_02', compact('form_one_data', 'formThreeCheck'));
@@ -873,6 +880,11 @@ class WebController extends Controller
                 ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
                 ->where('form_one.institution_id', $institution_id)
                 ->get();
+        }
+
+        if ($form_one_data->isEmpty())
+        {
+            $form_one_data = DB::table('form_three')->where('user_id', $id)->get();
         }
 
         // $form_one_data = DB::table('form_one')
