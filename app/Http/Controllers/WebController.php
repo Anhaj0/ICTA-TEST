@@ -884,7 +884,7 @@ class WebController extends Controller
 
         if ($form_one_data->isEmpty())
         {
-            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
+            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
         }
 
         // $form_one_data = DB::table('form_one')
