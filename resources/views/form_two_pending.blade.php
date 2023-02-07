@@ -62,14 +62,14 @@
 
                           <label
                             >Health Institution Name</label>
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" readonly />
+                          <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                           <label
                             >Health Institution Type</label
                           >
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" readonly/>
+                          <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" />
 
                         </div>
                       </div>
@@ -84,7 +84,7 @@
                             class="form-control"
                             id="x_coordina"
                             value="{{ $form_one_data->Longitude }}"
-                            readonly
+
                           />
                         </div>
 
@@ -96,7 +96,7 @@
                             class="form-control"
                             id="y_coordina"
                             value="{{ $form_one_data->Latitude }}"
-                            readonly
+
                           />
                         </div>
 
@@ -105,7 +105,7 @@
                             >Health Institution Location (Address)</label
                           >
 
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" />
 
                         </div>
                       </div>
@@ -120,7 +120,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
-                            readonly/>
+                            />
 
                         </div>
 
@@ -132,7 +132,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
-                            readonly= true
+
                           />
 
                         </div>
@@ -147,7 +147,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_category }}"
-                            readonly
+
                           />
                         </div>
 
@@ -159,7 +159,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -171,7 +171,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
-                            readonly
+
                           />
                         </div>
 
@@ -181,7 +181,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
-                            readonly
+
                           />
                         </div>
 
@@ -193,7 +193,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_workers }}"
-                            readonly
+
                           />
                         </div>
 
@@ -205,7 +205,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_facilities }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -221,7 +221,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -256,7 +256,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->project_start_date }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -354,7 +354,7 @@
                             >What are the Health System Challenges addressed by
                             the Digital Health Intervention?</label
                           >
-                            <textarea class="form-control"  rows="5" readonly>{{ $form_one_data->proposal_intervention }}</textarea>
+                            <textarea class="form-control"  rows="5" >{{ $form_one_data->proposal_intervention }}</textarea>
                         </div>
                       </div>
 
@@ -363,7 +363,7 @@
                           <label
                             >Proposed Solution</label
                           >
-                             <textarea class="form-control"  rows="5" readonly >{{ $form_one_data->proposed_solution }}</textarea>
+                             <textarea class="form-control"  rows="5"  >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
                       </div>
 
@@ -378,7 +378,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->rationale_of_proposed_solution }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -400,7 +400,7 @@
                             type="text"
                             class="form-control"
                             value="{{$form_one_data->other_systems }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -415,7 +415,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->security_standards }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -429,7 +429,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->implementation_place }}"
-                            readonly
+
                           />
 
                         </div>
@@ -518,7 +518,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->ownership }}"
-                            readonly/>
+                            />
                         </div>
                       </div>
 
@@ -586,7 +586,7 @@
                             class="form-control"
                             name="owners_category_05"
                             value="{{ $ownerCategories["OwnerCate"]['owners_category_05'] }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -608,7 +608,7 @@
                             name="developer_name"
                             value="{{ $form_one_data->developer_name }}"
                             placeholder="Enter Developer Name"
-                            readonly
+
                           />
                         </div>
                         @if ($errors->has('developer_name'))
@@ -627,7 +627,7 @@
                             name="developer_contact"
                             value="{{ $form_one_data->developer_contact }}"
                             placeholder="Enter Developer Contact Number"
-                            readonly
+
                           />
                           @if ($errors->has('developer_contact'))
                              <span class="text-danger">{{ $errors->first('developer_contact') }}</span>
@@ -644,7 +644,7 @@
                             name="developer_email"
                             value="{{$form_one_data->developer_email }}"
                             placeholder="Enter Developer Email"
-                            readonly
+
                           />
                           @if ($errors->has('developer_email'))
                              <span class="text-danger">{{ $errors->first('developer_email') }}</span>
@@ -665,7 +665,7 @@
                             name="principal_contact"
                             value="{{$form_one_data->principal_contact }}"
                             placeholder="Enter Principal Contact Number"
-                            readonly
+
                           />
                           @if ($errors->has('principal_contact'))
                              <span class="text-danger">{{ $errors->first('principal_contact') }}</span>
@@ -682,7 +682,7 @@
                             name="principal_email"
                             value="{{ $form_one_data->principal_email }}"
                             placeholder="Enter Principal Email"
-                            readonly
+
                           />
                           @if ($errors->has('principal_email'))
                              <span class="text-danger">{{ $errors->first('principal_email') }}</span>
@@ -821,7 +821,7 @@
                             class="form-control"
                             name="user_category_05"
                             value="{{ $userCategories["UserCate"]['user_category_05'] }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -907,7 +907,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->code_link }}"
-                            readonly
+
                           />
                         </div>
 
@@ -920,7 +920,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->demo_link }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -935,7 +935,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->wiki_link }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -1125,7 +1125,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->development_cost }}"
-                            readonly
+
                           />
                         </div>
 
@@ -1137,7 +1137,7 @@
                               type="text"
                               class="form-control"
                               value="{{ $form_one_data->conflicts }}"
-                              readonly
+
                             />
                             @if ($errors->has('conflicts'))
                                <span class="text-danger">{{ $errors->first('conflicts') }}</span>
@@ -1157,7 +1157,7 @@
                             name="piloting_duration"
                             value="{{ $form_one_data->piloting_duration }}"
                             placeholder="Enter Principal Duration"
-                            readonly
+
                           />
                           @if ($errors->has('piloting_duration'))
                              <span class="text-danger">{{ $errors->first('piloting_duration') }}</span>
@@ -1174,7 +1174,7 @@
                             name="piloted_institution"
                             value="{{$form_one_data->piloted_institution }}"
                             placeholder="Enter Institutions"
-                            readonly
+
                           />
                           @if ($errors->has('piloted_institution'))
                              <span class="text-danger">{{ $errors->first('piloted_institution') }}</span>
@@ -1236,7 +1236,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_name }}"
                             name="applicant_name"
-                            readonly
+
                           />
                         </div>
 
@@ -1249,7 +1249,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_contact }}"
                             name="applicant_contact"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -1264,7 +1264,7 @@
                             class="form-control"
                             value="{{$form_one_data->applicant_email }}"
                                name="applicant_email"
-                               readonly
+
                           />
                         </div>
 
@@ -1277,7 +1277,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_designation }}"
                            name="applicant_designation"
-                           readonly
+
                           />
                         </div>
                       </div>
@@ -1293,7 +1293,7 @@
                             class="form-control"
                             value="{{ $form_one_data->email_of_head }}"
                             name="email_of_head"
-                            readonly
+
                           />
                         </div>
 
@@ -1306,7 +1306,7 @@
                             class="form-control dates"
                             value="{{ $form_one_data->date }}"
                               name="date"
-                              readonly
+
                           />
                         </div>
                       </div>
@@ -1398,7 +1398,7 @@ campaign :</label
                             value="{{ $form_one_data->email_of_head }}"
                             name="email_of_head"
                             placeholder="Enter Email of the Head of Institution:"
-                            readonly
+
                           />
                           @if ($errors->has('email_of_head'))
                               <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
