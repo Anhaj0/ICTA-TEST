@@ -198,9 +198,9 @@
                                     <option selected="selected" disabled="disabled">Select health Information System
                                     </option>
                                     @foreach ($systems as $system)
-                                        <option value="{{ $system->system_name }}"
+                                        <option value="{{ $system->short_code }}"
                                             {{ old('system_name') == $system->system_name ? 'selected' : '' }}>
-                                            {{ $system->system_name }}
+                                            {{ $system->system_name }}  /  {{$system->short_code}}
                                         </option>
                                     @endforeach
                                 </select>
