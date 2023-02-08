@@ -300,7 +300,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose"  >
+                                <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose" {{ $form_one_data->primary_purpose == 'Academic(Research)' ? 'checked' : ''}} >
                                 <label class="form-check-label"
                                 >Academic (Research)</label>
                             </div>
@@ -308,7 +308,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose"  >
+                                <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose" {{ $form_one_data->primary_purpose == 'Operational' ? 'checked' : ''}} >
                                 <label class="form-check-label">Operational</label>
                             </div>
                         </div>
@@ -343,14 +343,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" value="Opportunity and Ideation" name="current_stage"  >
+                                <input type="radio" id="current_stage" value="Opportunity and Ideation" name="current_stage" {{ $form_one_data->current_stage == 'Opportunity and Ideation' ? 'checked' : ''}} >
                                 <label class="form-check-label">Opportunity and Ideation</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Preparation and Completion"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Preparation and Completion" {{ $form_one_data->current_stage == 'Preparation and Completion' ? 'checked' : ''}} >
                                 <label class="form-check-label">Preparation and Completion</label>
                             </div>
                         </div>
@@ -359,14 +359,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Analysis and Design"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Analysis and Design" {{ $form_one_data->current_stage == 'Analysis and Design' ? 'checked' : ''}} >
                                 <label class="form-check-label">Analysis and Design</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Implementation Planning"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Implementation Planning" {{ $form_one_data->current_stage == 'Implementation Planning' ? 'checked' : ''}} >
                                 <label class="form-check-label">Implementation Planning</label>
                             </div>
                         </div>
@@ -375,14 +375,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Developing or Adopting Solution"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Developing or Adopting Solution" {{$form_one_data->current_stage == 'Developing or Adopting Solution' ? 'checked' : ''}} >
                                 <label class="form-check-label">Developing or Adopting Solution</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Piloting and Evidence Generation"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Piloting and Evidence Generation" {{ $form_one_data->current_stage == 'Piloting and Evidence Generation' ? 'checked' : ''}} >
                                 <label class="form-check-label">Piloting and Evidence Generation</label>
                             </div>
                         </div>
@@ -391,14 +391,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Package and Advocacy"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Package and Advocacy" {{$form_one_data->current_stage == 'Package and Advocacy' ? 'checked' : ''}} >
                                 <label class="form-check-label">Package and Advocacy</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Deploying"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Deploying" {{$form_one_data->current_stage == 'Deploying' ? 'checked' : ''}} >
                                 <label class="form-check-label">Deploying</label>
                             </div>
                         </div>
@@ -407,14 +407,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Scaling Up"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Scaling Up" {{$form_one_data->current_stage == 'Scaling Up' ? 'checked' : ''}} >
                                 <label class="form-check-label">Scaling Up</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" name="current_stage" value="Handover or Complete"  >
+                                <input type="radio" id="current_stage" name="current_stage" value="Handover or Complete" {{ $form_one_data->current_stage == 'Handover or Complete' ? 'checked' : ''}} >
                                 <label class="form-check-label">Handover or Complete</label>
                             </div>
                         </div>
@@ -597,14 +597,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="No Licensing"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="No Licensing" {{ $form_one_data->licensing_type == 'No Licensing' ? 'checked' : ''}} >
                                 <label class="form-check-label">No Licensing</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="Commercial"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Commercial" {{$form_one_data->licensing_type == 'Commercial' ? 'checked' : ''}} >
                                 <label class="form-check-label">Commercial</label>
                             </div>
                         </div>
@@ -613,14 +613,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="Freemium"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Freemium" {{$form_one_data->licensing_type == 'Freemium' ? 'checked' : ''}} >
                                 <label class="form-check-label">Freemium</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="Public Domain"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Public Domain" {{$form_one_data->licensing_type == 'Public Domain' ? 'checked' : ''}} >
                                 <label class="form-check-label">Public Domain</label>
                             </div>
                         </div>
@@ -629,14 +629,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="Non-protective Free and Open Source Software"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Non-protective Free and Open Source Software" {{ $form_one_data->licensing_type == 'Non-protective Free and Open Source Software' ? 'checked' : ''}} >
                                 <label class="form-check-label">Non-protective Free and Open Source Software</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="protective Free and Open Source Software"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="protective Free and Open Source Software" {{$form_one_data->licensing_type == 'protective Free and Open Source Software' ? 'checked' : ''}} >
                                 <label class="form-check-label">Protective Free and Open Source Software</label>
                             </div>
                         </div>
@@ -645,7 +645,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type" name="licensing_type" value="Owned by an entity of GoSL"  >
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Owned by an entity of GoSL" {{$form_one_data->licensing_type == 'Owned by an entity of GoSL' ? 'checked' : ''}} >
                                 <label class="form-check-label">Owned by an entity of GoSL</label>
                             </div>
                         </div>
@@ -942,7 +942,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature" name="development_nature" value="Bespoke"  >
+                                <input type="radio" id="development_nature" name="development_nature" value="Bespoke" {{$form_one_data->development_nature == 'Bespoke' ? 'checked' : ''}} >
                                 <label class="form-check-label">Bespoke</label>
                             </div>
                         </div>
@@ -951,7 +951,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature" name="development_nature" value="Off_the_shelf"  >
+                                <input type="radio" id="development_nature" name="development_nature" value="Off_the_shelf" {{$form_one_data->development_nature == 'Off_the_shelf' ? 'checked' : ''}} >
                                 <label class="form-check-label">Off the shelf</label>
                             </div>
                         </div>
@@ -960,7 +960,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature" name="development_nature" value="Customised"  >
+                                <input type="radio" id="development_nature" name="development_nature" value="Customised" {{$form_one_data->development_nature == 'Customised' ? 'checked' : ''}} >
                                 <label class="form-check-label">Customised</label>
                             </div>
                         </div>
@@ -975,14 +975,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" name="software_nature" value="Stand-alone"  >
+                                <input type="radio" id="software_nature" name="software_nature" value="Stand-alone" {{$form_one_data->software_nature == 'Stand-alone' ? 'checked' : ''}} >
                                 <label class="form-check-label">Stand-alone</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" name="software_nature" value="Web-based"  >
+                                <input type="radio" id="software_nature" name="software_nature" value="Web-based" {{$form_one_data->software_nature == 'Web-based' ? 'checked' : ''}} >
                                 <label class="form-check-label">Web-based</label>
                             </div>
                         </div>
@@ -991,14 +991,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" name="software_nature" value="Predominantly Mobile-based"  >
+                                <input type="radio" id="software_nature" name="software_nature" value="Predominantly Mobile-based" {{$form_one_data->software_nature == 'Predominantly Mobile-based' ? 'checked' : ''}} >
                                 <label class="form-check-label">Predominantly Mobile-based</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" name="software_nature" value="Mixed"  >
+                                <input type="radio" id="software_nature" name="software_nature" value="Mixed" {{$form_one_data->software_nature == 'Mixed' ? 'checked' : ''}} >
                                 <label class="form-check-label">Mixed</label>
                             </div>
                         </div>
@@ -1302,6 +1302,7 @@
                                 name="applicant_contact"
                                 value="{{ $form_one_data->applicant_contact }}"
                                 placeholder="Enter Contact Number"
+                                maxlength="10"
 
                             />
                             @if ($errors->has('applicant_contact'))
@@ -1390,10 +1391,10 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
                                 campaign : </label
-                            >
+                            ><br>
                             <?php if($form_one_data->status == Null) { ?>
 
-                            <input type="radio" id="signature" value="approver_agree" name="signed">
+                            <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
                             <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
 {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
                             <br>
