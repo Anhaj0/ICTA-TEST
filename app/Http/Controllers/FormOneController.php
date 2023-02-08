@@ -342,6 +342,59 @@ class FormOneController extends Controller
 
         if($result){
 
+            $id = $request->form_id;
+
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            //Deleting and updating to form_one_owner_category table
+            $Ocdeleteresult = DB::table('form_one_owner_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_one_owner_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_one_user_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_one_user_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_one_deliverables')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_one_deliverables')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_one_funding_source')->whereIn('form_one_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_one_funding_source')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
+
+
+
 
         if($request->status == 1){
 

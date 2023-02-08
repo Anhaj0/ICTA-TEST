@@ -721,7 +721,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox"  name="owners_category_05" {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }} />
+                                <input class="form-check-input" type="checkbox" value="other" name="owners_category_05" {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Others</label
                                 >
@@ -1017,7 +1017,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" { (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }} />
+                                <input class="form-check-input" type="checkbox" name="funding_source_01" value="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }} />
                                 <label class="form-check-label">GoSL</label>
                             </div>
                         </div>
