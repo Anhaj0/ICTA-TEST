@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Contracts\Encryption\DecryptException;
+use App\Http\Controllers\array_pluck;
 use File;
 use Response;
 use Exception;
@@ -438,6 +439,37 @@ class WebController extends Controller
 
         $id = request()->query('d');
 
+        $health_systems = DB::table(DB::raw("(
+            SELECT system_name 
+            FROM form_one 
+            WHERE institution_id = $id 
+            UNION 
+            SELECT system_name 
+            FROM form_two 
+            WHERE institution_id = $id
+            UNION 
+            SELECT system_name 
+            FROM form_three 
+            WHERE institution_id = $id
+        ) AS t"))
+        ->select('system_name')
+        ->get();
+
+
+        return view('overview', compact(
+            'health_systems',
+            'id'
+        ));
+    }
+
+    public function overview_new(Request $request)
+    {
+        $datas = explode(',', $request->h_system);
+
+        // dd($request -> h_system);  
+        $health_s = $datas[0];
+        $id = $datas[1];
+
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -468,14 +500,16 @@ class WebController extends Controller
         $formThreeData = null;
 
 
-        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id);
-        $two_status = DB::table('form_one')->where('form_two.institution_id', '=', $id);
-        $three_status = DB::table('form_one')->where('form_three.institution_id', '=', $id);
+        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s);
+        $two_status = DB::table('form_one')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s);
+        $three_status = DB::table('form_one')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s);
+
+
+        // dd($health_systems,$formData);
 
         // form one data
-
         if ($one_status != null) {
-            $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
+            $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
 
             $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
 
@@ -487,7 +521,7 @@ class WebController extends Controller
         // form two data
 
         if ($two_status != null) {
-            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_two.institution_id', '=', $id)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('status', '=', '1')->first();
 
             $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
@@ -499,7 +533,7 @@ class WebController extends Controller
         //  form_three_Data
 
         if ($three_status != null) {
-            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.institution_id', '=', $id)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
+            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('status', '=', '1')->first();
         }
 
         $AllFiles2 = DB::table('form_two_file_upload')
@@ -588,7 +622,7 @@ class WebController extends Controller
             ];
         }
 
-        return view('overview', compact(
+        return view('overview_new', compact(
             'allFiles2',
             'form_two_developer',
             'institution',
@@ -842,9 +876,8 @@ class WebController extends Controller
                 ->get();
         }
 
-//        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
-        if ($form_one_data -> isEmpty())
-        {
+        //        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
+        if ($form_one_data->isEmpty()) {
             $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
         }
 
@@ -882,8 +915,7 @@ class WebController extends Controller
                 ->get();
         }
 
-        if ($form_one_data->isEmpty())
-        {
+        if ($form_one_data->isEmpty()) {
             $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
         }
 
