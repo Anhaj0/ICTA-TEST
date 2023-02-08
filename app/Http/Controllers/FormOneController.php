@@ -161,6 +161,7 @@ class FormOneController extends Controller
 
         if($id){
             $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
             foreach($ocArray as $ownership){
                 if(!$ownership ==null){
                      DB::table('form_one_owner_category')->insert([
