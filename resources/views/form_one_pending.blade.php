@@ -673,6 +673,7 @@
                             @if ($errors->has('ownership'))
                                 <span class="text-danger">{{ $errors->first('ownership') }}</span>
                             @endif
+                            <span id="span_ownership" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -682,7 +683,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Local government" name="owners_category_01" />
+                                <input class="form-check-input" type="checkbox" value="Local government" name="owners_category_01" {{ (($ownerCategories["OwnerCate"]['owners_category_01'] == 'Local government') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Local government</label
                                 >
@@ -691,7 +692,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="NGO" name="owners_category_02"  />
+                                <input class="form-check-input" type="checkbox" value="NGO" name="owners_category_02" {{ (($ownerCategories["OwnerCate"]['owners_category_02'] == 'NGO') ? 'checked' : '') }} />
                                 <label class="form-check-label">NGO</label>
                             </div>
                         </div>
@@ -700,7 +701,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Provincial Department of Health Services" name="owners_category_03"  />
+                                <input class="form-check-input" type="checkbox" value="Provincial Department of Health Services" name="owners_category_03" {{ (($ownerCategories["OwnerCate"]['owners_category_03'] == 'Provincial Department of Health Services') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Provincial Department of Health Services</label
                                 >
@@ -709,7 +710,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Private Organisation" name="owners_category_04"  />
+                                <input class="form-check-input" type="checkbox" value="Private Organisation" name="owners_category_04" {{ (($ownerCategories["OwnerCate"]['owners_category_04'] == 'Private Organisation') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Private Organisation</label
                                 >
@@ -720,7 +721,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox"  name="owners_category_05"  />
+                                <input class="form-check-input" type="checkbox"  name="owners_category_05" {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Others</label
                                 >
@@ -753,7 +754,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" />
+                                <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" {{ (($userCategories["UserCate"]['user_category_01'] == 'Medical Administrators') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Medical Administrators</label
                                 >
@@ -762,7 +763,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" />
+                                <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" {{ (($userCategories["UserCate"]['user_category_02'] == 'Clinicians') ? 'checked' : '') }} />
                                 <label class="form-check-label">Clinicians</label>
                             </div>
                         </div>
@@ -771,14 +772,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" />
+                                <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" {{ (($userCategories["UserCate"]['user_category_03'] == 'Nurses') ? 'checked' : '') }} />
                                 <label class="form-check-label">Nurses</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" />
+                                <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_04'] == 'Paramedical professions supplementary to medicine') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Paramedical professions supplementary to
                                     medicine</label
@@ -812,7 +813,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_01" value="Executable software" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_01" value="Executable software" {{ (($deliverables["deliverable"]['deliverables_01'] == 'Executable software') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Executable software</label
                                 >
@@ -820,7 +821,7 @@
                         </div>
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_02" value="Licences" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_02" value="Licences" {{ (($deliverables["deliverable"]['deliverables_02'] == 'Licences') ? 'checked' : '') }} />
                                 <label class="form-check-label">Licences</label>
                             </div>
                         </div>
@@ -829,7 +830,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_03" value="User Manual (for front end uses)" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_03" value="User Manual (for front end uses)" {{ (($deliverables["deliverable"]['deliverables_03'] == 'User Manual (for front end uses)') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >User Manual (for front end uses)</label
                                 >
@@ -838,7 +839,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_04" value="Development Guide" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_04" value="Development Guide" {{ (($deliverables["deliverable"]['deliverables_04'] == 'Development Guide') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Development Guide</label
                                 >
@@ -849,7 +850,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_05" value="Technical Manual" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_05" value="Technical Manual" {{ (($deliverables["deliverable"]['deliverables_05'] == 'Technical Manual') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Technical Manual</label
                                 >
@@ -858,7 +859,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_06" value="Sustainability Plan" />
+                                <input class="form-check-input" type="checkbox" name="deliverables_06" value="Sustainability Plan" {{ (($deliverables["deliverable"]['deliverables_06'] == 'Sustainability Plan') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Sustainability Plan</label
                                 >
@@ -869,7 +870,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="deliverables_07" value="Source Code"  />
+                                <input class="form-check-input" type="checkbox" name="deliverables_07" value="Source Code" {{ (($deliverables["deliverable"]['deliverables_07'] == 'Source Code') ? 'checked' : '') }} />
                                 <label class="form-check-label">Source Code</label>
                             </div>
                         </div>
@@ -1016,14 +1017,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" />
+                                <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" { (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }} />
                                 <label class="form-check-label">GoSL</label>
                             </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="funding_source_02" value="UN body"  />
+                                <input class="form-check-input" type="checkbox" name="funding_source_02" value="UN body" {{ (($funding_sources["source"]['funding_source_02'] == 'UN body') ? 'checked' : '') }} />
                                 <label class="form-check-label">UN body</label>
                             </div>
                         </div>
@@ -1032,7 +1033,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="funding_source_03" value="Private institute" />
+                                <input class="form-check-input" type="checkbox" name="funding_source_03" value="Private institute" {{ (($funding_sources["source"]['funding_source_03'] == 'Private institute') ? 'checked' : '') }} />
                                 <label class="form-check-label"
                                 >Private institute</label
                                 >
@@ -1041,7 +1042,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="funding_source_04" value="Other" />
+                                <input class="form-check-input" type="checkbox" name="funding_source_04" value="Other" {{ (($funding_sources["source"]['funding_source_04'] == 'Other') ? 'checked' : '') }} />
                                 <label class="form-check-label">Other</label>
                             </div>
                         </div>
