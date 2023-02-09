@@ -406,17 +406,25 @@ class FormOneController extends Controller
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
 
-           } else {
+           } else if($request->status == 2){
 
             $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form rejected by Head of Institution.Please try again."
+                    'body' => "Your Enlistment Application form rejected by Head of Institution."
                 ];
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
 
-         }
+         } else {
+            $details = [
+                'title' => "Enlistment Application Status for SLDHA",
+                'user' => "Dear sir,",
+                'body' => "Your Enlistment Application form reverted by Head of Institution.Please try again."
+            ];
+
+            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+        }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
         }else{
@@ -662,19 +670,28 @@ class FormOneController extends Controller
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
 
-           } else {
+           } else if($request->moh_status == 2){
 
               $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form rejected by Ministry of Health.
-                        Please try again."
+                    'body' => "Your Enlistment Application form rejected by Ministry of Health."
                 ];
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
 
-           }
+           } else {
+            $details = [
+                'title' => "Enlistment Application Status for SLDHA",
+                'user' => "Dear sir,",
+                'body' => "Your Enlistment Application form reverted by Ministry of Health.
+                        Please try again."
+            ];
+
+            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+            Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+        }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
         }else{
