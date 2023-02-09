@@ -227,7 +227,7 @@
                                     <option value="Approver"
                                         {{ old('user_category') == 'Approver' ? 'selected' : '' }}>
                                         Approver</option>
-                                    <option value="MoH Admin"
+                                    <option value="MOH - Health Information Unit Users"
                                         {{ old('user_category') == 'MoH Admin' ? 'selected' : '' }}>MoH Admin
                                     </option>
                                 </select>
