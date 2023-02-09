@@ -1,10 +1,10 @@
 @include('admin_layout.header')
 <meta name="csrf-token" content="{{ csrf_token() }}">
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
-    <!--   <div class="container-fluid">
+        <!--   <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
             <h1>General Form</h1>
@@ -17,263 +17,221 @@
           </div>
         </div>
       </div> -->
-      <!-- /.container-fluid -->
+        <!-- /.container-fluid -->
     </section>
 
     <!-- Main content -->
-      <section class="content">
-          <div class="container-fluid">
+    <section class="content">
+        <div class="container-fluid">
             <div class="row">
-              <!-- left column -->
-              <div class="col-md-12">
-                <!-- general form elements -->
-                <div class="card card-primary">
-                  <div class="card-header">
-                    <h3 class="card-title">
-                   My Profile
-                    </h3>
-                  </div>
-                  <!-- /.card-header -->
-                  <!-- form start -->
-                 
-                 
-                  <form id="profile_form">
-                     <input type="text" class="form-control" id="id" name="id" value= "{{ $user_details->id}}" hidden />
-                    <div class="card-body">
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >First Name</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"                           
-                            name="fname"
-                            value= "{{ $user_details->first_name}}"
-                            placeholder="Enter First Name"
-                          />
+                <!-- left column -->
+                <div class="col-md-12">
+                    <!-- general form elements -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                My Profile
+                            </h3>
                         </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Last Name</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                             name="lname"
-                            value= "{{ $user_details->last_name}}"
-                            placeholder="Enter Last Name"
-                          />
-                        </div>
-                      </div>
-
-                       <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Organization</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"                            
-                            value= "{{ $specificInstitution['hospital_n'] }}"
-                            placeholder="Enter Organization"
-                            disabled
-                          />
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Designation</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"                           
-                             name="designation"
-                            value= "{{ $user_details->designation}}"
-                            placeholder="Enter Designation"
-                          />
-                        </div>
-                      </div>
-
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >User Category</label
-                          >
-      <select class="form-control" disabled>
-      <option value="{{ $user_details->user_category }}" selected disabled>Select user category</option>
-       <option value="Medical Administrator" {{ $user_details->user_category == 'Medical Administrator'  ? 'selected' : ''}}>Medical Administrator</option>
-    <option value="MOH - Health Information Unit Users" {{ $user_details->user_category == 'MOH - Health Information Unit Users'  ? 'selected' : ''}}>MOH - Health Information Unit Users</option>
-     <option value="Digital Health Policy makers" {{ $user_details->user_category == 'Digital Health Policy makers'  ? 'selected' : ''}}>Digital Health Policy makers</option>
-     <option value="Strategists" {{ $user_details->user_category == 'Strategists'  ? 'selected' : ''}}>Strategists</option>
-    <option value="Implementers" {{ $user_details->user_category == 'Implementers'  ? 'selected' : ''}}>Implementers</option>
-    </select>
-                        
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Reason for Registration</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"                           
-                            name="registration_reason"
-                            value= "{{ $user_details->registration_reason}}"
-                            placeholder="Enter Reason for Registration"
-                          />
-                        </div>
-                      </div>
-
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Email</label
-                          >
-                          <input readonly 
-                            type="text"
-                            class="form-control"                          
-                            value= "{{ $user_details->email}}"
-                            placeholder="Enter Email address"
-                          />
-                        </div>
-
-            
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Current Password</label
-                          >
-                          <input
-                            type="password"
-                            class="form-control"
-                              name="current_password"
-                            placeholder="Enter Current Password"
-                          />
-                        </div>
-                 
+                        <!-- /.card-header -->
+                        <!-- form start -->
 
 
-                       <!--  <div class="form-group col-md-6 pr-3">
+                        <form id="profile_form">
+                            <input type="text" class="form-control" id="id" name="id"
+                                value="{{ $user_details->id }}" hidden />
+                            <div class="card-body">
+                                <div class="form-row pl-3 pr-3">
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">First Name</label>
+                                        <input type="text" class="form-control" name="fname"
+                                            value="{{ $user_details->first_name }}" placeholder="Enter First Name" />
+                                    </div>
+
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Last Name</label>
+                                        <input type="text" class="form-control" name="lname"
+                                            value="{{ $user_details->last_name }}" placeholder="Enter Last Name" />
+                                    </div>
+                                </div>
+
+                                <div class="form-row pl-3 pr-3">
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Organization</label>
+                                        <input type="text" class="form-control"
+                                            value="{{ $specificInstitution['hospital_n'] }}"
+                                            placeholder="Enter Organization" disabled />
+                                    </div>
+
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Designation</label>
+                                        <input type="text" class="form-control" name="designation"
+                                            value="{{ $user_details->designation }}" placeholder="Enter Designation" />
+                                    </div>
+                                </div>
+
+                                <div class="form-row pl-3 pr-3">
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">User Category</label>
+                                        <input type="text" class="form-control" name="user_category"
+                                        value="{{ $user_details->user_category }}" placeholder="Enter Designation" disabled/>
+                                        {{-- <select class="form-control" >
+                                            <option value="{{ $user_details->user_category }}" selected disabled>Select
+                                                user category</option>
+                                            <option value="Medical Administrator"
+                                                {{ $user_details->user_category == 'Medical Administrator' ? 'selected' : '' }}>
+                                                Medical Administrator</option>
+                                            <option value="MOH - Health Information Unit Users"
+                                                {{ $user_details->user_category == 'MOH - Health Information Unit Users' ? 'selected' : '' }}>
+                                                MOH - Health Information Unit Users</option>
+                                            <option value="Digital Health Policy makers"
+                                                {{ $user_details->user_category == 'Digital Health Policy makers' ? 'selected' : '' }}>
+                                                Digital Health Policy makers</option>
+                                            <option value="Strategists"
+                                                {{ $user_details->user_category == 'Strategists' ? 'selected' : '' }}>
+                                                Strategists</option>
+                                            <option value="Implementers"
+                                                {{ $user_details->user_category == 'Implementers' ? 'selected' : '' }}>
+                                                Implementers</option>
+                                        </select> --}}
+
+                                    </div>
+
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Reason for Registration</label>
+                                        <input type="text" class="form-control" name="registration_reason"
+                                            value="{{ $user_details->registration_reason }}"
+                                            placeholder="Enter Reason for Registration" />
+                                    </div>
+                                </div>
+
+                                <div class="form-row pl-3 pr-3">
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Email</label>
+                                        <input readonly type="text" class="form-control"
+                                            value="{{ $user_details->email }}" placeholder="Enter Email address" />
+                                    </div>
+
+
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Current Password</label>
+                                        <input type="password" class="form-control" name="current_password"
+                                            placeholder="Enter Current Password" />
+                                    </div>
+
+
+
+                                    <!--  <div class="form-group col-md-6 pr-3">
                           <label for="exampleInputEmail1"
                             >User Status</label
                           >
-                        @if($user_details->moh_status == 1 ) 
-                        <div class="form-group  bg-success col-md-12 pr-3">
-                        <label class="badge badge-success">Approved</label> 
+                        @if ($user_details->moh_status == 1)
+<div class="form-group  bg-success col-md-12 pr-3">
+                        <label class="badge badge-success">Approved</label>
                         </div>
-                         @elseif ($user_details->moh_status == 0 ) 
-                        <div class="form-group  bg-warning col-md-12 pr-3">
-                        <label class="badge badge-warning">Pending</label> 
+@elseif ($user_details->moh_status == 0)
+<div class="form-group  bg-warning col-md-12 pr-3">
+                        <label class="badge badge-warning">Pending</label>
                         </div>
-                        @else
-                         <div class="form-group  badge-danger col-md-12 pr-3">
-                        <label class="badge badge-danger">Reject</label> 
+@else
+<div class="form-group  badge-danger col-md-12 pr-3">
+                        <label class="badge badge-danger">Reject</label>
                         </div>
-                         @endif
+@endif
                         </div> -->
-                      </div>
-                       <div class="form-row pl-3 pr-3">
-<label class="badge badge-warning"><h5>If you wish to change password Please use below, otherwise leave it empty :</h5></label>
-                      </div>
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >New Password</label
-                          >
-                          <input
-                            type="password"
-                            class="form-control"
-                              name="new_password"
-                            placeholder="Enter New Password"
-                          />
-                        </div>
+                                </div>
+                                <div class="form-row pl-3 pr-3">
+                                    <label class="badge badge-warning">
+                                        <h5>If you wish to change password Please use below, otherwise leave it empty :
+                                        </h5>
+                                    </label>
+                                </div>
+                                <div class="form-row pl-3 pr-3">
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">New Password</label>
+                                        <input type="password" class="form-control" name="new_password"
+                                            placeholder="Enter New Password" />
+                                    </div>
 
-                        <div class="form-group col-md-6 pr-3">
-                          <label for="exampleInputEmail1"
-                            >Confirm Password</label
-                          >
-                          <input
-                            type="password"
-                            class="form-control"
-                             name="confirm_password"
-                            placeholder="Enter Confirm Password"
-                          />
-                        </div>
-                      </div>
+                                    <div class="form-group col-md-6 pr-3">
+                                        <label for="exampleInputEmail1">Confirm Password</label>
+                                        <input type="password" class="form-control" name="confirm_password"
+                                            placeholder="Enter Confirm Password" />
+                                    </div>
+                                </div>
 
 
-                
 
-                    <div class="card-footer">
-                        <div class="form-row pl-3 pr-3">
-                       <div class="form-group col-md-2 pr-3">
-                         <button type="button" class="btn btn-block btn-success">Update</button>
-                        </div>
-                      </div>                 
+
+                                <div class="card-footer">
+                                    <div class="form-row pl-3 pr-3">
+                                        <div class="form-group col-md-2 pr-3">
+                                            <button type="button" class="btn btn-block btn-success">Update</button>
+                                        </div>
+                                    </div>
+                                </div>
+                        </form>
                     </div>
-                  </form>
+                    <!-- /.card -->
                 </div>
-                <!-- /.card -->
-              </div>
-              <!--/.col (right) -->
+                <!--/.col (right) -->
             </div>
             <!-- /.row -->
-          </div>
-          <!-- /.container-fluid -->
-        </section>
+        </div>
+        <!-- /.container-fluid -->
+    </section>
     <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
+</div>
+<!-- /.content-wrapper -->
 
 
 @include('admin_layout.footer')
 
 <script type="text/javascript">
-$(document).ready(function () {   
-    $.ajaxSetup({
-        headers: {
-        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
- 
+    $(document).ready(function() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
 
-   toastr.options = {
-          "closeButton": true,
-          "newestOnTop": true,
-          "positionClass": "toast-top-right"
+
+        toastr.options = {
+            "closeButton": true,
+            "newestOnTop": true,
+            "positionClass": "toast-top-right"
         };
- 
-     $('button').on('click',function () {
 
-data = $('#profile_form').serializeArray();
+        $('button').on('click', function() {
 
-    $.ajax({
-      type: "POST",
-      url: "{{ url('update_profile') }}",      
-      data: data,
-      dataType: 'json',
-      success: function(response) { 
-       toastr.success(response.success);  
-       console.log(response);     
-         
-setTimeout(function(){   
-          window.location.reload();
-             // window.location.href = "/users";   
-  
-}, 2000);           
+            data = $('#profile_form').serializeArray();
 
-},
-error : function(response){
-  $.each(response.responseJSON.errors, function(responseJSON,errors) {
-    toastr.error(errors);
-    // console.log(response);
-});
-}
+            $.ajax({
+                type: "POST",
+                url: "{{ url('update_profile') }}",
+                data: data,
+                dataType: 'json',
+                success: function(response) {
+                    toastr.success(response.success);
+                    console.log(response);
 
+                    setTimeout(function() {
+                        window.location.reload();
+                        // window.location.href = "/users";   
+
+                    }, 2000);
+
+                },
+                error: function(response) {
+                    $.each(response.responseJSON.errors, function(responseJSON, errors) {
+                        toastr.error(errors);
+                        // console.log(response);
+                    });
+                }
+
+
+            });
+        });
 
     });
-  });
- 
-});
 </script>
