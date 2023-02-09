@@ -440,16 +440,16 @@ class WebController extends Controller
         $id = request()->query('d');
 
         $health_systems = DB::table(DB::raw("(
-            SELECT system_name 
-            FROM form_one 
-            WHERE institution_id = $id 
-            UNION 
-            SELECT system_name 
-            FROM form_two 
+            SELECT system_name
+            FROM form_one
             WHERE institution_id = $id
-            UNION 
-            SELECT system_name 
-            FROM form_three 
+            UNION
+            SELECT system_name
+            FROM form_two
+            WHERE institution_id = $id
+            UNION
+            SELECT system_name
+            FROM form_three
             WHERE institution_id = $id
         ) AS t"))
         ->select('system_name')
@@ -466,7 +466,7 @@ class WebController extends Controller
     {
         $datas = explode(',', $request->h_system);
 
-        // dd($request -> h_system);  
+        // dd($request -> h_system);
         $health_s = $datas[0];
         $id = $datas[1];
 

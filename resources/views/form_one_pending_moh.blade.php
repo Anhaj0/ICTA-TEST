@@ -1532,11 +1532,12 @@ campaign :</label
 <?php if($form_one_data->moh_status == Null) { ?>
                           <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
 
-                  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
+                  <label for="exampleSelectBorder" class="h5" >Approve or Reject or Revert</label>
                   <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
+                     <option class="text-muted" selected disabled>Approve or Reject or Revert</option>
                     <option class="text-success h4" value="1">Approve</option>
                     <option class="text-danger h4" value="2">Reject</option>
+                    <option class="text-warning h4" value="3">Revert</option>
                   </select>
                   </div>
                     <?php }  else { ?>
@@ -1544,10 +1545,14 @@ campaign :</label
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
                          </div>
-                         <?php } } ?>
+                         <?php }
+                         else {
+                             ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         }
+    } ?>
 
 
                     <div class="card-footer">

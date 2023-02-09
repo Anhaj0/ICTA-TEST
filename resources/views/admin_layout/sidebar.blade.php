@@ -111,9 +111,8 @@
                         </li>
                         <?php }  ?>
                         <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
-                        <?php if(!($form_one_data == Null )) { ?>
 
-                        <?php        } else { ?>
+
 
                         <li
                             class="nav-item {{ request()->is('application*') ? 'active menu-is-opening menu-open' : '' }}">
@@ -153,7 +152,7 @@
                             </ul>
                         </li>
 
-                        <?php    }   ?>
+
                         <?php    }   ?>
                         <li
                             class="nav-item {{ request()->is('load_applications*') ? 'active menu-is-opening menu-open' : '' }}">
