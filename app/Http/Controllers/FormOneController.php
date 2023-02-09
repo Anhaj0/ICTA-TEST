@@ -651,12 +651,116 @@ class FormOneController extends Controller
        $result = DB::table('form_one')
             ->where('id', $id)
             ->update([
+
+
+//                'institution_id'    => $request->HIN,
+//                'institution_type' => $request->institution_type,
+//                'institution_location' => $request->institution_location,
+//                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
+                'implementation_mechanism' => $request->implementation_mechanism,
+                'training_support' => $request->training_support,
+                'investment_partner' => $request->investment_partner,
+                'investor_contact' => $request->investor_contact,
+                'investor_email' => $request->investor_email,
+                'implementing_partner'=> $request->implementing_partner,
+                'implementor_contact' => $request->implementor_contact,
+                'implementor_email' => $request->implementor_email,
+
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
+
+                //MOH details
             'lastupdate_user' => session('user_id'),
             'moh_status' => $request->moh_status,
             'moh_updated'=> $request->moh_updated
         ]);
 
         if($result){
+
+            $id = $request->form_id;
+
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            //Deleting and updating to form_one_owner_category table
+            $Ocdeleteresult = DB::table('form_one_owner_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_one_owner_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_one_user_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_one_user_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_one_deliverables')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_one_deliverables')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_one_funding_source')->whereIn('form_one_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_one_funding_source')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
 
         if($request->moh_status == 1){
 
