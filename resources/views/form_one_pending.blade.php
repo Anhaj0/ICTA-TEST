@@ -64,7 +64,7 @@
                             <!-- <?php json_encode($form_one_data); ?> -->
                             <label
                             >Health Institution Name</label>
-                            <select id="Institute_id" class="form-control select2bs4" style="width: 100%;" name="HIN" >
+                            <select id="Institute_id" class="form-control select2bs4" style="width: 100%;" name="HIN" readonly="">
                                 <option value="">{{ $form_one_data->institution_name }}</option>
 
                             </select>
@@ -77,7 +77,7 @@
                             <label
                             >Health Institution Type</label
                             >
-                            <select class="form-control select2bs4" id="institution_type" style="width: 100%;" name="institution_type" >
+                            <select class="form-control select2bs4" id="institution_type" style="width: 100%;" name="institution_type" readonly="">
 
                                 <option value="">{{ $form_one_data->institution_type }}</option>
 
@@ -101,7 +101,7 @@
                                 value="{{ $form_one_data->Longitude }}"
                                 placeholder="Enter Longitude"
                                 name="long"
-
+                                readonly
                             />
                         </div>
 
@@ -115,7 +115,7 @@
                                 id="lat"
                                 value="{{ $form_one_data->Latitude }}"
                                 placeholder="Enter Latitude"
-
+                                readonly
                             />
                         </div>
 
@@ -124,7 +124,7 @@
                             >Health Institution Location (Address)</label
                             >
 
-                            <select class="form-control select2bs4" id="institution_location" style="width: 100%;" name="institution_location" >
+                            <select class="form-control select2bs4" id="institution_location" style="width: 100%;" name="institution_location" readonly>
                                 <option value="">{{ $form_one_data->institution_location }}</option>
                             </select>
                             @if ($errors->has('institution_location'))

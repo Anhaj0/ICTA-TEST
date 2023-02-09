@@ -102,7 +102,7 @@
                             value="{{ $form_one_data->Longitude }}"
                             placeholder="Enter Longitude"
                             name="long"
-
+                            readonly
                           />
                         </div>
 
@@ -116,7 +116,7 @@
                             id="lat"
                             value="{{ $form_one_data->Latitude }}"
                             placeholder="Enter Latitude"
-
+                            readonly
                           />
                         </div>
 
