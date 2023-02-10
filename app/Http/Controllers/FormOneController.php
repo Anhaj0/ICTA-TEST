@@ -641,7 +641,7 @@ class FormOneController extends Controller
 
         $request->validate([
             'form_id' => 'required',
-            'moh_status'=>'required',
+            'moh_status'=>'required|in:1,2,3',
             'moh_updated' =>  'required'
         ]);
 
