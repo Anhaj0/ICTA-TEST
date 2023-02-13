@@ -189,6 +189,36 @@
                             </ul>
                         </li>
 
+                        <?php  if(session('user_category') == 'MOH - Health Information Unit Users'  || session('user_category') == 'Observer')   { ?>
+                        <li
+                            class="nav-item {{ request()->is('load_applications*') ? 'active menu-is-opening menu-open' : '' }}">
+                            <a href="#"
+                                class="nav-link {{ request()->is('load_applications*') ? 'active' : '' }}">
+                                <i class="nav-icon fas  fa-copy"></i>
+                                <p>
+                                    Reports List
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ URL::to('/report_hospital') }}"
+                                        class="nav-link {{ request()->is('report_hospital*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Hospital Wise</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ URL::to('/report_system') }}"
+                                        class="nav-link {{ request()->is('report_system*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>System Wise</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <?php }  ?>
+
 
                     </ul>
                 </nav>

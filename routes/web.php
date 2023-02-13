@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\FormOneController;
 use App\Http\Controllers\FormTwoController;
 use App\Http\Controllers\FormThreeController;
+use App\Http\Controllers\ReportGenerateController;
 
 /*
 |--------------------------------------------------------------------------
@@ -69,6 +70,12 @@ Route::post('/form_two_approval', [FormTwoController::class, "form_two_approval"
 Route::post('/form_three_approval', [FormThreeController::class, "form_three_approval"])->name('form.form_three_approval');
 
 Route::get('/get_institution', [WebController::class, "get_institution"]);
+
+Route::get('/report_hospital', [WebController::class, 'report_generate_hospital'])->name('report_hospital')->middleware('isLoggedIn');
+
+Route::post('/report_hospital_submit', [ReportGenerateController::class, "report_hospital_submit"])->middleware('isLoggedIn');
+
+Route::get('/report_system', [WebController::class, 'report_generate_system'])->name('report_system')->middleware('isLoggedIn');
 
 Route::get('/load_applications_one', [WebController::class, 'load_submitted_forms_one'])->name('load_applications_one')->middleware('isLoggedIn');
 
