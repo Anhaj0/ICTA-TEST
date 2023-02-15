@@ -20,7 +20,33 @@ class ReportGenerateController extends Controller
         $HIN = $request->input('HIN');
         $system_name = $request->input('system_name');
 
-        $data = DB::table("form_two")->where('system_name','=' ,$system_name)->get();
+        $data = DB::table("form_two")->where('system_name', '=', $system_name)->get();
+
+        return response()->json(['success' => true, 'message' => 'Data submitted successfully', 'data' => $data]);
+    }
+
+    public function report_approved_software_submit(Request $request)
+    {
+        $form = $request->input('form_name');
+        $form_status = $request->input('form_status');
+        $system_name = $request->input('system_name');
+
+        switch ($form_status) {
+            case 'Approved':
+                $form_status = 1;
+                break;
+            case 'Pending':
+                $form_status = NULL;
+                break;
+            case 'Rejected':
+                $form_status = 2;
+                break;
+            case 'Reverted':
+                $form_status = 3;
+                break;
+        }
+
+        $data = DB::table($form)->where('system_name', '=', $system_name)->where('moh_status', '=', $form_status)->get();
 
         return response()->json(['success' => true, 'message' => 'Data submitted successfully', 'data' => $data]);
     }
