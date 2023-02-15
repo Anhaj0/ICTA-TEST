@@ -1234,6 +1234,10 @@ class WebController extends Controller
                     ->where('form_one_id', $id)
                     ->select('form_one_deliverables.*')->get();
 
+                $form_two_comment_array = DB::table('form_two_comment')->where('form_two_id', $id)->get();
+                $form_two_comment = $form_two_comment_array[0]->comment;
+              //  dd($form_two_comment);
+
                 //Form one Owner Category
                 $form_one_owner_category = DB::table('form_one_owner_category')
                     ->leftjoin('form_one', 'form_one.id', '=', 'form_one_owner_category.form_one_id')
@@ -1497,7 +1501,7 @@ class WebController extends Controller
                 // dd($allFiles2);
 
 
-                return view('form_two_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+                return view('form_two_pending', compact('form_one_data', 'form_two_comment', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
             } catch (DecryptException $e) {
                 abort(404);
             }

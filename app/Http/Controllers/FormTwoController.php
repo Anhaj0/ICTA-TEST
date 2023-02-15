@@ -236,7 +236,22 @@ class FormTwoController extends Controller
                 'wiki_link' => $request->wiki_link,
                 'development_nature' => $request->development_nature,
                 'software_nature' => $request->software_nature,
-//                'development_cost' => $request->development_cost,
+                'development_cost' => $request->development_cost,
+
+                'developer_name'    => $request->developer_name,
+                'developer_contact' => $request->developer_contact,
+                'developer_email' => $request->developer_email,
+                'principal_contact' => $request->principal_contact,
+                'principal_email' => $request->principal_email,
+                'piloting_duration' => $request->piloting_duration,
+                'piloted_institution' => $request->piloted_institution,
+
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
 
                 // Approver details
                 'signature_of_head' => $request->signed,
@@ -256,6 +271,56 @@ class FormTwoController extends Controller
         }
 
         if ($result) {
+
+
+            //Deleting and updating to form_one_owner_category table
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            $Ocdeleteresult = DB::table('form_two_owner_category')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_two_owner_category')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_two_user_category')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_two_user_category')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_two_deliverables')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_two_deliverables')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_two_funding_source')->whereIn('form_two_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_two_funding_source')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
 
             if ($request->status == 1) {
 
@@ -331,9 +396,9 @@ class FormTwoController extends Controller
                 'code_link' => 'nullable|url|max:255',
                 'demo_link' => 'nullable|url|max:255',
                 'wiki_link' => 'nullable|url|max:255',
-                // 'development_nature'=>'',
-                // 'software_nature'=>'',
-                // 'funding_source'=>'',
+                 'development_nature'=>'',
+                 'software_nature'=>'',
+                 'funding_source'=>'',
                 'development_cost' => 'nullable|regex:/^[0-9,]+$/|string|max:255',
                 'conflicts' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
                 'implementation_mechanism' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -420,8 +485,13 @@ class FormTwoController extends Controller
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
                 'development_nature' => $request->development_nature,
                 'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
 
                 'developer_name'    => $request->developer_name,
                 'developer_contact' => $request->developer_contact,
@@ -436,7 +506,7 @@ class FormTwoController extends Controller
                 'technical_standards' => $request->techAndinteratibility_file,
                 'security_certificates' => $request->security_certificates_file,
 
-                // 'applicant_signature' => $request->signed,
+                'applicant_signature' => $request-> user_agree,
                 // 'user_agree' => $request -> user_agree,
                 'applicant_name' => $request->applicant_name,
                 'applicant_contact' => $request->applicant_contact,
@@ -923,7 +993,7 @@ class FormTwoController extends Controller
             'applicant_designation' => 'required',
             'email_of_head' => 'required|email',
             'date' => 'date_format:Y-m-d|required',
-            'signed' => 'required',
+            'user_agree' => 'required',
             'security_certificates_file_new' => 'mimes:docx,pdf|max:5120',
             'technical_standards_file_new' => 'mimes:docx,pdf|max:5120',
             'database_structure_new_file' => 'mimes:docx,pdf|max:5120',

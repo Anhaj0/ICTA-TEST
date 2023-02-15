@@ -468,11 +468,11 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->security_standards }}"
-                            name="data_standards"
+                            name="security_standards"
 
                           />
-                            @if ($errors->has('data_standards'))
-                                <span class="text-danger">{{ $errors->first('data_standards') }}</span>
+                            @if ($errors->has('security_standards'))
+                                <span class="text-danger">{{ $errors->first('security_standards') }}</span>
                             @endif
                         </div>
                       </div>
@@ -486,7 +486,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->implementation_place }}"
-                            name="security_standards"
+                            name="implementation_place"
+                            placeholder="Enter Places (category) of Implementation"
 
                           />
                             @if ($errors->has('security_standards'))
@@ -579,6 +580,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->ownership }}"
+                            name="ownership"
+                            placeholder="Enter Ownership [Person(s) / Organisation(s)]"
+                            onkeyup="check_dataset(id)"
                             />
                         </div>
                       </div>
@@ -687,7 +691,8 @@
                             class="form-control"
                             name="developer_contact"
                             value="{{ $form_one_data->developer_contact }}"
-                            placeholder="Enter Developer Contact Number"
+                            placeholder="0771234567 (10 Digits Only)"
+                            maxlength="10"
 
                           />
                           @if ($errors->has('developer_contact'))
@@ -718,14 +723,15 @@
                         <label class="form-lable col-md-12"><u>Principal contact (Mandatory)</u></label>
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Name</label
+                            >Contact Number</label
                           >
                           <input
                             type="text"
                             class="form-control"
                             name="principal_contact"
                             value="{{$form_one_data->principal_contact }}"
-                            placeholder="Enter Principal Contact Number"
+                            placeholder="0771234567 (10 Digits Only)"
+                            maxlength="10"
 
                           />
                           @if ($errors->has('principal_contact'))
@@ -1154,7 +1160,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_01" value="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }}/>
                             <label class="form-check-label">GoSL</label>
                           </div>
                         </div>
@@ -1211,8 +1217,8 @@
                               type="text"
                               class="form-control"
                               value="{{ $form_one_data->conflicts }}"
-                              name="implementation_mechanism"
-                              placeholder="Enter Implementation mechanism/support"
+                              name="conflicts"
+                              placeholder="Enter Conflicts of interests"
 
                             />
                             @if ($errors->has('conflicts'))
@@ -1325,6 +1331,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_contact }}"
                             name="applicant_contact"
+                            maxlength="10"
 
                           />
                         </div>
@@ -1422,7 +1429,7 @@ campaign :</label
                           <label
                             >Comments Of Head</label
                           >
-                          <textarea class="form-control"  name="comments_of_head" rows="9" value="{{ old('comments_of_head') }}" placeholder="Enter Your Comments"></textarea>
+                          <textarea class="form-control"  name="comments_of_head" rows="9" value="{{ $form_two_comment }}" placeholder="Enter Your Comments"></textarea>
                           @if ($errors->has('comments_of_head'))
                              <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                           @endif
