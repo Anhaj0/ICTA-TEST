@@ -222,6 +222,11 @@
                 }
             });
         });
+
+        $("#reset").click(function() {
+            location.reload();
+        });
+
     });
 </script>
 
