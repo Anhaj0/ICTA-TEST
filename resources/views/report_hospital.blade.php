@@ -119,8 +119,8 @@
                                         <div class="form-row pl-3 pr-3 mr-3" style="float: right">
                                             <button style="width: 150px; " type="submit" class="btn btn-secondary"
                                                 id="reset">Reset</button>
-                                            <button style="width: 150px;" type="submit"
-                                                class="btn btn-success ml-2" id="set">Generate Report</button>
+                                            <button style="width: 150px;" type="submit" class="btn btn-success ml-2"
+                                                id="set">Generate Report</button>
                                         </div>
                                         <!-- /.card-body -->
                                     </div>
@@ -180,6 +180,7 @@
                 success: function(response) {
                     // Handle the returned data
 
+
                     if (response.data) {
                         $("#table").show();
                     }
@@ -197,16 +198,29 @@
                             "</td></tr>"
                         );
                     });
+
+                    $("#pending_users").DataTable({
+                        "responsive": true,
+                        "lengthChange": false,
+                        "autoWidth": false,
+                        "buttons": ["copy", "csv", "excel", "pdf", "print",
+                            "colvis"]
+                    }).buttons().container().appendTo(
+                        '#pending_users_wrapper .col-md-6:eq(0)');
+                    $('#example2').DataTable({
+                        "paging": true,
+                        "lengthChange": false,
+                        "searching": false,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+                    });
                 },
                 error: function(xhr, status, error) {
                     console.log(xhr.responseText);
                 }
             });
-            // $("#form").reset();
-        });
-
-        $("#reset").click(function() {
-            location.reload();
         });
     });
 </script>
@@ -226,27 +240,6 @@
 <script src="{{ asset('admin/plugins/pdfmake/vfs_fonts.js') }}"></script>
 <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.html5.min.js') }}"></script>
 <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.print.min.js') }}"></script>
-<!-- <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script> -->
-
-<!-- Page specific script -->
-<script>
-    $(function() {
-        $("#pending_users").DataTable({
-            "responsive": true,
-            "lengthChange": false,
-            "autoWidth": false,
-            "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-        }).buttons().container().appendTo('#pending_users_wrapper .col-md-6:eq(0)');
-        $('#example2').DataTable({
-            "paging": true,
-            "lengthChange": false,
-            "searching": false,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false,
-            "responsive": true,
-        });
-    });
-</script>
+<script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script>
 
 </html>
