@@ -184,7 +184,9 @@ class UserController extends Controller
 
         $other_institution = DB::table('other_institution')->insert($data);
 
-        return redirect()->route('user.register');
+        return response()->json(['message' => 'Form submitted successfully', 'other_institution' => $other_institution]);
+
+        // return redirect()->route('user.register');
     }
 
 

@@ -54,7 +54,7 @@
                                     <h5 class="modal-title" id="exampleModalCenterTitle">Add New Other Institution</h5>
                                 </div>
                                 <div class="modal-body">
-                                    <form class="addNewOrg" method="POST" action="{{ url('/addNewOrg') }}">
+                                    <form id="addNewOrg" class="addNewOrg" method="POST" >
                                         @csrf
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
@@ -92,7 +92,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-primary my-1">Submit</button>
+                                        <button id="submit_btn_other" type="submit" class="btn btn-primary my-1">Submit</button>
                                     </form>
                                 </div>
                             </div>
@@ -309,31 +309,7 @@
 
 </body>
 <script type="text/javascript">
-    $("#register_btn").click(function() {
-        $(".select2bs4").click(function() {
-            $('.save_input').val(this.value == 0 ? '' : this.value);
-        });
-
-
-        // if ($('#organization_type').val() == 'ministry' && $("#reg_form").error()) {
-        //         console.log($('#organization_type').val());
-
-        //         $('#select_org_ministry').show();
-        //         $('#select_org_other').hide();
-
-        //     } else if ($('#organization_type').val() == 'other' && $("#reg_form").error()) {
-
-        //         console.log($('#organization_type').val());
-
-        //         $('#select_org_other').show();
-        //         $('#select_org_ministry').hide();
-
-        //     }
-
-    });
-
     $(document).ready(function() {
-
 
         $("#select_organization").change(function() {
             $('#test').val(this.value == 0 ? '' : this.value);
@@ -370,11 +346,48 @@
         }
     });
 
-    // if (!$("#reg_form").valid()) {
+    // Example: add an event listener to the submit button
+    $('#submit_btn_other').click(function(event) {
+        // Prevent the form from submitting normally
+        event.preventDefault();
 
-    //     console.log("validation working");
-    // }
+        // Get the form data
+        var formData = $('#addNewOrg').serialize();
+
+        // Send the form data to the other server
+        $.ajax({
+            url: 'addNewOrg',
+            type: 'POST',
+            data: $("#addNewOrg").serialize(),
+            success: function(response) {
+                // Handle the API response
+                console.log('Form submitted to API successfully');
+                $('#myModal').modal('hide');
+            },
+            error: function(xhr, status, error) {
+                // Handle the API error
+                console.log('Form submission to API failed');
+                console.log(xhr.responseText);
+            }
+        });
+
+        // Submit the form to the Laravel route
+        // $.ajax({
+        //     url: '/form-submit',
+        //     type: 'POST',
+        //     data: formData,
+        //     success: function(data) {
+        //         // Handle the API response
+        //         console.log('Form submitted to Laravel successfully');
+        //         console.log(data);
+        //     },
+        //     error: function(xhr, status, error) {
+        //         // Handle the API error
+        //         console.log('Form submission to Laravel failed');
+        //         console.log(xhr.responseText);
+        //     }
+        // });
+    });
 </script>
 
 </html>
-
