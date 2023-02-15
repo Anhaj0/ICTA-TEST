@@ -54,7 +54,7 @@
                                     <h5 class="modal-title" id="exampleModalCenterTitle">Add New Other Institution</h5>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="addNewOrg" class="addNewOrg" method="POST" >
+                                    <form id="addNewOrg" class="addNewOrg" method="POST">
                                         @csrf
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
@@ -92,7 +92,8 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <button id="submit_btn_other" type="submit" class="btn btn-primary my-1">Submit</button>
+                                        <button id="submit_btn_other" type="submit"
+                                            class="btn btn-primary my-1">Submit</button>
                                     </form>
                                 </div>
                             </div>
@@ -308,6 +309,7 @@
     </div>
 
 </body>
+
 <script type="text/javascript">
     $(document).ready(function() {
 
@@ -348,13 +350,34 @@
 
     // Example: add an event listener to the submit button
     $('#submit_btn_other').click(function(event) {
+
+
         // Prevent the form from submitting normally
         event.preventDefault();
 
         // Get the form data
         var formData = $('#addNewOrg').serialize();
+        var dataArray = formData.split('&');
+        var dataObj = {};
 
-        // Send the form data to the other server
+        for (var i = 0; i < dataArray.length; i++) {
+            var pair = dataArray[i].split('=');
+            dataObj[pair[0]] = decodeURIComponent(pair[1]);
+        }
+
+        console.log(dataObj.institution_name);
+
+        var lat = dataObj.latitude;
+        var lon = dataObj.longitude;
+        var name = dataObj.institution_name;
+        var address = dataObj.location;
+        var hospital_type = dataObj.institution_type;
+
+        //calling the function which save the data in NSDI
+        console.log(dataObj.institution_name, dataObj.latitude, dataObj.longitude , dataObj.location , dataObj.institution_type);
+        insertGIS(lat, lon, name, address, hospital_type);
+
+        // Send the form data to the laravel backend
         $.ajax({
             url: 'addNewOrg',
             type: 'POST',
@@ -362,6 +385,10 @@
             success: function(response) {
                 // Handle the API response
                 console.log('Form submitted to API successfully');
+
+                if (response.data) {
+                    console.log('Data Available');
+                }
                 $('#myModal').modal('hide');
             },
             error: function(xhr, status, error) {
@@ -371,23 +398,89 @@
             }
         });
 
-        // Submit the form to the Laravel route
-        // $.ajax({
-        //     url: '/form-submit',
-        //     type: 'POST',
-        //     data: formData,
-        //     success: function(data) {
-        //         // Handle the API response
-        //         console.log('Form submitted to Laravel successfully');
-        //         console.log(data);
-        //     },
-        //     error: function(xhr, status, error) {
-        //         // Handle the API error
-        //         console.log('Form submission to Laravel failed');
-        //         console.log(xhr.responseText);
-        //     }
-        // });
+
     });
+
+    function insertGIS(lat, lon, name, address, hospital_type) {
+        require([
+            "esri/Map",
+            "esri/views/MapView",
+            "esri/layers/FeatureLayer",
+            "esri/Graphic",
+            "esri/widgets/Expand",
+            "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
+            "esri/widgets/FeatureTemplates",
+            "dojo/dom", "esri/config", "esri/core/urlUtils",
+            "dojo/on"
+        ], function(
+            Map,
+            MapView,
+            FeatureLayer,
+            Graphic,
+            Expand,
+            FeatureForm, SpatialReference,
+            FeatureTemplates, dom, esriConfig, urlUtils, on
+        ) {
+            let editFeature, highlight;
+
+
+
+            urlUtils.addProxyRule({
+                urlPrefix: "gisapps.nsdi.gov.lk/server",
+                proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+            });
+
+
+
+            var features = [{
+                "geometry": {
+                    "longitude": lon,
+                    "latitude": lat,
+                    "type": "point",
+                    "spatialReference": {
+                        "wkid": 4326
+                    }
+                },
+                "attributes": {
+                    "hospital_n": name,
+                    "address": address,
+                    "hospital_type": hospital_type
+                }
+            }];
+
+            var layer_ = new FeatureLayer({
+                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
+            });
+
+
+            const edits = {
+                addFeatures: features
+            };
+
+            console.log(edits);
+            applyEditsToIncidents(edits);
+
+
+            function applyEditsToIncidents(params) {
+
+                layer_.applyEdits(params).then(function(editsResult) {
+                        console.log("Added", editsResult);
+                    })
+                    .catch(function(error) {
+                        console.log("===============================================");
+                        console.error(
+                            "[ applyEdits ] FAILURE: ",
+                            error.code,
+                            error.name,
+                            error.message
+                        );
+                        console.log("error = ", error);
+                    });
+            }
+
+        });
+
+    }
 </script>
 
 </html>
