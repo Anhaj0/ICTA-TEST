@@ -59,7 +59,7 @@ class FormOneController extends Controller
             'implementing_partner'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'implementor_contact'=>'nullable|numeric|digits:10',
             'implementor_email'=>'nullable|email',
-            'applicant_signature'=>'',
+            // 'applicant_signature'=>'',
             'applicant_name'=>'required|regex:/^[\pL\s]+$/u|string|max:255',
             'applicant_contact'=>'required|numeric|digits:10',
             'applicant_email'=>'required|email|max:255',
