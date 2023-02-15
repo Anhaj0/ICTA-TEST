@@ -196,7 +196,10 @@ class FormTwoController extends Controller
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             'signed' => 'required',
-            'status' => 'required'
+            'status' => 'required',
+            'code_link' => 'nullable|url|max:255',
+            'demo_link' => 'nullable|url|max:255',
+            'wiki_link' => 'nullable|url|max:255',
         ]);
 
         $id = $request->form_id;
@@ -204,6 +207,38 @@ class FormTwoController extends Controller
         $result = DB::table('form_two')
             ->where('id', $id)
             ->update([
+
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+//                'development_cost' => $request->development_cost,
+
+                // Approver details
                 'signature_of_head' => $request->signed,
                 'name_of_head' => $request->name_of_head,
                 'designation_of_head' => $request->designation_of_head,
@@ -231,12 +266,20 @@ class FormTwoController extends Controller
                 ];
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-            } else {
+            } else if($request->status == 2){
 
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "Your Enlistment Application form rejected by Head of Institution.Please try again."
+                ];
+
+                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+            }else {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form reverted by Head of Institution.Please try again."
                 ];
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
@@ -345,7 +388,8 @@ class FormTwoController extends Controller
             ]
         );
 
-        $status = DB::table('form_two')->updateOrinsert(
+//        $status = DB::table('form_two')->updateOrinsert(
+        $id = DB::table('form_two')->insertGetId(
             [
                 'form_one_id' => 1,
 
@@ -376,6 +420,8 @@ class FormTwoController extends Controller
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
 
                 'developer_name'    => $request->developer_name,
                 'developer_contact' => $request->developer_contact,
@@ -405,12 +451,11 @@ class FormTwoController extends Controller
         );
 
 
-        if ($status) {
-            $form_two_data = DB::table('form_two')->where('form_one_id', 1)->first();
-            $id = $form_two_data->id;
+        if ($id) {
+          //  $form_two_data = DB::table('form_two')->where('form_one_id', 1)->first();
+         //   $id = $form_two_data->id;
 
             if ($id) {
-
 
                 $ocArray = [$request->owners_category_01, $request->owners_category_02, $request->owners_category_03, $request->owners_category_04, $request->owners_category_05];
                 foreach ($ocArray as $ownership) {

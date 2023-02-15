@@ -1284,16 +1284,22 @@
                     </div>
 
                     <div class="card-footer">
-                        @if ($user == 0)
-                            <button type="submit" id="submitbtn" class="btn btn-primary">
-                                Submit
-                            </button>
-                            <div class="row pl-2 pr-3">
-                                <span id="span_submit_btn" class="text-danger"></span>
-                            </div>
-                        @elseif($user == 1)
-                            <h3><span class="badge badge-success">Thank you for submitting the application.</span></h3>
-                        @endif
+                        <button type="submit" id="submitbtn" class="btn btn-primary">
+                            Submit
+                        </button>
+                        <div class="row pl-2 pr-3">
+                            <span id="span_submit_btn" class="text-danger"></span>
+                        </div>
+{{--                        @if ($user == 0)--}}
+{{--                            <button type="submit" id="submitbtn" class="btn btn-primary">--}}
+{{--                                Submit--}}
+{{--                            </button>--}}
+{{--                            <div class="row pl-2 pr-3">--}}
+{{--                                <span id="span_submit_btn" class="text-danger"></span>--}}
+{{--                            </div>--}}
+{{--                        @elseif($user == 1)--}}
+{{--                            <h3><span class="badge badge-success">Thank you for submitting the application.</span></h3>--}}
+{{--                        @endif--}}
                     </div>
             </form>
         </div>

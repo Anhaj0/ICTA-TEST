@@ -1641,10 +1641,12 @@
     $(document).ready(function() {
         $("input[name=licensing_type]").change(function() {
 
-            if ($("#licensing_type").is(':checked')) {
+            if ($("#no").is(':checked')) {
                 $("#licensing_type_file").hide();
+                $("#licensing_type_file_label").hide();
             } else {
                 $("#licensing_type_file").show();
+                $("#licensing_type_file_label").show();
             }
         });
 

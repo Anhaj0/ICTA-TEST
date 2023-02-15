@@ -1197,6 +1197,12 @@ class WebController extends Controller
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
 
+                if ($form_one_owner_category->isEmpty()){
+                    $form_one_owner_category = DB::table('form_two_owner_category')->where('form_two_id', $id)->get();
+
+                }
+
+
                 if (!($form_one_owner_category == Null)) {
                     $owners_category_01 = null;
                     $owners_category_02 = null;
@@ -1231,10 +1237,15 @@ class WebController extends Controller
                 }
 
                 //Form one user category
-                $form_one_user_category = DB::table('form_one_user_category')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
+
+//                $form_one_user_category = DB::table('form_one_user_category')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
+                $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
+
+              // dd($form_one_user_category);
+
 
                 if (!($form_one_user_category == Null)) {
 
@@ -1274,6 +1285,10 @@ class WebController extends Controller
                     ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
+
+                if ($form_one_deliverables->isEmpty()){
+                    $form_one_deliverables = DB::table('form_two_deliverables')->where('form_two_id', $id)->get();
+                }
 
                 if (!($form_one_deliverables == Null)) {
                     $deliverables_01 = Null;
@@ -1322,6 +1337,10 @@ class WebController extends Controller
                     ->leftjoin('form_one', 'form_one.id', '=', 'form_one_funding_source.form_one_id')
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
+
+                if ($form_one_funding_sources->isEmpty()){
+                    $form_one_funding_sources = DB::table('form_two_funding_source')->where('form_two_id', $id)->get();
+                }
 
                 if (!($form_one_funding_sources == Null)) {
                     $funding_source_01 = Null;
