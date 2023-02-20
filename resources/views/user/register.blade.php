@@ -66,12 +66,14 @@
                                         </div>
                                         <div class="form-row">
                                             <div class="col-md-6 mb-3">
-                                                <input name="latitude" class="form-control"
-                                                    id="latitude" placeholder="latitude (Range: 18-100)" type="number" min="18" max="100" required>
+                                                <input name="latitude" class="form-control" id="latitude"
+                                                    placeholder="latitude (Range: 18-100)" type="number" min="18"
+                                                    max="100" required>
                                             </div>
                                             <div class="col-md-6 mb-3">
-                                                <input name="longitude" class="form-control"
-                                                    id="longitude" placeholder="longitude (Range: 18-100)" type="number" min="18" max="100" required>
+                                                <input name="longitude" class="form-control" id="longitude"
+                                                    placeholder="longitude (Range: 18-100)" type="number"
+                                                    min="18" max="100" required>
                                             </div>
                                         </div>
                                         <div class="form-row">
@@ -85,12 +87,15 @@
                                                 <select class="form-control select2bs4" name="institution_type"
                                                     id="institution_type">
                                                     <option selected disabled>Institution Type</option>
-                                                    @foreach ($institution_types as $institution_type)
-                                                        <option value="{{ $institution_type->type_name }}"
-                                                            {{ old('institution_type') == $institution_type->type_name ? 'selected' : '' }}>
-                                                            {{ $institution_type->type_name }}
-                                                        </option>
-                                                    @endforeach
+                                                    @for ($i = 0; $i < count($allInstitutions); $i++)
+                                                        @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
+                                                            <option
+                                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_c'] ? 'selected' : '' }}
+                                                                value="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}">
+                                                                {{ $allInstitutions[$i]['attributes']['hospital_c'] }}
+                                                            </option>
+                                                        @endif
+                                                    @endfor
                                                 </select>
                                             </div>
                                         </div>
@@ -154,13 +159,15 @@
                                         <option value="{{ old('other_org') }}" selected disabled>
                                             Select Other Organization
                                         </option>
-
-                                        @foreach ($institutions as $institution)
-                                            <option value="{{ $institution->institution_name }}"
-                                                {{ old('other_org') == $institution->institution_name ? 'selected' : '' }}>
-                                                {{ $institution->institution_name }}
-                                            </option>
-                                        @endforeach
+                                        @for ($i = 0; $i < count($allInstitutions); $i++)
+                                            @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
+                                                <option
+                                                    {{ old('organization_id') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
+                                                    value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                    {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
+                                                </option>
+                                            @endif
+                                        @endfor
 
                                     </select>
                                 </div>
@@ -189,10 +196,13 @@
                                         Organization
                                     </option>
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
-                                        <option
-                                            {{ old('organization_id') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                            value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
-                                            {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                        @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
+                                            <option
+                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
+                                                value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
+                                            </option>
+                                        @endif
                                     @endfor
                                 </select>
                                 <input class="save_input" type="text" name="org" id="test"
@@ -376,8 +386,6 @@
         var hospital_type = dataObj.institution_type;
 
         //calling the function which save the data in NSDI
-        console.log(dataObj.institution_name, dataObj.latitude, dataObj.longitude, dataObj.location, dataObj
-            .institution_type);
         insertGIS(lat, lon, name, address, hospital_type);
 
         // Send the form data to the laravel backend
@@ -455,7 +463,8 @@
                 "attributes": {
                     "hospital_n": name,
                     "address": address,
-                    "hospital_type": hospital_type
+                    "hospital_type": "Other",
+                    "hospital_c": hospital_type
                 }
             }];
 
@@ -475,7 +484,8 @@
             function applyEditsToIncidents(params) {
 
                 layer_.applyEdits(params).then(function(editsResult) {
-                        console.log("Added", editsResult);
+                        console.log("One by One added", editsResult);
+                        location.reload();
                     })
                     .catch(function(error) {
                         console.log("===============================================");
