@@ -1356,12 +1356,21 @@
 
 
     $(document).ready(function() {
+        $('#system_name').prop('disabled', true);
+
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
         $('#Institute_id').on('change', function() {
+
+            var institutionId = $(this).val();
+            if(institutionId){
+                $('#system_name').prop('disabled', false);
+            }
+           // alert(institutionId);
+
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
             $('#long').val("");
@@ -1391,6 +1400,7 @@
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
         });
+
         if ($("#Institute_id option[disabled]:selected").val() == null) {
             $("#institution_type").attr('readonly', true);
             $("#institution_location").attr('readonly', true);
@@ -1407,5 +1417,49 @@
             console.log("checked:");
             $('#myModal').modal('show');
         }
+
+        var institutionId = $('#Institute_id').val();
+      //  alert(institutionId);
+
+        // Send an AJAX request to check if the institutionId exists in the Institution table
+        $.ajax({
+            url: '/check_institution',
+            type: 'GET',
+            data: {institutionId: institutionId},
+            success: function(response) {
+                if (response.exists) {
+
+                  //  alert('Institution ID exists in the database!');
+                    var systemName = $('#system_name').val();
+
+                    $.ajax({
+                        url: '/check_system_name',
+                        type: 'GET',
+                        data: {systemName: systemName},
+                        success: function(response) {
+                          //  alert(response.exists);
+                            if (response.exists) {
+                                alert("You can't register 2 times!");
+                                location.reload();
+                            } else {
+                               // alert('System name does not exist in the database.');
+                            }
+                        },
+                        error: function() {
+                            alert('Error checking System name.');
+                        }
+                    });
+
+                  //  alert(systemName);
+                  //  location.reload();
+                } else {
+
+                   // alert('Institution ID does not exist in the database.');
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
     });
 </script>

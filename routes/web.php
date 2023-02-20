@@ -47,11 +47,11 @@ Route::get('/edit_users/{id}', [UserController::class, "edit_users"])->name('use
 
 Route::post('/update_status', [UserController::class, "update_status"]);
 
-Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot'); 
+Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot');
 
 Route::get('/reset_password/{token}', [UserController::class, "showResetPasswordForm"])->name('user.reset_password');
 
-Route::post('/password_reset', [UserController::class, "submitResetPasswordForm"])->name('user.password_reset'); 
+Route::post('/password_reset', [UserController::class, "submitResetPasswordForm"])->name('user.password_reset');
 
 Route::post('logout', [UserController::class, 'user_logout'])->name('logout');
 
@@ -59,7 +59,7 @@ Route::get('/application_one', [WebController::class, 'form_one_new'])->name('ap
 
 Route::get('/user_profile', [UserController::class, "user_profile"])->name('user.profile_user')->middleware('isLoggedIn');
 
-Route::post('/update_profile', [UserController::class, "update_profile"])->name('user.update')->middleware('isLoggedIn'); 
+Route::post('/update_profile', [UserController::class, "update_profile"])->name('user.update')->middleware('isLoggedIn');
 
 Route::post('/form_one', [FormOneController::class, "form_one"])->name('form.form_one')->middleware('isLoggedIn');
 
@@ -143,3 +143,13 @@ Route::get('/form_three_edit_page/{id}', [WebController::class, "form_three_edit
 
 // Form three Update Route
 Route::post('/form_three_edit', [FormThreeController::class, "form_three_edit"])->name('form_three_edit')->middleware('isLoggedIn');
+
+// Check institution ID exist or not in Form_one table
+Route::get('/check_institution', [FormOneController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
+
+// Check system Name same or not
+Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
+
+// Check institution ID exist or not in Form_one table
+Route::get('/check_institution_form_one', [FormTwoController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
+
