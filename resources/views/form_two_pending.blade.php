@@ -295,7 +295,7 @@
                           <label >Start date</label>
                           <input
                             type="text"
-                            class="form-control"
+                            class="form-control dates"
                             value="{{ $form_one_data->project_start_date }}"
                             name="project_start_date"
 
@@ -1429,7 +1429,7 @@ campaign :</label
                           <label
                             >Comments Of Head</label
                           >
-                          <textarea class="form-control"  name="comments_of_head" rows="9" value="{{ $form_two_comment }}" placeholder="Enter Your Comments"></textarea>
+                          <textarea class="form-control"  name="comments_of_head" rows="9" value="" placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
                              <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                           @endif

@@ -237,6 +237,7 @@ class FormTwoController extends Controller
                 'development_nature' => $request->development_nature,
                 'software_nature' => $request->software_nature,
                 'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
 
                 'developer_name'    => $request->developer_name,
                 'developer_contact' => $request->developer_contact,
@@ -934,7 +935,18 @@ class FormTwoController extends Controller
 
         $request->validate([
             'form_id' => 'required',
-            'moh_status' => 'required'
+            'applicant_email' => 'required',
+            'name_of_head' => 'required',
+            'designation_of_head' => 'required',
+            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'approve_revert_date' => 'date_format:Y-m-d|required',
+           // 'signed' => 'required',
+           // 'status' => 'required',
+            'code_link' => 'nullable|url|max:255',
+            'demo_link' => 'nullable|url|max:255',
+            'wiki_link' => 'nullable|url|max:255',
+
+            'moh_status' => 'required',
         ]);
 
         $id = $request->form_id;
@@ -942,6 +954,52 @@ class FormTwoController extends Controller
         $result = DB::table('form_two')
             ->where('id', $id)
             ->update([
+
+                //new
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
+
+                'developer_name'    => $request->developer_name,
+                'developer_contact' => $request->developer_contact,
+                'developer_email' => $request->developer_email,
+                'principal_contact' => $request->principal_contact,
+                'principal_email' => $request->principal_email,
+                'piloting_duration' => $request->piloting_duration,
+                'piloted_institution' => $request->piloted_institution,
+
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
+
+                // Already exist
                 'lastupdate_user' => session('user_id'),
                 'moh_status' => $request->moh_status,
                 'moh_updated' => now()

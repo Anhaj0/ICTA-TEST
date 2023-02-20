@@ -86,6 +86,8 @@
                             class="form-control"
                             id="x_coordina"
                             value="{{ $form_one_data->Longitude }}"
+                            placeholder="Enter Longitude"
+                            name="long"
                             readonly
                           />
                         </div>
@@ -98,6 +100,8 @@
                             class="form-control"
                             id="y_coordina"
                             value="{{ $form_one_data->Latitude }}"
+                            placeholder="Enter Latitude"
+                            name="lat"
                             readonly
                           />
                         </div>
@@ -107,7 +111,7 @@
                             >Health Institution Location (Address)</label
                           >
 
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
 
                         </div>
                       </div>
@@ -122,6 +126,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
+                            name="system_name"
                             readonly/>
 
                         </div>
@@ -134,7 +139,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
-                            readonly= true
+                            name="focus_area"
+
                           />
 
                         </div>
@@ -149,7 +155,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_category }}"
-                            readonly
+                            name="system_category"
+
                           />
                         </div>
 
@@ -161,7 +168,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
-                            readonly
+                            name="system_challenges"
+
                           />
                         </div>
                       </div>
@@ -173,7 +181,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
-                            readonly
+                            name="version"
+
                           />
                         </div>
 
@@ -183,7 +192,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
-                            readonly
+                            name="release_year"
+                            id="datepicker"
+
                           />
                         </div>
 
@@ -195,7 +206,8 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_workers }}"
-                            readonly
+                            name="no_of_workers"
+
                           />
                         </div>
 
@@ -207,7 +219,8 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_facilities }}"
-                            readonly
+                            name="no_of_facilities"
+
                           />
                         </div>
                       </div>
@@ -223,7 +236,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
-                            readonly
+                            name="main_scope"
+
                           />
                         </div>
                       </div>
@@ -234,7 +248,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : ''}}>
                                 <label class="form-check-label"
                                 >Academic (Research)</label>
                           </div>
@@ -242,7 +256,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : ''}}>
                                 <label class="form-check-label">Operational</label>
                           </div>
                         </div>
@@ -256,9 +270,10 @@
                           <label >Start date</label>
                           <input
                             type="text"
-                            class="form-control"
+                            class="form-control dates"
                             value="{{ $form_one_data->project_start_date }}"
-                            readonly
+                            name="project_start_date"
+
                           />
                         </div>
                       </div>
@@ -269,14 +284,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-               <input type="radio" id="current_stage" value="Opportunity and Ideation" {{($form_one_data->current_stage == 'Opportunity and Ideation') ? 'checked' : 'disabled'}}>
+               <input type="radio" id="current_stage" value="Opportunity and Ideation" name="current_stage" {{($form_one_data->current_stage == 'Opportunity and Ideation') ? 'checked' : ''}}>
                                 <label class="form-check-label">Opportunity and Ideation</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Preparation and Completion" {{($form_one_data->current_stage == 'Preparation and Completion') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Preparation and Completion" name="current_stage" {{($form_one_data->current_stage == 'Preparation and Completion') ? 'checked' : ''}}>
                                 <label class="form-check-label">Preparation and Completion</label>
                           </div>
                         </div>
@@ -285,14 +300,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Analysis and Design" {{($form_one_data->current_stage == 'Analysis and Design') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Analysis and Design" name="current_stage" {{($form_one_data->current_stage == 'Analysis and Design') ? 'checked' : ''}}>
                                 <label class="form-check-label">Analysis and Design</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Implementation Planning" {{($form_one_data->current_stage == 'Implementation Planning') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Implementation Planning" name="current_stage" {{($form_one_data->current_stage == 'Implementation Planning') ? 'checked' : ''}}>
                                 <label class="form-check-label">Implementation Planning</label>
                           </div>
                         </div>
@@ -301,14 +316,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Developing or Adopting Solution" {{($form_one_data->current_stage == 'Developing or Adopting Solution') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Developing or Adopting Solution" name="current_stage" {{($form_one_data->current_stage == 'Developing or Adopting Solution') ? 'checked' : ''}}>
                                 <label class="form-check-label">Developing or Adopting Solution</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" value="Piloting and Evidence Generation" {{($form_one_data->current_stage == 'Piloting and Evidence Generation') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" value="Piloting and Evidence Generation" name="current_stage" {{($form_one_data->current_stage == 'Piloting and Evidence Generation') ? 'checked' : ''}}>
                                 <label class="form-check-label">Piloting and Evidence Generation</label>
                           </div>
                         </div>
@@ -317,14 +332,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" value="Package and Advocacy" {{($form_one_data->current_stage == 'Package and Advocacy') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" value="Package and Advocacy" name="current_stage" {{($form_one_data->current_stage == 'Package and Advocacy') ? 'checked' : ''}}>
                                 <label class="form-check-label">Package and Advocacy</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Deploying" {{($form_one_data->current_stage == 'Deploying') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Deploying" name="current_stage" {{($form_one_data->current_stage == 'Deploying') ? 'checked' : ''}}>
                                 <label class="form-check-label">Deploying</label>
                           </div>
                       </div>
@@ -333,14 +348,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Scaling Up" {{($form_one_data->current_stage == 'Scaling Up') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Scaling Up" name="current_stage" {{($form_one_data->current_stage == 'Scaling Up') ? 'checked' : ''}}>
                                 <label class="form-check-label">Scaling Up</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Handover or Complete" {{($form_one_data->current_stage == 'Handover or Complete') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage"  value="Handover or Complete" name="current_stage" {{($form_one_data->current_stage == 'Handover or Complete') ? 'checked' : ''}}>
                                 <label class="form-check-label">Handover or Complete</label>
                           </div>
                         </div>
@@ -356,7 +371,7 @@
                             >What are the Health System Challenges addressed by
                             the Digital Health Intervention?</label
                           >
-                            <textarea class="form-control"  rows="5" readonly>{{ $form_one_data->proposal_intervention }}</textarea>
+                            <textarea class="form-control" name="proposal_intervention" rows="5" >{{ $form_one_data->proposal_intervention }}</textarea>
                         </div>
                       </div>
 
@@ -365,7 +380,7 @@
                           <label
                             >Proposed Solution</label
                           >
-                             <textarea class="form-control"  rows="5" readonly >{{ $form_one_data->proposed_solution }}</textarea>
+                             <textarea class="form-control" name="proposed_solution" rows="5"  >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
                       </div>
 
@@ -380,7 +395,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->rationale_of_proposed_solution }}"
-                            readonly
+                            name="rationale_of_proposed_solution"
+
                           />
                         </div>
                       </div>
@@ -402,7 +418,8 @@
                             type="text"
                             class="form-control"
                             value="{{$form_one_data->other_systems }}"
-                            readonly
+                            name="other_systems"
+
                           />
                         </div>
                       </div>
@@ -417,7 +434,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->security_standards }}"
-                            readonly
+                            name="security_standards"
+
                           />
                         </div>
                       </div>
@@ -431,7 +449,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->implementation_place }}"
-                            readonly
+                            name="implementation_place"
+                            placeholder="Enter Places (category) of Implementation"
+
                           />
 
                         </div>
@@ -457,14 +477,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="No Licensing" {{($form_one_data->licensing_type == 'No Licensing') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="No Licensing" name="licensing_type" {{($form_one_data->licensing_type == 'No Licensing') ? 'checked' : ''}}>
                                 <label class="form-check-label">No Licensing</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Commercial" {{($form_one_data->licensing_type == 'Commercial') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="Commercial" name="licensing_type" {{($form_one_data->licensing_type == 'Commercial') ? 'checked' : ''}}>
                                 <label class="form-check-label">Commercial</label>
                           </div>
                         </div>
@@ -473,14 +493,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Freemium" {{($form_one_data->licensing_type == 'Freemium') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="Freemium" name="licensing_type" {{($form_one_data->licensing_type == 'Freemium') ? 'checked' : ''}}>
                                 <label class="form-check-label">Freemium</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Public Domain" {{($form_one_data->licensing_type == 'Public Domain') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="Public Domain" name="licensing_type" {{($form_one_data->licensing_type == 'Public Domain') ? 'checked' : ''}}>
                                 <label class="form-check-label">Public Domain</label>
                           </div>
                         </div>
@@ -489,14 +509,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Non-protective Free and Open Source Software" {{($form_one_data->licensing_type == 'Non-protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="Non-protective Free and Open Source Software" name="licensing_type" {{($form_one_data->licensing_type == 'Non-protective Free and Open Source Software') ? 'checked' : ''}}>
                                 <label class="form-check-label">Non-protective Free and Open Source Software</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="protective Free and Open Source Software" {{($form_one_data->licensing_type == 'protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="protective Free and Open Source Software" name="licensing_type" {{($form_one_data->licensing_type == 'protective Free and Open Source Software') ? 'checked' : ''}}>
                                 <label class="form-check-label">Protective Free and Open Source Software</label>
                           </div>
                         </div>
@@ -505,7 +525,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Owned by an entity of GoSL" {{($form_one_data->licensing_type == 'Owned by an entity of GoSL') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type"  value="Owned by an entity of GoSL" name="licensing_type" {{($form_one_data->licensing_type == 'Owned by an entity of GoSL') ? 'checked' : ''}}>
                                 <label class="form-check-label">Owned by an entity of GoSL</label>
                           </div>
                         </div>
@@ -520,7 +540,10 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->ownership }}"
-                            readonly/>
+                            name="ownership"
+                            placeholder="Enter Ownership [Person(s) / Organisation(s)]"
+                            onkeyup="check_dataset(id)"
+                            />
                         </div>
                       </div>
 
@@ -530,7 +553,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="Local government" name="owners_category_01"  {{ (($ownerCategories["OwnerCate"]['owners_category_01'] == 'Local government') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" value="Local government" name="owners_category_01"  {{ (($ownerCategories["OwnerCate"]['owners_category_01'] == 'Local government') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Local government</label
                             >
@@ -539,7 +562,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="NGO" name="owners_category_02"  {{ (($ownerCategories["OwnerCate"]['owners_category_02'] == 'NGO') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" value="NGO" name="owners_category_02"  {{ (($ownerCategories["OwnerCate"]['owners_category_02'] == 'NGO') ? 'checked' : '') }}/>
                             <label class="form-check-label">NGO</label>
                           </div>
                         </div>
@@ -548,7 +571,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="Provincial Department of Health Services" name="owners_category_03"  {{ (($ownerCategories["OwnerCate"]['owners_category_03'] == 'Provincial Department of Health Services') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" value="Provincial Department of Health Services" name="owners_category_03"  {{ (($ownerCategories["OwnerCate"]['owners_category_03'] == 'Provincial Department of Health Services') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Provincial Department of Health Services</label
                             >
@@ -557,7 +580,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="Private Organisation" name="owners_category_04"  {{ (($ownerCategories["OwnerCate"]['owners_category_04'] == 'Private Organisation') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" value="Private Organisation" name="owners_category_04"  {{ (($ownerCategories["OwnerCate"]['owners_category_04'] == 'Private Organisation') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Private Organisation</label
                             >
@@ -568,7 +591,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox"  name="owners_category_05"  {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox"  name="owners_category_05"  {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Others</label
                             >
@@ -588,7 +611,7 @@
                             class="form-control"
                             name="owners_category_05"
                             value="{{ $ownerCategories["OwnerCate"]['owners_category_05'] }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -610,7 +633,7 @@
                             name="developer_name"
                             value="{{ $form_one_data->developer_name }}"
                             placeholder="Enter Developer Name"
-                            readonly
+
                           />
                         </div>
                         @if ($errors->has('developer_name'))
@@ -629,7 +652,7 @@
                             name="developer_contact"
                             value="{{ $form_one_data->developer_contact }}"
                             placeholder="Enter Developer Contact Number"
-                            readonly
+
                           />
                           @if ($errors->has('developer_contact'))
                              <span class="text-danger">{{ $errors->first('developer_contact') }}</span>
@@ -646,7 +669,7 @@
                             name="developer_email"
                             value="{{$form_one_data->developer_email }}"
                             placeholder="Enter Developer Email"
-                            readonly
+
                           />
                           @if ($errors->has('developer_email'))
                              <span class="text-danger">{{ $errors->first('developer_email') }}</span>
@@ -667,7 +690,7 @@
                             name="principal_contact"
                             value="{{$form_one_data->principal_contact }}"
                             placeholder="Enter Principal Contact Number"
-                            readonly
+
                           />
                           @if ($errors->has('principal_contact'))
                              <span class="text-danger">{{ $errors->first('principal_contact') }}</span>
@@ -684,7 +707,7 @@
                             name="principal_email"
                             value="{{ $form_one_data->principal_email }}"
                             placeholder="Enter Principal Email"
-                            readonly
+
                           />
                           @if ($errors->has('principal_email'))
                              <span class="text-danger">{{ $errors->first('principal_email') }}</span>
@@ -766,7 +789,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" {{ (($userCategories["UserCate"]['user_category_01'] == 'Medical Administrators') ? 'checked' : 'disabled') }} />
+                            <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" {{ (($userCategories["UserCate"]['user_category_01'] == 'Medical Administrators') ? 'checked' : '') }} />
                             <label class="form-check-label"
                               >Medical Administrators</label
                             >
@@ -775,7 +798,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" {{ (($userCategories["UserCate"]['user_category_02'] == 'Clinicians') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" {{ (($userCategories["UserCate"]['user_category_02'] == 'Clinicians') ? 'checked' : '') }}/>
                             <label class="form-check-label">Clinicians</label>
                           </div>
                         </div>
@@ -784,14 +807,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" {{ (($userCategories["UserCate"]['user_category_03'] == 'Nurses') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" {{ (($userCategories["UserCate"]['user_category_03'] == 'Nurses') ? 'checked' : '') }}/>
                             <label class="form-check-label">Nurses</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_04'] == 'Paramedical professions supplementary to medicine') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_04'] == 'Paramedical professions supplementary to medicine') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Paramedical professions supplementary to
                               medicine</label
@@ -803,7 +826,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Other</label
                             >
@@ -823,7 +846,7 @@
                             class="form-control"
                             name="user_category_05"
                             value="{{ $userCategories["UserCate"]['user_category_05'] }}"
-                            readonly
+
                           />
                         </div>
                       </div>
@@ -835,7 +858,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_01" value="Executable software" {{ (($deliverables["deliverable"]['deliverables_01'] == 'Executable software') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_01" value="Executable software" {{ (($deliverables["deliverable"]['deliverables_01'] == 'Executable software') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Executable software</label
                             >
@@ -844,7 +867,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_02" value="Licences" {{ (($deliverables["deliverable"]['deliverables_02'] == 'Licences') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_02" value="Licences" {{ (($deliverables["deliverable"]['deliverables_02'] == 'Licences') ? 'checked' : '') }}/>
                             <label class="form-check-label">Licences</label>
                           </div>
                         </div>
@@ -853,7 +876,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_03" value="User Manual (for front end uses)" {{ (($deliverables["deliverable"]['deliverables_03'] == 'User Manual (for front end uses)') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_03" value="User Manual (for front end uses)" {{ (($deliverables["deliverable"]['deliverables_03'] == 'User Manual (for front end uses)') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >User Manual (for front end uses)</label
                             >
@@ -862,7 +885,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_04" value="Development Guide" {{ (($deliverables["deliverable"]['deliverables_04'] == 'Development Guide') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_04" value="Development Guide" {{ (($deliverables["deliverable"]['deliverables_04'] == 'Development Guide') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Development Guide</label
                             >
@@ -873,7 +896,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_05" value="Technical Manual" {{ (($deliverables["deliverable"]['deliverables_05'] == 'Technical Manual') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_05" value="Technical Manual" {{ (($deliverables["deliverable"]['deliverables_05'] == 'Technical Manual') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Technical Manual</label
                             >
@@ -882,7 +905,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_06" value="Sustainability Plan" {{ (($deliverables["deliverable"]['deliverables_06'] == 'Sustainability Plan') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_06" value="Sustainability Plan" {{ (($deliverables["deliverable"]['deliverables_06'] == 'Sustainability Plan') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Sustainability Plan</label
                             >
@@ -893,7 +916,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="deliverables_07" value="Source Code" {{ (($deliverables["deliverable"]['deliverables_07'] == 'Source Code') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="deliverables_07" value="Source Code" {{ (($deliverables["deliverable"]['deliverables_07'] == 'Source Code') ? 'checked' : '') }}/>
                             <label class="form-check-label">Source Code</label>
                           </div>
                         </div>
@@ -909,7 +932,10 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->code_link }}"
-                            readonly
+                            name="code_link"
+                            placeholder="Enter Link to Code Documentation"
+                            onkeyup="check_url(id)"
+
                           />
                         </div>
 
@@ -922,7 +948,10 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->demo_link }}"
-                            readonly
+                            name="demo_link"
+                            placeholder="Enter link to a demo of the solution"
+                            onkeyup="check_url(id)"
+
                           />
                         </div>
                       </div>
@@ -937,7 +966,10 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->wiki_link }}"
-                            readonly
+                            name="wiki_link"
+                            placeholder="Enter link to the solution wiki page"
+                            onkeyup="check_url(id)"
+
                           />
                         </div>
                       </div>
@@ -951,7 +983,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Bespoke" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
+                                <input type="radio" id="development_nature"  value="Bespoke" name="development_nature" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
                                 <label class="form-check-label">Bespoke</label>
                           </div>
                         </div>
@@ -960,7 +992,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Off_the_shelf" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="development_nature"  value="Off_the_shelf" name="development_nature" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : ''}}>
                                 <label class="form-check-label">Off the shelf</label>
                           </div>
                         </div>
@@ -969,7 +1001,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Customised" {{($form_one_data->development_nature == 'Customised') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="development_nature"  value="Customised" name="development_nature" {{($form_one_data->development_nature == 'Customised') ? 'checked' : ''}}>
                                 <label class="form-check-label">Customised</label>
                           </div>
                         </div>
@@ -981,14 +1013,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Stand-alone" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" value="Stand-alone" name="software_nature" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : ''}}>
                                 <label class="form-check-label">Stand-alone</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Web-based" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" value="Web-based" name="software_nature" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : ''}}>
                                 <label class="form-check-label">Web-based</label>
                           </div>
                         </div>
@@ -997,14 +1029,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Predominantly Mobile-based" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" value="Predominantly Mobile-based" name="software_nature" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : ''}}>
                                 <label class="form-check-label">Predominantly Mobile-based</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Mixed" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" value="Mixed" name="software_nature" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : ''}}>
                                 <label class="form-check-label">Mixed</label>
                           </div>
                         </div>
@@ -1087,14 +1119,14 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_01" value="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }}/>
                             <label class="form-check-label">GoSL</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_02" value="UN body" {{ (($funding_sources["source"]['funding_source_02'] == 'UN body') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_02" value="UN body" {{ (($funding_sources["source"]['funding_source_02'] == 'UN body') ? 'checked' : '') }}/>
                             <label class="form-check-label">UN body</label>
                           </div>
                         </div>
@@ -1103,7 +1135,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_03" value="Private institute" {{ (($funding_sources["source"]['funding_source_03'] == 'Private institute') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_03" value="Private institute" {{ (($funding_sources["source"]['funding_source_03'] == 'Private institute') ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Private institute</label
                             >
@@ -1112,7 +1144,7 @@
 
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_04" value="Other" {{ (($funding_sources["source"]['funding_source_04'] == 'Other') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_04" value="Other" {{ (($funding_sources["source"]['funding_source_04'] == 'Other') ? 'checked' : '') }}/>
                             <label class="form-check-label">Other</label>
                           </div>
                         </div>
@@ -1127,7 +1159,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->development_cost }}"
-                            readonly
+                            name="development_cost"
+                            placeholder="Enter Approximate cost of development"
+
                           />
                         </div>
 
@@ -1139,7 +1173,9 @@
                               type="text"
                               class="form-control"
                               value="{{ $form_one_data->conflicts }}"
-                              readonly
+                              name="conflicts"
+                              placeholder="Enter Conflicts of interests"
+
                             />
                             @if ($errors->has('conflicts'))
                                <span class="text-danger">{{ $errors->first('conflicts') }}</span>
@@ -1159,7 +1195,7 @@
                             name="piloting_duration"
                             value="{{ $form_one_data->piloting_duration }}"
                             placeholder="Enter Principal Duration"
-                            readonly
+
                           />
                           @if ($errors->has('piloting_duration'))
                              <span class="text-danger">{{ $errors->first('piloting_duration') }}</span>
@@ -1176,7 +1212,7 @@
                             name="piloted_institution"
                             value="{{$form_one_data->piloted_institution }}"
                             placeholder="Enter Institutions"
-                            readonly
+
                           />
                           @if ($errors->has('piloted_institution'))
                              <span class="text-danger">{{ $errors->first('piloted_institution') }}</span>
@@ -1238,7 +1274,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_name }}"
                             name="applicant_name"
-                            readonly
+
                           />
                         </div>
 
@@ -1251,7 +1287,8 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_contact }}"
                             name="applicant_contact"
-                            readonly
+                            maxlength="10"
+
                           />
                         </div>
                       </div>
@@ -1266,7 +1303,7 @@
                             class="form-control"
                             value="{{$form_one_data->applicant_email }}"
                                name="applicant_email"
-                               readonly
+
                           />
                         </div>
 
@@ -1279,7 +1316,7 @@
                             class="form-control"
                             value="{{ $form_one_data->applicant_designation }}"
                            name="applicant_designation"
-                           readonly
+
                           />
                         </div>
                       </div>
@@ -1295,7 +1332,7 @@
                             class="form-control"
                             value="{{ $form_one_data->email_of_head }}"
                             name="email_of_head"
-                            readonly
+
                           />
                         </div>
 
@@ -1308,7 +1345,7 @@
                             class="form-control dates"
                             value="{{ $form_one_data->date }}"
                               name="date"
-                              disabled
+
                           />
                         </div>
                       </div>
@@ -1346,7 +1383,7 @@ campaign :</label
                           <label
                             >Comments Of Head</label
                           >
-                          <textarea class="form-control" readonly name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
+                          <textarea class="form-control"  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
                              <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                           @endif
@@ -1366,7 +1403,7 @@ campaign :</label
                             name="name_of_head"
                             value="{{ $form_one_data->name_of_head }}"
                             placeholder="Enter Name"
-                            readonly
+
                           />
                           @if ($errors->has('name_of_head'))
                              <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
@@ -1383,7 +1420,7 @@ campaign :</label
                             name="designation_of_head"
                             value="{{ $form_one_data->designation_of_head }}"
                             placeholder="Enter Designation"
-                            readonly
+
                           />
                           @if ($errors->has('designation_of_head'))
                             <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
@@ -1402,7 +1439,7 @@ campaign :</label
                             value="{{ $form_one_data->email_of_head }}"
                             name="email_of_head"
                             placeholder="Enter Email of the Head of Institution:"
-                            readonly
+
                           />
                           @if ($errors->has('email_of_head'))
                               <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
@@ -1420,33 +1457,42 @@ campaign :</label
                             class="form-control dates"
                             name="approve_revert_date"
                             value="{{$form_one_data->approve_revert_date }}"
-                            disabled
+
                           />
                           @if ($errors->has('approve_revert_date'))
                               <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                           @endif
                         </div>
 <?php if($form_one_data->status == Null) { ?>
-                          <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
+                           <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
 
-                  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                  <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
-                    <option class="text-success h4" value="1">Approve</option>
-                    <option class="text-danger h4" value="2">Reject</option>
-                  </select>
-                  </div>
-                    <?php }  else { ?>
-                       <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                         <label for="exampleSelectBorder" >Head of Institution Approval Status</label>
-                        <?php if($form_one_data->status == 1) { ?>
-                       <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
- <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>
+                               <label for="exampleSelectBorder" class="h5" >Approve or Reject or Revert</label>
+                               <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
+                                   <option class="text-muted" selected disabled>Approve or Reject or Revert</option>
+                                   <option class="text-success h4" value="1">Approve</option>
+                                   <option class="text-danger h4" value="2">Reject</option>
+                                   <option class="text-warning h4" value="3">Revert</option>
+                               </select>
+                           </div>
+                           <?php }  else { ?>
+                           <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
+                               <label for="exampleSelectBorder" >Status</label>
+                                   <?php if($form_one_data->status == 1) { ?>
+                               <h3><span class="badge badge-success">Approved</span></h3>
+                               <?php      } else if($form_one_data->status == 2){ ?>
+                               <h3><span class="badge badge-danger">Rejected</span></h3>
+                           </div>
+                           <?php }else {
+                               ?>
+                           <h3><span class="badge badge-warning">Reverted</span></h3>
+                               <?php
+                           } } ?>
+                           @if ($errors->has('status'))
+                               <span class="text-danger">{{ $errors->first('status') }}</span>
+                           @endif
 
-                      </div>
+
+                       </div>
 
                  <div class="form-group col-md-6 pr-3">
                           <label
@@ -1480,11 +1526,12 @@ campaign :</label
 <?php if($form_one_data->moh_status == Null) { ?>
                           <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
 
-                  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
+                  <label for="exampleSelectBorder" class="h5" >Approve or Reject or Revert</label>
                   <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
+                     <option class="text-muted" selected disabled>Approve or Reject or Revert</option>
                     <option class="text-success h4" value="1">Approve</option>
                     <option class="text-danger h4" value="2">Reject</option>
+                    <option class="text-danger h4" value="3">Revert</option>
                   </select>
                   </div>
                     <?php }  else { ?>
@@ -1492,10 +1539,17 @@ campaign :</label
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
                          </div>
-                         <?php } } ?>
+                         <?php }else {
+                               ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         } } ?>
+
+                        @if ($errors->has('moh_status'))
+                            <span class="text-danger">{{ $errors->first('moh_status') }}</span>
+                        @endif
+
 
 
 
