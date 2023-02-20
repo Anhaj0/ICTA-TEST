@@ -38,6 +38,8 @@
                     </div>
                 @endif
 
+                <div id="newOrgNotifi"></div>
+
                 {{-- @if ($errors->has('fname') || $errors->has('lname') || $errors->has('designation') || $errors->has('organization_id') || $errors->has('user_category') || $errors->has('email') || $errors->has('reason') || $errors->has('contact_num') || $errors->has('reason') || $errors->has('password') || $errors->has('confirm_password')){
 
                 }
@@ -64,12 +66,12 @@
                                         </div>
                                         <div class="form-row">
                                             <div class="col-md-6 mb-3">
-                                                <input type="text" name="latitude" class="form-control"
-                                                    id="latitude" placeholder="latitude" required>
+                                                <input name="latitude" class="form-control"
+                                                    id="latitude" placeholder="latitude (Range: 18-100)" type="number" min="18" max="100" required>
                                             </div>
                                             <div class="col-md-6 mb-3">
-                                                <input type="text" name="longitude" class="form-control"
-                                                    id="longitude" placeholder="longitude" required>
+                                                <input name="longitude" class="form-control"
+                                                    id="longitude" placeholder="longitude (Range: 18-100)" type="number" min="18" max="100" required>
                                             </div>
                                         </div>
                                         <div class="form-row">
@@ -374,7 +376,8 @@
         var hospital_type = dataObj.institution_type;
 
         //calling the function which save the data in NSDI
-        console.log(dataObj.institution_name, dataObj.latitude, dataObj.longitude , dataObj.location , dataObj.institution_type);
+        console.log(dataObj.institution_name, dataObj.latitude, dataObj.longitude, dataObj.location, dataObj
+            .institution_type);
         insertGIS(lat, lon, name, address, hospital_type);
 
         // Send the form data to the laravel backend
@@ -390,9 +393,17 @@
                     console.log('Data Available');
                 }
                 $('#myModal').modal('hide');
+
+                $("#newOrgNotifi").append(
+                    "<div class='alert alert-success m-2' id='newOrg_success'>New Other organization added successfully</div>"
+                ).hide(3000);
             },
             error: function(xhr, status, error) {
+                $('#myModal').modal('hide');
                 // Handle the API error
+                $("#newOrgNotifi").append(
+                    "<div class='alert alert-danger m-2' id='newOrg_success'>Error occured while adding new organization</div>"
+                ).hide(3000);
                 console.log('Form submission to API failed');
                 console.log(xhr.responseText);
             }

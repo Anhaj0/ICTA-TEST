@@ -30,6 +30,7 @@ class ReportGenerateController extends Controller
         $form = $request->input('form_name');
         $form_status = $request->input('form_status');
         $system_name = $request->input('system_name');
+        $location = $request->input('institution_location');
 
         switch ($form_status) {
             case 'Approved':
@@ -46,7 +47,25 @@ class ReportGenerateController extends Controller
                 break;
         }
 
-        $data = DB::table($form)->where('system_name', '=', $system_name)->where('moh_status', '=', $form_status)->get();
+        if ($location && $form_status) {
+
+            $data = DB::table($form)->where('system_name', '=', $system_name)->where('moh_status', '=', $form_status)->where('institution_location', '=', $location)->get();
+        
+        } else if ($location) {
+
+            $data = DB::table($form)->where('system_name', '=', $system_name)->where('institution_location', '=', $location)->get();
+        
+        } else if ($form_status ) {
+
+            $data = DB::table($form)->where('system_name', '=', $system_name)->where('moh_status', '=', $form_status)->get();
+
+        }else {
+
+            $data = DB::table($form)->where('system_name', '=', $system_name)->get();
+
+        }
+
+
 
         return response()->json(['success' => true, 'message' => 'Data submitted successfully', 'data' => $data]);
     }

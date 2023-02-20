@@ -212,7 +212,7 @@
                                     <a href="{{ URL::to('/report_approved_software') }}"
                                         class="nav-link {{ request()->is('report_system*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
-                                        <p>System Wise</p>
+                                        <p>Software Wise</p>
                                     </a>
                                 </li>
                             </ul>

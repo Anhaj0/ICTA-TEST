@@ -115,6 +115,20 @@
                                                 <span id="span_system_name" class="text-danger"></span>
                                             </div>
                                         </div>
+                                        <div class="form-row pl-3 pr-3">
+
+                                            <div class="form-group col-md-6 pr-3">
+                                                <label>Form Name *</label>
+                                                <select id="Institute_id" class="form-control select2bs4"
+                                                    style="width: 100%;" name="form_name" required>
+                                                    <option selected="selected" disabled>Select Form</option>
+                                                    <option value="form_one">Form One</option>
+                                                    <option value="form_two">Form Two</option>
+                                                    <option value="form_three">Form Three</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
 
                                         <div class="form-row pl-3 pr-3 mr-3" style="float: right">
                                             <button style="width: 150px; " type="submit" class="btn btn-secondary"
@@ -204,7 +218,8 @@
                         "lengthChange": false,
                         "autoWidth": false,
                         "buttons": ["copy", "csv", "excel", "pdf", "print",
-                            "colvis"]
+                            "colvis"
+                        ]
                     }).buttons().container().appendTo(
                         '#pending_users_wrapper .col-md-6:eq(0)');
                     $('#example2').DataTable({
