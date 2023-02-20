@@ -85,6 +85,8 @@
                             class="form-control"
                             id="x_coordina"
                             value="{{ $form_one_data->Longitude }}"
+                            placeholder="Enter Longitude"
+                            name="long"
                             readonly
                           />
                         </div>
@@ -97,6 +99,8 @@
                             class="form-control"
                             id="y_coordina"
                             value="{{ $form_one_data->Latitude }}"
+                            placeholder="Enter Latitude"
+                            name="lat"
                             readonly
                           />
                         </div>
@@ -106,7 +110,7 @@
                             >Health Institution Location (Address)</label
                           >
 
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
 
                         </div>
                       </div>
@@ -121,6 +125,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
+                            name="system_name"
                             readonly/>
 
                         </div>
@@ -133,6 +138,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
+                            name="focus_area"
 
                           />
 
@@ -148,6 +154,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_category }}"
+                            name="system_category"
 
                           />
                         </div>
@@ -160,6 +167,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
+                            name="system_challenges"
 
                           />
                         </div>
@@ -172,6 +180,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
+                            name="version"
 
                           />
                         </div>
@@ -182,6 +191,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
+                            name="release_year"
+                            id="datepicker"
 
                           />
                         </div>
@@ -194,6 +205,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_workers }}"
+                            name="no_of_workers"
 
                           />
                         </div>
@@ -206,6 +218,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_facilities }}"
+                            name="no_of_facilities"
 
                           />
                         </div>
@@ -222,6 +235,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
+                            name="main_scope"
 
                           />
                         </div>
@@ -233,7 +247,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" name="primary_purpose" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : ''}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : ''}}>
                                 <label class="form-check-label"
                                 >Academic (Research)</label>
                           </div>
@@ -241,7 +255,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" name="primary_purpose" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : ''}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : ''}}>
                                 <label class="form-check-label">Operational</label>
                           </div>
                         </div>
@@ -255,8 +269,9 @@
                           <label >Start date</label>
                           <input
                             type="text"
-                            class="form-control"
+                            class="form-control dates"
                             value="{{ $form_one_data->project_start_date }}"
+                            name="project_start_date"
 
                           />
                         </div>
@@ -355,7 +370,7 @@
                             >What are the Health System Challenges addressed by
                             the Digital Health Intervention?</label
                           >
-                            <textarea class="form-control"  rows="5" >{{ $form_one_data->proposal_intervention }}</textarea>
+                            <textarea class="form-control" name="proposal_intervention" rows="5" >{{ $form_one_data->proposal_intervention }}</textarea>
                         </div>
                       </div>
 
@@ -364,7 +379,7 @@
                           <label
                             >Proposed Solution</label
                           >
-                             <textarea class="form-control"  rows="5"  >{{ $form_one_data->proposed_solution }}</textarea>
+                             <textarea class="form-control" name="proposed_solution" rows="5"  >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
                       </div>
 
@@ -379,6 +394,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->rationale_of_proposed_solution }}"
+                            name="rationale_of_proposed_solution"
 
                           />
                         </div>
@@ -401,6 +417,7 @@
                             type="text"
                             class="form-control"
                             value="{{$form_one_data->other_systems }}"
+                            name="other_systems"
 
                           />
                         </div>
@@ -416,6 +433,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->security_standards }}"
+                            name="security_standards"
 
                           />
                         </div>
@@ -430,6 +448,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->implementation_place }}"
+                            name="implementation_place"
+                            placeholder="Enter Places (category) of Implementation"
 
                           />
 
@@ -519,6 +539,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->ownership }}"
+                            name="ownership"
+                            placeholder="Enter Ownership [Person(s) / Organisation(s)]"
+                            onkeyup="check_dataset(id)"
                             />
                         </div>
                       </div>
@@ -917,6 +940,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->code_link }}"
+                            name="code_link"
+                            placeholder="Enter Link to Code Documentation"
+                            onkeyup="check_url(id)"
 
                           />
                         </div>
@@ -930,6 +956,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->demo_link }}"
+                            name="demo_link"
+                            placeholder="Enter link to a demo of the solution"
+                            onkeyup="check_url(id)"
 
                           />
                         </div>
@@ -945,6 +974,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->wiki_link }}"
+                            name="wiki_link"
+                            placeholder="Enter link to the solution wiki page"
+                            onkeyup="check_url(id)"
 
                           />
                         </div>
@@ -959,7 +991,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Bespoke" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
+                                <input type="radio" id="development_nature"  value="Bespoke" name="development_nature" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
                                 <label class="form-check-label">Bespoke</label>
                           </div>
                         </div>
@@ -968,7 +1000,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Off_the_shelf" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : ''}}>
+                                <input type="radio" id="development_nature"  value="Off_the_shelf" name="development_nature" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : ''}}>
                                 <label class="form-check-label">Off the shelf</label>
                           </div>
                         </div>
@@ -977,7 +1009,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Customised" {{($form_one_data->development_nature == 'Customised') ? 'checked' : ''}}>
+                                <input type="radio" id="development_nature"  value="Customised" name="development_nature" {{($form_one_data->development_nature == 'Customised') ? 'checked' : ''}}>
                                 <label class="form-check-label">Customised</label>
                           </div>
                         </div>
@@ -989,14 +1021,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Stand-alone" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : ''}}>
+                                <input type="radio" id="software_nature" value="Stand-alone"name="software_nature" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : ''}}>
                                 <label class="form-check-label">Stand-alone</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Web-based" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : ''}}>
+                                <input type="radio" id="software_nature" value="Web-based"name="software_nature" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : ''}}>
                                 <label class="form-check-label">Web-based</label>
                           </div>
                         </div>
@@ -1005,14 +1037,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Predominantly Mobile-based" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : ''}}>
+                                <input type="radio" id="software_nature" value="Predominantly Mobile-based"name="software_nature" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : ''}}>
                                 <label class="form-check-label">Predominantly Mobile-based</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Mixed" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : ''}}>
+                                <input type="radio" id="software_nature" value="Mixed" name="software_nature" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : ''}}>
                                 <label class="form-check-label">Mixed</label>
                           </div>
                         </div>
@@ -1177,6 +1209,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->development_cost }}"
+                            name="development_cost"
+                            placeholder="Enter Approximate cost of development"
 
                           />
                         </div>
@@ -1189,6 +1223,8 @@
                               type="text"
                               class="form-control"
                               value="{{ $form_one_data->conflicts }}"
+                              name="conflicts"
+                              placeholder="Enter Conflicts of interests"
 
                             />
                             @if ($errors->has('conflicts'))

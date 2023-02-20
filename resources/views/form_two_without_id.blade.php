@@ -267,7 +267,7 @@
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
-                            <input type="text" class="form-control" name="release_year" id="release_year"
+                            <input type="text" class="form-control" name="release_year" id="datepicker"
                                 value="{{ old('release_year') }}" placeholder="Enter Release Year"
                                 onkeyup="check_number(id)" />
                             @if ($errors->has('release_year'))

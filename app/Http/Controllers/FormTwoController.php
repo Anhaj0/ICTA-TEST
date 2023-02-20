@@ -202,6 +202,7 @@ class FormTwoController extends Controller
             'wiki_link' => 'nullable|url|max:255',
         ]);
 
+
         $id = $request->form_id;
 
         $result = DB::table('form_two')
@@ -691,6 +692,11 @@ class FormTwoController extends Controller
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
 
+        if ($form_one_owner_category->isEmpty()){
+            $form_one_owner_category = DB::table('form_two_owner_category')->where('form_two_id', $id)->get();
+
+        }
+
         if (!($form_one_owner_category == Null)) {
             $owners_category_01 = null;
             $owners_category_02 = null;
@@ -725,10 +731,12 @@ class FormTwoController extends Controller
         }
 
         //Form one user category
-        $form_one_user_category = DB::table('form_one_user_category')
-            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->where('form_two.id', $id)->get();
+//        $form_one_user_category = DB::table('form_one_user_category')
+//            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
+//            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->where('form_two.id', $id)->get();
+        $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
+
 
         if (!($form_one_user_category == Null)) {
 
@@ -769,6 +777,10 @@ class FormTwoController extends Controller
             ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
+
+        if ($form_one_deliverables->isEmpty()){
+            $form_one_deliverables = DB::table('form_two_deliverables')->where('form_two_id', $id)->get();
+        }
 
         if (!($form_one_deliverables == Null)) {
             $deliverables_01 = Null;
@@ -816,6 +828,10 @@ class FormTwoController extends Controller
             ->leftjoin('form_one', 'form_one.id', '=', 'form_one_funding_source.form_one_id')
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
+
+        if ($form_one_funding_sources->isEmpty()){
+            $form_one_funding_sources = DB::table('form_two_funding_source')->where('form_two_id', $id)->get();
+        }
 
         if (!($form_one_funding_sources == Null)) {
             $funding_source_01 = Null;
@@ -932,6 +948,7 @@ class FormTwoController extends Controller
 
     public function form_two_approval_moh(Request $request)
     {
+       // dd($request->all());
 
         $request->validate([
             'form_id' => 'required',
@@ -1007,6 +1024,55 @@ class FormTwoController extends Controller
 
         if ($result) {
 
+            //Deleting and updating to form_one_owner_category table
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            $Ocdeleteresult = DB::table('form_two_owner_category')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_two_owner_category')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_two_user_category')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_two_user_category')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_two_deliverables')->whereIn('form_two_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_two_deliverables')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_two_funding_source')->whereIn('form_two_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_two_funding_source')->insert([
+                        'form_two_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
+
             if ($request->moh_status == 1) {
 
                 $details = [
@@ -1055,10 +1121,47 @@ class FormTwoController extends Controller
             'security_certificates_file_new' => 'mimes:docx,pdf|max:5120',
             'technical_standards_file_new' => 'mimes:docx,pdf|max:5120',
             'database_structure_new_file' => 'mimes:docx,pdf|max:5120',
-            'software_architecture_new_file' => 'mimes:docx,pdf|max:5120'
+            'software_architecture_new_file' => 'mimes:docx,pdf|max:5120',
+            'code_link' => 'nullable|url|max:255',
+            'demo_link' => 'nullable|url|max:255',
+            'wiki_link' => 'nullable|url|max:255',
         ]);
 
         $data = array();
+      //  dd($request->developer_contact);
+
+        // new
+        $data['system_name'] = $request->system_name;
+        $data['focus_area'] = $request->focus_area;
+        $data['system_category'] = $request->system_category;
+        $data['system_challenges'] = $request->system_challenges;
+        $data['version'] = $request->version;
+        $data['release_year'] = $request->release_year;
+        $data['no_of_workers'] = $request->no_of_workers;
+        $data['no_of_facilities']= $request->no_of_facilities;
+        $data['main_scope'] = $request->main_scope;
+        $data['primary_purpose'] = $request->primary_purpose;
+        $data['project_start_date'] = $request->project_start_date;
+        $data['current_stage'] = $request->current_stage;
+        $data['proposal_intervention'] = $request->proposal_intervention;
+        $data['proposed_solution'] = $request->proposed_solution;
+        $data['rationale_of_proposed_solution'] = $request->rationale_of_proposed_solution;
+        $data['other_systems'] = $request->other_systems;
+      //  $data['data_standards'] = $request->data_standards;
+        $data['security_standards'] = $request->security_standards;
+        $data['implementation_place'] = $request->implementation_place;
+        $data['licensing_type'] = $request->licensing_type;
+        $data['ownership'] = $request->ownership;
+        $data['code_link'] = $request->code_link;
+        $data['demo_link'] = $request->demo_link;
+        $data['wiki_link'] = $request->wiki_link;
+        $data['development_nature'] = $request->development_nature;
+        $data['software_nature'] = $request->software_nature;
+        $data['development_cost'] = $request->development_cost;
+        $data['conflicts'] = $request->conflicts;
+
+
+        // already exist
         $data['developer_name'] = $request->developer_name;
         $data['developer_contact'] = $request->developer_contact;
         $data['developer_email'] = $request->developer_email;
@@ -1074,6 +1177,8 @@ class FormTwoController extends Controller
         $data['date'] = $request->date;
         $data['status'] = NULL;
         $data['moh_status'] = NULL;
+
+        //dd($data);
 
         if ($devArray != null) {
             $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
@@ -1297,11 +1402,61 @@ class FormTwoController extends Controller
                 }
             }
         }
+        $id = $request->form_id;
 
         //Update genaral elements
         $result = DB::table('form_two')
             ->where('id', '=', $request->form_id)
             ->update($data);
+
+        //Deleting and updating to form_one_owner_category table
+        $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+        $Ocdeleteresult = DB::table('form_two_owner_category')->whereIn('form_two_id', [$request->form_id])->delete();
+        foreach($ocArray as $ownership){
+            if(!$ownership ==null){
+                DB::table('form_two_owner_category')->insert([
+                    'form_two_id'=> $request->form_id,
+                    'field_value'=> $ownership,
+                ]);
+            }
+        }
+
+        //Deleting and updating to user_category table
+        $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+        $Ucdeleteresult = DB::table('form_two_user_category')->whereIn('form_two_id', [$request->form_id])->delete();
+        foreach($ucArray as $user_category){
+            if(!$user_category ==null){
+                DB::table('form_two_user_category')->insert([
+                    'form_two_id'=> $request->form_id,
+                    'field_value'=> $user_category,
+                ]);
+            }
+        }
+
+        //Deleting and updating to form_one_deliverables table
+        $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+        $deldeleteresult = DB::table('form_two_deliverables')->whereIn('form_two_id', [$request->form_id])->delete();
+        foreach($delArray as $deliverable){
+            if(!$deliverable ==null){
+                DB::table('form_two_deliverables')->insert([
+                    'form_two_id'=> $request->form_id,
+                    'field_value'=> $deliverable,
+                ]);
+            }
+        }
+
+        //Deleting and updating to form_one_funding_sources table
+        $funddeleteresult = DB::table('form_two_funding_source')->whereIn('form_two_id', [$request->form_id])->delete();
+        $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+        foreach($fundingArray as $funding){
+            if(!$funding ==null){
+                DB::table('form_two_funding_source')->insert([
+                    'form_two_id'=> $request->form_id,
+                    'field_value'=> $funding,
+                ]);
+            }
+        }
 
         $token = Crypt::encryptString($id);
 
