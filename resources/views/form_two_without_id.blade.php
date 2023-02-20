@@ -95,6 +95,7 @@
                 @csrf
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
+                        <input name="form_one_id" id="form_one_id" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
@@ -1739,12 +1740,20 @@
     };
 
     $(document).ready(function() {
+        $('#system_name').prop('disabled', true);
+
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
         $('#Institute_id').on('change', function() {
+
+            var institutionId = $(this).val();
+            if(institutionId){
+                $('#system_name').prop('disabled', false);
+            }
+
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
             $('#long').val("");
@@ -1789,5 +1798,40 @@
             console.log("checked:");
             $('#myModal').modal('show');
         }
+
+        var institutionId = $('#Institute_id').val();
+        //  alert(institutionId);
+
+        // Send an AJAX request to check if the institutionId exists in the Institution table
+        $.ajax({
+            url: '/check_institution_form_one',
+            type: 'GET',
+            data: {institutionId: institutionId},
+            success: function(response) {
+                if (response.exists) {
+                    if(response.form_one_id){
+                        $('#form_one_id').val(response.form_one_id);
+                      //  var ab = $('#form_one_id').val();
+                      //  alert(ab);
+                    }
+
+                    //  alert('Institution ID exists in the form one!' + response.form_one_id);
+                    //  alert(response);
+                  //  var systemName = $('#system_name').val();
+
+                    //  alert(systemName);
+                    //  location.reload();
+                } else {
+
+                     alert('Institution ID does not exist in the form one.');
+                    $('#form_one_id').val(0);
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
+
+
     });
 </script>

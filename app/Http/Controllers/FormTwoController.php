@@ -458,7 +458,7 @@ class FormTwoController extends Controller
 //        $status = DB::table('form_two')->updateOrinsert(
         $id = DB::table('form_two')->insertGetId(
             [
-                'form_one_id' => 1,
+                'form_one_id' => $request->form_one_id,
 
                 'institution_id'    => $request->HIN,
                 'institution_type' => $request->institution_type,
@@ -1472,4 +1472,25 @@ class FormTwoController extends Controller
 
         return back()->with('success', "Form Submitted Successfully...!")->withInput();
     }
+
+    public function checkInstitution(Request $request)
+    {
+        //dd("hh");
+        $institutionId = $request->input('institutionId');
+
+        // $exists = Institution::where('institution_id', $institutionId)->exists();
+        $exists = DB::table('form_one')->where('institution_id', $institutionId)->exists();
+
+        if ($exists){
+         //   $formOneId = DB::table('form_one')->where()
+            $formOneId = DB::table('form_one')->where('institution_id', $institutionId)->value('id');
+
+            return response()->json(['form_one_id' => $formOneId, 'exists' => $exists]);
+
+        }else{
+            return response()->json(['exists' => $exists]);
+        }
+
+    }
+
 }
