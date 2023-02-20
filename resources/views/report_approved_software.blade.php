@@ -21,9 +21,9 @@
                                     <div class="card-body">
                                         <div class="form-row pl-3 pr-3">
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Form Name *</label>
+                                                <label>Form Name (form number) *</label>
                                                 <select id="Institute_id" class="form-control select2bs4"
-                                                    style="width: 100%;" name="form_name">
+                                                    style="width: 100%;" name="form_name" required>
                                                     <option selected="selected" disabled>Select Form</option>
                                                     <option value="form_one">Form One</option>
                                                     <option value="form_two">Form Two</option>
@@ -32,7 +32,53 @@
                                             </div>
 
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Health Institution Type *</label>
+                                                <label>Name of the Health Information System (Digital
+                                                    Health Solution) *</label>
+                                                <div style="display: flex">
+                                                    <select class="form-control select2bs4" id="system_name"
+                                                        style="width: 100%;" name="system_name" required>
+
+                                                        <option selected="selected" disabled="disabled">Select health
+                                                            Information System
+                                                        </option>
+                                                        @foreach ($systems as $system)
+                                                            <option value="{{ $system->short_code }}">
+                                                                {{ $system->system_name }} / {{ $system->short_code }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                @if ($errors->has('system_name'))
+                                                    <span class="text-danger">{{ $errors->first('system_name') }}</span>
+                                                @endif
+                                                <span id="span_system_name" class="text-danger"></span>
+                                            </div>
+    
+                                        </div>
+
+                                        <div class="form-row pl-3 pr-3">
+
+                                            <div class="form-group col-md-6 pr-3">
+                                                <label>Health Institution Location (Address)</label>
+
+                                                <select class="form-control select2bs4" id="institution_location"
+                                                    style="width: 100%;" name="institution_location">
+
+                                                    <option selected="selected" disabled="disabled">Select health
+                                                        Institution Location
+                                                    </option>
+                                                    @for ($y = 0; $y < count($allInstitutions); $y++)
+                                                        <option
+                                                            value="{{ $allInstitutions[$y]['attributes']['address'] }}"
+                                                            data-address="{{ $allInstitutions[$y]['attributes']['objectid_1'] }}">
+                                                            {{ $allInstitutions[$y]['attributes']['address'] }}
+                                                        </option>
+                                                    @endfor
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-6 pr-3">
+                                                <label>Health Institution Type</label>
                                                 <div style="display: flex; margin-top:5px;">
                                                     <div class="form-check ml-5">
                                                         <input class="form-check-input" type="radio"
@@ -57,44 +103,14 @@
                                                     </div>
                                                     <div class="form-check ml-5">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault3" value="Reverted"
-                                                            checked>
+                                                            name="form_status" id="flexRadioDefault3" value="Reverted">
                                                         <label class="form-check-label" for="flexRadioDefault3">
                                                             Reverted
                                                         </label>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="form-row pl-3 pr-3">
-
-                                            <div class="form-group col-md-6 pr-3">
-
-                                            </div>
-
-                                            <div class="form-group col-md-6 pr-3">
-                                                <label>Name of the Health Information System/Digital
-                                                    Health Solution</label>
-                                                <div style="display: flex">
-                                                    <select class="form-control select2bs4" id="system_name"
-                                                        style="width: 100%;" name="system_name">
-
-                                                        <option selected="selected" disabled="disabled">Select health
-                                                            Information System
-                                                        </option>
-                                                        @foreach ($systems as $system)
-                                                            <option value="{{ $system->short_code }}">
-                                                                {{ $system->system_name }} / {{ $system->short_code }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                                @if ($errors->has('system_name'))
-                                                    <span class="text-danger">{{ $errors->first('system_name') }}</span>
-                                                @endif
-                                                <span id="span_system_name" class="text-danger"></span>
-                                            </div>
+                                            
                                         </div>
 
                                         <div class="form-row pl-3 pr-3 mr-3" style="float: right">
@@ -121,6 +137,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>Institution</th>
+                                                    <th>Location</th>
                                                     <th>System</th>
                                                     <th>Focus Area</th>
                                                     <th>System Category</th>
@@ -178,6 +195,7 @@
                         // Append a new row to the table for each item
                         $("#table-body").append(
                             "<tr><td>" + item.institution_name +
+                            "</td><td>" + item.institution_location +
                             "</td><td>" + item.system_name +
                             "</td><td>" + item.focus_area +
                             "</td><td>" + item.system_category +
