@@ -2,629 +2,642 @@
 
    <body>
 
-     <div class="container-fluid h-custom">
+       <div class="container-fluid h-custom">
 
-       <!-- left menu start -->
+           <!-- left menu start -->
 
-       <div class="bs-canvas bs-canvas-left position-fixed bg-light h-100">
-         <header class="bs-canvas-header pt-4 pb-4 ">
-           <h4 class="d-inline-block mb-0 text-light font-weight-bold">Sri Lanka Digital Health Atlas</h4>
-           <!-- <button type="button" class="bs-canvas-close close" aria-label="Close"><span aria-hidden="true" class="text-light">&times;</span></button> -->
-         </header>
-         <div class="bs-canvas-content px-3 py-5">
-           <div class="card mb-5">
-             <div class="card-header font-weight-bold">
-               Filter by System Name
-             </div>
-             <div class="card-body pl-3">
+           <div class="bs-canvas bs-canvas-left position-fixed bg-light h-100">
+               <header class="bs-canvas-header pt-4 pb-4 ">
+                   <h4 class="d-inline-block mb-0 text-light font-weight-bold">Sri Lanka Digital Health Atlas</h4>
+                   <!-- <button type="button" class="bs-canvas-close close" aria-label="Close"><span aria-hidden="true" class="text-light">&times;</span></button> -->
+               </header>
+               <div class="bs-canvas-content px-3 py-5">
+                   <div class="card mb-5">
+                       <div class="card-header font-weight-bold">
+                           Filter by System Name
+                       </div>
+                       <div class="card-body pl-3">
 
-               <div class="form-check ">
-                 <input class="form-check-input pl-3" type="checkbox" id="HHIMS" value="HHIMS">
-                 <label class="form-check-label pl-2" for="HHIMS">HHIMS</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input" type="checkbox" id="HIMS" value="HIMS">
-                 <label class="form-check-label pl-2" for="HIMS">HIMS</label>
-               </div>
-                <div class="form-check ">
-                 <input class="form-check-input" type="checkbox" id="HIMS_C" value="HIMS_C">
-                 <label class="form-check-label pl-2" for="HIMS_C">HIMS - Cloud</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input" type="checkbox" id="OPENMRS" value="OPENMRS">
-                 <label class="form-check-label pl-2" for="OPENMRS">Open MRS</label>
-               </div>
+                           <div class="form-check ">
+                               <input class="form-check-input pl-3" type="checkbox" id="HHIMS" value="HHIMS">
+                               <label class="form-check-label pl-2" for="HHIMS">HHIMS</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input" type="checkbox" id="HIMS" value="HIMS">
+                               <label class="form-check-label pl-2" for="HIMS">HIMS</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input" type="checkbox" id="HIMS_C" value="HIMS_C">
+                               <label class="form-check-label pl-2" for="HIMS_C">HIMS - Cloud</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input" type="checkbox" id="OPENMRS" value="OPENMRS">
+                               <label class="form-check-label pl-2" for="OPENMRS">Open MRS</label>
+                           </div>
 
-             </div>
-           </div>
+                       </div>
+                   </div>
 
-           <div class="card mb-5">
-             <div class="card-header font-weight-bold">
-               Filter by Institution Categories
-             </div>
-             <div class="card-body">
+                   <div class="card mb-5">
+                       <div class="card-header font-weight-bold">
+                           Filter by Institution Categories
+                       </div>
+                       <div class="card-body">
 
-               <div class="form-check">
-                 <input class="form-check-input institute" type="checkbox" id="District" value="District" >
-                 <label class="form-check-label" for="District">Districts Hospitals</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="Divisional" value="Divisional" >
-                 <label class="form-check-label" for="Divisional">Divisional Hospitals</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="PMCU" value="PMCU" >
-                 <label class="form-check-label" for="PMCU">Primary Medical Care Units</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="MOH" value="MOH" >
-                 <label class="form-check-label" for="MOH">MOH Offices</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="Teaching" value="Teaching" >
-                 <label class="form-check-label" for="Teaching">Teaching Hospitals</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="Specialized" value="Specialized" >
-                 <label class="form-check-label" for="Specialized">Specialized Hospitals</label>
-               </div>
-               <div class="form-check ">
-                 <input class="form-check-input institute" type="checkbox" id="Base" value="Base" >
-                 <label class="form-check-label" for="Base">Base Hospitals</label>
-               </div>
-               <!-- <div class="form-check ">
+                           <div class="form-check">
+                               <input class="form-check-input institute" type="checkbox" id="District"
+                                   value="District">
+                               <label class="form-check-label" for="District">Districts Hospitals</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="Divisional"
+                                   value="Divisional">
+                               <label class="form-check-label" for="Divisional">Divisional Hospitals</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="PMCU" value="PMCU">
+                               <label class="form-check-label" for="PMCU">Primary Medical Care Units</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="MOH" value="MOH">
+                               <label class="form-check-label" for="MOH">MOH Offices</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="Teaching"
+                                   value="Teaching">
+                               <label class="form-check-label" for="Teaching">Teaching Hospitals</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="Specialized"
+                                   value="Specialized">
+                               <label class="form-check-label" for="Specialized">Specialized Hospitals</label>
+                           </div>
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="Base" value="Base">
+                               <label class="form-check-label" for="Base">Base Hospitals</label>
+                           </div>
+                           <!-- <div class="form-check ">
   <input class="form-check-input" type="checkbox" id="inlineCheckbox3" value="option3">
   <label class="form-check-label" for="inlineCheckbox3">Base Hospital Type B</label>
 </div> -->
-               <!-- <div class="form-check ">
+                           <!-- <div class="form-check ">
                  <input class="form-check-input" type="checkbox" id="Special" value="Special" checked>
                  <label class="form-check-label" for="Special">Special</label>
                </div> -->
 
 
-               <div class="h-equal">
-               <div class="form-check form-check-inline pt-3">
-                 <button type="button" class="btn btn-success" id="search">Apply Filter</button>
-               </div>
-               <div class="form-check form-check-inline pt-3">
-                 <button type="button" class="btn btn-danger" id="clear">Clear Filter</button>
-               </div>
-               </div>
-                <div class="h-equal form-check form-check-inline d-none pt-4" id="empty_msg">
-               <div class="alert alert-danger" role="alert">
-  Please select one or more institution categories
-               </div>
-             </div>
+                           <div class="h-equal">
+                               <div class="form-check form-check-inline pt-3">
+                                   <button type="button" class="btn btn-success" id="search">Apply
+                                       Filter</button>
+                               </div>
+                               <div class="form-check form-check-inline pt-3">
+                                   <button type="button" class="btn btn-danger" id="clear">Clear Filter</button>
+                               </div>
+                           </div>
+                           <div class="h-equal form-check form-check-inline d-none pt-4" id="empty_msg">
+                               <div class="alert alert-danger" role="alert">
+                                   Please select one or more institution categories
+                               </div>
+                           </div>
 
-             </div>
+                       </div>
+                   </div>
+
+                   <form>
+
+                       <div class="card mb-5">
+                           <div class="card-header font-weight-bold">
+                               System Users
+                           </div>
+                           <div class="card-body h-equal">
+
+                               <div class="form-check form-check-inline">
+                                   <p class="text-center mb-0 form-check-inline"><button type="button"
+                                           onclick="window.location='{{ URL::to('/register') }}' "
+                                           class="btn btn-info">Register</button></p>
+                               </div>
+
+                               <div class="form-check form-check-inline">
+                                   <p class="text-center mb-0 form-check-inline"><button type="button"
+                                           class="btn btn-success"
+                                           onclick="window.location='{{ URL::to('/login') }}' ">Login</button></p>
+                               </div>
+
+                           </div>
+                       </div>
+
+
+
+                   </form>
+               </div>
            </div>
 
-           <form>
+           <!-- left menu end -->
 
-            <div class="card mb-5">
-               <div class="card-header font-weight-bold">
-                 System Users
-               </div>
-               <div class="card-body h-equal">
+           <div id="viewDiv">
+           </div>
 
-                 <div class="form-check form-check-inline">
-                   <p class="text-center mb-0 form-check-inline"><button type="button" onclick="window.location='{{ URL::to('/register') }}' " class="btn btn-info">Register</button></p>
-                 </div>
-
-                 <div class="form-check form-check-inline">
-                   <p class="text-center mb-0 form-check-inline"><button type="button" class="btn btn-success" onclick="window.location='{{ URL::to('/login') }}' ">Login</button></p>
-                 </div>
-
-               </div>
-             </div>
-
-
-
-           </form>
-         </div>
        </div>
-
-       <!-- left menu end -->
-
-       <div id="viewDiv">
-       </div>
-
-     </div>
 
    </body>
 
    <script>
-      require(["esri/Map", "esri/views/MapView", "esri/Graphic",
-       "esri/layers/FeatureLayer", "esri/tasks/QueryTask", "esri/geometry/SpatialReference", "esri/widgets/Legend",
-       "esri/layers/GraphicsLayer", "dojo/dom", "dojo/on"
-     ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, GraphicsLayer, dom, on) => {
-       const map = new Map({
-         // basemap: "streets-vector"
-         basemap: "topo-vector"
+       require(["esri/Map", "esri/views/MapView", "esri/Graphic",
+           "esri/layers/FeatureLayer", "esri/tasks/QueryTask", "esri/geometry/SpatialReference",
+           "esri/widgets/Legend",
+           "esri/layers/GraphicsLayer", "dojo/dom", "dojo/on"
+       ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, GraphicsLayer, dom, on) => {
+           const map = new Map({
+               // basemap: "streets-vector"
+               basemap: "topo-vector"
 
-       });
+           });
 
-       var measureThisAction = {
-          title: "Overview",
-          id: "measure-this",
-          className: "esri-icon-media"
-        };
+           var measureThisAction = {
+               title: "Overview",
+               id: "measure-this",
+               className: "esri-icon-media"
+           };
 
-       const view = new MapView({
-         container: "viewDiv",
-         map: map,
-         zoom: 8,
-         center: [80.767102, 7.874093] // longitude, latitude
-       });
+           const view = new MapView({
+               container: "viewDiv",
+               map: map,
+               zoom: 8,
+               center: [80.767102, 7.874093] // longitude, latitude
+           });
 
 
 
-       // tool tip pop up template
-       const template = {
+           // tool tip pop up template
+           const template = {
 
-         // autocasts as new PopupTemplate()
-         title: "{hospital_n}",
-         actions: [measureThisAction],
-         content: [{
-           // It is also possible to set the fieldInfos outside of the content
-           // directly in the popupTemplate. If no fieldInfos is specifically set
-           // in the content, it defaults to whatever may be set within the popupTemplate.
-           type: "fields",
-           fieldInfos: [
-           // {
-           //     fieldName: "hospital_c",
-           //     label: "Category"
-           //   },
-             // {
-             //   fieldName: "B12001_calc_numMarriedE",
-             //   label: "People Married",
-             //   format: {
-             //     digitSeparator: true,
-             //     places: 0
-             //   }
-             // },
-             {
-               fieldName: "system_name",
-               label: "HIN",
-               format: {
-                 digitSeparator: true,
-                 places: 0
+               // autocasts as new PopupTemplate()
+               title: "{hospital_n}",
+               actions: [measureThisAction],
+               content: [{
+                   // It is also possible to set the fieldInfos outside of the content
+                   // directly in the popupTemplate. If no fieldInfos is specifically set
+                   // in the content, it defaults to whatever may be set within the popupTemplate.
+                   type: "fields",
+                   fieldInfos: [
+                       // {
+                       //     fieldName: "hospital_c",
+                       //     label: "Category"
+                       //   },
+                       // {
+                       //   fieldName: "B12001_calc_numMarriedE",
+                       //   label: "People Married",
+                       //   format: {
+                       //     digitSeparator: true,
+                       //     places: 0
+                       //   }
+                       // },
+                       {
+                           fieldName: "system_name",
+                           label: "HIN",
+                           format: {
+                               digitSeparator: true,
+                               places: 0
+                           }
+                       },
+                       {
+                           fieldName: "institute",
+                           label: "Institution Name",
+                           format: {
+                               digitSeparator: true,
+                               places: 0
+                           }
+                       },
+                       {
+                           fieldName: "hospital_c",
+                           label: "Institution Type Level 1",
+                           format: {
+                               digitSeparator: true,
+                               places: 0
+                           }
+                       },
+                       {
+                           fieldName: "hospital_c",
+                           label: "Institution Type Level 2",
+                           format: {
+                               digitSeparator: true,
+                               places: 0
+                           }
+                       },
+                       {
+                           fieldName: "address",
+                           label: "Location",
+                           format: {
+                               digitSeparator: true,
+                               places: 0
+                           }
+                       },
+                       // {
+                       //   fieldName: "telephone",
+                       //   label: "f ",
+                       //   format: {
+                       //     digitSeparator: true,
+                       //     places: 0
+                       //   }
+                       // },
+                       // {
+                       //   fieldName: "institute",
+                       //   label: "Institute ",
+                       //   format: {
+                       //     digitSeparator: true,
+                       //     places: 0
+                       //   }
+                       // }
+                   ]
+               }]
+           };
+
+
+           // name of hospital in maps
+           const labelClass = {
+               // autocasts as new LabelClass()
+               symbol: {
+                   type: "text", // autocasts as new TextSymbol()
+                   color: "black",
+                   font: {
+                       // autocast as new Font()
+                       family: "Merriweather",
+                       size: 11
+                   }
+               },
+               labelPlacement: "above-center",
+               labelExpressionInfo: {
+                   expression: "$feature.hospital_n"
                }
-             },
-             {
-               fieldName: "institute",
-               label: "Institution Name",
-               format: {
-                 digitSeparator: true,
-                 places: 0
-               }
-             },
-             {
-               fieldName: "hospital_c",
-               label: "Institution Type Level 1",
-               format: {
-                 digitSeparator: true,
-                 places: 0
-               }
-             },
-             {
-               fieldName: "hospital_c",
-               label: "Institution Type Level 2",
-               format: {
-                 digitSeparator: true,
-                 places: 0
-               }
-             },
-             {
-               fieldName: "address",
-               label: "Location",
-               format: {
-                 digitSeparator: true,
-                 places: 0
-               }
-             },
-             // {
-             //   fieldName: "telephone",
-             //   label: "f ",
-             //   format: {
-             //     digitSeparator: true,
-             //     places: 0
-             //   }
-             // },
-             // {
-             //   fieldName: "institute",
-             //   label: "Institute ",
-             //   format: {
-             //     digitSeparator: true,
-             //     places: 0
-             //   }
-             // }
-           ]
-         }]
-       };
+           };
 
 
-       // name of hospital in maps
-       const labelClass = {
-         // autocasts as new LabelClass()
-         symbol: {
-           type: "text", // autocasts as new TextSymbol()
-           color: "black",
-           font: {
-             // autocast as new Font()
-             family: "Merriweather",
-             size: 11
-           }
-         },
-         labelPlacement: "above-center",
-         labelExpressionInfo: {
-           expression: "$feature.hospital_n"
-         }
-       };
+           const District_General_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/2",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
+           const Divisional_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/1",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const District_General_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/2",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
+           const Base_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/0",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const Divisional_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/1",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
+           const MOH = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/3",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const Base_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/0",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
+           const PMCU = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const MOH = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/3",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
+           const Specialized_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/6",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const PMCU = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
+           const Teaching_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
+               popupTemplate: template,
+               labelingInfo: [labelClass],
+           });
 
-       const Specialized_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/6",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
-
-       const Teaching_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
-         popupTemplate: template,
-         labelingInfo: [labelClass],
-       });
-
-       const All_Hospital = new FeatureLayer({
-         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
-       });
+           const All_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
+           });
 
 
 
 
 
-       map.add(District_General_Hospital);
-       map.add(Divisional_Hospital);
-       map.add(Base_Hospital);
-        map.add(MOH);
-         map.add(PMCU);
-          map.add(Specialized_Hospital);
-           map.add(Teaching_Hospital);
-
-       var SearchEvt = dom.byId("search");
-
-       on(SearchEvt, "click", function() {
-
-         //var where = " '1' = '1' ";
-         var where = "'No'";
-         var District = dom.byId("District").checked;
-         var Divisional = dom.byId("Divisional").checked;
-         var PMCULayer = dom.byId("PMCU").checked;
-         var MOHLayer = dom.byId("MOH").checked;
-         var Teaching = dom.byId("Teaching").checked;
-         var Specialized = dom.byId("Specialized").checked;
-         var Base = dom.byId("Base").checked;
-         // var Special = dom.byId("Special").checked;
-
-
-    if ( District == false && Divisional == false  && PMCULayer == false && MOHLayer == false  && Teaching == false  && Specialized == false  && Base == false ) {
-          $("#empty_msg").removeClass("d-none");
-         } else {
-          $("#empty_msg").addClass("d-none");
-         map.removeAll();
-
-          ///////////////////////////////////////////////////System Name Filter/////////////////
-
-         var where2 = "'No2'";
-
-         var HHIMS = dom.byId("HHIMS").checked;
-         var HIMS = dom.byId("HIMS").checked;
-         var HIMS_C = dom.byId("HIMS_C").checked;
-         var OPENMRS = dom.byId("OPENMRS").checked;
-
-         if (HHIMS) {
-           map.add(PMCU);
-           where2 = where2 + ", 'HHIMS' ";
-         }
-
-         if (HIMS) {
-           map.add(MOH);
-           where2 = where2 + ", 'HIMS' ";
-         }
-
-         if (HIMS_C) {
-           map.add(Teaching_Hospital);
-           where2 = where2 + ", 'HIMS_C Hospital' ";
-         }
-
-         if (OPENMRS) {
-           map.add(Specialized_Hospital);
-           where2 = where2 + ", 'OPENMRS' ";
-         }
-
-         if (where2 == "'No2'") {
-           where2New = " '1' = '1' ";
-
-         } else {
-           var where2New = " system_name IN (" + where2 + ") ";
-         }
-
-         Base_Hospital.definitionExpression = (where2New);
-         Divisional_Hospital.definitionExpression = (where2New);
-         District_General_Hospital.definitionExpression = (where2New);
-         PMCU.definitionExpression = (where2New);
-         MOH.definitionExpression = (where2New);
-         Teaching_Hospital.definitionExpression = (where2New);
-         Specialized_Hospital.definitionExpression = (where2New);
-         //////////////////////////////////////////////////////////////////////////////
-
-         if (Base) {
-           map.add(Base_Hospital);
-           where = where + ", 'Base Hospital' ";
-         }
-         if (Divisional) {
-           map.add(Divisional_Hospital);
-           where = where + ", 'Divisional Hospital' ";
-         }
-         if (District) {
            map.add(District_General_Hospital);
-           where = where + ", 'District General Hospital' ";
-         }
-         if (PMCULayer) {
-           map.add(PMCU);
-           where = where + ", 'PMCU' ";
-         }
-           if (MOHLayer) {
+           map.add(Divisional_Hospital);
+           map.add(Base_Hospital);
            map.add(MOH);
-           where = where + ", 'MOH Office' ";
-         }
-           if (Teaching) {
-           map.add(Teaching_Hospital);
-           where = where + ", 'Teaching Hospital' ";
-         }
-            if (Specialized) {
+           map.add(PMCU);
            map.add(Specialized_Hospital);
-           where = where + ", 'Specialized Hospital' ";
-         }
+           map.add(Teaching_Hospital);
 
-         if (where == "'No'") {
-          whereNew = " '1' = '1' ";
+           var SearchEvt = dom.byId("search");
 
-         }else{
-          var whereNew = " hospital_c IN (" + where + ") ";
-         }
+           on(SearchEvt, "click", function() {
 
-          var whereJoin = whereNew + " AND " + where2New;
-         queryHospitalCount(whereJoin).then(displayResults);
+               //var where = " '1' = '1' ";
+               var where = "'No'";
+               var District = dom.byId("District").checked;
+               var Divisional = dom.byId("Divisional").checked;
+               var PMCULayer = dom.byId("PMCU").checked;
+               var MOHLayer = dom.byId("MOH").checked;
+               var Teaching = dom.byId("Teaching").checked;
+               var Specialized = dom.byId("Specialized").checked;
+               var Base = dom.byId("Base").checked;
+               // var Special = dom.byId("Special").checked;
 
-       }
+
+               if (District == false && Divisional == false && PMCULayer == false && MOHLayer == false &&
+                   Teaching == false && Specialized == false && Base == false) {
+                   $("#empty_msg").removeClass("d-none");
+               } else {
+                   $("#empty_msg").addClass("d-none");
+                   map.removeAll();
+
+                   ///////////////////////////////////////////////////System Name Filter/////////////////
+
+                   var where2 = "'No2'";
+
+                   var HHIMS = dom.byId("HHIMS").checked;
+                   var HIMS = dom.byId("HIMS").checked;
+                   var HIMS_C = dom.byId("HIMS_C").checked;
+                   var OPENMRS = dom.byId("OPENMRS").checked;
+
+                   if (HHIMS) {
+                       map.add(PMCU);
+                       where2 = where2 + ", 'HHIMS' ";
+                   }
+
+                   if (HIMS) {
+                       map.add(MOH);
+                       where2 = where2 + ", 'HIMS' ";
+                   }
+
+                   if (HIMS_C) {
+                       map.add(Teaching_Hospital);
+                       where2 = where2 + ", 'HIMS_C Hospital' ";
+                   }
+
+                   if (OPENMRS) {
+                       map.add(Specialized_Hospital);
+                       where2 = where2 + ", 'OPENMRS' ";
+                   }
+
+                   if (where2 == "'No2'") {
+                       where2New = " '1' = '1' ";
+
+                   } else {
+                       var where2New = " system_name IN (" + where2 + ") ";
+                   }
+
+                   Base_Hospital.definitionExpression = (where2New);
+                   Divisional_Hospital.definitionExpression = (where2New);
+                   District_General_Hospital.definitionExpression = (where2New);
+                   PMCU.definitionExpression = (where2New);
+                   MOH.definitionExpression = (where2New);
+                   Teaching_Hospital.definitionExpression = (where2New);
+                   Specialized_Hospital.definitionExpression = (where2New);
+                   //////////////////////////////////////////////////////////////////////////////
+
+                   if (Base) {
+                       map.add(Base_Hospital);
+                       where = where + ", 'Base Hospital' ";
+                   }
+                   if (Divisional) {
+                       map.add(Divisional_Hospital);
+                       where = where + ", 'Divisional Hospital' ";
+                   }
+                   if (District) {
+                       map.add(District_General_Hospital);
+                       where = where + ", 'District General Hospital' ";
+                   }
+                   if (PMCULayer) {
+                       map.add(PMCU);
+                       where = where + ", 'PMCU' ";
+                   }
+                   if (MOHLayer) {
+                       map.add(MOH);
+                       where = where + ", 'MOH Office' ";
+                   }
+                   if (Teaching) {
+                       map.add(Teaching_Hospital);
+                       where = where + ", 'Teaching Hospital' ";
+                   }
+                   if (Specialized) {
+                       map.add(Specialized_Hospital);
+                       where = where + ", 'Specialized Hospital' ";
+                   }
+
+                   if (where == "'No'") {
+                       whereNew = " '1' = '1' ";
+
+                   } else {
+                       var whereNew = " hospital_c IN (" + where + ") ";
+                   }
+
+                   var whereJoin = whereNew + " AND " + where2New;
+                   queryHospitalCount(whereJoin).then(displayResults);
+
+               }
+
+           });
+
+           $("#clear").click(function() {
+               $('input:checkbox').prop('checked', false);
+               $("#empty_msg").addClass("d-none");
+           });
+
+           var resultsLayer = new GraphicsLayer({
+               title: "Hospital Count"
+           });
+
+           function queryHospitalCount(where) {
+               var query = All_Hospital.createQuery();
+               query.where = where;
+               query.outSpatialReference = new SpatialReference(4326);
+               return (All_Hospital.queryFeatures(query));
+           }
+
+           function displayResults(results) {
+
+               map.add(resultsLayer);
+
+               var hospitalCount = (results.features.length);
+
+               resultsLayer.removeAll();
+
+               const point = { //Create a point
+                   type: "point",
+                   longitude: 80.776157,
+                   latitude: 7.638300
+               };
+               const simpleMarkerSymbol = {
+                   type: "simple-marker",
+                   color: [226, 119, 40], // Orange
+                   outline: {
+                       color: [255, 255, 255], // White
+                       width: 1
+                   }
+               };
+
+               var red = {
+                   type: "picture-marker", // autocasts as new PictureMarkerSymbol()
+                   url: "location.png",
+                   width: "140px",
+                   height: "140px"
+               };
+
+               // count number
+               let textSymbol = {
+                   type: "text", // autocasts as new TextSymbol()
+                   color: "red",
+                   haloColor: "white",
+                   weight: 'bold',
+                   haloSize: "2px",
+                   text: hospitalCount,
+                   xoffset: -1,
+                   yoffset: 6,
+                   font: { // autocasts as new Font()
+                       size: 11,
+                       family: "Arial",
+                       style: "normal",
+                       weight: 'bold'
+                   }
+               };
+
+
+               const pointGraphic = new Graphic({
+                   geometry: point,
+                   symbol: red
+               });
+               resultsLayer.add(pointGraphic);
+
+               const textGraphic = new Graphic({
+                   geometry: point,
+                   symbol: textSymbol
+               });
+               resultsLayer.add(textGraphic);
+               //var features = results.features.map(function(graphic) {
+               //  graphic.symbol = simpleFillSymbol;
+               //graphic.popupTemplate = popupTemplate;
+               //  return graphic;
+
+               //});
+               // view.goTo(features);
+               //view.zoom = 16;
+               // resultsLayer.addMany(features);
+               //console.log(features);
+           }
+           var where = " '1' = '1' ";
+
+           queryHospitalCount(where).then(displayResults);;
+
+           // Get the screen point from the view's click event
+           view.on("click", function(event) {
+               var screenPoint = {
+                   x: event.x,
+                   y: event.y
+               };
+
+               // Search for graphics at the clicked location
+               view.hitTest(screenPoint).then(function(response) {
+                   if (response.results.length) {
+                       var graphic = response.results.filter(function(result) {
+                           // check if the graphic belongs to the layer of interest
+                           return result.graphic.layer === resultsLayer;
+                       })[0].graphic;
+                       // do something with the result graphic
+                       $('body').prepend(
+                           '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
+                           );
+                       if ($(this).hasClass('pull-bs-canvas-right'))
+                           $('.bs-canvas-right').addClass('mr-0');
+                       else
+                           $('.bs-canvas-left').addClass('ml-0');
+                       return false;
+                   }
+               });
+           })
+
+           view.when(() => {
+               // get the first layer in the collection of operational layers in the WebMap
+               // when the resources in the MapView have loaded.
+               //const featureLayer = map.layers.getItemAt(0);
+
+               const legend = new Legend({
+                   view: view,
+                   layerInfos: [{
+                           layer: District_General_Hospital,
+                           title: "District General Hospital"
+                       },
+                       {
+                           layer: Divisional_Hospital,
+                           title: "Divisional Hospital"
+                       },
+                       {
+                           layer: Base_Hospital,
+                           title: "Base Hospital"
+                       }, {
+                           layer: MOH,
+                           title: "MOH"
+                       },
+                       {
+                           layer: PMCU,
+                           title: "PMCU"
+                       },
+                       {
+                           layer: Specialized_Hospital,
+                           title: "Specialized Hospital"
+                       },
+                       {
+                           layer: Teaching_Hospital,
+                           title: "Teaching Hospital"
+                       }
+
+                   ]
+               });
+
+               // Add widget to the bottom right corner of the view
+               view.ui.add(legend, "bottom-right");
+           });
+
+           view.popup.on("trigger-action", function(event) {
+               // Execute the measureThis() function if the measure-this action is clicked
+               if (event.action.id === "measure-this") {
+
+                   // var lati = event.target.location.latitude;
+                   //var langi = event.target.location.longitude;
+                   const institute_id = view.popup.selectedFeature.attributes.objectid_1;
+                   var url = "{{ route('map.overview', 'd=id') }}";
+                   url = url.replace('id', institute_id);
+                   window.open(url);
+
+               }
+
+           });
 
        });
 
-       $("#clear").click(function() {
-        $('input:checkbox').prop('checked',false);
-         $("#empty_msg").addClass("d-none");
-      });
+       jQuery(document).ready(function($) {
 
-       var resultsLayer = new GraphicsLayer({
-         title: "Hospital Count"
+           $('.institute').prop('checked', true);
+           //   $(document).on('click', '#viewDiv', function() {
+           //     $('body').prepend('<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>');
+           //     if ($(this).hasClass('pull-bs-canvas-right'))
+           //       $('.bs-canvas-right').addClass('mr-0');
+           //     else
+           //       $('.bs-canvas-left').addClass('ml-0');
+           //     return false;
+           //   });
+
+           $(document).on('click', '.bs-canvas-close, .bs-canvas-overlay', function() {
+               var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $(
+                   '.bs-canvas');
+               elm.removeClass('mr-0 ml-0');
+               $('.bs-canvas-overlay').remove();
+               return false;
+           });
        });
-
-       function queryHospitalCount(where) {
-         var query = All_Hospital.createQuery();
-         query.where = where;
-         query.outSpatialReference = new SpatialReference(4326);
-         return (All_Hospital.queryFeatures(query));
-       }
-
-       function displayResults(results) {
-
-         map.add(resultsLayer);
-
-         var hospitalCount = (results.features.length);
-
-         resultsLayer.removeAll();
-
-         const point = { //Create a point
-           type: "point",
-           longitude: 80.776157,
-           latitude: 7.638300
-         };
-         const simpleMarkerSymbol = {
-           type: "simple-marker",
-           color: [226, 119, 40], // Orange
-           outline: {
-             color: [255, 255, 255], // White
-             width: 1
-           }
-         };
-
-         var red = {
-           type: "picture-marker", // autocasts as new PictureMarkerSymbol()
-           url: "location.png",
-           width: "140px",
-           height: "140px"
-         };
-
-         // count number
-         let textSymbol = {
-           type: "text", // autocasts as new TextSymbol()
-           color: "red",
-           haloColor: "white",
-           weight: 'bold' ,
-           haloSize: "2px",
-           text: hospitalCount,
-           xoffset: -1,
-           yoffset: 6,
-           font: { // autocasts as new Font()
-             size: 11,
-              family: "Arial",
-              style: "normal",
-              weight: 'bold'
-           }
-         };
-
-
-         const pointGraphic = new Graphic({
-           geometry: point,
-           symbol: red
-         });
-         resultsLayer.add(pointGraphic);
-
-         const textGraphic = new Graphic({
-           geometry: point,
-           symbol: textSymbol
-         });
-         resultsLayer.add(textGraphic);
-         //var features = results.features.map(function(graphic) {
-         //  graphic.symbol = simpleFillSymbol;
-         //graphic.popupTemplate = popupTemplate;
-         //  return graphic;
-
-         //});
-         // view.goTo(features);
-         //view.zoom = 16;
-         // resultsLayer.addMany(features);
-         //console.log(features);
-       }
-       var where = " '1' = '1' ";
-
-       queryHospitalCount(where).then(displayResults);;
-
-       // Get the screen point from the view's click event
-       view.on("click", function(event) {
-         var screenPoint = {
-           x: event.x,
-           y: event.y
-         };
-
-         // Search for graphics at the clicked location
-         view.hitTest(screenPoint).then(function(response) {
-           if (response.results.length) {
-             var graphic = response.results.filter(function(result) {
-               // check if the graphic belongs to the layer of interest
-               return result.graphic.layer === resultsLayer;
-             })[0].graphic;
-             // do something with the result graphic
-                        $('body').prepend('<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>');
-             if ($(this).hasClass('pull-bs-canvas-right'))
-               $('.bs-canvas-right').addClass('mr-0');
-             else
-               $('.bs-canvas-left').addClass('ml-0');
-             return false;
-           }
-         });
-       })
-
-       view.when(() => {
-          // get the first layer in the collection of operational layers in the WebMap
-          // when the resources in the MapView have loaded.
-          //const featureLayer = map.layers.getItemAt(0);
-
-          const legend = new Legend({
-            view: view,
-            layerInfos: [
-              {
-                layer: District_General_Hospital,
-                title: "District General Hospital"
-              },
-              {
-                layer: Divisional_Hospital,
-                title: "Divisional Hospital"
-              },
-              {
-                layer: Base_Hospital,
-                title: "Base Hospital"
-              },{
-                layer: MOH,
-                title: "MOH"
-              },
-              {
-                layer: PMCU,
-                title: "PMCU"
-              },
-              {
-                layer: Specialized_Hospital,
-                title: "Specialized Hospital"
-              },
-              {
-                layer: Teaching_Hospital,
-                title: "Teaching Hospital"
-              }
-
-            ]
-          });
-
-          // Add widget to the bottom right corner of the view
-          view.ui.add(legend, "bottom-right");
-        });
-
-       view.popup.on("trigger-action", function(event) {
-          // Execute the measureThis() function if the measure-this action is clicked
-          if (event.action.id === "measure-this") {
-
-        // var lati = event.target.location.latitude;
-        //var langi = event.target.location.longitude;
-        const institute_id = view.popup.selectedFeature.attributes.objectid_1;
-        var url = "{{ route('map.overview', 'd=id') }}";
-         url = url.replace('id', institute_id);
-        window.open(url);
-
-          }
-
-        });
-
-     });
-
-     jQuery(document).ready(function($) {
-
-       $('.institute').prop('checked',true);
-       //   $(document).on('click', '#viewDiv', function() {
-       //     $('body').prepend('<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>');
-       //     if ($(this).hasClass('pull-bs-canvas-right'))
-       //       $('.bs-canvas-right').addClass('mr-0');
-       //     else
-       //       $('.bs-canvas-left').addClass('ml-0');
-       //     return false;
-       //   });
-
-       $(document).on('click', '.bs-canvas-close, .bs-canvas-overlay', function() {
-         var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $('.bs-canvas');
-         elm.removeClass('mr-0 ml-0');
-         $('.bs-canvas-overlay').remove();
-         return false;
-       });
-     });
    </script>
 
    </html>

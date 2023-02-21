@@ -20,7 +20,7 @@ class FormOneController extends Controller
             'institution_name' => 'required',
             'long' => 'required',
             'lat' => 'required',
-            'system_name'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'system_name'=>'required',
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -59,14 +59,15 @@ class FormOneController extends Controller
             'implementing_partner'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'implementor_contact'=>'nullable|numeric|digits:10',
             'implementor_email'=>'nullable|email',
-            'applicant_signature'=>'',
+            // 'applicant_signature'=>'',
             'applicant_name'=>'required|regex:/^[\pL\s]+$/u|string|max:255',
             'applicant_contact'=>'required|numeric|digits:10',
             'applicant_email'=>'required|email|max:255',
             'applicant_designation'=>'required|regex:/^[\pL\s]+$/u|string|max:255',
             'email_of_head'=>'required|email|different:applicant_email',
             'date'=>'nullable|date_format:Y-m-d|required',
-            'signed'=>'',
+            // 'signed'=>'required',
+            'user_agree' => 'required',
             'rationale_of_proposed_solution_file'=> 'mimes:docx,pdf|max:5120',
             'licensing_type_file'=> 'mimes:docx,pdf|max:5120',
             'owners_category_05'=> 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -77,6 +78,7 @@ class FormOneController extends Controller
              'long.required'=> 'The Longitude field is Required',
              'lat.required'=> 'The Latitude field is Required',
              'focus_area.regex'=> 'Health Focus Area field may only contain letters.',
+             'system_name.required' => 'Health Information System field is required',
              'system_category.regex'=> 'Health System Category field may only contain letters.',
              'system_challenges.regex'=> 'Health System Challenges field may only contain letters.',
              'main_scope.regex'=> 'Main Scope field may only contain letters.',
@@ -144,7 +146,8 @@ class FormOneController extends Controller
             'implementing_partner'=> $request->implementing_partner,
             'implementor_contact' => $request->implementor_contact,
             'implementor_email' => $request->implementor_email,
-            'applicant_signature' => $request->signed,
+            // 'applicant_signature' => $request->signed,
+            // 'user_agree' => $request -> user_agree,
             'applicant_name' => $request->applicant_name,
             'applicant_contact' => $request->applicant_contact,
             'applicant_email' => $request->applicant_email,
@@ -158,6 +161,7 @@ class FormOneController extends Controller
 
         if($id){
             $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
             foreach($ocArray as $ownership){
                 if(!$ownership ==null){
                      DB::table('form_one_owner_category')->insert([
@@ -237,6 +241,8 @@ class FormOneController extends Controller
                     'token' => $token
                 ];
 
+
+
                Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplication($details));
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
@@ -246,6 +252,7 @@ class FormOneController extends Controller
         }
 
     }
+
 
     public function form_one_approval(Request $request){
 
@@ -265,12 +272,64 @@ class FormOneController extends Controller
        $result = DB::table('form_one')
             ->where('id', $id)
             ->update([
+
+//                'institution_id'    => $request->HIN,
+//                'institution_type' => $request->institution_type,
+//                'institution_location' => $request->institution_location,
+//                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
+                'implementation_mechanism' => $request->implementation_mechanism,
+                'training_support' => $request->training_support,
+                'investment_partner' => $request->investment_partner,
+                'investor_contact' => $request->investor_contact,
+                'investor_email' => $request->investor_email,
+                'implementing_partner'=> $request->implementing_partner,
+                'implementor_contact' => $request->implementor_contact,
+                'implementor_email' => $request->implementor_email,
+
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
+
+                // Approver details
             'signature_of_head' => $request->signed,
             'name_of_head' => $request->name_of_head,
             'designation_of_head' => $request->designation_of_head,
             'approve_revert_date' => $request->approve_revert_date,
             'status' => $request->status,
-            'lastupdate'=> now()
+            'lastupdate'=> now(),
         ]);
 
               if(!$request->comments_of_head ==null){
@@ -283,6 +342,60 @@ class FormOneController extends Controller
 
         if($result){
 
+            $id = $request->form_id;
+
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            //Deleting and updating to form_one_owner_category table
+            $Ocdeleteresult = DB::table('form_one_owner_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_one_owner_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_one_user_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_one_user_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_one_deliverables')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_one_deliverables')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_one_funding_source')->whereIn('form_one_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_one_funding_source')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
+
+
+
+
         if($request->status == 1){
 
                $details = [
@@ -293,17 +406,25 @@ class FormOneController extends Controller
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
 
-           } else {
+           } else if($request->status == 2){
 
             $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form rejected by Head of Institution.Please try again."
+                    'body' => "Your Enlistment Application form rejected by Head of Institution."
                 ];
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
 
-         }
+         } else {
+            $details = [
+                'title' => "Enlistment Application Status for SLDHA",
+                'user' => "Dear sir,",
+                'body' => "Your Enlistment Application form reverted by Head of Institution.Please try again."
+            ];
+
+            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+        }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
         }else{
@@ -520,7 +641,7 @@ class FormOneController extends Controller
 
         $request->validate([
             'form_id' => 'required',
-            'moh_status'=>'required',
+            'moh_status'=>'required|in:1,2,3',
             'moh_updated' =>  'required'
         ]);
 
@@ -530,12 +651,116 @@ class FormOneController extends Controller
        $result = DB::table('form_one')
             ->where('id', $id)
             ->update([
+
+
+//                'institution_id'    => $request->HIN,
+//                'institution_type' => $request->institution_type,
+//                'institution_location' => $request->institution_location,
+//                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
+                'implementation_mechanism' => $request->implementation_mechanism,
+                'training_support' => $request->training_support,
+                'investment_partner' => $request->investment_partner,
+                'investor_contact' => $request->investor_contact,
+                'investor_email' => $request->investor_email,
+                'implementing_partner'=> $request->implementing_partner,
+                'implementor_contact' => $request->implementor_contact,
+                'implementor_email' => $request->implementor_email,
+
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+                'date' => $request->date,
+
+                //MOH details
             'lastupdate_user' => session('user_id'),
             'moh_status' => $request->moh_status,
             'moh_updated'=> $request->moh_updated
         ]);
 
         if($result){
+
+            $id = $request->form_id;
+
+            $ocArray = [$request->owners_category_01,$request->owners_category_02,$request->owners_category_03,$request->owners_category_04,$request->owners_category_05];
+
+            //Deleting and updating to form_one_owner_category table
+            $Ocdeleteresult = DB::table('form_one_owner_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ocArray as $ownership){
+                if(!$ownership ==null){
+                    DB::table('form_one_owner_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $ownership,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to user_category table
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
+            $Ucdeleteresult = DB::table('form_one_user_category')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($ucArray as $user_category){
+                if(!$user_category ==null){
+                    DB::table('form_one_user_category')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $user_category,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_deliverables table
+            $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+            $deldeleteresult = DB::table('form_one_deliverables')->whereIn('form_one_id', [$request->form_id])->delete();
+            foreach($delArray as $deliverable){
+                if(!$deliverable ==null){
+                    DB::table('form_one_deliverables')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $deliverable,
+                    ]);
+                }
+            }
+
+            //Deleting and updating to form_one_funding_sources table
+            $funddeleteresult = DB::table('form_one_funding_source')->whereIn('form_one_id', [$request->form_id])->delete();
+            $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+            foreach($fundingArray as $funding){
+                if(!$funding ==null){
+                    DB::table('form_one_funding_source')->insert([
+                        'form_one_id'=> $request->form_id,
+                        'field_value'=> $funding,
+                    ]);
+                }
+            }
 
         if($request->moh_status == 1){
 
@@ -549,19 +774,28 @@ class FormOneController extends Controller
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
 
-           } else {
+           } else if($request->moh_status == 2){
 
               $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form rejected by Ministry of Health.
-                        Please try again."
+                    'body' => "Your Enlistment Application form rejected by Ministry of Health."
                 ];
 
                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
 
-           }
+           } else {
+            $details = [
+                'title' => "Enlistment Application Status for SLDHA",
+                'user' => "Dear sir,",
+                'body' => "Your Enlistment Application form reverted by Ministry of Health.
+                        Please try again."
+            ];
+
+            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+            Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+        }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
         }else{
@@ -1059,6 +1293,37 @@ class FormOneController extends Controller
         return back()->with('success',"Form Submitted Successfully...!")->withInput();
 
     }
+
+    public function checkInstitution(Request $request)
+    {
+       //dd("hh");
+        $institutionId = $request->input('institutionId');
+
+       // $exists = Institution::where('institution_id', $institutionId)->exists();
+        $exists = DB::table('form_one')->where('institution_id', $institutionId)->exists();
+
+        return response()->json(['exists' => $exists]);
+    }
+
+    public function checkSystemName(Request $request)
+    {
+        //dd("hh");
+        $systemName = $request->input('systemName');
+
+        // $exists = Institution::where('institution_id', $institutionId)->exists();
+     //   $sName = DB::table('form_one')->where('system_name', $systemName);
+        $exists = DB::table('form_one')->where('system_name', $systemName)->exists();
+
+
+
+        if ($exists == $systemName){
+            return response()->json(['exists' => $exists]);
+        }
+
+       // return response()->json(['exists' => $exists]);
+    }
+
+
 
 
 }

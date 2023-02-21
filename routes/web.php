@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\FormOneController;
 use App\Http\Controllers\FormTwoController;
 use App\Http\Controllers\FormThreeController;
+use App\Http\Controllers\ReportGenerateController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,7 +29,15 @@ Route::get('/forgot', [WebController::class, 'forgot_pwd']);
 
 Route::get('/overview', [WebController::class, 'overview'])->name('map.overview');
 
+// Route::get('/overview_new', [WebController::class, 'overview_new']);
+
+Route::post('overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
+
+// Route::get('/overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
+
 Route::post('/register', [UserController::class, "user_register"])->name('user.register');
+
+Route::post('/addNewOrg', [UserController::class, 'other_addNewOrg']);
 
 Route::post('/login', [UserController::class, "user_login"])->name('user.login');
 
@@ -62,6 +71,14 @@ Route::post('/form_three_approval', [FormThreeController::class, "form_three_app
 
 Route::get('/get_institution', [WebController::class, "get_institution"]);
 
+Route::get('/report_hospital', [WebController::class, 'report_generate_hospital'])->name('report_hospital')->middleware('isLoggedIn');
+
+Route::get('/report_approved_software', [WebController::class, 'report_approved_software'])->name('report_approved_software')->middleware('isLoggedIn');
+
+Route::post('/report_hospital_submit', [ReportGenerateController::class, "report_hospital_submit"])->middleware('isLoggedIn');
+
+Route::post('/report_approved_software_submit', [ReportGenerateController::class, "report_approved_software_submit"])->middleware('isLoggedIn');
+
 Route::get('/load_applications_one', [WebController::class, 'load_submitted_forms_one'])->name('load_applications_one')->middleware('isLoggedIn');
 
 Route::get('/load_applications_two', [WebController::class, 'load_submitted_forms_two'])->name('load_applications_two')->middleware('isLoggedIn');
@@ -90,11 +107,19 @@ Route::post('/form_three_approval_moh', [FormThreeController::class, "form_three
 
 Route::get('/application_two/{id}', [WebController::class, 'form_two_get'])->name('application_two')->middleware('isLoggedIn');
 
+Route::get('/application_two', [WebController::class, 'form_two_without_id'])->name('application_two_without_id')->middleware('isLoggedIn');
+
 Route::get('/application_three/{id}', [WebController::class, 'form_three_get'])->name('application_three')->middleware('isLoggedIn');
+
+Route::get('/application_three', [WebController::class, 'form_three_without_id'])->name('application_three_without_id')->middleware('isLoggedIn');
 
 Route::post('/form_two/{id}', [FormTwoController::class, "form_two"])->name('form.form_two')->middleware('isLoggedIn');
 
+Route::post('/form_two', [FormTwoController::class, "form_two_without_id"])->name('form.form_two_without_id')->middleware('isLoggedIn');
+
 Route::post('/form_three/{id}', [FormThreeController::class, "form_three"])->name('form.form_three')->middleware('isLoggedIn');
+
+Route::post('/form_three', [FormThreeController::class, "form_three_without_id"])->name('form.form_three_without_id')->middleware('isLoggedIn');
 
 Route::get('/load_approved_institution_id', [WebController::class, "load_approved_institution_id"]);
 
@@ -119,8 +144,11 @@ Route::get('/form_three_edit_page/{id}', [WebController::class, "form_three_edit
 // Form three Update Route
 Route::post('/form_three_edit', [FormThreeController::class, "form_three_edit"])->name('form_three_edit')->middleware('isLoggedIn');
 
-// Form two without id post
-Route::post('/form_two', [FormTwoController::class, "form_two_without_id"])->name('form.form_two_without_id')->middleware('isLoggedIn');
+// Check institution ID exist or not in Form_one table
+Route::get('/check_institution', [FormOneController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
 
-// Form two display without submit the Form 1
-Route::get('/application_two', [WebController::class, 'form_two_without_id'])->name('application_two_without_id')->middleware('isLoggedIn');
+// Check system Name same or not
+Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
+
+// Check institution ID exist or not in Form_one table
+Route::get('/check_institution_form_one', [FormTwoController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');

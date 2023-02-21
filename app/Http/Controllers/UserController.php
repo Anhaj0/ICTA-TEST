@@ -16,97 +16,101 @@ use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
-       public function register()
+    public function register()
     {
-          return view('user.register');
+        return view('user.register');
     }
 
     public function user_login(Request $request)
     {
-        $request->validate([
-            "email" => "required|email|max:200",
-            "password" => "required|max:200",
-        ],
-        [
-            "email.required" => "Email address field is Required",
-            "password.required" => "Password field is Required"
-        ]);
+        $request->validate(
+            [
+                "email" => "required|email|max:200",
+                "password" => "required|max:200",
+            ],
+            [
+                "email.required" => "Email address field is Required",
+                "password.required" => "Password field is Required"
+            ]
+        );
 
-         $userData = DB::table('user')->where("email","=", $request->email)->first();
+        $userData = DB::table('user')->where("email", "=", $request->email)->first();
 
-        if($userData){
-            if($userData->moh_status == 1){
+        if ($userData) {
+            if ($userData->moh_status == 1) {
                 $isMatch = Hash::check($request->password, $userData->password);
-                if($isMatch){
+                if ($isMatch) {
                     $request->session()->put("user_id", $userData->id);
-                     $request->session()->put("email", $userData->email);
-                       $request->session()->put("fname", $userData->first_name);
-                        $request->session()->put("user_category", $userData->user_category);
-                        $request->session()->put("user_institute_id", $userData->organization_id);
-                    if($userData->user_category == 'MOH - Health Information Unit Users')   {
+                    $request->session()->put("email", $userData->email);
+                    $request->session()->put("fname", $userData->first_name);
+                    $request->session()->put("user_category", $userData->user_category);
+                    $request->session()->put("user_institute_id", $userData->organization_id);
+                    $request->session()->put("designation", $userData->designation);
+                    $request->session()->put("institute", $userData->organisation);
+                    if ($userData->user_category == 'MOH - Health Information Unit Users') {
                         return redirect("/users");
                     } else {
-                        $formOnecheck = DB::table('form_one')->where('user_id', '=',$userData->id)->orWhere('institution_id', '=', $userData->organization_id)->first();
-                        if($formOnecheck){
-                            $formTwocheck = DB::table('form_two')->where('user_id', '=',$userData->id)->orWhere('form_one_id', '=', $formOnecheck->id)->first();
+                        $formOnecheck = DB::table('form_one')->where('user_id', '=', $userData->id)->orWhere('institution_id', '=', $userData->organization_id)->first();
+                        if ($formOnecheck) {
+                            $formTwocheck = DB::table('form_two')->where('user_id', '=', $userData->id)->orWhere('form_one_id', '=', $formOnecheck->id)->first();
 
-                            if($formTwocheck){
-                                $formThreecheck = DB::table('form_three')->where('user_id', '=',$userData->id)->orWhere('form_two_id', '=', $formTwocheck->id)->first();
+                            if ($formTwocheck) {
+                                $formThreecheck = DB::table('form_three')->where('user_id', '=', $userData->id)->orWhere('form_two_id', '=', $formTwocheck->id)->first();
 
-                                if($formThreecheck){
+                                if ($formThreecheck) {
                                     return redirect("/load_applications_three");
-                                }else{
+                                } else {
                                     return redirect("/load_applications_two");
                                 }
-                            }else{
+                            } else {
                                 return redirect("/load_applications_one");
                             }
-                        }else{
+                        } else {
                             return redirect("/application_one");
                         }
                     }
-                }else{
-                    return back()->with('fail',"Incorrect password !");
+                } else {
+                    return back()->with('fail', "Incorrect password !");
                 }
-            }elseif($userData->moh_status == 0){
-                return back()->with('fail',"Wait until the account is approved !");
-            }elseif($userData->moh_status == 2){
-                return back()->with('fail',"Your account has been rejected !");
+            } elseif ($userData->moh_status == 0) {
+                return back()->with('fail', "Wait until the account is approved !");
+            } elseif ($userData->moh_status == 2) {
+                return back()->with('fail', "Your account has been rejected !");
             }
-
-        }else{
-            return back()->with('fail',"Email address not found !");
+        } else {
+            return back()->with('fail', "Email address not found !");
         }
     }
 
 
 
-       public function users()
+    public function users()
     {
-             $user_details = DB::table('user')->get();
-          return view('user.pending_users',['user_details' => $user_details]);
+        $user_details = DB::table('user')->get();
+        return view('user.pending_users', ['user_details' => $user_details]);
     }
 
 
-    public function edit_users($id){
+    public function edit_users($id)
+    {
 
-         $user_details = DB::table('user')->where('id',$id)->first();
-          return view('user.edit_user',compact('user_details'));
-
+        $user_details = DB::table('user')->where('id', $id)->first();
+        return view('user.edit_user', compact('user_details'));
     }
 
-      public function user_profile(){
+    public function user_profile()
+    {
 
         $id = session('user_id');
 
-         $user_details = DB::table('user')->where('id',$id)->first();
+        $user_details = DB::table('user')->where('id', $id)->first();
 
-         $institution_id = $user_details->organization_id;
+        $institution_id = $user_details->organization_id;
 
-         $curl = curl_init();
+        $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/$institution_id?f=json",// your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/$institution_id?f=json", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -127,50 +131,112 @@ class UserController extends Controller
 
             $institution = json_decode($response, true);
             $specificInstitution = $institution["feature"]['attributes'];
-          return view('user.user_profile',compact('user_details','specificInstitution'));
+            return view('user.user_profile', compact('user_details', 'specificInstitution'));
+        }
     }
 
-}
+
+    public function other_addNewOrg(Request $request)
+    {
+
+
+        $request->validate(
+            [
+                "institution_name"  => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
+                "latitude"          => 'required|integer| digits_between: -90,90',
+                "longitude"         => 'required|integer| digits_between: -180,180',
+                "location"          => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
+                "institution_type"  => 'required'
+
+            ],
+
+            [
+                "institution_name.required" => "Institution Name field is Required",
+                "institution_name.regex"    => 'Institution Name field may only contain letters and numbers.',
+                "institution_name.max"      => 'The Institution Name may not be greater than 255 characters.',
+                "latitude.required"         =>  "Latitude field is Required",
+                "latitude.integer"          =>  "Latitude field should be integer or float value",
+                "latitude.digits_between"   =>  "Latitude field is specified in degrees within the range [-90, 90].",
+                "longitude.required"        =>  "longitude field is Required",
+                "longitude.integer"         =>  "longitude field should be integer or float value",
+                "longitude.digits_between"  =>  "longitude field is specified in degrees within the range [-180, 180].",
+                "location.required"         => "location field is Required",
+                "location.regex"            => 'location field may only contain letters and numbers.',
+                "location.max"              => 'The location may not be greater than 255 characters.',
+                "institution_type.required"         => "Institution type field is Required",
+
+            ]
+        );
+
+        // $config = ['table' => 'other_institution', 'prefix' => 'INV-', 'length' => 10];
+        // $id = IdGenerator::generate($config);
+
+        // dd($id);
+
+        $data = array();
+
+        // $data['id'] = $id;
+        $data['institution_name'] = $request->institution_name;
+        $data['latitude'] = $request->latitude;
+        $data['longitude'] = $request->longitude;
+        $data['location'] = $request->location;
+        $data['institution_type'] = $request->institution_type;
+
+        $other_institution = DB::table('other_institution')->insert($data);
+
+        return response()->json(['message' => 'Form submitted successfully', 'other_institution' => $other_institution]);
+
+        // return redirect()->route('user.register');
+    }
+
+
 
     public function user_register(Request $request)
     {
 
-            $request->validate([
+        $request->validate(
+            [
                 "fname" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
                 "lname" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
-                "organization_id" => 'required|max:255',
+                // "organization_id" => 'required|max:255',
                 "designation" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
                 "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:150',
                 "reason" =>  'required|regex:/^[\pL\s\0-9]+$/u|max:255',
+                "contact_num" => 'required|numeric|digits:10',
                 "email" => 'required|email|unique:user',
-                "password" => ['required',
-                                Password::min(8)
-                                ->letters()
-                                ->mixedCase()
-                                ->numbers()
-                                ->symbols()
-                                ->uncompromised()],
+                "password" => [
+                    'required',
+                    Password::min(8)
+                        ->letters()
+                        ->mixedCase()
+                        ->numbers()
+                        ->symbols()
+                        ->uncompromised()
+                ],
                 "confirm_password" => 'required|min:8|same:password',
             ],
 
             [
                 "fname.required" => "First Name field is Required",
-                "fname.regex"=> 'First Name field may only contain letters and numbers.',
-                "fname.max"=>'The First Name may not be greater than 255 characters.',
+                "fname.regex" => 'First Name field may only contain letters and numbers.',
+                "fname.max" => 'The First Name may not be greater than 255 characters.',
                 "lname.required" => "Last Name field is Required",
-                "lname.regex"=> 'Last Name field may only contain letters and numbers.',
-                "lname.max"=>'The Last Name may not be greater than 255 characters.',
-                "organization_id.required" => "Organization field is Required",
+                "lname.regex" => 'Last Name field may only contain letters and numbers.',
+                "lname.max" => 'The Last Name may not be greater than 255 characters.',
+                // "organization_id.required" => "Organization field is Required",
                 "designation.required" => "Designation field is Required",
-                "designation.regex"=> 'Designation field may only contain letters and numbers.',
-                "designation.max"=>'Designation may not be greater than 255 characters.',
+                "designation.regex" => 'Designation field may only contain letters and numbers.',
+                "designation.max" => 'Designation may not be greater than 255 characters.',
                 "user_category.required" => "User Category field is Required",
-                "user_category.max"=>'The User Category may not be greater than 150 characters.',
+                "user_category.max" => 'The User Category may not be greater than 150 characters.',
                 "email.required" => "Email Address field is Required",
                 "email.email" => "Email Address Not Valid",
                 "reason.required" => "Registration Reason field is Required",
-                "reason.regex"=> 'Registration Reason field may only contain letters and numbers.',
-                "reason.max"=>'Registration Reason may not be greater than 255 characters.',
+                "reason.regex" => 'Registration Reason field may only contain letters and numbers.',
+                "contact_num.required" => "Contact Number field is Required",
+                "contact_num.numeric" => "Contact Number should be a numeric",
+                "contact_num.digits" => "maximum 10 digits available for the country code sri lanka",
+                "reason.max" => 'Registration Reason may not be greater than 255 characters.',
                 "password.required" => "Password field is Required",
                 "confirm_password.required" => "Confirm Password field is Required",
                 "confirm_password.same" => "Confirm Password not Match"
@@ -178,41 +244,63 @@ class UserController extends Controller
             ]
         );
 
-            $data = array();
+        $data = array();
 
-            $data['first_name'] = $request->fname;
-            $data['last_name'] = $request->lname;
-            $data['designation'] = $request->designation;
-            $data['organization_id'] = $request->organization_id;
-            $data['organisation'] = $request->organization;
-            $data['user_category'] = $request->user_category;
-            $data['email'] = $request->email;
-            $data['registration_reason'] = $request->reason;
-            $data['password'] = Hash::make($request->password);
-            $data['created_date'] = now();
-            $data['moh_status'] = 0;
+        $data['first_name'] = $request->fname;
+        $data['last_name'] = $request->lname;
+        $data['designation'] = $request->designation;
 
-           $user = DB::table('user')->insert($data);
+        $ministry_org = explode(',', $request->organization_id);
+        $other_org = explode(',', $request->other_org);
 
-            if($user){
+        // dd($tag[0],$tag[1]);
 
-                  $details = [
-                    'title' => "New User Registration",
-                    'user' => "Hello $request->fname,",
-                    'body' => "
+        $other_inst_id = DB::table("other_institution")
+            ->select("id")
+            ->where("institution_name", "=", $request->other_org)
+            ->limit(1)
+            ->get();
+
+        foreach ($other_inst_id as $item) {
+            $inst_id = $item -> id;
+        }
+
+
+        if ($request->organization_type == 'ministry') {
+            $data['organization_id'] = $ministry_org[0];
+            $data['organisation'] = $ministry_org[1];
+        } else if ($request->organization_type == 'other') {
+            $data['organization_id'] = $other_org[0];
+            $data['organisation'] = $other_org[1];
+        }
+
+        $data['user_category'] = $request->user_category;
+        $data['email'] = $request->email;
+        $data['registration_reason'] = $request->reason;
+        $data['contact_number'] = $request->contact_num;
+        $data['password'] = Hash::make($request->password);
+        $data['created_date'] = now();
+        $data['moh_status'] = 0;
+
+        $user = DB::table('user')->insert($data);
+
+        if ($user) {
+
+            $details = [
+                'title' => "New User Registration",
+                'user' => "Hello $request->fname,",
+                'body' => "
 Thank you for completing your registration with Sri Lanka Digital Health Atlas.
 We’ll review your account and notify once reviewed."
 
-                ];
+            ];
 
             Mail::to($request->email)->send(new \App\Mail\NewUserRegistration($details));
 
-            return back()->with('success',"User Successfully Registered, Please check your mail box..!")->withInput();
-
-            }else{
-                return back()->with('fail',"Something Went Wrong, Please try again..!")->withInput();
-            }
-
+            return back()->with('success', "User Successfully Registered, Please check your mail box..!")->withInput();
+        } else {
+            return back()->with('fail', "Something Went Wrong, Please try again..!")->withInput();
+        }
     }
 
 
@@ -221,106 +309,109 @@ We’ll review your account and notify once reviewed."
     {
 
         $affected = DB::table('user')
-              ->where('id', $request->id)
-              ->update(['moh_status' => $request->status,
+            ->where('id', $request->id)
+            ->update([
+                'moh_status' => $request->status,
                 'lastupdate' =>  now(),
                 'lastupdate_user' => session('user_id')
             ]);
 
-        $user = DB::table('user')->where('id',$request->id)->first();
+        $user = DB::table('user')->where('id', $request->id)->first();
 
-        if($request->status == 1){
+        if ($request->status == 1) {
 
-               $details = [
-                    'title' => "New User Registration",
-                    'user' => "Dear sir,",
-                    'body' => "Your Account has been approved by SLDHA.Please use user credentials to login to the system."
-                ];
+            $details = [
+                'title' => "New User Registration",
+                'user' => "Dear sir,",
+                'body' => "Your Account has been approved by SLDHA.Please use user credentials to login to the system."
+            ];
 
-                try{
-                    Mail::to($user->email)->send(new \App\Mail\NewUserRegistration($details));
-                }catch(Exception $e) {
-                    abort(422, 'Account status changed but email send failed, please check your email');
-                }
-
-
+            try {
+                Mail::to($user->email)->send(new \App\Mail\NewUserRegistration($details));
+            } catch (Exception $e) {
+                abort(422, 'Account status changed but email send failed, please check your email');
+            }
         } else {
 
             $details = [
-                    'title' => "New User Registration",
-                    'user' => "Dear sir,",
-                    'body' => "Your Account has been rejected by SLDHA.Please contact the relevant authorities."
-                ];
+                'title' => "New User Registration",
+                'user' => "Dear sir,",
+                'body' => "Your Account has been rejected by SLDHA.Please contact the relevant authorities."
+            ];
 
-               try{
+            try {
                 Mail::to($user->email)->send(new \App\Mail\NewUserRegistration($details));
-            }catch(Exception $e) {
+            } catch (Exception $e) {
                 abort(422, 'Account status changed but email send failed, please check your email');
             }
-
         }
 
-            return response()->json(['success' => 'Status successfully updated']);
-
+        return response()->json(['success' => 'Status successfully updated']);
     }
 
 
     public function forgetpassword(Request $request)
     {
 
-          $request->validate([
-            "email" => "required|email|exists:user",
-        ],
-        [
-            "email.required" => "Email address field is Required"
+        $request->validate(
+            [
+                "email" => "required|email|exists:user",
+            ],
+            [
+                "email.required" => "Email address field is Required"
+            ]
+        );
+
+        $token = Str::random(64);
+
+        DB::table('password_reset')->insert([
+            'email' => $request->email,
+            'token' => $token,
+            'created_at' => now()
         ]);
 
-          $token = Str::random(64);
+        $user = DB::table('user')->where('email', $request->email)->first();
 
-          DB::table('password_reset')->insert([
-              'email' => $request->email,
-              'token' => $token,
-              'created_at' => now()
-            ]);
-
-          $user = DB::table('user')->where('email',$request->email)->first();
-
-               $details = [
-                    'title' => "Password Reset Request",
-                    'user' => "Hello $user->first_name,",
-                    'body' => "There was a request to change your password.
+        $details = [
+            'title' => "Password Reset Request",
+            'user' => "Hello $user->first_name,",
+            'body' => "There was a request to change your password.
 If you did not make this request then please ignore this email.",
-                    'body2' =>  "Otherwise, please click the below link to change your password:",
-                    'token' => $token
-                ];
+            'body2' =>  "Otherwise, please click the below link to change your password:",
+            'token' => $token
+        ];
 
-            Mail::to($request->email)->send(new \App\Mail\PasswordResetRequest($details));
+        Mail::to($request->email)->send(new \App\Mail\PasswordResetRequest($details));
 
-          return back()->with('success', 'We have e-mailed your password reset link, Please check mail box');
+        return back()->with('success', 'We have e-mailed your password reset link, Please check mail box');
     }
 
 
 
-      public function showResetPasswordForm($token) {
-         return view('user.password_reset', ['token' => $token]);
-      }
+    public function showResetPasswordForm($token)
+    {
+        return view('user.password_reset', ['token' => $token]);
+    }
 
 
 
-         public function submitResetPasswordForm(Request $request)
-      {
+    public function submitResetPasswordForm(Request $request)
+    {
 
-          $request->validate([
-              'email' => 'required|email|exists:user',
-              'password' => ['required',
-                                Password::min(8)
-                                ->letters()
-                                ->mixedCase()
-                                ->numbers()
-                                ->symbols()
-                                ->uncompromised()],
-              'confirm_password' => 'required|same:password'
-          ],
+        $request->validate(
+            [
+                'email' => 'required|email|exists:user',
+                'password' => [
+                    'required',
+                    Password::min(8)
+                        ->letters()
+                        ->mixedCase()
+                        ->numbers()
+                        ->symbols()
+                        ->uncompromised()
+                ],
+                'confirm_password' => 'required|same:password'
+            ],
             [
                 "email.required" => "Email address field is Required",
                 "password.required" => "Password field is Required",
@@ -328,43 +419,47 @@ If you did not make this request then please ignore this email.",
             ]
         );
 
-          $updatePassword = DB::table('password_reset')
-                              ->where([
-                                'email' => $request->email,
-                                'token' => $request->token
-                              ])
-                              ->first();
+        $updatePassword = DB::table('password_reset')
+            ->where([
+                'email' => $request->email,
+                'token' => $request->token
+            ])
+            ->first();
 
-          if(is_null($updatePassword)){
-              return back()->withInput()->with('fail', 'Invalid token!');
-          }
-         $user = DB::table('user')->where('email',$request->email)->update(['password' => Hash::make($request->password)]);
+        if (is_null($updatePassword)) {
+            return back()->withInput()->with('fail', 'Invalid token!');
+        }
+        $user = DB::table('user')->where('email', $request->email)->update(['password' => Hash::make($request->password)]);
 
-          DB::table('password_reset')->where(['email'=> $request->email])->delete();
+        DB::table('password_reset')->where(['email' => $request->email])->delete();
 
-          return back()->with('success', 'Your password has been changed, Please login');
-      }
+        return back()->with('success', 'Your password has been changed, Please login');
+    }
 
 
 
-    public function user_logout(Request $request) {
+    public function user_logout(Request $request)
+    {
         Session::flush();
         Auth::logout();
 
         return Redirect('login');
     }
 
-    public function update_profile(Request $request){
+    public function update_profile(Request $request)
+    {
 
-        $validator = Validator::make($request->all(),[
-              'fname' => 'required',
-              'lname' => 'required',
-              'designation' => 'required',
-              'registration_reason' => 'required',
-              'current_password' => 'required|min:8',
-              'new_password' => '',
-              'confirm_password' => 'same:new_password'
-          ],
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'fname' => 'required',
+                'lname' => 'required',
+                'designation' => 'required',
+                'registration_reason' => 'required',
+                'current_password' => 'required|min:8',
+                'new_password' => '',
+                'confirm_password' => 'same:new_password'
+            ],
             [
                 "fname.required" => "First Name field is Required",
                 "lname.required" => "Last Name field is Required",
@@ -382,75 +477,69 @@ If you did not make this request then please ignore this email.",
 
             // return response()->json(['success'=>'Added new records.']);
             // http_response_code(404);
-                    return response()->json([
-            'success' => 'false',
-            'errors'  => $validator->errors()->all(),
-        ], 400);
-             // return response()->json(['error'=>$validator->errors()->all()]);
+            return response()->json([
+                'success' => 'false',
+                'errors'  => $validator->errors()->all(),
+            ], 400);
+            // return response()->json(['error'=>$validator->errors()->all()]);
 
         }
 
-              $userData = DB::table('user')->where("id","=", $request->id)->first();
+        $userData = DB::table('user')->where("id", "=", $request->id)->first();
 
-        if($userData){
-              $isMatch = Hash::check($request->current_password, $userData->password);
-               if($isMatch){
-            if($request->new_password && $request->confirm_password){
-            // $isMatch = Hash::check($request->current_password, $userData->password);
+        if ($userData) {
+            $isMatch = Hash::check($request->current_password, $userData->password);
+            if ($isMatch) {
+                if ($request->new_password && $request->confirm_password) {
+                    // $isMatch = Hash::check($request->current_password, $userData->password);
 
-                 $data = array();
+                    $data = array();
 
-            $data['first_name'] = $request->fname;
-            $data['last_name'] = $request->lname;
-            $data['designation'] = $request->designation;
-            $data['organisation'] = $request->organisation;
-            $data['registration_reason'] = $request->registration_reason;
-            $data['password'] = Hash::make($request->new_password);
-            $data['lastupdate'] = now();
-
-
-              $affected = DB::table('user')
-              ->where('id', $request->id)
-              ->update($data);
-             return response()->json(['success' => 'User Profile Successfully updated'],200);
-
-        } else {
-
-            $data = array();
-
-            $data['first_name'] = $request->fname;
-            $data['last_name'] = $request->lname;
-            $data['designation'] = $request->designation;
-            $data['organisation'] = $request->organisation;
-            $data['registration_reason'] = $request->registration_reason;
-            // $data['password'] = Hash::make($request->new_password);
-            $data['lastupdate'] = now();
+                    $data['first_name'] = $request->fname;
+                    $data['last_name'] = $request->lname;
+                    $data['designation'] = $request->designation;
+                    $data['organisation'] = $request->organisation;
+                    $data['registration_reason'] = $request->registration_reason;
+                    $data['password'] = Hash::make($request->new_password);
+                    $data['lastupdate'] = now();
 
 
-              $affected = DB::table('user')
-              ->where('id', $request->id)
-              ->update($data);
-              // http_response_code(200);
-             return response()->json(['success' => 'User Profile Successfully updated']);
+                    $affected = DB::table('user')
+                        ->where('id', $request->id)
+                        ->update($data);
+                    return response()->json(['success' => 'User Profile Successfully updated'], 200);
+                } else {
 
+                    $data = array();
+
+                    $data['first_name'] = $request->fname;
+                    $data['last_name'] = $request->lname;
+                    $data['designation'] = $request->designation;
+                    $data['organisation'] = $request->organisation;
+                    $data['registration_reason'] = $request->registration_reason;
+                    // $data['password'] = Hash::make($request->new_password);
+                    $data['lastupdate'] = now();
+
+
+                    $affected = DB::table('user')
+                        ->where('id', $request->id)
+                        ->update($data);
+                    // http_response_code(200);
+                    return response()->json(['success' => 'User Profile Successfully updated']);
+                }
+            } else {
+                // return response()->json(['error' => 'Current password doesnot match']);
+                //  return response()->json([
+                //     'success' => 'false',
+                //     'errors'  => 'Current password iscorrect',
+                // ], 400);
+
+                return response()->json($validator->getMessageBag()->add('errors', 'Current password is Incorrect'), 400);
             }
-    } else {
-            // return response()->json(['error' => 'Current password doesnot match']);
-        //  return response()->json([
-        //     'success' => 'false',
-        //     'errors'  => 'Current password iscorrect',
-        // ], 400);
-
- return response()->json($validator->getMessageBag()->add('errors' ,'Current password is Incorrect'),400);
+        } else {
+            // return response()->json($validator->getMessageBag()->add('error', 'User account not available'));
+            return response()->json($validator->getMessageBag()->add('errors', 'User account not available'), 400);
+            // return response()->json(['error' => 'User account not available']);
+        }
     }
-} else {
-    // return response()->json($validator->getMessageBag()->add('error', 'User account not available'));
-    return response()->json($validator->getMessageBag()->add('errors' ,'User account not available'),400);
-     // return response()->json(['error' => 'User account not available']);
-}
-
-}
-
-
-
 }

@@ -1707,10 +1707,12 @@ campaign :</label
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2) { ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
                          </div>
-                         <?php } } ?>
+                         <?php }else {
+                           ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         } } ?>
                        </div>
 
                     </div>
