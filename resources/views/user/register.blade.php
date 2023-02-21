@@ -5,9 +5,13 @@
 
     <div class="container h-custom">
         <div class="container p-5 center">
-            <div class="card shadow-2-strong" style="border-radius: 1rem;">
+            <div class="card shadow-2-strong" style="border-radius: 1rem;" id="card">
                 <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
-                    <h1><span class="badge ">Sri Lanka Digital Health Atlas User Register</span></h1>
+                    <h1 style="text-align: center; max-width: 100%;"><strong>Sri Lanka Digital Health Atlas User Register</strong></h1>
+                    <br>
+                    <h6 style="text-align: center; max-width: 800px;" id="narrative">
+                        If your institution intendeds to add data to the Atlas you need to create two users. One Data Entry Officer and One Approver. The Approver should have an adequate level of authority based on the stated Designation, ideally the head of the institution.
+                    </h6>
                 </div>
                 @if (Session::has('success'))
                     <div class="alert alert-success" style="border-radius: 20px">
@@ -61,25 +65,30 @@
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <input type="text" name="institution_name" class="form-control"
-                                                    id="institution_name" placeholder="Institution Name" required>
+                                                    id="institution_name" placeholder="Institution Name"
+                                                    value="{{ old('institution_name') }}">
+                                                <span class="text-danger" id="inst_name"></span>
                                             </div>
                                         </div>
                                         <div class="form-row">
                                             <div class="col-md-6 mb-3">
                                                 <input name="latitude" class="form-control" id="latitude"
-                                                    placeholder="latitude (Range: 18-100)" type="number" min="18"
-                                                    max="100" required>
+                                                    placeholder="latitude (Range: 5-10)" type="text"
+                                                    value="{{ old('latitude') }}">
+                                                <span class="text-danger" id="inst_lat"></span>
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <input name="longitude" class="form-control" id="longitude"
-                                                    placeholder="longitude (Range: 18-100)" type="number"
-                                                    min="18" max="100" required>
+                                                    placeholder="longitude (Range: 79-82)" type="text"
+                                                    value="{{ old('longitude') }}">
+                                                <span class="text-danger" id="inst_long"></span>
                                             </div>
                                         </div>
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <input type="text" name="location" class="form-control"
-                                                    id="location" placeholder="location" required>
+                                                    id="location" placeholder="location" value="{{ old('location') }}">
+                                                <span class="text-danger" id="inst_location"></span>
                                             </div>
                                         </div>
                                         <div class="form-row">
@@ -97,6 +106,7 @@
                                                         @endif
                                                     @endfor
                                                 </select>
+                                                <span class="text-danger" id="inst_type"></span>
                                             </div>
                                         </div>
                                         <button id="submit_btn_other" type="submit"
@@ -136,7 +146,8 @@
                         {{-- Select specific organization --}}
                         <div class="form-group row p-2 center">
                             <div class="col-10" style="text-align:left">
-                                <select class="form-control select2b4" name="organization_type" id="organization_type">
+                                <select class="form-control select2b4" name="organization_type"
+                                    id="organization_type">
                                     <option value="{{ 'disabled' }}" selected disabled>Select type of the
                                         oraganization</option>
                                     <option value="{{ 'ministry' }}"
@@ -333,7 +344,14 @@
         $('#select_org_ministry').hide();
         $('#select_org_other').hide();
         $('#addNewOther').hide();
+        $('#narrative').hide();
 
+        $("#card").mouseenter(function() {
+            $('#narrative').show();
+        });
+        $("#card").mouseleave(function() {
+            $('#narrative').hide();
+        });
 
         $('#organization_type').click(function() {
             if ($(this).val() == 'ministry') {
@@ -385,9 +403,6 @@
         var address = dataObj.location;
         var hospital_type = dataObj.institution_type;
 
-        //calling the function which save the data in NSDI
-        insertGIS(lat, lon, name, address, hospital_type);
-
         // Send the form data to the laravel backend
         $.ajax({
             url: 'addNewOrg',
@@ -397,6 +412,9 @@
                 // Handle the API response
                 console.log('Form submitted to API successfully');
 
+                //calling the function which save the data in NSDI
+                insertGIS(lat, lon, name, address, hospital_type);
+
                 if (response.data) {
                     console.log('Data Available');
                 }
@@ -404,16 +422,70 @@
 
                 $("#newOrgNotifi").append(
                     "<div class='alert alert-success m-2' id='newOrg_success'>New Other organization added successfully</div>"
-                ).hide(3000);
+                ), (2000);
             },
-            error: function(xhr, status, error) {
-                $('#myModal').modal('hide');
+            error: function(xhr, status, error, response) {
                 // Handle the API error
-                $("#newOrgNotifi").append(
-                    "<div class='alert alert-danger m-2' id='newOrg_success'>Error occured while adding new organization</div>"
-                ).hide(3000);
+                // $("#newOrgNotifi").append(
+                //     "<div class='alert alert-danger m-2' id='newOrg_success'>Error occured while adding new organization</div>"
+                // ), (2000);
                 console.log('Form submission to API failed');
-                console.log(xhr.responseText);
+
+                var responseObj = JSON.parse(xhr.responseText);
+
+                if (responseObj.hasOwnProperty('errors')) {
+                    var errors = responseObj.errors;
+
+                    // Extract the error messages from the 'errors' object
+                    var latitudeErrors = errors.latitude;
+                    var longitudeErrors = errors.longitude;
+                    var nameErrors = errors.institution_name;
+                    var typeErrors = errors.institution_type;
+
+                    // Do something with the error messages
+                    console.log(latitudeErrors);
+                    console.log(longitudeErrors);
+                    console.log(nameErrors);
+                    console.log(typeErrors);
+
+
+                    if (latitudeErrors && latitudeErrors.length > 0) {
+                        var errorLat = document.getElementById('inst_lat');
+                        if (errorLat) {
+                            errorLat.innerText = latitudeErrors[0];
+                        }
+                    }
+                    // else{
+                    //     errorLat.replaceWith(...errorType.childNodes);
+                    // }
+                    if (longitudeErrors && longitudeErrors.length > 0) {
+                        var errorLong = document.getElementById('inst_long');
+                        if (errorLong) {
+                            errorLong.innerText = longitudeErrors[0];
+                        }
+                    }
+                    // else{
+                    //     errorLong.replaceWith(...errorType.childNodes);
+                    // }
+                    if (nameErrors && nameErrors.length > 0) {
+                        var errorName = document.getElementById('inst_name');
+                        if (errorName) {
+                            errorName.innerText = nameErrors[0];
+                        }
+                    }
+                    // else{
+                    //     errorName.replaceWith(...errorType.childNodes);
+                    // }
+                    if (typeErrors && typeErrors.length > 0) {
+                        var errorType = document.getElementById('inst_type');
+                        if (errorType) {
+                            errorType.innerText = typeErrors[0];
+                        }
+                    }
+                    // else{
+                    //     errorType.replaceWith(...errorType.childNodes);
+                    // }
+                }
             }
         });
 
