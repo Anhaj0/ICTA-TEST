@@ -152,4 +152,3 @@ Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
 
 // Check institution ID exist or not in Form_one table
 Route::get('/check_institution_form_one', [FormTwoController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
-
