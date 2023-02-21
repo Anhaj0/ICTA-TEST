@@ -7,11 +7,20 @@
         <div class="container p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;" id="card">
                 <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
-                    <h1 style="text-align: center; max-width: 100%;"><strong>Sri Lanka Digital Health Atlas User Register</strong></h1>
+                    <h1 style="text-align: center; max-width: 100%;"><strong>Sri Lanka Digital Health Atlas User
+                            Register</strong></h1>
                     <br>
-                    <h6 style="text-align: center; max-width: 800px;" id="narrative">
-                        If your institution intendeds to add data to the Atlas you need to create two users. One Data Entry Officer and One Approver. The Approver should have an adequate level of authority based on the stated Designation, ideally the head of the institution.
-                    </h6>
+                    <div class="card" style="max-width:800px;" id="card2">
+                        <div class="card-body">
+                            <h6 style="text-align: center;" id="narrative">
+                                If your institution intendeds to add data to the Atlas you need to create two users. One
+                                Data Entry Officer and One Approver. The Approver should have an adequate level of
+                                authority based on the stated Designation, ideally the head of the institution.
+                            </h6>
+                            <button class="btn btn-light" style="float: right" id="narrative_btn">OK</button>
+                        </div>
+                    </div>
+
                 </div>
                 @if (Session::has('success'))
                     <div class="alert alert-success" style="border-radius: 20px">
@@ -134,8 +143,8 @@
                         </div>
                         <div class="form-group row p-2 center">
                             <div class="col-10">
-                                <input type="text" name="lname" value="{{ old('lname') }}" class="form-control"
-                                    placeholder="Last Name">
+                                <input type="text" name="lname" value="{{ old('lname') }}"
+                                    class="form-control" placeholder="Last Name">
                                 @if ($errors->has('lname'))
                                     <span class="text-danger">{{ $errors->first('lname') }}</span>
                                 @endif
@@ -344,13 +353,13 @@
         $('#select_org_ministry').hide();
         $('#select_org_other').hide();
         $('#addNewOther').hide();
-        $('#narrative').hide();
+        $('#card2').hide();
 
         $("#card").mouseenter(function() {
-            $('#narrative').show();
+            $('#card2').show();
         });
-        $("#card").mouseleave(function() {
-            $('#narrative').hide();
+        $("#narrative_btn").click(function() {
+            $('#card2').hide();
         });
 
         $('#organization_type').click(function() {
