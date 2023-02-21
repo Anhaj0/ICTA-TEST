@@ -105,15 +105,12 @@
                                                 <select class="form-control select2bs4" name="institution_type"
                                                     id="institution_type">
                                                     <option selected disabled>Institution Type</option>
-                                                    @for ($i = 0; $i < count($allInstitutions); $i++)
-                                                        @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
-                                                            <option
-                                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_c'] ? 'selected' : '' }}
-                                                                value="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}">
-                                                                {{ $allInstitutions[$i]['attributes']['hospital_c'] }}
-                                                            </option>
-                                                        @endif
-                                                    @endfor
+                                                    @foreach ($institution_types as $institution_type)
+                                                        <option value="{{ $institution_type->type_name }}"
+                                                            {{ old('institution_type') == $institution_type->type_name ? 'selected' : '' }}>
+                                                            {{ $institution_type->type_name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                                 <span class="text-danger" id="inst_type"></span>
                                             </div>
@@ -134,8 +131,8 @@
 
                         <div class="form-group row p-2 center">
                             <div class="col-10">
-                                <input type="text" name="fname" value="{{ old('fname') }}" class="form-control"
-                                    placeholder="First Name" id="fname">
+                                <input type="text" name="fname" value="{{ old('fname') }}"
+                                    class="form-control" placeholder="First Name" id="fname">
                                 @if ($errors->has('fname'))
                                     <span class="text-danger">{{ $errors->first('fname') }}</span>
                                 @endif
