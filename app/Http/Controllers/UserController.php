@@ -251,8 +251,7 @@ class UserController extends Controller
         $data['designation'] = $request->designation;
 
         $ministry_org = explode(',', $request->organization_id);
-
-
+        $other_org = explode(',', $request->other_org);
 
         // dd($tag[0],$tag[1]);
 
@@ -271,8 +270,8 @@ class UserController extends Controller
             $data['organization_id'] = $ministry_org[0];
             $data['organisation'] = $ministry_org[1];
         } else if ($request->organization_type == 'other') {
-            $data['organization_id'] = $inst_id;
-            $data['organisation'] = $request->other_org;
+            $data['organization_id'] = $other_org[0];
+            $data['organisation'] = $other_org[1];
         }
 
         $data['user_category'] = $request->user_category;
