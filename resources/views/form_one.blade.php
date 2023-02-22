@@ -195,7 +195,7 @@
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
                                             {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
-                                            {{ $system->system_name }}  /  {{$system->short_code}}
+                                            {{ $system->system_name }} / {{ $system->short_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -207,7 +207,8 @@
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
                             <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
-                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered for this Institution</span>
+                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered
+                                for this Institution</span>
                         </div>
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
@@ -1292,16 +1293,16 @@
                         <div class="row pl-2 pr-3">
                             <span id="span_submit_btn" class="text-danger"></span>
                         </div>
-{{--                        @if ($user == 0)--}}
-{{--                            <button type="submit" id="submitbtn" class="btn btn-primary">--}}
-{{--                                Submit--}}
-{{--                            </button>--}}
-{{--                            <div class="row pl-2 pr-3">--}}
-{{--                                <span id="span_submit_btn" class="text-danger"></span>--}}
-{{--                            </div>--}}
-{{--                        @elseif($user == 1)--}}
-{{--                            <h3><span class="badge badge-success">Thank you for submitting the application.</span></h3>--}}
-{{--                        @endif--}}
+                        {{--                        @if ($user == 0) --}}
+                        {{--                            <button type="submit" id="submitbtn" class="btn btn-primary"> --}}
+                        {{--                                Submit --}}
+                        {{--                            </button> --}}
+                        {{--                            <div class="row pl-2 pr-3"> --}}
+                        {{--                                <span id="span_submit_btn" class="text-danger"></span> --}}
+                        {{--                            </div> --}}
+                        {{--                        @elseif($user == 1) --}}
+                        {{--                            <h3><span class="badge badge-success">Thank you for submitting the application.</span></h3> --}}
+                        {{--                        @endif --}}
                     </div>
             </form>
         </div>
@@ -1358,8 +1359,8 @@
 
 
     $(document).ready(function() {
-        $('#is_institution_empty').prop('hidden', true);
-       // $('#system_name').prop('disabled', true);
+      //  $('#system_name').prop('disabled', true);
+      $('#is_institution_empty').prop('hidden', true);
 
         $.ajaxSetup({
             headers: {
@@ -1369,10 +1370,10 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
-            if(institutionId){
-              //  $('#system_name').prop('disabled', false);
+            if (institutionId) {
+                $('#system_name').prop('disabled', false);
             }
-
+            // alert(institutionId);
 
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
@@ -1423,58 +1424,58 @@
 
         var institutionId = $('#Institute_id').val();
 
-        if(institutionId==null){
-          //  alert(("Select institution Id first..!"));
-           // location.reload();
-            $('#is_institution_empty').prop('hidden', false);
-            $('#system_name').val('');
-        }else {
-            $('#is_institution_empty').prop('hidden', true);
-        }
-      //  alert(institutionId);
+  if(institutionId==null){
+    //  alert(("Select institution Id first..!"));
+     // location.reload();
+      $('#is_institution_empty').prop('hidden', false);
+      $('#system_name').val('');
+  }else {
+      $('#is_institution_empty').prop('hidden', true);
+  }
+//  alert(institutionId);
 
-        // Send an AJAX request to check if the institutionId exists in the Institution table
-        $.ajax({
-            url: '/check_institution',
-            type: 'GET',
-            data: {institutionId: institutionId},
-            success: function(response) {
-                if (response.exists) {
+  // Send an AJAX request to check if the institutionId exists in the Institution table
+  $.ajax({
+      url: '/check_institution',
+      type: 'GET',
+      data: {institutionId: institutionId},
+      success: function(response) {
+          if (response.exists) {
 
-                  //  alert('Institution ID exists in the database!');
-                    var systemName = $('#system_name').val();
+            //  alert('Institution ID exists in the database!');
+              var systemName = $('#system_name').val();
 
-                    $.ajax({
-                        url: '/check_system_name',
-                        type: 'GET',
-                        data: {systemName: systemName},
-                        success: function(response) {
-                          //  alert(response.exists);
-                            if (response.exists) {
-                                $('#is_institution_exist').prop('hidden', false);
-                                $('#system_name').val('');
-                               // alert("You can't register 2 times!");
-                              //  location.reload();
-                            } else {
-                                $('#is_institution_exist').prop('hidden', true);
-                               // alert('System name does not exist in the database.');
-                            }
-                        },
-                        error: function() {
-                            alert('Error checking System name.');
-                        }
-                    });
+              $.ajax({
+                  url: '/check_system_name',
+                  type: 'GET',
+                  data: {systemName: systemName},
+                  success: function(response) {
+                    //  alert(response.exists);
+                      if (response.exists) {
+                          $('#is_institution_exist').prop('hidden', false);
+                          $('#system_name').val('');
+                         // alert("You can't register 2 times!");
+                        //  location.reload();
+                      } else {
+                          $('#is_institution_exist').prop('hidden', true);
+                         // alert('System name does not exist in the database.');
+                      }
+                  },
+                  error: function() {
+                      alert('Error checking System name.');
+                  }
+              });
 
-                  //  alert(systemName);
-                  //  location.reload();
-                } else {
+            //  alert(systemName);
+            //  location.reload();
+          } else {
 
-                   // alert('Institution ID does not exist in the database.');
-                }
-            },
-            error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
-            }
-        });
+             // alert('Institution ID does not exist in the database.');
+          }
+      },
+      error: function(jqXHR, textStatus, errorThrown) {
+          alert('Error checking Institution ID.'+ errorThrown);
+      }
+  });
     });
 </script>
