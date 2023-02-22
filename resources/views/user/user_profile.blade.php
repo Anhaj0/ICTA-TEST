@@ -75,25 +75,6 @@
                                         <label for="exampleInputEmail1">User Category</label>
                                         <input type="text" class="form-control" name="user_category"
                                         value="{{ $user_details->user_category }}" placeholder="Enter Designation" disabled/>
-                                        {{-- <select class="form-control" >
-                                            <option value="{{ $user_details->user_category }}" selected disabled>Select
-                                                user category</option>
-                                            <option value="Medical Administrator"
-                                                {{ $user_details->user_category == 'Medical Administrator' ? 'selected' : '' }}>
-                                                Medical Administrator</option>
-                                            <option value="MOH - Health Information Unit Users"
-                                                {{ $user_details->user_category == 'MOH - Health Information Unit Users' ? 'selected' : '' }}>
-                                                MOH - Health Information Unit Users</option>
-                                            <option value="Digital Health Policy makers"
-                                                {{ $user_details->user_category == 'Digital Health Policy makers' ? 'selected' : '' }}>
-                                                Digital Health Policy makers</option>
-                                            <option value="Strategists"
-                                                {{ $user_details->user_category == 'Strategists' ? 'selected' : '' }}>
-                                                Strategists</option>
-                                            <option value="Implementers"
-                                                {{ $user_details->user_category == 'Implementers' ? 'selected' : '' }}>
-                                                Implementers</option>
-                                        </select> --}}
 
                                     </div>
 

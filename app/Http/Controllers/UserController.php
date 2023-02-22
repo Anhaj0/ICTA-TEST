@@ -138,14 +138,11 @@ class UserController extends Controller
 
     public function other_addNewOrg(Request $request)
     {
-
-
-        $request->validate(
+      $request->validate(
             [
-                "institution_name"  => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
-                "latitude"          => 'required|integer| digits_between: -90,90',
-                "longitude"         => 'required|integer| digits_between: -180,180',
-                "location"          => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
+                "institution_name"  => 'required',
+                "latitude"          => 'required|numeric|between:5,10.00',
+                "longitude"         => 'required|numeric|between:79,82.00',
                 "institution_type"  => 'required'
 
             ],
@@ -156,10 +153,10 @@ class UserController extends Controller
                 "institution_name.max"      => 'The Institution Name may not be greater than 255 characters.',
                 "latitude.required"         =>  "Latitude field is Required",
                 "latitude.integer"          =>  "Latitude field should be integer or float value",
-                "latitude.digits_between"   =>  "Latitude field is specified in degrees within the range [-90, 90].",
+                "latitude.between"   =>  "Latitude field is specified in degrees within the range [5, 10].",
                 "longitude.required"        =>  "longitude field is Required",
                 "longitude.integer"         =>  "longitude field should be integer or float value",
-                "longitude.digits_between"  =>  "longitude field is specified in degrees within the range [-180, 180].",
+                "longitude.between"  =>  "longitude field is specified in degrees within the range [79, 82].",
                 "location.required"         => "location field is Required",
                 "location.regex"            => 'location field may only contain letters and numbers.',
                 "location.max"              => 'The location may not be greater than 255 characters.',
@@ -167,11 +164,6 @@ class UserController extends Controller
 
             ]
         );
-
-        // $config = ['table' => 'other_institution', 'prefix' => 'INV-', 'length' => 10];
-        // $id = IdGenerator::generate($config);
-
-        // dd($id);
 
         $data = array();
 
@@ -184,9 +176,7 @@ class UserController extends Controller
 
         $other_institution = DB::table('other_institution')->insert($data);
 
-        return response()->json(['message' => 'Form submitted successfully', 'other_institution' => $other_institution]);
-
-        // return redirect()->route('user.register');
+        return response()->json(['message' => 'Form submitted successfully']);
     }
 
 
