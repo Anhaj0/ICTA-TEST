@@ -194,8 +194,8 @@
                                     </option>
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
-                                            {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
-                                            {{ $system->system_name }}  /  {{$system->short_code}}
+                                            {{ old('system_name') == $system->system_name ? 'selected' : '' }}>
+                                            {{ $system->system_name }} / {{ $system->short_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -206,6 +206,9 @@
                                 <span class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
+                            <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
+                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered
+                                for this Institution</span>
                         </div>
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
@@ -1356,7 +1359,8 @@
 
 
     $(document).ready(function() {
-        $('#system_name').prop('disabled', true);
+      //  $('#system_name').prop('disabled', true);
+      $('#is_institution_empty').prop('hidden', true);
 
         $.ajaxSetup({
             headers: {
@@ -1366,10 +1370,10 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
-            if(institutionId){
+            if (institutionId) {
                 $('#system_name').prop('disabled', false);
             }
-           // alert(institutionId);
+            // alert(institutionId);
 
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
@@ -1419,7 +1423,16 @@
         }
 
         var institutionId = $('#Institute_id').val();
-      //  alert(institutionId);
+
+  if(institutionId==null){
+    //  alert(("Select institution Id first..!"));
+     // location.reload();
+      $('#is_institution_empty').prop('hidden', false);
+      $('#system_name').val('');
+  }else {
+      $('#is_institution_empty').prop('hidden', true);
+  }
+//  alert(institutionId);
 
   // Send an AJAX request to check if the institutionId exists in the Institution table
   $.ajax({
@@ -1432,23 +1445,26 @@
             //  alert('Institution ID exists in the database!');
               var systemName = $('#system_name').val();
 
-                    $.ajax({
-                        url: '/check_system_name',
-                        type: 'GET',
-                        data: {systemName: systemName},
-                        success: function(response) {
-                          //  alert(response.exists);
-                            if (response.exists) {
-                                alert("You can't register 2 times!");
-                                location.reload();
-                            } else {
-                               // alert('System name does not exist in the database.');
-                            }
-                        },
-                        error: function() {
-                            alert('Error checking System name.');
-                        }
-                    });
+              $.ajax({
+                  url: '/check_system_name',
+                  type: 'GET',
+                  data: {systemName: systemName},
+                  success: function(response) {
+                    //  alert(response.exists);
+                      if (response.exists) {
+                          $('#is_institution_exist').prop('hidden', false);
+                          $('#system_name').val('');
+                         // alert("You can't register 2 times!");
+                        //  location.reload();
+                      } else {
+                          $('#is_institution_exist').prop('hidden', true);
+                         // alert('System name does not exist in the database.');
+                      }
+                  },
+                  error: function() {
+                      alert('Error checking System name.');
+                  }
+              });
 
             //  alert(systemName);
             //  location.reload();

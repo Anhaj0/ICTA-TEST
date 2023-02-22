@@ -196,11 +196,11 @@
                                 <select class="form-control select2bs4" id="system_name" style="width: 70%;"
                                     name="system_name">
 
-                                    <option selected="selected" disabled="disabled">Select health Information System
+                                    <option selected disabled>Select health Information System
                                     </option>
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
-                                            {{ old('system_name') == $system->system_name ? 'selected' : '' }}>
+                                            {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
                                             {{ $system->system_name }}  /  {{$system->short_code}}
                                         </option>
                                     @endforeach
