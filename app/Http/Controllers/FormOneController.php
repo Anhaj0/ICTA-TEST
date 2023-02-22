@@ -1298,11 +1298,30 @@ class FormOneController extends Controller
     {
        //dd("hh");
         $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
 
        // $exists = Institution::where('institution_id', $institutionId)->exists();
-        $exists = DB::table('form_one')->where('institution_id', $institutionId)->exists();
+        $check = DB::table('form_one')
+            ->where('institution_id', $institutionId)
+            ->where('system_name', $systemName )->exists();
 
-        return response()->json(['exists' => $exists]);
+        if ($check)
+        {
+            $exists = DB::table('form_one')
+                ->where('institution_id', $institutionId)
+                ->where('system_name', $systemName )
+                ->where('status', 2)->exists();
+
+            if ($exists)
+            {
+                return response()->json(['exists' => true]);
+            }else {
+                return response()->json(['exists' => false]);
+            }
+
+        }else {
+            return response()->json(['exists' => true]);
+        }
     }
 
     public function checkSystemName(Request $request)
@@ -1316,7 +1335,9 @@ class FormOneController extends Controller
 
 
 
+
         if ($exists == $systemName){
+
             return response()->json(['exists' => $exists]);
         }
 
