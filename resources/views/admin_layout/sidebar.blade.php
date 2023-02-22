@@ -110,9 +110,9 @@
                             </a>
                         </li>
                         <?php }  ?>
-                        <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
 
 
+                        <?php  if(session('user_category') == 'Data Entry Officer'  || session('user_category') == 'Observer')   { ?>
 
                         <li
                             class="nav-item {{ request()->is('application*') ? 'active menu-is-opening menu-open' : '' }}">

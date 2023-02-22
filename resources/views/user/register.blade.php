@@ -131,8 +131,8 @@
 
                         <div class="form-group row p-2 center">
                             <div class="col-10">
-                                <input type="text" name="fname" value="{{ old('fname') }}"
-                                    class="form-control" placeholder="First Name" id="fname">
+                                <input type="text" name="fname" value="{{ old('fname') }}" class="form-control"
+                                    placeholder="First Name" id="fname">
                                 @if ($errors->has('fname'))
                                     <span class="text-danger">{{ $errors->first('fname') }}</span>
                                 @endif
@@ -157,8 +157,7 @@
                                     <option value="{{ 'disabled' }}" selected disabled>Select type of the
                                         oraganization</option>
                                     <option value="{{ 'ministry' }}"
-                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>Ministry
-                                        Organizations</option>
+                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>MOH Institutions</option>
                                     <option value="{{ 'other' }}"
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
                                         Oraganizations</option>
@@ -209,9 +208,7 @@
                             <div class="col-10" style="text-align:left">
                                 <select class="form-control select2bs4" name="organization_id"
                                     id="select_organization">
-                                    <option value="{{ old('organization_id') }}" selected disabled>Select Ministry
-                                        Organization
-                                    </option>
+                                    <option value="{{ old('organization_id') }}" selected disabled>Select MOH Institutions</option>
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
@@ -254,9 +251,9 @@
                                     <option value="Data Entry Officer"
                                         {{ old('user_category') == 'Data Entry Officer' ? 'selected' : '' }}>
                                         Data Entry Officer</option>
-                                    <option value="Approver"
-                                        {{ old('user_category') == 'Approver' ? 'selected' : '' }}>
-                                        Approver</option>
+                                    <option value="Data Approver"
+                                        {{ old('user_category') == 'Data Approver' ? 'selected' : '' }}>
+                                        Data Approver</option>
                                     <option value="MOH - Health Information Unit Users"
                                         {{ old('user_category') == 'MoH Admin' ? 'selected' : '' }}>MoH Admin
                                     </option>
@@ -350,11 +347,13 @@
         $('#select_org_ministry').hide();
         $('#select_org_other').hide();
         $('#addNewOther').hide();
-        $('#card2').hide();
 
-        $("#card").mouseenter(function() {
+        //narrative hide when page show
+        $('#card2').hide();
+        //after 3 seconds narrative will show
+        setTimeout(function() {
             $('#card2').show();
-        });
+        }, 3000);
         $("#narrative_btn").click(function() {
             $('#card2').hide();
         });

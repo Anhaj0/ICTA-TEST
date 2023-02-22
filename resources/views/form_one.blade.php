@@ -194,7 +194,7 @@
                                     </option>
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
-                                            {{ old('system_name') == $system->system_name ? 'selected' : '' }}>
+                                            {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
                                             {{ $system->system_name }} / {{ $system->short_code }}
                                         </option>
                                     @endforeach
