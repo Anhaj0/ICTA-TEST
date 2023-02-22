@@ -131,7 +131,7 @@ class UserController extends Controller
         // dd($response_decode);
 
         curl_close($curl);
-        if(isset($response_decode['feature'])) {
+        if(isset($response_decode['feature']['attributes']['hospital_n'])) {
             $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
             
         }else{
