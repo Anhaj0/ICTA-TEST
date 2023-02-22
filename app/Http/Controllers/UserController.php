@@ -13,6 +13,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Validator;
 use Illuminate\Validation\Rules\Password;
+use Psy\Formatter\CodeFormatter;
 
 class UserController extends Controller
 {
@@ -105,8 +106,10 @@ class UserController extends Controller
 
         $user_details = DB::table('user')->where('id', $id)->first();
 
-        $institution_id = $user_details->organization_id;
+        // dd($user_details);
 
+        $institution_id = $user_details->organization_id;
+        // dd($institution_id);
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -121,24 +124,27 @@ class UserController extends Controller
                 'Content-Type: application/json',
             ),
         ));
+        
         $response = curl_exec($curl);
-        $err = curl_error($curl);
+        $response_decode = json_decode($response, true);
+
+        // dd($response_decode);
+
         curl_close($curl);
+        if(isset($response_decode['feature'])) {
+            $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
+            
+        }else{
+            $specificInstitution = 'organization has not yet been approved';
+        } 
 
-        if ($err) {
-            echo "cURL Error #:" . $err;
-        } else {
-
-            $institution = json_decode($response, true);
-            $specificInstitution = $institution["feature"]['attributes'];
-            return view('user.user_profile', compact('user_details', 'specificInstitution'));
-        }
+        return view('user.user_profile', compact('user_details', 'specificInstitution'));
     }
 
 
     public function other_addNewOrg(Request $request)
     {
-      $request->validate(
+        $request->validate(
             [
                 "institution_name"  => 'required',
                 "latitude"          => 'required|numeric|between:5,10.00',
@@ -252,7 +258,7 @@ class UserController extends Controller
             ->get();
 
         foreach ($other_inst_id as $item) {
-            $inst_id = $item -> id;
+            $inst_id = $item->id;
         }
 
 
