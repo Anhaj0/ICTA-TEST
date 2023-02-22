@@ -94,9 +94,41 @@ class UserController extends Controller
 
     public function edit_users($id)
     {
-
         $user_details = DB::table('user')->where('id', $id)->first();
-        return view('user.edit_user', compact('user_details'));
+
+        $user_details->organization_id;
+        $user_details->user_category;
+
+        if($user_details->user_category == 'Data Entry Officer' ||  $user_details->user_category == 'Data Approver'){
+            $al = DB::table("user")
+            ->select("id", "first_name", "last_name", "moh_status" ,"user_category")
+            ->where("organization_id", "=", $user_details->organization_id)
+            ->where("moh_status", "=", 1)
+            ->where('id', 'NOT LIKE', $id)
+            ->where("user_category", "=", $user_details->user_category)
+            ->get();
+
+            foreach($al as $item){
+                $fname = $item->first_name;
+                $lname = $item->last_name;
+                $userCategory = $item->user_category;
+            }
+
+
+            if ($user_details->moh_status == 1) {
+                $already_approved = 'This user is already approved as a '. $user_details->user_category;
+                $num = 2;
+            } else {
+               $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory;
+               $num = 0;
+            }
+
+        }else{
+            $already_approved = 'More than one users, such as additional MOH-Admins and Observers, can be added to the system';
+            $num = 1;
+        }
+        
+        return view('user.edit_user', compact('user_details','already_approved','num'));
     }
 
     public function user_profile()

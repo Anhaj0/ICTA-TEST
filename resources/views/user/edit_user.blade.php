@@ -38,19 +38,19 @@
 
 
                         <form>
-                            <input type="text" class="form-control" id="id" value="{{ $user_details->id }}"
+                            <input readonly type="text" class="form-control" id="id" value="{{ $user_details->id }}"
                                 hidden />
                             <div class="card-body">
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">First Name</label>
-                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                        <input readonly type="text" class="form-control" id="exampleInputEmail1"
                                             value="{{ $user_details->first_name }}" placeholder="Enter First Name" />
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">Last Name</label>
-                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                        <input readonly type="text" class="form-control" id="exampleInputEmail1"
                                             value="{{ $user_details->last_name }}" placeholder="Enter Last Name" />
                                     </div>
                                 </div>
@@ -58,14 +58,14 @@
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">Organization</label>
-                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                        <input readonly type="text" class="form-control" id="exampleInputEmail1"
                                             value="{{ $user_details->organisation }}"
                                             placeholder="Enter Organization" />
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">Designation</label>
-                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                        <input readonly type="text" class="form-control" id="exampleInputEmail1"
                                             value="{{ $user_details->designation }}" placeholder="Enter Designation" />
                                     </div>
                                 </div>
@@ -73,7 +73,9 @@
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">User Category</label>
-                                        <select class="form-control" name="user_category">
+                                        <input readonly type="text" class="form-control" name="user_category"
+                                            value="{{ $user_details->user_category }}"/>
+                                        {{-- <select class="form-control" name="user_category">
                                             <option value="{{ $user_details->user_category }}" selected disabled>Select
                                                 user category</option>
                                             <option value="Medical Administrator"
@@ -91,19 +93,12 @@
                                             <option value="Implementers"
                                                 {{ $user_details->user_category == 'Implementers' ? 'selected' : '' }}>
                                                 Implementers</option>
-                                        </select>
-                                        <!--  <input
-                            type="text"
-                            class="form-control"
-                            id="exampleInputEmail1"
-                            value= "{{ $user_details->user_category }}"
-                            placeholder="Enter User Category"
-                          /> -->
+                                        </select> --}}
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">Reason for Registration</label>
-                                        <input type="text" class="form-control" id="exampleInputEmail1"
+                                        <input readonly type="text" class="form-control" id="exampleInputEmail1"
                                             value="{{ $user_details->registration_reason }}"
                                             placeholder="Enter Reason for Registration" />
                                     </div>
@@ -134,7 +129,9 @@
                                     </div>
                                 </div>
 
-
+                                <div class="form-group col-md-12 pr-6">
+                                    <p style="font-size: 20px"><strong>{{$already_approved}}</strong></p>
+                                </div>
 
                                 <div class="card-footer">
                                     <div class="form-row pl-3 pr-3">
