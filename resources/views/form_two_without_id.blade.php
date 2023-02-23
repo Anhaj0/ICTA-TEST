@@ -212,6 +212,9 @@
                                 <span class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
+                            <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
+                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered
+                                for this Institution</span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -1503,7 +1506,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is approved by {{ session('fname') }}</label>
+                            <label>This appliacation is filled by {{ session('fname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1740,7 +1743,6 @@
     };
 
     $(document).ready(function() {
-        $('#system_name').prop('disabled', true);
 
         $.ajaxSetup({
             headers: {
@@ -1800,30 +1802,66 @@
         }
 
         var institutionId = $('#Institute_id').val();
-        //  alert(institutionId);
+        var systemName = $('#system_name').val();
+
+        if(institutionId==null){
+
+            $('#is_institution_empty').prop('hidden', false);
+            $('#system_name').val('');
+        }else {
+            $('#is_institution_empty').prop('hidden', true);
+        }
 
         // Send an AJAX request to check if the institutionId exists in the Institution table
         $.ajax({
-            url: '/check_institution_form_one',
+            url: '/check_institution_form_two',
             type: 'GET',
-            data: {institutionId: institutionId},
+            data: {institutionId: institutionId, systemName: systemName},
+            success: function(response) {
+                if (response.exists) {
+                    $('#is_institution_exist').prop('hidden', true);
+                }else {
+                    $('#is_institution_exist').prop('hidden', false);
+                    $('#system_name').val('');
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
+
+
+        // Send an AJAX request to check if the institutionId exists in the Institution table
+
+        // $.ajax({
+        //     url: '/check_institution',
+        //     type: 'GET',
+        //     data: {institutionId: institutionId, systemName: systemName},
+        //     success: function(response) {
+        //         if (response.exists) {
+        //             $('#form_one_id').val(0);
+        //         }else {
+        //             $('#form_one_id').val(response.form_one_id);
+        //         }
+        //     },
+        //     error: function(jqXHR, textStatus, errorThrown) {
+        //         alert('Error checking Institution ID.'+ errorThrown);
+        //     }
+        // });
+
+        $.ajax({
+            url: '/check_form_one_id',
+            type: 'GET',
+            data: {institutionId: institutionId, systemName: systemName},
             success: function(response) {
                 if (response.exists) {
                     if(response.form_one_id){
                         $('#form_one_id').val(response.form_one_id);
-                      //  var ab = $('#form_one_id').val();
-                      //  alert(ab);
+
                     }
 
-                    //  alert('Institution ID exists in the form one!' + response.form_one_id);
-                    //  alert(response);
-                  //  var systemName = $('#system_name').val();
-
-                    //  alert(systemName);
-                    //  location.reload();
                 } else {
 
-                     alert('Institution ID does not exist in the form one.');
                     $('#form_one_id').val(0);
                 }
             },

@@ -363,6 +363,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
+      //  dd($request->all());
 
         $request->validate(
             [
@@ -519,7 +520,8 @@ class FormTwoController extends Controller
                 'user_id' => session('user_id'),
                 'created_date' => now(),
                 'lastupdate' => now()
-            ]
+            ],
+          //  dd($request->all())
         );
 
 
@@ -658,6 +660,7 @@ class FormTwoController extends Controller
             ];
 
             Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationtwo($details));
+           // dd("come1");
 
             return back()->with('success', "Form Submitted Successfully...!")->withInput();
         } else {
@@ -1477,13 +1480,44 @@ class FormTwoController extends Controller
     {
         //dd("hh");
         $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
+
+        $check = DB::table('form_two')
+            ->where('institution_id', $institutionId)
+            ->where('system_name', $systemName )->exists();
+
+        if ($check)
+        {
+            $exists = DB::table('form_two')
+                ->where('institution_id', $institutionId)
+                ->where('system_name', $systemName )
+                ->where('status', 2)->exists();
+
+            if ($exists)
+            {
+                return response()->json(['exists' => true]);
+            }else {
+                return response()->json(['exists' => false]);
+            }
+
+        }else {
+            return response()->json(['exists' => true]);
+        }
+    }
+
+    public function checkFormOne(Request $request)
+    {
+        //dd("hh");
+        $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
 
         // $exists = Institution::where('institution_id', $institutionId)->exists();
-        $exists = DB::table('form_one')->where('institution_id', $institutionId)->exists();
+        $exists = DB::table('form_one')->where('institution_id', $institutionId)->where('system_name', $systemName)->exists();
 
         if ($exists){
          //   $formOneId = DB::table('form_one')->where()
-            $formOneId = DB::table('form_one')->where('institution_id', $institutionId)->value('id');
+            $formOneId = DB::table('form_one')->where('institution_id', $institutionId)
+                ->where('system_name', $systemName)->value('id');
 
             return response()->json(['form_one_id' => $formOneId, 'exists' => $exists]);
 
