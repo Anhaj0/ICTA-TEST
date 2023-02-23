@@ -112,7 +112,7 @@
 
                                 <div class="form-group col-md-12 pr-6">
                                     <p id="status_to_btn_approve" style="display: none;">{{ $num }}</p>
-                                    <p style="font-size: 20px"><strong>{{ $already_approved }}</strong></p>
+                                    <p style="font-size: 20px" id="message"><strong>{{ $already_approved }}</strong></p>
                                 </div>
 
                                 <div class="card-footer">
@@ -175,7 +175,13 @@
         if (value == "0") {
             console.log("hide");
             var myButton = $("#myButton");
+            console.log("hide");
             myButton.hide();
+        }
+        
+        if (value == '1' || value == '2'){
+            var message = $("#message");
+            message.hide();
         }
 
         $.ajaxSetup({
