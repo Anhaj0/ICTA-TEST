@@ -151,7 +151,7 @@ class UserController extends Controller
                         $lname = $item->last_name;
                         $userCategory = $item->user_category;
                     }
-                $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory;
+                $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory. '(only one user can be available at the same time)';
                 $num = '0';
             }
             
