@@ -59,8 +59,8 @@
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">Organization</label>
                                         <input type="text" class="form-control"
-                                            value="{{ $specificInstitution['hospital_n'] }}"
-                                            placeholder="Enter Organization" disabled />
+                                                value="{{ $specificInstitution}}"
+                                                placeholder="Enter Organization" disabled id="organization"/>
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
@@ -74,7 +74,8 @@
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">User Category</label>
                                         <input type="text" class="form-control" name="user_category"
-                                        value="{{ $user_details->user_category }}" placeholder="Enter Designation" disabled/>
+                                            value="{{ $user_details->user_category }}" placeholder="Enter Designation"
+                                            disabled />
 
                                     </div>
 
@@ -182,6 +183,14 @@
             "newestOnTop": true,
             "positionClass": "toast-top-right"
         };
+
+        var specificInstitution = $('#organization').val();
+
+        if(specificInstitution == "Institution can't be found"){
+            $('#organization').css('background-color', '#FFCCCB');
+        }else{
+            $('#organization').css('gray');
+        }
 
         $('button').on('click', function() {
 
