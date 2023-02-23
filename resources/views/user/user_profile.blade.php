@@ -186,7 +186,7 @@
 
         var specificInstitution = $('#organization').val();
 
-        if(specificInstitution == 'organization has not yet been approved'){
+        if(specificInstitution == "Institution can't be found"){
             $('#organization').css('background-color', '#FFCCCB');
         }else{
             $('#organization').css('gray');
