@@ -1187,7 +1187,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is approved by {{ session('fname') }}</label>
+                            <label>This appliacation is filled by {{ session('fname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1423,6 +1423,7 @@
         }
 
         var institutionId = $('#Institute_id').val();
+        var systemName = $('#system_name').val();
 
   if(institutionId==null){
     //  alert(("Select institution Id first..!"));
@@ -1438,39 +1439,30 @@
   $.ajax({
       url: '/check_institution',
       type: 'GET',
-      data: {institutionId: institutionId},
+      data: {institutionId: institutionId, systemName: systemName},
       success: function(response) {
           if (response.exists) {
-
-            //  alert('Institution ID exists in the database!');
-              var systemName = $('#system_name').val();
-
-              $.ajax({
-                  url: '/check_system_name',
-                  type: 'GET',
-                  data: {systemName: systemName},
-                  success: function(response) {
-                    //  alert(response.exists);
-                      if (response.exists) {
-                          $('#is_institution_exist').prop('hidden', false);
-                          $('#system_name').val('');
-                         // alert("You can't register 2 times!");
-                        //  location.reload();
-                      } else {
-                          $('#is_institution_exist').prop('hidden', true);
-                         // alert('System name does not exist in the database.');
-                      }
-                  },
-                  error: function() {
-                      alert('Error checking System name.');
-                  }
-              });
-
-            //  alert(systemName);
-            //  location.reload();
-          } else {
-
-             // alert('Institution ID does not exist in the database.');
+              $('#is_institution_exist').prop('hidden', true);
+              // var systemName = $('#system_name').val();
+              // $.ajax({
+              //     url: '/check_system_name',
+              //     type: 'GET',
+              //     data: {systemName: systemName},
+              //     success: function(response) {
+              //         if (response.exists) {
+              //             $('#is_institution_exist').prop('hidden', false);
+              //             $('#system_name').val('');
+              //         } else {
+              //             $('#is_institution_exist').prop('hidden', true);
+              //         }
+              //     },
+              //     error: function() {
+              //         alert('Error checking System name.');
+              //     }
+              // });
+          }else {
+              $('#is_institution_exist').prop('hidden', false);
+              $('#system_name').val('');
           }
       },
       error: function(jqXHR, textStatus, errorThrown) {
