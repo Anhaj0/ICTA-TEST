@@ -520,7 +520,8 @@ class FormTwoController extends Controller
                 'user_id' => session('user_id'),
                 'created_date' => now(),
                 'lastupdate' => now()
-            ]
+            ],
+          //  dd($request->all())
         );
 
 
