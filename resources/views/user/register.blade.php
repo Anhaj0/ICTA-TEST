@@ -541,7 +541,9 @@
                     "hospital_n": name,
                     "address": address,
                     "hospital_type": "Other",
-                    "hospital_c": hospital_type
+                    "hospital_c": hospital_type,
+                    "x_coordina" : lat,
+                    "y_coordina" : lon
                 }
             }];
 
