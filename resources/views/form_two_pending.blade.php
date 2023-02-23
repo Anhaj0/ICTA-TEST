@@ -1293,7 +1293,7 @@
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                          <label>Digital Signature of the Applicant(s)</label>
+                          <label class="text-success">{{ $form_one_data->applicant_name }} was Agree</label>
                           <!-- Need To Add Digital Signature -->
                           <div class="form-group col-md-5 pr-3">
                               <!-- <div id="sig"></div> -->
@@ -1301,7 +1301,7 @@
                         <!-- <button id="clear" class="btn btn-danger">Clear Signature</button> -->
 
                         <!-- <textarea id="signature" name="signed" style="display: none"></textarea> -->
-                         <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">
+{{--                         <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">--}}
                           </div>
                         </div>
                       </div>
@@ -1404,11 +1404,20 @@ campaign :</label
                           <?php if($form_one_data->status == Null) { ?>
 
                             <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
-                            <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
-                            {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
-                            <br>
+                            @if(session()->has("is_data_approver_login"))
+                                <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
+                                {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
+                                <br>
+                            @else
+                                <?php
+
+                                    ?>
+                               <label>This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
+                            @endif
+
 
                             <?php }  else { ?>
+
                             <label class="text-success">Approver approved</label>
 
                             <?php }  ?>
