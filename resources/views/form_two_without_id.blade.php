@@ -1832,44 +1832,43 @@
 
 
         // Send an AJAX request to check if the institutionId exists in the Institution table
-        $.ajax({
-            url: '/check_institution',
-            type: 'GET',
-            data: {institutionId: institutionId, systemName: systemName},
-            success: function(response) {
-                if (response.exists) {
-                   // alert("not in form one");
-                    $('#form_one_id').val(0);
-                }else {
-                  //  alert("in form one");
-                    $('#form_one_id').val(response.form_one_id);
-                }
-            },
-            error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
-            }
-        });
 
         // $.ajax({
-        //     url: '/check_form_one_id',
+        //     url: '/check_institution',
         //     type: 'GET',
         //     data: {institutionId: institutionId, systemName: systemName},
         //     success: function(response) {
         //         if (response.exists) {
-        //             if(response.form_one_id){
-        //                 $('#form_one_id').val(response.form_one_id);
-        //
-        //             }
-        //
-        //         } else {
-        //
         //             $('#form_one_id').val(0);
+        //         }else {
+        //             $('#form_one_id').val(response.form_one_id);
         //         }
         //     },
         //     error: function(jqXHR, textStatus, errorThrown) {
         //         alert('Error checking Institution ID.'+ errorThrown);
         //     }
         // });
+
+        $.ajax({
+            url: '/check_form_one_id',
+            type: 'GET',
+            data: {institutionId: institutionId, systemName: systemName},
+            success: function(response) {
+                if (response.exists) {
+                    if(response.form_one_id){
+                        $('#form_one_id').val(response.form_one_id);
+
+                    }
+
+                } else {
+
+                    $('#form_one_id').val(0);
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
 
 
     });

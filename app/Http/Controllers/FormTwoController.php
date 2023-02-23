@@ -1509,13 +1509,15 @@ class FormTwoController extends Controller
     {
         //dd("hh");
         $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
 
         // $exists = Institution::where('institution_id', $institutionId)->exists();
-        $exists = DB::table('form_one')->where('institution_id', $institutionId)->exists();
+        $exists = DB::table('form_one')->where('institution_id', $institutionId)->where('system_name', $systemName)->exists();
 
         if ($exists){
          //   $formOneId = DB::table('form_one')->where()
-            $formOneId = DB::table('form_one')->where('institution_id', $institutionId)->value('id');
+            $formOneId = DB::table('form_one')->where('institution_id', $institutionId)
+                ->where('system_name', $systemName)->value('id');
 
             return response()->json(['form_one_id' => $formOneId, 'exists' => $exists]);
 
