@@ -1396,9 +1396,16 @@
                             <?php if($form_one_data->status == Null) { ?>
 
                             <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
-                            <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
-{{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
-                            <br>
+                            @if(session()->has("is_data_approver_login"))
+                                <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
+                                {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
+                                <br>
+                            @else
+                                    <?php
+
+                                    ?>
+                                <label>This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
+                            @endif
 
                             <?php }  else { ?>
                             <label class="text-success">Approver approved</label>
