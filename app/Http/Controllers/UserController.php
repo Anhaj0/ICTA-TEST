@@ -13,6 +13,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Validator;
 use Illuminate\Validation\Rules\Password;
+use Psy\Formatter\CodeFormatter;
 
 class UserController extends Controller
 {
@@ -93,16 +94,6 @@ class UserController extends Controller
 
     public function edit_users($id)
     {
-
-        $user_details = DB::table('user')->where('id', $id)->first();
-        return view('user.edit_user', compact('user_details'));
-    }
-
-    public function user_profile()
-    {
-
-        $id = session('user_id');
-
         $user_details = DB::table('user')->where('id', $id)->first();
 
         $institution_id = $user_details->organization_id;
@@ -121,24 +112,102 @@ class UserController extends Controller
                 'Content-Type: application/json',
             ),
         ));
+
         $response = curl_exec($curl);
-        $err = curl_error($curl);
+        $response_decode = json_decode($response, true);
+
+
         curl_close($curl);
-
-        if ($err) {
-            echo "cURL Error #:" . $err;
+        if (isset($response_decode['feature']['attributes']['hospital_n'])) {
+            $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
         } else {
-
-            $institution = json_decode($response, true);
-            $specificInstitution = $institution["feature"]['attributes'];
-            return view('user.user_profile', compact('user_details', 'specificInstitution'));
+            $specificInstitution = "Institution can't be found";
         }
+
+        //find another approver or data entry officer is available 
+        $user_details->organization_id;
+        $user_details->user_category;
+
+        if ($user_details->user_category == 'Data Entry Officer' ||  $user_details->user_category == 'Data Approver') {
+            $al = DB::table("user")
+                ->select("id", "first_name", "last_name", "moh_status", "user_category")
+                ->where("organization_id", "=", $user_details->organization_id)
+                ->where("moh_status", "=", 1)
+                ->where('id', 'NOT LIKE', $id)
+                ->where("user_category", "=", $user_details->user_category)
+                ->get();
+
+            if($al->isEmpty()){
+                if ($user_details->moh_status == 1) {
+                    $already_approved = 'This user is already approved as a ' . $user_details->user_category;
+                    $num = '2';
+                }else{
+                    $already_approved = 'There are no any Data Approvers to this Institutions ,Able to approve';
+                    $num = '1';
+                }
+            }else{
+                foreach ($al as $item) {
+                        $fname = $item->first_name;
+                        $lname = $item->last_name;
+                        $userCategory = $item->user_category;
+                    }
+                $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory;
+                $num = '0';
+            }
+            
+        } else {
+            $already_approved = 'More than one users, such as additional MOH-Admins and Observers, can be added to the system';
+            $num = '1';
+        }
+
+        return view('user.edit_user', compact('user_details', 'already_approved', 'num','specificInstitution'));
+    }
+
+    public function user_profile()
+    {
+
+        $id = session('user_id');
+
+        $user_details = DB::table('user')->where('id', $id)->first();
+
+        // dd($user_details);
+
+        $institution_id = $user_details->organization_id;
+        // dd($institution_id);
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/$institution_id?f=json", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        $response_decode = json_decode($response, true);
+
+        // dd($response_decode);
+
+        curl_close($curl);
+        if (isset($response_decode['feature']['attributes']['hospital_n'])) {
+            $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
+        } else {
+            $specificInstitution = "Institution can't be found";
+        }
+
+        return view('user.user_profile', compact('user_details', 'specificInstitution'));
     }
 
 
     public function other_addNewOrg(Request $request)
     {
-      $request->validate(
+        $request->validate(
             [
                 "institution_name"  => 'required',
                 "latitude"          => 'required|numeric|between:5,10.00',
@@ -252,7 +321,7 @@ class UserController extends Controller
             ->get();
 
         foreach ($other_inst_id as $item) {
-            $inst_id = $item -> id;
+            $inst_id = $item->id;
         }
 
 

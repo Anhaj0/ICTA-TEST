@@ -22,13 +22,14 @@
                                         <div class="form-row pl-3 pr-3">
                                             <div class="form-group col-md-6 pr-3">
                                                 <label>Form Name (form number) *</label>
-                                                <select id="Institute_id" class="form-control select2bs4"
+                                                <select id="form_name" class="form-control select2bs4"
                                                     style="width: 100%;" name="form_name" required>
                                                     <option selected="selected" disabled>Select Form</option>
                                                     <option value="form_one">Form One</option>
                                                     <option value="form_two">Form Two</option>
                                                     <option value="form_three">Form Three</option>
                                                 </select>
+                                                <span id="span_form_name" class="text-danger"></span>
                                             </div>
 
                                             <div class="form-group col-md-6 pr-3">
@@ -48,9 +49,6 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
-                                                @if ($errors->has('system_name'))
-                                                    <span class="text-danger">{{ $errors->first('system_name') }}</span>
-                                                @endif
                                                 <span id="span_system_name" class="text-danger"></span>
                                             </div>
     
@@ -229,6 +227,29 @@
                 },
                 error: function(xhr, status, error) {
                     console.log(xhr.responseText);
+                    var responseObj = JSON.parse(xhr.responseText);
+
+                    if (responseObj.hasOwnProperty('errors')) {
+                        var errors = responseObj.errors;
+                    }
+
+                    // Extract the error messages from the 'errors' object
+                    var formNameErrors = errors.form_name;
+                    var SystemErrors = errors.system_name;
+                    console.log(formNameErrors);
+
+                    if (formNameErrors && formNameErrors.length > 0) {
+                        var errorForm = document.getElementById('span_form_name');
+                        if (errorForm) {
+                            errorForm.innerText = formNameErrors[0];
+                        }
+                    }
+                    if (SystemErrors && SystemErrors.length > 0) {
+                        var errorSystem = document.getElementById('span_system_name');
+                        if (errorSystem) {
+                            errorSystem.innerText = SystemErrors[0];
+                        }
+                    }
                 }
             });
         });
