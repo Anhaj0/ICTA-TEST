@@ -27,9 +27,20 @@ class ReportGenerateController extends Controller
 
     public function report_approved_software_submit(Request $request)
     {
+
+        $request->validate(
+            [
+                "form_name" => 'required',
+                "system_name" => 'required'
+            ],
+            [
+                "form_name.required" => 'This field is required to genereate report',
+                "system_name.required" => 'This field is required to genereate report'
+            ],
+        );
         $form = $request->input('form_name');
-        $form_status = $request->input('form_status');
         $system_name = $request->input('system_name');
+        $form_status = $request->input('form_status');
         $location = $request->input('institution_location');
 
         switch ($form_status) {
