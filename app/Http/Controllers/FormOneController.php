@@ -1344,6 +1344,18 @@ class FormOneController extends Controller
        // return response()->json(['exists' => $exists]);
     }
 
+    public function updatePublish(Request $request)
+    {
+        $form_one_id = $request->input('form_one_id');
+        $status = $request->input('publish_status');
+
+        $updatePublish = DB::table('form_one')->where('id', $form_one_id)->update(['publish_status' => $status]);
+
+        if ($updatePublish){
+            return response()->json(['publish' => true]);
+        }
+    }
+
 
 
 
