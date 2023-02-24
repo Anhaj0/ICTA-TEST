@@ -20,6 +20,7 @@
                             <button class="btn btn-light" style="float: right" id="narrative_btn">OK</button>
                         </div>
                     </div>
+                    <div id="map"></div>
 
                 </div>
                 @if (Session::has('success'))
@@ -63,7 +64,7 @@
                     {{-- Modal for the add new Other Organization --}}
                     <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
                         aria-labelledby="exampleModalLabel">
-                        <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 70%;">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="exampleModalCenterTitle">Add New Other Institution</h5>
@@ -93,6 +94,10 @@
                                                 <span class="text-danger" id="inst_long"></span>
                                             </div>
                                         </div>
+                                        <br>
+                                        {{-- load map --}}
+                                        <div id="viewDiv" style="max-height: 300px"></div>
+                                        <br>
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <input type="text" name="location" class="form-control"
@@ -157,7 +162,8 @@
                                     <option value="{{ 'disabled' }}" selected disabled>Select type of the
                                         oraganization</option>
                                     <option value="{{ 'ministry' }}"
-                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>MOH Institutions</option>
+                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>MOH Institutions
+                                    </option>
                                     <option value="{{ 'other' }}"
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
                                         Oraganizations</option>
@@ -208,7 +214,8 @@
                             <div class="col-10" style="text-align:left">
                                 <select class="form-control select2bs4" name="organization_id"
                                     id="select_organization">
-                                    <option value="{{ old('organization_id') }}" selected disabled>Select MOH Institutions</option>
+                                    <option value="{{ old('organization_id') }}" selected disabled>Select MOH
+                                        Institutions</option>
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
@@ -339,6 +346,7 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
+
         $("#select_organization").change(function() {
             $('#test').val(this.value == 0 ? '' : this.value);
         });
@@ -400,7 +408,7 @@
             dataObj[pair[0]] = decodeURIComponent(pair[1]);
         }
 
-        console.log(dataObj.institution_name);
+        console.log(dataObj.latitude);
 
         var lat = dataObj.latitude;
         var lon = dataObj.longitude;
@@ -497,36 +505,56 @@
 
     });
 
-    function insertGIS(lat, lon, name, address, hospital_type) {
-        require([
-            "esri/Map",
-            "esri/views/MapView",
-            "esri/layers/FeatureLayer",
-            "esri/Graphic",
-            "esri/widgets/Expand",
-            "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
-            "esri/widgets/FeatureTemplates",
-            "dojo/dom", "esri/config", "esri/core/urlUtils",
-            "dojo/on"
-        ], function(
-            Map,
-            MapView,
-            FeatureLayer,
-            Graphic,
-            Expand,
-            FeatureForm, SpatialReference,
-            FeatureTemplates, dom, esriConfig, urlUtils, on
-        ) {
-            let editFeature, highlight;
+    $document.rea
+    require([
+        "esri/Map",
+        "esri/views/MapView",
+        "esri/layers/FeatureLayer",
+        "esri/Graphic",
+        "esri/widgets/Expand",
+        "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
+        "esri/widgets/FeatureTemplates", "esri/geometry/Point",
+        "dojo/dom", "esri/config", "esri/core/urlUtils",
+        "esri/layers/GraphicsLayer",
+        "dojo/on"
+    ], function(
+        Map,
+        MapView,
+        FeatureLayer,
+        Graphic,
+        Expand,
+        FeatureForm, SpatialReference,
+        FeatureTemplates, Point, dom, esriConfig, urlUtils, GraphicsLayer, on
+    ) {
+        let editFeature, highlight;
+
+        const map = new Map({
+            basemap: "osm"
+        });
+        const view = new MapView({
+            container: "viewDiv",
+            map: map,
+            center: [79.929392, 7.5],
+            zoom: 8
+        });
+
+        const graphicsLayer = new GraphicsLayer({
+            title: "Current Location Buffer",
+
+        });
+        map.add(graphicsLayer);
+
+        urlUtils.addProxyRule({
+            urlPrefix: "gisapps.nsdi.gov.lk/server",
+            proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+        });
 
 
+        // on(drawbtn, "click", function(event) {
 
-            urlUtils.addProxyRule({
-                urlPrefix: "gisapps.nsdi.gov.lk/server",
-                proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
-            });
+        function insertGIS(lat, lon, name, address, hospital_type){
 
-
+            console.log(lon,lat);
 
             var features = [{
                 "geometry": {
@@ -542,8 +570,8 @@
                     "address": address,
                     "hospital_type": "Other",
                     "hospital_c": hospital_type,
-                    "x_coordina" : lat,
-                    "y_coordina" : lon
+                    "x_coordina": lat,
+                    "y_coordina": lon
                 }
             }];
 
@@ -557,30 +585,144 @@
             };
 
             console.log(edits);
-            applyEditsToIncidents(edits);
+            //applyEditsToIncidents(edits);
+        };
+        
+        function applyEditsToIncidents(params) {
 
-
-            function applyEditsToIncidents(params) {
-
-                layer_.applyEdits(params).then(function(editsResult) {
-                        console.log("One by One added", editsResult);
-                        location.reload();
-                    })
-                    .catch(function(error) {
-                        console.log("===============================================");
-                        console.error(
-                            "[ applyEdits ] FAILURE: ",
-                            error.code,
-                            error.name,
-                            error.message
-                        );
-                        console.log("error = ", error);
-                    });
-            }
-
+            layer_.applyEdits(params).then(function(editsResult) {
+                    console.log("Added", editsResult);
+                })
+                .catch(function(error) {
+                    console.log("===============================================");
+                    console.error(
+                        "[ applyEdits ] FAILURE: ",
+                        error.code,
+                        error.name,
+                        error.message
+                    );
+                    console.log("error = ", error);
+                });
+        }
+        view.when(() => {
+            view.surface.style.cursor = "crosshair";
         });
 
-    }
+        view.on("click", function(event) {
+
+            graphicsLayer.removeAll();
+            console.log(event.mapPoint);
+
+            document.getElementById("longitude").value = event.mapPoint.longitude;
+            document.getElementById("latitude").value = event.mapPoint.latitude;
+
+            var pt4 = new Point({ //Create a point
+                type: "point",
+                longitude: event.mapPoint.longitude,
+                latitude: event.mapPoint.latitude
+            });
+
+            const simpleMarkerSymbol = {
+                type: "simple-marker",
+                style: "x"
+            };
+
+
+            const point4Graphic = new Graphic({
+                geometry: pt4,
+                symbol: simpleMarkerSymbol
+            });
+
+            graphicsLayer.add(point4Graphic);
+        });
+        var txt_lat = dom.byId("latitude");
+        var txt_lon = dom.byId("longitude");
+        on(txt_lat, "change", function() {
+            updateMap();
+        });
+        on(txt_lon, "change", function() {
+            updateMap();
+        });
+
+        function updateMap() {
+
+            var lon = document.getElementById("longitude").value;
+            var lat = document.getElementById("latitude").value;
+
+            if (lon != '' && lat != '') {
+
+                graphicsLayer.removeAll();
+
+                const newPoint = new Point({
+                    longitude: lon,
+                    latitude: lat
+                });
+
+
+                const simpleMarkerSymbol = {
+                    type: "simple-marker",
+                    style: "x"
+                };
+
+
+                const point4Graphic = new Graphic({
+                    geometry: newPoint,
+                    symbol: simpleMarkerSymbol
+                });
+
+                graphicsLayer.add(point4Graphic);
+                console.log(newPoint)
+
+                view.goTo(newPoint)
+
+            }
+        }
+
+    });
+
+
+    // function insertGIS(
+    //     FeatureLayer,
+    //     lat, 
+    //     lon, 
+    //     name, 
+    //     address, 
+    //     hospital_type,
+    // ) {
+
+    //     console.log(lon, lat);
+
+    //     var features = [{
+    //         "geometry": {
+    //             "longitude": lon,
+    //             "latitude": lat,
+    //             "type": "point",
+    //             "spatialReference": {
+    //                 "wkid": 4326
+    //             }
+    //         },
+    //         "attributes": {
+    //             "hospital_n": name,
+    //             "address": address,
+    //             "hospital_type": "Other",
+    //             "hospital_c": hospital_type,
+    //             "x_coordina": lat,
+    //             "y_coordina": lon
+    //         }
+    //     }];
+
+    //     var layer_ = new FeatureLayer({
+    //         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
+    //     });
+
+
+    //     const edits = {
+    //         addFeatures: features
+    //     };
+
+    //     console.log(edits);
+    //     //applyEditsToIncidents(edits);
+    // };
 </script>
 
 </html>
