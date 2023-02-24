@@ -363,7 +363,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
-      //  dd($request->all());
+        //  dd($request->all());
 
         $request->validate(
             [
@@ -399,9 +399,9 @@ class FormTwoController extends Controller
                 'code_link' => 'nullable|url|max:255',
                 'demo_link' => 'nullable|url|max:255',
                 'wiki_link' => 'nullable|url|max:255',
-                 'development_nature'=>'',
-                 'software_nature'=>'',
-                 'funding_source'=>'',
+                'development_nature'=>'',
+                'software_nature'=>'',
+                'funding_source'=>'',
                 'development_cost' => 'nullable|regex:/^[0-9,]+$/|string|max:255',
                 'conflicts' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
                 'implementation_mechanism' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -521,13 +521,13 @@ class FormTwoController extends Controller
                 'created_date' => now(),
                 'lastupdate' => now()
             ],
-          //  dd($request->all())
+        //  dd($request->all())
         );
 
 
         if ($id) {
-          //  $form_two_data = DB::table('form_two')->where('form_one_id', 1)->first();
-         //   $id = $form_two_data->id;
+            //  $form_two_data = DB::table('form_two')->where('form_one_id', 1)->first();
+            //   $id = $form_two_data->id;
 
             if ($id) {
 
@@ -660,7 +660,7 @@ class FormTwoController extends Controller
             ];
 
             Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationtwo($details));
-           // dd("come1");
+            // dd("come1");
 
             return back()->with('success', "Form Submitted Successfully...!")->withInput();
         } else {
@@ -951,7 +951,7 @@ class FormTwoController extends Controller
 
     public function form_two_approval_moh(Request $request)
     {
-       // dd($request->all());
+        // dd($request->all());
 
         $request->validate([
             'form_id' => 'required',
@@ -960,8 +960,8 @@ class FormTwoController extends Controller
             'designation_of_head' => 'required',
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'approve_revert_date' => 'date_format:Y-m-d|required',
-           // 'signed' => 'required',
-           // 'status' => 'required',
+            // 'signed' => 'required',
+            // 'status' => 'required',
             'code_link' => 'nullable|url|max:255',
             'demo_link' => 'nullable|url|max:255',
             'wiki_link' => 'nullable|url|max:255',
@@ -1131,7 +1131,7 @@ class FormTwoController extends Controller
         ]);
 
         $data = array();
-      //  dd($request->developer_contact);
+        //  dd($request->developer_contact);
 
         // new
         $data['system_name'] = $request->system_name;
@@ -1150,7 +1150,7 @@ class FormTwoController extends Controller
         $data['proposed_solution'] = $request->proposed_solution;
         $data['rationale_of_proposed_solution'] = $request->rationale_of_proposed_solution;
         $data['other_systems'] = $request->other_systems;
-      //  $data['data_standards'] = $request->data_standards;
+        //  $data['data_standards'] = $request->data_standards;
         $data['security_standards'] = $request->security_standards;
         $data['implementation_place'] = $request->implementation_place;
         $data['licensing_type'] = $request->licensing_type;
@@ -1515,7 +1515,7 @@ class FormTwoController extends Controller
         $exists = DB::table('form_one')->where('institution_id', $institutionId)->where('system_name', $systemName)->exists();
 
         if ($exists){
-         //   $formOneId = DB::table('form_one')->where()
+            //   $formOneId = DB::table('form_one')->where()
             $formOneId = DB::table('form_one')->where('institution_id', $institutionId)
                 ->where('system_name', $systemName)->value('id');
 

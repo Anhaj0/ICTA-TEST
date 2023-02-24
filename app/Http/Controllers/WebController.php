@@ -396,7 +396,7 @@ class WebController extends Controller
         // dd($allInstitution);
 
         // return view('form_two', compact('allInstitutions'));
-      //  dd($allInstitutions);
+        //  dd($allInstitutions);
         return view('form_two_without_id', compact('allInstitutions', 'systems'));
     }
 
@@ -453,8 +453,8 @@ class WebController extends Controller
             FROM form_three
             WHERE institution_id = $id
         ) AS t"))
-        ->select('system_name')
-        ->get();
+            ->select('system_name')
+            ->get();
 
 
         return view('overview', compact(
@@ -1247,14 +1247,26 @@ class WebController extends Controller
 
                 // dd($id);
 
-                $form_one_data =  DB::table('form_one')
-                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
+//                $form_one_data =  DB::table('form_one')
+//                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+//                    ->where('form_two.id', $id)
+//                    ->orderBy('form_two_comment.id', 'desc')
+//                    ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_two_comment.comment')->first();
+
+                $form_one_data =  DB::table('form_two')
+                    ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
+                    ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
                     ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
                     ->where('form_two.id', $id)
                     ->orderBy('form_two_comment.id', 'desc')
-                    ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_two_comment.comment')->first();
+                    ->select('form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
+//                if ($form_one_data == null){
+//                    $form_one_data = DB::table('form_two')->where('form_two.id', $id)->first();
+//                }
+             //  dd($form_one_data);
 
 
                 $form_two_developer = DB::table('developer_team')
@@ -1268,7 +1280,7 @@ class WebController extends Controller
 
 //                $form_two_comment_array = DB::table('form_two_comment')->where('form_two_id', $id)->get();
 //                $form_two_comment = $form_two_comment_array[0]->comment;
-              //  dd($form_two_comment);
+                //  dd($form_two_comment);
 
                 //Form one Owner Category
                 $form_one_owner_category = DB::table('form_one_owner_category')
@@ -1323,7 +1335,7 @@ class WebController extends Controller
 //                    ->where('form_two.id', $id)->get();
                 $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
-              // dd($form_one_user_category);
+                // dd($form_one_user_category);
 
 
                 if (!($form_one_user_category == Null)) {
@@ -1531,7 +1543,8 @@ class WebController extends Controller
                 }
 
                 // dd($allFiles2);
-               // dd("done");
+                // dd("done");
+             //   dd($form_one_data);
 
 
                 return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
@@ -2855,6 +2868,7 @@ class WebController extends Controller
         }
 
         // dd($allFiles3);
+        //dd($form_one_data);
 
         // DB::table('form_one')->where('id', $id)->get();
         return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3'));
