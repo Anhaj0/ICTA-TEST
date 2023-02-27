@@ -447,11 +447,11 @@ class WebController extends Controller
             UNION
             SELECT system_name
             FROM form_two
-            WHERE institution_id = $id 
+            WHERE institution_id = $id
             UNION
             SELECT system_name
             FROM form_three
-            WHERE institution_id = $id 
+            WHERE institution_id = $id
         ) AS t"))
             ->select('system_name')
             ->get();
@@ -1462,11 +1462,14 @@ class WebController extends Controller
 
 
                 //Get Files
-                // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
-                $AllFiles = DB::table('form_one_file_upload')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
+                 $AllFiles = DB::table('form_two_file_upload')->where('form_two_id',$id)->get();
+
+//                $AllFiles = DB::table('form_one_file_upload')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
+
+              //  dd($AllFiles);
 
 
                 if (!($AllFiles == Null)) {
