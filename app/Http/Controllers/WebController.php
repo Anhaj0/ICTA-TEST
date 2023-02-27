@@ -443,19 +443,18 @@ class WebController extends Controller
         $health_systems = DB::table(DB::raw("(
             SELECT system_name
             FROM form_one
-            WHERE institution_id = $id
+            WHERE institution_id = $id AND publish_status = 1
             UNION
             SELECT system_name
             FROM form_two
-            WHERE institution_id = $id
+            WHERE institution_id = $id 
             UNION
             SELECT system_name
             FROM form_three
-            WHERE institution_id = $id
+            WHERE institution_id = $id 
         ) AS t"))
             ->select('system_name')
             ->get();
-
 
         return view('overview', compact(
             'health_systems',
@@ -510,7 +509,7 @@ class WebController extends Controller
 
         // form one data
         if ($one_status != null) {
-            $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->first();
+            $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->first();
 
             $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
 
