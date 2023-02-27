@@ -255,8 +255,13 @@ class FormOneController extends Controller
 
 
     public function form_one_approval(Request $request){
+      //  dd($request->all());
 
         $request->validate([
+            //new
+            'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+
+            //already existing
             'form_id' => 'required',
             'applicant_email'=>'required',
             'name_of_head'=>'required',
@@ -339,6 +344,38 @@ class FormOneController extends Controller
                         'created_date'=> now()
                     ]);
                 }
+
+              if ($request->hasFile('licensing_type_file_new')){
+                 // dd("licensing file attached");
+                  $file2 = $request->file('licensing_type_file_new');
+                  $path2 = "uploads/licensing_type/";
+                  $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                  DB::table('form_one_file_upload')->insert([
+                      "form_one_id"=> $id,
+                      "file_type" => $file2->getClientOriginalExtension(),
+                      "file_path" => $path2,
+                      "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                      "upload_time"=> now(),
+
+
+                  ]);
+
+              }
+        if ($request->hasFile('rationale_of_proposed_solution_file_new')) {
+            $file1 = $request->file('rationale_of_proposed_solution_file_new');
+            $path1 = "uploads/proposed_solution/";
+            $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+            DB::table('form_one_file_upload')->insert([
+                "form_one_id"=> $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                "upload_time"=> now(),
+            ]);
+        }
+
 
         if($result){
 
@@ -640,6 +677,7 @@ class FormOneController extends Controller
      public function form_one_approval_moh(Request $request){
 
         $request->validate([
+            'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
             'form_id' => 'required',
             'moh_status'=>'required|in:1,2,3',
             'moh_updated' =>  'required'
@@ -708,6 +746,37 @@ class FormOneController extends Controller
             'moh_status' => $request->moh_status,
             'moh_updated'=> $request->moh_updated
         ]);
+
+         if ($request->hasFile('licensing_type_file_new')){
+             // dd("licensing file attached");
+             $file2 = $request->file('licensing_type_file_new');
+             $path2 = "uploads/licensing_type/";
+             $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+             DB::table('form_one_file_upload')->insert([
+                 "form_one_id"=> $id,
+                 "file_type" => $file2->getClientOriginalExtension(),
+                 "file_path" => $path2,
+                 "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                 "upload_time"=> now(),
+
+
+             ]);
+
+         }
+         if ($request->hasFile('rationale_of_proposed_solution_file_new')) {
+             $file1 = $request->file('rationale_of_proposed_solution_file_new');
+             $path1 = "uploads/proposed_solution/";
+             $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+             DB::table('form_one_file_upload')->insert([
+                 "form_one_id"=> $id,
+                 "file_type" => $file1->getClientOriginalExtension(),
+                 "file_path" => $path1,
+                 "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                 "upload_time"=> now(),
+             ]);
+         }
 
         if($result){
 
