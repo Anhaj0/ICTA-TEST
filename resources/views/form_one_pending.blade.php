@@ -493,6 +493,18 @@
                             </div>
                         </div>
                     @endif
+
+                    <div class="form-row form-row pl-3 pr-3">
+                        <div class="form-group col-md-5 pr-3">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" >
+                                <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+                            @if ($errors->has('rationale_of_proposed_solution_file_new'))
+                                <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
+                            @endif
+                        </div>
+                    </div>
                     <!--     <div class="form-row pl-3 pr-3 mb-3">
                         <div class="input-group col-md-5 pr-3">
                           <a href="{{ route('downloadfile', ['file_path' => 'public/'.$form_one_data->file_path.$form_one_data->file_name] ) }}" download="{{ $form_one_data->file_name }}">{{ $form_one_data->file_name }}</a>
@@ -655,6 +667,18 @@
                         @if ($errors->has('licensing_type'))
                             <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
                         @endif
+                    </div>
+
+                    <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
+                        <div class="form-group col-md-5 pr-3">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="licensing_type_file_new" >
+                                <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+                            @if ($errors->has('licensing_type_file_new'))
+                                <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
+                            @endif
+                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -1265,11 +1289,8 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-3 pr-3">
-                            <label
-                            >Digital Signature of the Applicant(s)</label
-                            >
-                            <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">
+                        <div class="form-group col-md-12 pr-3">
+                            <label class="text-success">{{ $form_one_data->applicant_name }} was Agree</label>
 
 
                         </div>
