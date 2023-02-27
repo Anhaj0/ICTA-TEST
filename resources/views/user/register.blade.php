@@ -426,79 +426,76 @@
                 console.log('Form submitted to API successfully');
 
                 //calling the function which save the data in NSDI
-                // insertGIS(lat, lon, name, address, hospital_type) {
-                    require([
-                        "esri/Map",
-                        "esri/views/MapView",
-                        "esri/layers/FeatureLayer",
-                        "esri/Graphic",
-                        "esri/widgets/Expand",
-                        "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
-                        "esri/widgets/FeatureTemplates", "esri/geometry/Point",
-                        "dojo/dom", "esri/config", "esri/core/urlUtils",
-                        "esri/layers/GraphicsLayer",
-                        "dojo/on"
-                    ], function(
-                        Map,
-                        MapView,
-                        FeatureLayer,
-                        Graphic,
-                        Expand,
-                        FeatureForm, SpatialReference,
-                        FeatureTemplates, Point, dom, esriConfig, urlUtils,
-                        GraphicsLayer, on
-                    ) {
-                        var features = [{
-                            "geometry": {
-                                "longitude": lon,
-                                "latitude": lat,
-                                "type": "point",
-                                "spatialReference": {
-                                    "wkid": 4326
-                                }
-                            },
-                            "attributes": {
-                                "hospital_n": name,
-                                "address": address,
-                                "hospital_type": "Other",
-                                "hospital_c": hospital_type,
-                                "x_coordina": lat,
-                                "y_coordina": lon
+                require([
+                    "esri/Map",
+                    "esri/views/MapView",
+                    "esri/layers/FeatureLayer",
+                    "esri/Graphic",
+                    "esri/widgets/Expand",
+                    "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
+                    "esri/widgets/FeatureTemplates", "esri/geometry/Point",
+                    "dojo/dom", "esri/config", "esri/core/urlUtils",
+                    "esri/layers/GraphicsLayer",
+                    "dojo/on"
+                ], function(
+                    Map,
+                    MapView,
+                    FeatureLayer,
+                    Graphic,
+                    Expand,
+                    FeatureForm, SpatialReference,
+                    FeatureTemplates, Point, dom, esriConfig, urlUtils,
+                    GraphicsLayer, on
+                ) {
+                    var features = [{
+                        "geometry": {
+                            "longitude": lon,
+                            "latitude": lat,
+                            "type": "point",
+                            "spatialReference": {
+                                "wkid": 4326
                             }
-                        }];
-
-                        var layer_ = new FeatureLayer({
-                            url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
-                        });
-
-                        const edits = {
-                            addFeatures: features
-                        };
-
-                        console.log(edits);
-                        applyEditsToIncidents(edits);
-                        // };
-
-                        function applyEditsToIncidents(params) {
-
-                            layer_.applyEdits(params).then(function(editsResult) {
-                                    console.log("Added", editsResult);
-                                })
-                                .catch(function(error) {
-                                    console.log(
-                                        "==============================================="
-                                        );
-                                    console.error(
-                                        "[ applyEdits ] FAILURE: ",
-                                        error.code,
-                                        error.name,
-                                        error.message
-                                    );
-                                    console.log("error = ", error);
-                                });
+                        },
+                        "attributes": {
+                            "hospital_n": name,
+                            "address": address,
+                            "hospital_type": "Other",
+                            "hospital_c": hospital_type,
+                            "x_coordina": lat,
+                            "y_coordina": lon
                         }
+                    }];
+
+                    var layer_ = new FeatureLayer({
+                        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
                     });
-                // }
+
+                    const edits = {
+                        addFeatures: features
+                    };
+
+                    console.log(edits);
+                    applyEditsToIncidents(edits);
+
+                    function applyEditsToIncidents(params) {
+
+                        layer_.applyEdits(params).then(function(editsResult) {
+                                console.log("Added", editsResult);
+                            })
+                            .catch(function(error) {
+                                console.log(
+                                    "==============================================="
+                                );
+                                console.error(
+                                    "[ applyEdits ] FAILURE: ",
+                                    error.code,
+                                    error.name,
+                                    error.message
+                                );
+                                console.log("error = ", error);
+                            });
+                    }
+                });
 
                 if (response.data) {
                     console.log('Data Available');
@@ -620,61 +617,6 @@
             proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
         });
 
-
-        // on(drawbtn, "click", function(event) {
-
-        // function insertGIS(lat, lon, name, address, hospital_type){
-
-        // console.log(lon, lat);
-
-        // var features = [{
-        //     "geometry": {
-        //         "longitude": lon,
-        //         "latitude": lat,
-        //         "type": "point",
-        //         "spatialReference": {
-        //             "wkid": 4326
-        //         }
-        //     },
-        //     "attributes": {
-        //         "hospital_n": name,
-        //         "address": address,
-        //         "hospital_type": "Other",
-        //         "hospital_c": hospital_type,
-        //         "x_coordina": lat,
-        //         "y_coordina": lon
-        //     }
-        // }];
-
-        // var layer_ = new FeatureLayer({
-        //     url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
-        // });
-
-
-        // const edits = {
-        //     addFeatures: features
-        // };
-
-        // console.log(edits);
-        // //applyEditsToIncidents(edits);
-        // // };
-
-        // function applyEditsToIncidents(params) {
-
-        //     layer_.applyEdits(params).then(function(editsResult) {
-        //             console.log("Added", editsResult);
-        //         })
-        //         .catch(function(error) {
-        //             console.log("===============================================");
-        //             console.error(
-        //                 "[ applyEdits ] FAILURE: ",
-        //                 error.code,
-        //                 error.name,
-        //                 error.message
-        //             );
-        //             console.log("error = ", error);
-        //         });
-        // }
         view.when(() => {
             view.surface.style.cursor = "crosshair";
         });
@@ -750,50 +692,6 @@
         }
 
     });
-
-
-    // function insertGIS(
-    //     FeatureLayer,
-    //     lat, 
-    //     lon, 
-    //     name, 
-    //     address, 
-    //     hospital_type,
-    // ) {
-
-    //     console.log(lon, lat);
-
-    //     var features = [{
-    //         "geometry": {
-    //             "longitude": lon,
-    //             "latitude": lat,
-    //             "type": "point",
-    //             "spatialReference": {
-    //                 "wkid": 4326
-    //             }
-    //         },
-    //         "attributes": {
-    //             "hospital_n": name,
-    //             "address": address,
-    //             "hospital_type": "Other",
-    //             "hospital_c": hospital_type,
-    //             "x_coordina": lat,
-    //             "y_coordina": lon
-    //         }
-    //     }];
-
-    //     var layer_ = new FeatureLayer({
-    //         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/0"
-    //     });
-
-
-    //     const edits = {
-    //         addFeatures: features
-    //     };
-
-    //     console.log(edits);
-    //     //applyEditsToIncidents(edits);
-    // };
 </script>
 
 </html>
