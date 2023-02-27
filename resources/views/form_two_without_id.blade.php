@@ -1752,9 +1752,9 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
-            if(institutionId){
-                $('#system_name').prop('disabled', false);
-            }
+            // if(institutionId){
+            //     $('#system_name').prop('disabled', false);
+            // }
 
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");

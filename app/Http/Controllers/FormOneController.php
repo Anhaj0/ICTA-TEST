@@ -260,6 +260,7 @@ class FormOneController extends Controller
         $request->validate([
             //new
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+            'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
 
             //already existing
             'form_id' => 'required',
@@ -678,6 +679,8 @@ class FormOneController extends Controller
 
         $request->validate([
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+            'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
+
             'form_id' => 'required',
             'moh_status'=>'required|in:1,2,3',
             'moh_updated' =>  'required'

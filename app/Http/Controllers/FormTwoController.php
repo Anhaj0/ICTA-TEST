@@ -189,6 +189,11 @@ class FormTwoController extends Controller
         // dd($request);
 
         $request->validate([
+            //new
+            'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+            'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
+
+            //already existing
             'form_id' => 'required',
             'applicant_email' => 'required',
             'name_of_head' => 'required',
@@ -269,6 +274,99 @@ class FormTwoController extends Controller
                 'form_two_id' => $id,
                 'comment' => $request->comments_of_head,
                 'created_date' => now()
+            ]);
+        }
+
+        if ($request->hasFile('licensing_type_file_new')){
+            // dd("licensing file attached");
+            $file2 = $request->file('licensing_type_file_new');
+            $path2 = "uploads/licensing_type/";
+            $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                "upload_time"=> now(),
+
+
+            ]);
+
+        }
+        if ($request->hasFile('rationale_of_proposed_solution_file_new')) {
+            $file1 = $request->file('rationale_of_proposed_solution_file_new');
+            $path1 = "uploads/proposed_solution/";
+            $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                "upload_time"=> now(),
+            ]);
+        }
+
+        if ($request->hasFile('software_architecture_file')) {
+            $file1 = $request->file('software_architecture_file');
+            $path1 = "uploads/software_architecture/";
+            $uploaded1 = $file1->move(public_path($path1), 'software_architecture_' . $id . '.' . $file1->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'software_architecture_' . $id . '.' . $file1->getClientOriginalExtension(),
+                "upload_time" => now(),
+            ]);
+        }
+
+        if ($request->hasFile('database_structure_file')) {
+            $file2 = $request->file('database_structure_file');
+            $path2 = "uploads/database_structure/";
+            $uploaded2 = $file2->move(public_path($path2), 'database_structure_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'database_structure_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
+            ]);
+        }
+
+        if ($request->hasFile('techAndinteratibility_file')) {
+            $file2 = $request->file('techAndinteratibility_file');
+            $path2 = "uploads/techAndinteratibility/";
+            $uploaded2 = $file2->move(public_path($path2), 'techAndinteratibility_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'techAndinteratibility_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
+            ]);
+        }
+
+        if ($request->hasFile('security_certificates_file')) {
+            $file2 = $request->file('security_certificates_file');
+            $path2 = "uploads/security_certificates/";
+            $uploaded2 = $file2->move(public_path($path2), 'security_certificates_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'security_certificates_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
             ]);
         }
 
@@ -363,7 +461,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
-        //  dd($request->all());
+         // dd($request->all());
 
         $request->validate(
             [
@@ -954,6 +1052,9 @@ class FormTwoController extends Controller
         // dd($request->all());
 
         $request->validate([
+            'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+            'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
+
             'form_id' => 'required',
             'applicant_email' => 'required',
             'name_of_head' => 'required',
@@ -1024,6 +1125,99 @@ class FormTwoController extends Controller
                 'moh_status' => $request->moh_status,
                 'moh_updated' => now()
             ]);
+
+        if ($request->hasFile('licensing_type_file_new')){
+            // dd("licensing file attached");
+            $file2 = $request->file('licensing_type_file_new');
+            $path2 = "uploads/licensing_type/";
+            $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                "upload_time"=> now(),
+
+
+            ]);
+
+        }
+        if ($request->hasFile('rationale_of_proposed_solution_file_new')) {
+            $file1 = $request->file('rationale_of_proposed_solution_file_new');
+            $path1 = "uploads/proposed_solution/";
+            $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                "upload_time"=> now(),
+            ]);
+        }
+
+        if ($request->hasFile('software_architecture_file')) {
+            $file1 = $request->file('software_architecture_file');
+            $path1 = "uploads/software_architecture/";
+            $uploaded1 = $file1->move(public_path($path1), 'software_architecture_' . $id . '.' . $file1->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'software_architecture_' . $id . '.' . $file1->getClientOriginalExtension(),
+                "upload_time" => now(),
+            ]);
+        }
+
+        if ($request->hasFile('database_structure_file')) {
+            $file2 = $request->file('database_structure_file');
+            $path2 = "uploads/database_structure/";
+            $uploaded2 = $file2->move(public_path($path2), 'database_structure_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'database_structure_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
+            ]);
+        }
+
+        if ($request->hasFile('techAndinteratibility_file')) {
+            $file2 = $request->file('techAndinteratibility_file');
+            $path2 = "uploads/techAndinteratibility/";
+            $uploaded2 = $file2->move(public_path($path2), 'techAndinteratibility_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'techAndinteratibility_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
+            ]);
+        }
+
+        if ($request->hasFile('security_certificates_file')) {
+            $file2 = $request->file('security_certificates_file');
+            $path2 = "uploads/security_certificates/";
+            $uploaded2 = $file2->move(public_path($path2), 'security_certificates_' . $id . '.' . $file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id" => $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'security_certificates_' . $id . '.' . $file2->getClientOriginalExtension(),
+                "upload_time" => now(),
+
+
+            ]);
+        }
 
         if ($result) {
 
