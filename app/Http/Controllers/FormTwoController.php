@@ -1000,6 +1000,7 @@ class FormTwoController extends Controller
             ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
             ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
             ->where('form_two.id', $id)->get();
+      //  dd($AllFiles2);
 
         if (!($AllFiles2 == Null)) {
             $software_architectureFile = Null;
@@ -1010,6 +1011,11 @@ class FormTwoController extends Controller
             $technical_standardsPath = Null;
             $security_certificatesFile = Null;
             $security_certificatesPath = Null;
+            $proposedSolutionFile = Null;
+            $proposedSolutionFilePath = Null;
+            $licenFile = Null;
+            $licenFilePath = Null;
+
 
             foreach ($AllFiles2 as $file) {
                 if ($file->file_path == 'uploads/software_architecture/') {
@@ -1024,6 +1030,12 @@ class FormTwoController extends Controller
                 } else if ($file->file_path == 'uploads/security_certificates/') {
                     $security_certificatesFile = $file->file_name;
                     $security_certificatesPath = "security_certificates";
+                }else if($file->file_path == 'uploads/proposed_solution/'){
+                    $proposedSolutionFile = $file->file_name;
+                    $proposedSolutionFilePath = "proposedSolutionFile";
+                }else if($file->file_path == 'uploads/licensing_type/'){
+                    $licenFile = $file->file_name;
+                    $licenFilePath = "proposedSolutionFile";
                 }
             }
 
@@ -1033,12 +1045,17 @@ class FormTwoController extends Controller
                     "database_structureFile" => $database_structureFile,
                     "technical_standardsFile" => $technical_standardsFile,
                     "security_certificatesFile" => $security_certificatesFile,
+                    "proposedSolutionFile" => $proposedSolutionFile,
+                    "licenFile" => $licenFile,
                     "software_architecturePath" => $software_architecturePath,
                     "database_structurePath" => $database_structurePath,
                     "technical_standardsPath" => $technical_standardsPath,
-                    "security_certificatesPath" => $security_certificatesPath
+                    "security_certificatesPath" => $security_certificatesPath,
+                    "proposedSolutionFile" => $proposedSolutionFilePath,
+                    "licenFile" => $licenFilePath,
                 ]
             ];
+          //  dd($allFiles2);
         }
 
         // dd($form_one_data);
@@ -1303,6 +1320,7 @@ class FormTwoController extends Controller
     //Form two Update
     public function form_two_edit(Request $request)
     {
+     //   dd($request->all());
 
         $devArray = json_decode($request->developer);
         $id = $request->form_id;
@@ -1315,6 +1333,8 @@ class FormTwoController extends Controller
             'email_of_head' => 'required|email',
             'date' => 'date_format:Y-m-d|required',
             'user_agree' => 'required',
+            'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
+            'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
             'security_certificates_file_new' => 'mimes:docx,pdf|max:5120',
             'technical_standards_file_new' => 'mimes:docx,pdf|max:5120',
             'database_structure_new_file' => 'mimes:docx,pdf|max:5120',
@@ -1376,6 +1396,37 @@ class FormTwoController extends Controller
         $data['moh_status'] = NULL;
 
         //dd($data);
+
+        if ($request->hasFile('licensing_type_file_new')){
+            // dd("licensing file attached");
+            $file2 = $request->file('licensing_type_file_new');
+            $path2 = "uploads/licensing_type/";
+            $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file2->getClientOriginalExtension(),
+                "file_path" => $path2,
+                "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                "upload_time"=> now(),
+
+
+            ]);
+
+        }
+        if ($request->hasFile('rationale_of_proposed_solution_file_new')) {
+            $file1 = $request->file('rationale_of_proposed_solution_file_new');
+            $path1 = "uploads/proposed_solution/";
+            $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+            DB::table('form_two_file_upload')->insert([
+                "form_two_id"=> $id,
+                "file_type" => $file1->getClientOriginalExtension(),
+                "file_path" => $path1,
+                "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                "upload_time"=> now(),
+            ]);
+        }
 
         if ($devArray != null) {
             $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
@@ -1719,6 +1770,18 @@ class FormTwoController extends Controller
             return response()->json(['exists' => $exists]);
         }
 
+    }
+
+    public function updatePublish(Request $request)
+    {
+        $form_two_id = $request->input('form_two_id');
+        $status = $request->input('publish_status');
+
+        $updatePublish = DB::table('form_two')->where('id', $form_two_id)->update(['publish_status' => $status]);
+
+        if ($updatePublish){
+            return response()->json(['publish' => true]);
+        }
     }
 
 }

@@ -41,6 +41,7 @@
                     <th>Submitted Date</th>
                     <th>Hospital Status</th>
                     <th>MOH Status</th>
+                    <th>Publish Status</th>
                     <th>Action</th>
                   </tr>
                   </thead>
@@ -61,6 +62,21 @@
                             @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>@elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm unclickable">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
                        <?php   } ?>
                     </td>
+
+                      <td>
+                              <?php if(session('user_category') != 'MOH - Health Information Unit Users')   {
+                              ?>
+                          @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                          @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                              <?php
+                          }else {
+                              ?>
+                          @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                          @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                              <?php
+                          } ?>
+                      </td>
+
                      <td>
                        <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
                         @switch(true)
@@ -87,7 +103,12 @@
 
 
                           <?php        }  else { ?>
-                            @if($form_one_data->moh_status == 1 && $form_one_data->status == 1) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 || $form_one_data->status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable" style="cursor:default;" >Pending</label>@elseif($form_one_data->moh_status == 3 || $form_one_data->status == 3 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                         @if($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1) <label data-status="0" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
+                         @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0) <label data-status="1" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-success btn-sm publish">Publish</label>
+                         @elseif($form_one_data->moh_status == 2 || $form_one_data->status == 2 ) <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
+                         @elseif($form_one_data->moh_status == 0 || $form_one_data->status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                         @elseif($form_one_data->moh_status == 3 || $form_one_data->status == 3 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                         @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
                        <?php   } ?>
                     </td>
                   </tr>
@@ -150,5 +171,44 @@
     });
   });
 </script>
+
+<script>
+    $(document).ready(function() {
+
+        // Update the Publish status
+        $(document).on("click",".publish", function (){
+            var $form_two_id = $(this).data('value');
+            var $publish_status = $(this).data('status');
+            //  alert($form_one_id);
+
+            $.ajax({
+                url: '/update_publish_status_two',
+                method: 'POST',
+                data: {
+                    form_two_id: $form_two_id,
+                    publish_status: $publish_status,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.publish) {
+
+                        location.reload();
+                    } else {
+                        // alert('Unable to update publish status');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log(xhr.responseText);
+                }
+            });
+        });
+
+
+
+    });
+
+
+</script>
+
 </body>
 </html>
