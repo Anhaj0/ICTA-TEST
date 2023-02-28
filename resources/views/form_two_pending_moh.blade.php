@@ -1106,6 +1106,14 @@
                         </div>
                       </div>
                     @endif
+
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="database_structure_file"
+                                       id="customFile">
+                                <label class="custom-file-label" for="customFile">Choose Database Structure (.PDF or
+                                    .docx files only, 5MB max file size)</label>
+                            </div>
+
                           @if ($errors->has('database_structure_file'))
                              <span class="text-danger">{{ $errors->first('database_structure_file') }}</span>
                           @endif

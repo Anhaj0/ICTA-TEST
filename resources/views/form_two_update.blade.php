@@ -408,6 +408,18 @@
                       </div>
                     @endif
 
+                        <div class="form-row form-row pl-3 pr-3">
+                            <div class="form-group col-md-5 pr-3">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" >
+                                    <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
+                                </div>
+                                @if ($errors->has('rationale_of_proposed_solution_file_new'))
+                                    <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
+                                @endif
+                            </div>
+                        </div>
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                           <label
@@ -529,6 +541,24 @@
                           </div>
                         </div>
                       </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            @if ($errors->has('licensing_type'))
+                                <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
+                            @endif
+                        </div>
+
+                        <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
+                            <div class="form-group col-md-5 pr-3">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" name="licensing_type_file_new" >
+                                    <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                                </div>
+                                @if ($errors->has('licensing_type_file_new'))
+                                    <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
+                                @endif
+                            </div>
+                        </div>
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-5">

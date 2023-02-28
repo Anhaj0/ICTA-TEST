@@ -158,3 +158,6 @@ Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOne"])->na
 
 // Form One publish status update
 Route::post('/update_publish_status', [FormOneController::class, "updatePublish"]);
+
+// Form Two publish status update
+Route::post('/update_publish_status_two', [FormTwoController::class, "updatePublish"]);
