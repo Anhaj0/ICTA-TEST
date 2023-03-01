@@ -77,7 +77,7 @@ Route::get('/report_approved_software', [WebController::class, 'report_approved_
 
 Route::post('/report_hospital_submit', [ReportGenerateController::class, "report_hospital_submit"])->middleware('isLoggedIn');
 
-Route::post('/report_approved_software_submit', [ReportGenerateController::class, "report_approved_software_submit"])->middleware('isLoggedIn');
+Route::get('/report_approved_software_submit', [ReportGenerateController::class, "report_approved_software_submit"])->middleware('isLoggedIn');
 
 Route::get('/load_applications_one', [WebController::class, 'load_submitted_forms_one'])->name('load_applications_one')->middleware('isLoggedIn');
 
