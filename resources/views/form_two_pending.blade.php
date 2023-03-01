@@ -1457,9 +1457,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-                                campaign :</label
-                            >
+                            <label>Recommended and forwarded,</label><br>
                             <?php if($form_one_data->status == Null) { ?>
 
                             <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">

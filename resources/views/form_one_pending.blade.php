@@ -1411,9 +1411,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-                                campaign : </label
-                            ><br>
+                            <label>Recommended and forwarded,</label><br>
                             <?php if($form_one_data->status == Null) { ?>
 
                             <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
@@ -1449,7 +1447,7 @@
                             <label
                             >Comments Of Head</label
                             >
-                            <textarea class="form-control"  name="comments_of_head" rows="9" value="{{ old('comments_of_head') }}" placeholder="Enter Your Comments"></textarea>
+                            <textarea class="form-control"  name="comments_of_head" rows="9" value="{{ old('comments_of_head') }}" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                             @if ($errors->has('comments_of_head'))
                                 <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                             @endif
