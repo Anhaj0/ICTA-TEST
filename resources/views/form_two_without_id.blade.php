@@ -1506,7 +1506,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1752,9 +1752,9 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
-            if(institutionId){
-                $('#system_name').prop('disabled', false);
-            }
+            // if(institutionId){
+            //     $('#system_name').prop('disabled', false);
+            // }
 
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");

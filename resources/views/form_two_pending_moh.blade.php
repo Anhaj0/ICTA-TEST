@@ -30,7 +30,7 @@
             {{ Session::get('success') }}
             @php
                 Session::forget('success');
-                header("refresh:3;url=/load_applications_two");
+              //  header("refresh:3;url=/load_applications_two");
 
             @endphp
         </div>
@@ -409,6 +409,18 @@
                       </div>
                     @endif
 
+                        <div class="form-row form-row pl-3 pr-3">
+                            <div class="form-group col-md-5 pr-3">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" >
+                                    <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
+                                </div>
+                                @if ($errors->has('rationale_of_proposed_solution_file_new'))
+                                    <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
+                                @endif
+                            </div>
+                        </div>
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                           <label
@@ -530,6 +542,24 @@
                           </div>
                         </div>
                       </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            @if ($errors->has('licensing_type'))
+                                <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
+                            @endif
+                        </div>
+
+                        <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
+                            <div class="form-group col-md-5 pr-3">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" name="licensing_type_file_new" >
+                                    <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                                </div>
+                                @if ($errors->has('licensing_type_file_new'))
+                                    <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
+                                @endif
+                            </div>
+                        </div>
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-5">
@@ -1053,6 +1083,12 @@
                         </div>
                       </div>
                     @endif
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="software_architecture_file"
+                                       id="software_architecture">
+                                <label class="custom-file-label" for="customFile">Choose Software Architecture (.PDF
+                                    or .docx files only, 5MB max file size)</label>
+                            </div>
 
                           @if ($errors->has('software_architecture_file'))
                              <span class="text-danger">{{ $errors->first('software_architecture_file') }}</span>
@@ -1070,6 +1106,14 @@
                         </div>
                       </div>
                     @endif
+
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="database_structure_file"
+                                       id="customFile">
+                                <label class="custom-file-label" for="customFile">Choose Database Structure (.PDF or
+                                    .docx files only, 5MB max file size)</label>
+                            </div>
+
                           @if ($errors->has('database_structure_file'))
                              <span class="text-danger">{{ $errors->first('database_structure_file') }}</span>
                           @endif
@@ -1088,6 +1132,13 @@
                       </div>
                     @endif
 
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="techAndinteratibility_file"
+                                       id="techAndinteratibility_filesoftware_architecture"customFile">
+                                <label class="custom-file-label" for="customFile">Choose Technical and the
+                                    interoperability standards (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+
                           @if ($errors->has('techAndinteratibility_file'))
                              <span class="text-danger">{{ $errors->first('techAndinteratibility_file') }}</span>
                           @endif
@@ -1104,6 +1155,14 @@
                         </div>
                       </div>
                     @endif
+
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="security_certificates_file"
+                                       id="customFile">
+                                <label class="custom-file-label" for="customFile">Choose Security Certificates (.PDF
+                                    or .docx files only, 5MB max file size)</label>
+                            </div>
+
                           @if ($errors->has('security_certificates_file'))
                              <span class="text-danger">{{ $errors->first('security_certificates_file') }}</span>
                           @endif
@@ -1354,16 +1413,11 @@
                       <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
+                          <label>Recommended and forwarded,</label><br>
                           <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature" name="signed" style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
+                            <label>Not approved</label>
                           <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
+                            <label>{{ $form_one_data->designation_of_head }} of {{ $form_one_data->institution_name }}</label>
 
                              <?php }  ?>
 

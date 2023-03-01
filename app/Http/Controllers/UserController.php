@@ -44,6 +44,8 @@ class UserController extends Controller
                     $request->session()->put("user_id", $userData->id);
                     $request->session()->put("email", $userData->email);
                     $request->session()->put("fname", $userData->first_name);
+                    $request->session()->put("lname", $userData->last_name);
+
                     $request->session()->put("user_category", $userData->user_category);
                     $request->session()->put("user_institute_id", $userData->organization_id);
                     $request->session()->put("designation", $userData->designation);
@@ -125,7 +127,7 @@ class UserController extends Controller
             $specificInstitution = "Institution can't be found";
         }
 
-        //find another approver or data entry officer is available 
+        //find another approver or data entry officer is available
         $user_details->organization_id;
         $user_details->user_category;
 
@@ -155,7 +157,7 @@ class UserController extends Controller
                 $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory. '(only one user can be available at the same time)';
                 $num = '0';
             }
-            
+
         } else {
             $already_approved = 'More than one users, such as additional MOH-Admins and Observers, can be added to the system';
             $num = '1';

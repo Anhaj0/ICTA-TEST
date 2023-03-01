@@ -30,7 +30,7 @@
             {{ Session::get('success') }}
             @php
                 Session::forget('success');
-                header("refresh:3;url=/load_applications_one");
+//                header("refresh:3;url=/load_applications_one");
             @endphp
         </div>
 @endif
@@ -1410,16 +1410,13 @@
                       <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
+                          <label>Recommended and forwarded,<br></label><br>
+                            <label>by</label><br>
+
                           <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature" name="signed" style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
+                          <label>Not approved</label>
                           <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
+                              <label>{{ $form_one_data->designation_of_head }} of {{ $form_one_data->institution_name }}</label>
 
                              <?php }  ?>
 
@@ -1561,6 +1558,9 @@ campaign :</label
                     <option class="text-warning h4" value="3">Revert</option>
                   </select>
                   </div>
+                        @if ($errors->has('moh_status'))
+                            <span class="text-danger">{{ $errors->first('moh_status') }}</span>
+                        @endif
                     <?php }  else { ?>
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                          <label for="exampleSelectBorder" >MOH Status</label>
