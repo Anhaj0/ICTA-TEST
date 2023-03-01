@@ -8,7 +8,7 @@
 
 <body style="background-color: #9EDDFF;" class="h-center">
 
-    <form action={{ route('map.overview_new') }} method="POST">
+    <form id="my-select-form" action={{ route('map.overview_new') }} method="POST">
         @csrf
         <div class="form-group row" style=" margin-top: 300px">
             <select id="h_system" class="form-control select2bs4 " style="width: 600px; height: 100px;" name="h_system">
@@ -20,10 +20,17 @@
 
             </select>
         </div>
-        <div class="form-group row">
-            <button style="width: 600px;" type="submit" class="btn btn-primary">Submit Health System</button>
-        </div>
     </form>
 </body>
 
 </html>
+
+<script>
+    $(document).ready(function(){
+        $('#h_system').change(function(){
+            var selectedValue = $(this).val();
+            console.log(selectedValue);
+            $('#my-select-form').submit();
+        })
+    })
+</script>
