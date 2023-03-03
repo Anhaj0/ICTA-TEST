@@ -215,20 +215,21 @@ class ReportGenerateController extends Controller
 
         for ($j = 0; $j < count($data); $j++) {
             // Add new page to the PDF document
+            // $pdf->Image('logo.png', 10, 6, 30);
+            // Arial bold 15
+            
             $pdf->AddPage('P', 'A4');
             // Set font
             $pdf->SetFont('Arial', 'B', 16);
-            $pdf->Cell(50, 30, $headers[0] . '   ' . $date[$j][0], 0, 1, 1);
+            $pdf->Cell(50, 30, $headers[0] . ' : ' . $date[$j][0], 0, 1, 1);
             for ($i = 0; $i < count($headers); $i++) {
                 $pdf->SetFont('Arial', '', 12);
-                $col =  '- '.$headers[$i] . '    :   ' . $date[$j][$i];
-                if(strlen($col) > 60){
-                    $pdf->MultiCell(0,10, $col,0, 1);
-                }else{
+                $col =  '- ' . $headers[$i] . '    :   ' . $date[$j][$i];
+                if (strlen($col) > 60) {
+                    $pdf->MultiCell(0, 10, $col, 0, 1);
+                } else {
                     $pdf->Cell(0, 10, $col, 0, 1);
                 }
-                
-                
             }
         }
 

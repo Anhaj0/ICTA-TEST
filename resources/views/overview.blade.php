@@ -6,31 +6,36 @@
     }
 </style>
 
-<body style="background-color: #9EDDFF;" class="h-center">
+<body style="background-color: #9EDDFF;">
 
+    <nav class="navbar " style="background-color: white; font-family: Arial,sans-serif!important;font-style: normal;">
+        <h4 class="font-weight-bold p-1">{{ $health_systems[0]->institution_name }}</h4>
+    </nav>
     <form id="my-select-form" action={{ route('map.overview_new') }} method="POST">
         @csrf
-        <div class="form-group row" style=" margin-top: 300px">
-            <select id="h_system" class="form-control select2bs4 " style="width: 600px; height: 100px;" name="h_system">
-                <option selected="selected" disabled>Select health institution Name</option>
-                @foreach ($health_systems as $system)
-                        
-                        <option value={{ $system->system_name }},{{ $id }}>{{ $system->system_name }}</option>
-                @endforeach
 
-            </select>
-        </div>
+        @foreach ($health_systems as $index => $item)
+            @if ($index % 3 == 0)
+                <div class="row" style="margin-top: 100px; margin-left: 0; margin-right: 0; justify-content: space-evenly;" style="flex: space-evenly;">
+            @endif
+
+            <div class="card m-5">
+                <h5 class="card-header" style="font-weight: bold">{{ $item->system_name }}</h5>
+                <div class="card-body">
+                    <h5 class="card-title">{{ $health_systems[0]->institution_name }}</h5>
+                    <p class="card-text">Show Overview of the software Solution.</p>
+                    <button id="h_system" name="h_system" type="submit" class="btn btn-primary btn-lg"
+                        value="{{ $item->system_name }},{{ $id }}">{{ $item->system_name }}</button>
+                </div>
+            </div>
+
+            @if ($index % 3 == 2 || $index == count($health_systems) - 1)
+                </div>
+            @endif
+        @endforeach
+
     </form>
+
 </body>
 
 </html>
-
-<script>
-    $(document).ready(function(){
-        $('#h_system').change(function(){
-            var selectedValue = $(this).val();
-            console.log(selectedValue);
-            $('#my-select-form').submit();
-        })
-    })
-</script>
