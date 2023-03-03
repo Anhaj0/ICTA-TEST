@@ -441,21 +441,21 @@ class WebController extends Controller
         $id = request()->query('d');
 
         $health_systems = DB::table(DB::raw("(
-            SELECT system_name
+            SELECT system_name,institution_name
             FROM form_one
             WHERE institution_id = $id AND publish_status = 1
             UNION
-            SELECT system_name
+            SELECT system_name, institution_name
             FROM form_two
             WHERE institution_id = $id
             UNION
-            SELECT system_name
+            SELECT system_name , institution_name
             FROM form_three
             WHERE institution_id = $id
         ) AS t"))
-            ->select('system_name')
+            ->select('system_name', 'institution_name')
             ->get();
-
+// dd($health_systems);
         return view('overview', compact(
             'health_systems',
             'id'
@@ -501,8 +501,8 @@ class WebController extends Controller
 
 
         $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s);
-        $two_status = DB::table('form_one')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s);
-        $three_status = DB::table('form_one')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s);
+        $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s);
+        $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s);
 
 
         // dd($health_systems,$formData);

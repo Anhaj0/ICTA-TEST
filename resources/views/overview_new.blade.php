@@ -11,8 +11,7 @@
 
     <div class="container-fluid h-custom pl-0 pr-0" id="main_body">
         <!-- Image and text -->
-        <nav class="navbar "
-            style="background-color: white; font-family: Arial,sans-serif!important;font-style: normal;">
+        <nav class="navbar " style="background-color: white; font-family: Arial,sans-serif!important;font-style: normal;">
             <h4 class="font-weight-bold p-1">{{ $institution['feature']['attributes']['hospital_n'] ?? '' }}</h4>
             <h4 class="font-weight-bold p-1">Last Updated :
                 {{ $formOneData == null ? '' : date('Y-m-d', strtotime($formOneData->lastupdate)) }}</h4>
@@ -21,7 +20,7 @@
 
         <div class="container-fluid p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;">
-                @if ($formOneData)
+                @if ($formTwoData == null && $formThreeData == null && $formOneData)
                     <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
                         <div class="d-flex justify-content-between">
                             <h4 class="font-weight-bold p-2">General Overview</h4>
@@ -493,7 +492,7 @@
 
 
 
-                @if ($formTwoData)
+                @if (!$formThreeData && $formTwoData)
                     <div class="card shadow-2-strong" style="border-radius: 1rem;">
                         <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
                             <h4 class="font-weight-bold p-2">Details of Development</h4>
@@ -834,7 +833,7 @@
             var selectedValue = $("#h_system").val();
             console.log(selectedValue);
         });
-    </script> -->
+    </script>
 </body>
 
 </html>

@@ -45,6 +45,7 @@ class UserController extends Controller
                     $request->session()->put("email", $userData->email);
                     $request->session()->put("fname", $userData->first_name);
                     $request->session()->put("lname", $userData->last_name);
+
                     $request->session()->put("user_category", $userData->user_category);
                     $request->session()->put("user_institute_id", $userData->organization_id);
                     $request->session()->put("designation", $userData->designation);
