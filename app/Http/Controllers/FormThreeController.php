@@ -168,7 +168,8 @@ class FormThreeController extends Controller
            'system_name.required' => 'Health Information System field is required'
        ]
         );
-        $status = DB::table('form_three')->updateOrInsert(
+//        $status = DB::table('form_three')->updateOrInsert(
+        $id = DB::table('form_three')->insertGetId(
             [
                 'form_two_id' => 1,
                 'institution_id' => $request->HIN,
@@ -191,6 +192,7 @@ class FormThreeController extends Controller
                 //'implemented_place'=> $request->selectValue,
                 'implemented_place'=> $request->implemented_places_copy,
                 'geographic_scope'=>$request->geographic_scope,
+                'developer_name' => $request->developer_name,
                 'developer_designation'=>$request->developer_designation,
                 'clients'=>$request->clients,
                 'current_users'=>$request->current_users,
@@ -223,9 +225,9 @@ class FormThreeController extends Controller
                 "implemented_places"=> $place,
             ]);
         }
-        if($status){
-            $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
-            $id = $form_three_data->id;
+        if($id){
+//            $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
+//            $id = $form_three_data->id;
             if($id){
                 if ($request->has('implemented_places_copy')){
 //                    DB::table('form_three_implemented_place')->insert([
@@ -286,7 +288,7 @@ class FormThreeController extends Controller
 
       public function form_three_approval(Request $request){
 
-        // dd($request);
+        // dd($request->all());
 
         $request->validate([
             'form_id' => 'required',
@@ -304,6 +306,34 @@ class FormThreeController extends Controller
        $result = DB::table('form_three')
             ->where('id', $id)
             ->update([
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'implementation_duration'=>$request->implementation_duration,
+                'implemented_place'=> $request->implemented_places_copy,
+                'geographic_scope'=>$request->geographic_scope,
+                'developer_name' => $request->developer_name,
+                'developer_designation'=>$request->developer_designation,
+                'clients'=>$request->clients,
+                'current_users'=>$request->current_users,
+                'full_users'=>$request->full_users,
+                'no_of_health_workers'=>$request->no_of_health_workers,
+                'developer_date'=>$request->developer_date,
+                // 'developer_contact' => $request->developer_contact,
+                // 'developer_email' => $request->developer_email,
+               // 'applicant_signature' => $request->user_agree,
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+
             'signature_of_head' => $request->signed,
             'name_of_head' => $request->name_of_head,
             'designation_of_head' => $request->designation_of_head,
@@ -638,6 +668,35 @@ class FormThreeController extends Controller
 
         return back()->with('success',"Form Submitted Successfully...!")->withInput();
 
+    }
+
+    public function checkInstitution(Request $request)
+    {
+        //dd("hh");
+        $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
+
+        $check = DB::table('form_three')
+            ->where('institution_id', $institutionId)
+            ->where('system_name', $systemName )->exists();
+
+        if ($check)
+        {
+            $exists = DB::table('form_three')
+                ->where('institution_id', $institutionId)
+                ->where('system_name', $systemName )
+                ->where('status', 2)->exists();
+
+            if ($exists)
+            {
+                return response()->json(['exists' => true]);
+            }else {
+                return response()->json(['exists' => false]);
+            }
+
+        }else {
+            return response()->json(['exists' => true]);
+        }
     }
 
 

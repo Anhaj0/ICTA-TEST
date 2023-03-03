@@ -1306,20 +1306,20 @@
                         </div>
                       </div>
 
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label>Digital Signature of the Applicant(s)</label>
-                          <!-- Need To Add Digital Signature -->
-                          <div class="form-group col-md-5 pr-3">
-                              <!-- <div id="sig"></div> -->
-                              <!-- <br> -->
-                        <!-- <button id="clear" class="btn btn-danger">Clear Signature</button> -->
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label class="text-success">This form prepared by {{ $form_one_data->applicant_name }}</label>
+                                <!-- Need To Add Digital Signature -->
+                                <div class="form-group col-md-5 pr-3">
+                                    <!-- <div id="sig"></div> -->
+                                    <!-- <br> -->
+                                    <!-- <button id="clear" class="btn btn-danger">Clear Signature</button> -->
 
-                        <!-- <textarea id="signature" name="signed" style="display: none"></textarea> -->
-                         <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">
-                          </div>
+                                    <!-- <textarea id="signature" name="signed" style="display: none"></textarea> -->
+                                    {{--                         <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">--}}
+                                </div>
+                            </div>
                         </div>
-                      </div>
                       <div class="form-row pl-3 pr-3">
 
                       </div>

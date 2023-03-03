@@ -41,7 +41,8 @@
                     <th>Submitted Date</th>
                     <th>Hospital Status</th>
                     <th>MOH Status</th>
-                 <th>Action</th>
+                    <th>Publish Status</th>
+                    <th>Action</th>
                   </tr>
                   </thead>
                  <tbody>
@@ -54,14 +55,15 @@
                     <td>{{ $form_one_data->system_category }}</td>
                     <td>{{ $form_one_data->system_challenges }}</td>
                     <td>{{ date('Y-m-d', strtotime($form_one_data->created_date )) }}</td>
-                    <td>@if($form_one_data->status == 1 ) <label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
+                      <td> @if($form_one_data->status == 1 ) <label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label>@elseif($form_one_data->status == 3 ) <label class="unclickable btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
                     <td>
-                       <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1 )   { ?>
-                        <a href="{{ URL::to('/approval_request_moh_three/'.$form_one_data->id) }}">@if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm">Pending</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
-                          <?php        }  else { ?>
-                            @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
-                       <?php   } ?>
+                            <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1)   { ?>
+                        <a href="{{ URL::to('/approval_request_moh_three/'.$form_one_data->id) }}">@if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm" >Pending</label>@elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
+                        <?php        }  else { ?>
+                        @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>@elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm unclickable">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                        <?php   } ?>
                     </td>
+                      <td></td>
                      <td>
                        <?php  if(session('user_category') != 'MOH - Health Information Unit Users') { ?>
                          @switch(true)
