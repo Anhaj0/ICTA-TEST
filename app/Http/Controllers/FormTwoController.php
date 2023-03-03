@@ -186,7 +186,7 @@ class FormTwoController extends Controller
     public function form_two_approval(Request $request)
     {
 
-        // dd($request);
+       //  dd($request->all());
 
         $request->validate([
             //new

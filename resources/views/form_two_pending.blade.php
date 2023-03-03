@@ -1352,7 +1352,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label class="text-success">{{ $form_one_data->applicant_name }} was Agree</label>
+                            <label class="text-success">This form prepared by {{ $form_one_data->applicant_name }}</label>
                             <!-- Need To Add Digital Signature -->
                             <div class="form-group col-md-5 pr-3">
                                 <!-- <div id="sig"></div> -->
@@ -1460,16 +1460,20 @@
                             <label>Recommended and forwarded,</label><br>
                             <?php if($form_one_data->status == Null) { ?>
 
-                            <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+
                             @if(session()->has("is_data_approver_login"))
-                                <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
+                                <label for="signature">
+                                    <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+                                    This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
                                 {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
                                 <br>
                             @else
                                     <?php
 
                                     ?>
-                                <label>This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
+                                <label>
+                                    <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+                                    This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
                             @endif
 
 
