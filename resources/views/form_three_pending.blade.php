@@ -58,6 +58,7 @@
             <form action={{ route('form.form_three_approval') }} method="POST" enctype="multipart/form-data">
                 @csrf
                 <input type="text" name="form_id" value="{{ $form_one_data->id }}" hidden>
+                <input type="text" name="HIN" value="{{ $form_one_data->institution_id }}" hidden>
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
@@ -279,28 +280,57 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Place/s implemented</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="implemented_place"
-                                value="{{ $form_one_data->implemented_place }}"
-                                placeholder="Enter place implementation"
+                            <label>Place/s implemented</label>
 
-                            />
+                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
+
+                                <option value="Colombo - 06">Colombo - 06</option>
+                                <option value="Colombo - 10">Colombo - 10</option>
+                                <option value="Jaffna">Jaffna</option>
+                                <option value="Gampaha">Gampaha</option>
+                                <option value="Ampara">Ampara</option>
+                                <option value="Kandy">Kandy</option>
+                                <option value="Badhulla">Badhulla</option>
+                                <option value="Nawalapitiya">Nawalapitiya</option>
+                                <option value="Galle">Galle</option>
+                                <option value="Matara">Matara</option>
+                                <option value="Moratuwa">Moratuwa</option>
+                                <option value="Peradeniya">Peradeniya</option>
+                            </select>
+
                             @if ($errors->has('implemented_place'))
                                 <span class="text-danger">{{ $errors->first('implemented_place') }}</span>
                             @endif
                         </div>
+                        <div>
+                            <input type="hidden" id="implemented_places_copy" name="implemented_places_copy" class="form-control">
+                        </div>
+                        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+                        <script>
+                            function places(place){
+                                var iplaces = $("#implemented_place").val();
+                                $("#implemented_places_copy").val(iplaces);
+                                console.log(iplaces);
+                            }
+
+
+                        </script>
 
                     </div>
 
 
                     <div class="form-row pl-3 pr-3">
+                        <label>Outcome: (Please attach a detailed report)</label>
                         <div class="form-group col-md-12 pr-3">
-                            <label>Outcome: (Please attach a detailed report)</label
-                            >
+                            <div class="custom-file col-md-5 pr-3">
+                                <!-- <input type="file" id="outcome" name="outcome" class="form-control" /> -->
+                                <input type="file" class="custom-file-input" name="outcome" id="outcome">
+                                <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx files
+                                    only, 5MB max file size)</label>
+                            </div>
+                            @if ($errors->has('outcome'))
+                                <span class="text-danger">{{ $errors->first('outcome') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -337,8 +367,18 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution is to be
-                                implemented. (Please attach a detailed list if applicable)</label
-                            >
+                                implemented. (Please attach a detailed list if applicable)</label>
+                            <div class="custom-file col-md-5 pr-3">
+                                <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
+                                <input type="file" class="custom-file-input" name="implemented_details"
+                                       id="implemented_details">
+                                <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF or
+                                    .docx files only, 5MB max file size)</label>
+
+                            </div>
+                            @if ($errors->has('implemented_details'))
+                                <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -502,7 +542,7 @@
                             <input
                                 type="text"
                                 class="form-control"
-{{--                                value="{{ $form_one_data->developer_name }}"--}} // error line
+                                value="{{ $form_one_data->developer_name }}"
                                 name="developer_name"
 
                             />
