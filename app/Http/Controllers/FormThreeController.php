@@ -574,23 +574,33 @@ class FormThreeController extends Controller
 
       //Form three Update
     public function form_three_edit(Request $request){
+       //  dd($request->all());
 
          $id = $request->form_id;
 
         $request->validate([
-            'applicant_signature'=>'',
+          //  'applicant_signature'=>'',
             'applicant_name'=>'required',
             'applicant_contact'=>'required|numeric|digits:10',
             'applicant_email'=>'required|email',
             'applicant_designation'=>'required',
             'email_of_head'=>'required|email',
             'date'=>'date_format:Y-m-d|required',
-            'signed'=>'required',
+          //  'signed'=>'required',
             'outcome_file_new'=> 'mimes:docx,pdf|max:5120',
             'implemented_details_file_new'=> 'mimes:docx,pdf|max:5120'
         ]);
 
         $data = array();
+        $data['system_name'] = $request->system_name;
+                $data['focus_area'] = $request->focus_area;
+                $data['system_category'] = $request->system_category;
+                $data['system_challenges'] = $request->system_challenges;
+                $data['version'] = $request->version;
+                $data['release_year'] = $request->release_year;
+                $data['no_of_workers'] = $request->no_of_workers;
+                $data['no_of_facilities'] = $request->no_of_facilities;
+                $data['main_scope'] = $request->main_scope;
         $data['implementation_duration'] = $request->implementation_duration;
         $data['implemented_place'] = $request->implemented_place;
         $data['geographic_scope'] = $request->geographic_scope;

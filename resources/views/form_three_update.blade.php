@@ -133,7 +133,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
-                            readonly= true
+                            name="focus_area"
+
                           />
                         </div>
                       </div>
@@ -147,7 +148,8 @@
                           type="text"
                           class="form-control"
                           value="{{ $form_one_data->system_category }}"
-                          readonly
+                          name="system_category"
+
                         />
                         </div>
 
@@ -159,7 +161,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
-                            readonly
+                            name="system_challenges"
+
                           />
                         </div>
                       </div>
@@ -171,7 +174,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
-                            readonly
+                            name="version"
+
                           />
                         </div>
 
@@ -181,7 +185,9 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
-                            readonly
+                            name="release_year"
+                            id="datepicker"
+
                           />
                         </div>
 
@@ -193,7 +199,8 @@
                           type="number"
                           class="form-control"
                           value="{{ $form_one_data->no_of_workers }}"
-                          readonly
+                          name="no_of_workers"
+
                         />
                         </div>
 
@@ -205,7 +212,8 @@
                           type="number"
                           class="form-control"
                           value="{{ $form_one_data->no_of_facilities }}"
-                          readonly
+                          name="no_of_facilities"
+
                         />
                         </div>
                       </div>
@@ -221,7 +229,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
-                            readonly
+                            name="main_scope"
+
                           />
                         </div>
                       </div>
@@ -609,35 +618,40 @@
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                          <label>Digital Signature of the Applicant(s) *</label>
-                          <!-- Need To Add Digital Signature -->
-                          <div class="form-group col-md-5 pr-3">
-                            <div id="sig"></div>
-                              <br>
-                        <button id="clear" class="btn btn-danger">Clear Signature</button>
-                          <textarea id="signature" name="signed" style="display: none"></textarea>
-                            <!--   <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}"> -->
-                          <!--   <img
-                            src="{{ $form_one_data->applicant_signature }}" style="border: 3px solid #737575"; class="img-fluid " onContextMenu="return false;"  alt="Responsive image"/> -->
+                            <input type="radio" id="user_agree" value="agree" name="user_agree">
+                            <label>This appliacation is approved by {{ session('fname') }}</label>
+
+                            @if ($errors->has('user_agree'))
+                                <span class="text-danger">You need to accept the agreement</span>
+                            @endif
+{{--                          <label>Digital Signature of the Applicant(s) *</label>--}}
+{{--                          <!-- Need To Add Digital Signature -->--}}
+{{--                          <div class="form-group col-md-5 pr-3">--}}
+{{--                            <div id="sig"></div>--}}
+{{--                              <br>--}}
+{{--                        <button id="clear" class="btn btn-danger">Clear Signature</button>--}}
+{{--                          <textarea id="signature" name="signed" style="display: none"></textarea>--}}
+{{--                            <!--   <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}"> -->--}}
+{{--                          <!--   <img--}}
+{{--                            src="{{ $form_one_data->applicant_signature }}" style="border: 3px solid #737575"; class="img-fluid " onContextMenu="return false;"  alt="Responsive image"/> -->--}}
                           </div>
                         </div>
                          <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
+{{--                        <div class="form-group col-md-12 pr-3">--}}
                         @if ($errors->has('signed'))
                             <span class="text-danger">{{ $errors->first('signed') }}</span>
                         @endif
 
-                        </div>
+{{--                        </div>--}}
                       </div>
                       </div>
                       <div class="form-row pl-3 pr-3">
 
                       </div>
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Name of the Applicant *</label
-                          >
+                          <label>Name of the Applicant *</label>
                            <input
                             type="text"
                             class="form-control"
@@ -738,18 +752,33 @@
                         <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
-                          <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature"  style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
-                          <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
+                            <label>Recommended and forwarded,</label><br>
+                            <?php if($form_one_data->status == Null) { ?>
+                            <label>Not approved</label>
+                            <?php }  else { ?>
+                            <label>{{ $form_one_data->designation_of_head }} of {{ $form_one_data->institution_name }}</label>
 
-                             <?php }  ?>
+                            <?php }  ?>
+
+                            <div class="form-row pl-3 pr-3">
+                                <div class="form-group col-md-12 pr-3">
+                                    @if ($errors->has('signed'))
+                                        <span class="text-danger">{{ $errors->first('signed') }}</span>
+                                    @endif
+
+                                </div>
+                            </div>
+
+{{--                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special campaign :</label>--}}
+{{--                          <?php if($form_one_data->status == Null) { ?>--}}
+{{--                          <div id="sig"></div>--}}
+{{--                          <textarea id="signature"  style="display: none"></textarea>--}}
+{{--                        <br>--}}
+{{--                          <button id="clear" class="btn btn-danger">Clear Signature</button>--}}
+{{--                          <?php }  else { ?>--}}
+{{-- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">--}}
+
+{{--                             <?php }  ?>--}}
 
 
 
@@ -760,7 +789,7 @@ campaign :</label
                           <label
                             >Comments Of Head</label
                           >
-                          <textarea class="form-control"  readonly name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
+                          <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
                              <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                           @endif
@@ -780,7 +809,7 @@ campaign :</label
                             name="name_of_head"
                             value="{{ $form_one_data->name_of_head }}"
                             placeholder="Enter Name"
-                            readonly
+
                           />
                           @if ($errors->has('name_of_head'))
                              <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
@@ -797,7 +826,7 @@ campaign :</label
                             name="designation_of_head"
                             value="{{ $form_one_data->designation_of_head }}"
                             placeholder="Enter Designation"
-                            readonly
+
                           />
                           @if ($errors->has('designation_of_head'))
                             <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
@@ -838,10 +867,15 @@ campaign :</label
                         <?php if($form_one_data->status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
                         </div>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>
+
+                         <?php } else {
+                             ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+
+                         } } ?>
+                       </div>
+
 
                       </div>
 
@@ -858,7 +892,7 @@ campaign :</label
                           name="moh_updated"
                           placeholder="YYYY-MM-DD"
                           value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
-                            readonly
+
                         />
                           @else
                           <input
@@ -890,10 +924,13 @@ campaign :</label
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>
+
+
+                         <?php }else {
+                             ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         } } ?>
                        </div>
 
 
