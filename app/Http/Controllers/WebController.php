@@ -957,6 +957,7 @@ class WebController extends Controller
 
 
         $formThreeCheck = DB::table('form_three')->where('user_id', '=', $id)->first();
+     //   dd($form_one_data);
 
         return view('pending_forms_02', compact('form_one_data', 'formThreeCheck'));
     }
@@ -978,6 +979,10 @@ class WebController extends Controller
                 ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                 ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
                 ->get();
+
+            if ($form_one_data->isEmpty()) {
+                $form_one_data = DB::table('form_three')->get();
+            }
         } else {
 
             $form_one_data = DB::table('form_one')
@@ -987,16 +992,21 @@ class WebController extends Controller
                 ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
                 ->where('form_one.institution_id', $institution_id)
                 ->get();
+
+            if ($form_one_data->isEmpty()) {
+                $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+            }
         }
 
-        if ($form_one_data->isEmpty()) {
-            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
-        }
+//        if ($form_one_data->isEmpty()) {
+//            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+//        }
 
         // $form_one_data = DB::table('form_one')
         //  ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
         //   ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
         //    ->select('form_one.*','form_two.*','form_three.*')->get();
+      //  dd($form_one_data);
         return view('pending_forms_03', compact('form_one_data'));
     }
 

@@ -91,6 +91,7 @@
                 @csrf
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
+                        <input name="form_two_id" id="form_two_id" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
@@ -926,6 +927,28 @@
                 alert('Error checking Institution ID.'+ errorThrown);
             }
         });
+
+        $.ajax({
+            url: '/check_form_two_id',
+            type: 'GET',
+            data: {institutionId: institutionId, systemName: systemName},
+            success: function(response) {
+                if (response.exists) {
+                    if(response.form_two_id){
+                        $('#form_two_id').val(response.form_two_id);
+
+                    }
+
+                } else {
+
+                    $('#form_two_id').val(0);
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
+
     });
 
     // $(document).ready(function (){

@@ -779,6 +779,7 @@ class FormTwoController extends Controller
             ->where('form_two.id', $id)
             ->orderBy('form_two_comment.id', 'desc')
             ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment', 'form_two.*')->first();
+      //  dd($form_one_data);
 
         $form_two_developer = DB::table('developer_team')
             ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
