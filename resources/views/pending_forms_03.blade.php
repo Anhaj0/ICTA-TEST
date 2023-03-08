@@ -79,10 +79,10 @@
                      <td>
                              <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
                          @switch(true)
-                             @case($formThreeCheck)
-                                 <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>
-                                 @break
-                                 @break
+{{--                             @case($formThreeCheck)--}}
+{{--                                 <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
+{{--                                 @break--}}
+{{--                                 @break--}}
                              @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
                                  <a href="{{ URL::to('/application_three/'.$form_one_data->id) }}">
                                      <label class="btn btn-block btn-success btn-sm">Continue</label> </a>
@@ -93,7 +93,7 @@
                                  <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
                                  @break
                              @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
-                                 <a href="{{ URL::to('/form_two_edit_page/'.$form_one_data->id) }}">
+                                 <a href="{{ URL::to('/form_three_edit_page/'.$form_one_data->id) }}">
                                      <label class="btn btn-block btn-primary btn-sm">Edit</label>  </a>
                                  @break
                              @default

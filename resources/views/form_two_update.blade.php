@@ -1350,6 +1350,7 @@
                             <span class="text-danger">{{ $errors->first('signed') }}</span>
                         @endif
                       </div>
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
@@ -1450,9 +1451,7 @@
                                  <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
+                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special campaign :</label>
                           <?php if($form_one_data->status == Null) { ?>
                           <div id="sig"></div>
                           <textarea id="signature"  style="display: none"></textarea>
