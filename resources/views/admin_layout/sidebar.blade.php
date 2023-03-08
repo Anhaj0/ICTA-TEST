@@ -191,9 +191,9 @@
 
                         <?php  if(session('user_category') == 'MOH - Health Information Unit Users'  || session('user_category') == 'Observer')   { ?>
                         <li
-                            class="nav-item {{ request()->is('load_applications*') ? 'active menu-is-opening menu-open' : '' }}">
+                            class="nav-item {{ request()->is('report*') ? 'active menu-is-opening menu-open' : '' }}">
                             <a href="#"
-                                class="nav-link {{ request()->is('load_applications*') ? 'active' : '' }}">
+                                class="nav-link {{ request()->is('report*') ? 'active' : '' }}">
                                 <i class="nav-icon fas  fa-copy"></i>
                                 <p>
                                     Reports List
@@ -210,7 +210,7 @@
                                 </li>
                                 <li class="nav-item">
                                     <a href="{{ URL::to('/report_approved_software') }}"
-                                        class="nav-link {{ request()->is('report_system*') ? 'active' : '' }}">
+                                        class="nav-link {{ request()->is('report_approved_software*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
                                         <p>Software Wise</p>
                                     </a>

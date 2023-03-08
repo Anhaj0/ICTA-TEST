@@ -18,14 +18,121 @@ class ReportGenerateController extends Controller
 
     public function report_hospital_submit(Request $request)
     {
-        $institution_type = $request->input('institution_type');
-        $institution_location = $request->input('institution_location');
         $HIN = $request->input('HIN');
-        $system_name = $request->input('system_name');
+        $institutionType = $request->input('institution_type');
+        $systemName = $request->input('system_name');
+        $form = $request->input('form_name');
+        $form_status = $request->input('form_status');
 
-        $data = DB::table("form_two")->where('system_name', '=', $system_name)->get();
+        // dd($form);
 
-        return response()->json(['success' => true, 'message' => 'Data submitted successfully', 'data' => $data]);
+        switch ($form_status) {
+            case 'Approved':
+                $form_status = 1;
+                break;
+            case 'Pending':
+                $form_status = NULL;
+                break;
+            case 'Rejected':
+                $form_status = 2;
+                break;
+            case 'Reverted':
+                $form_status = 3;
+                break;
+            case 'all':
+                $form_status = 'all';
+                break;
+            case null:
+                $form_status = 'all';
+                break;
+        }
+
+        $query = DB::table(function ($subquery) use ($form) {
+            if ($form == 'all') {
+                $subquery->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                )
+                ->from('form_one')
+                ->unionAll(DB::table('form_two')->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                ))
+                ->unionAll(DB::table('form_three')->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                ));
+            } else {
+                $subquery = DB::table($form)->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                );
+            }
+        }, 'allForms');
+
+        if ($HIN != 'all') {
+            $query->where('allForms.institution_name', $HIN);
+        }
+
+        if ($institutionType != 'all') {
+            $query->where('allForms.institution_type', $institutionType);
+        }
+
+        if ($systemName != 'all') {
+            $query->where('allForms.system_name', $systemName);
+        }
+
+        if ($form_status != 'all') {
+            $query->where('allForms.moh_status', $form_status);
+        }
+
+        $data = $query->get();
+
+        return response()->json(['success' => true, 'message' => 'Data received', 'data' => $data]);
     }
 
     public function report_approved_software_submit(Request $request)
@@ -68,6 +175,73 @@ class ReportGenerateController extends Controller
                 $form_status = 'all';
                 break;
         }
+
+        $query = DB::table(function ($subquery) use ($form) {
+            if ($form == 'all') {
+                $subquery->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                )
+                ->from('form_one')
+                ->unionAll(DB::table('form_two')->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                ))
+                ->unionAll(DB::table('form_three')->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                ));
+            } else {
+                $subquery = DB::table($form)->select(
+                'institution_name',
+                'institution_type',
+                'Longitude',
+                'Latitude',
+                'institution_location',
+                'system_name',
+                'focus_area',
+                'system_category',
+                'system_challenges',
+                'version',
+                'release_year',
+                'no_of_workers',
+                'no_of_facilities'
+                );
+            }
+        }, 'allForms');
 
 
         if ($location == 'all' && $system_name == 'all' && $form_status == 'all') {
@@ -121,7 +295,7 @@ class ReportGenerateController extends Controller
             'version',
             'Release year',
             'No of health care workers',
-            'No of health care workers',
+            'No of health care facilities',
             'Overview of digital health Implementation',
             'The primary purpose of the solution',
             'Start date',
@@ -217,7 +391,7 @@ class ReportGenerateController extends Controller
             // Add new page to the PDF document
             // $pdf->Image('logo.png', 10, 6, 30);
             // Arial bold 15
-            
+
             $pdf->AddPage('P', 'A4');
             // Set font
             $pdf->SetFont('Arial', 'B', 16);
