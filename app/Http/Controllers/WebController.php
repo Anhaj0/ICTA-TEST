@@ -164,9 +164,9 @@ class WebController extends Controller
             ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
             ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
             ->leftjoin('form_one_comment', 'form_one_comment.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+           // ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_one.id', $id)
-            ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_one_comment.comment', 'form_one.id as id')->first();
+            ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_one_comment.comment', 'form_one.id as id')->first();
 
 
         $form_one_deliverables = DB::table('form_one_deliverables')
@@ -216,6 +216,7 @@ class WebController extends Controller
 
         //Form one user category
         $form_one_user_category = DB::table('form_one_user_category')->where('form_one_id', $id)->get();
+       // dd($form_one_user_category);
 
         if (!($form_one_user_category == Null)) {
 
@@ -248,6 +249,7 @@ class WebController extends Controller
                     "user_category_05" => $user_category_05
                 ]
             ];
+          //  dd($userCategories);
         }
 
         //form 1 deliverables
@@ -356,6 +358,7 @@ class WebController extends Controller
                 ]
             ];
         }
+      //  dd($form_one_data);
 
 
         return view('form_two', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'form_two_developer'));
@@ -973,29 +976,33 @@ class WebController extends Controller
 
         if ($user_category == 'MOH - Health Information Unit Users') {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                ->get();
+            $form_one_data = DB::table('form_three')->get();
 
-            if ($form_one_data->isEmpty()) {
-                $form_one_data = DB::table('form_three')->get();
-            }
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//                ->get();
+
+//            if ($form_one_data->isEmpty()) {
+//                $form_one_data = DB::table('form_three')->get();
+//            }
         } else {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                ->where('form_one.institution_id', $institution_id)
-                ->get();
+            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
 
-            if ($form_one_data->isEmpty()) {
-                $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
-            }
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//                ->where('form_one.institution_id', $institution_id)
+//                ->get();
+//
+//            if ($form_one_data->isEmpty()) {
+//                $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+//            }
         }
 
 //        if ($form_one_data->isEmpty()) {

@@ -427,19 +427,27 @@ class FormThreeController extends Controller
     {
             // dd($id);
         $id = $id;
-       $form_one_data =  DB::table('form_one')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+
+        $form_one_data =  DB::table('form_three')
             ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-              ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+            ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
             ->where('form_three.id', $id)
-             ->orderBy('form_three_comment.id','desc')
-            ->select('form_one.*','form_two.*','form_three.*','form_three_comment.comment')->first();
+            ->orderBy('form_three_comment.id','desc')
+            ->select('form_three.*','form_three_comment.comment')->first();
+
+//       $form_one_data =  DB::table('form_one')
+//            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+//              ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+//            ->where('form_three.id', $id)
+//             ->orderBy('form_three_comment.id','desc')
+//            ->select('form_one.*','form_two.*','form_three.*','form_three_comment.comment')->first();
      //  dd($form_one_data);
         if ($form_one_data == null)
         {
-         //   $form_one_data = DB::table('form_three')->where('form_three.id', $id)->where()
+           // $form_one_data = DB::table('form_three')->where('form_three.id', $id)->first();
         }
 
 
@@ -482,7 +490,7 @@ class FormThreeController extends Controller
 
            }
 
-         //   dd($allFiles);
+          //  dd($form_one_data);
 
        // DB::table('form_one')->where('id', $id)->get();
           return view('form_three_pending_moh',compact('form_one_data','allFiles'));
