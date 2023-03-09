@@ -30,9 +30,7 @@
                                                 <label>Form Name (form number) *</label>
                                                 <select id="form_name" class="form-control select2bs4"
                                                     style="width: 100%;" name="form_name" required>
-                                                    <option selected="selected" disabled>Select Form</option>
-                                                    <option {{ old('form_name') == 'all' ? 'selected' : '' }}
-                                                        value='all'>All</option>
+                                                    <option selected disabled>Select Form</option>
                                                     <option {{ old('form_name') == 'form_one' ? 'selected' : '' }}
                                                         value='form_one'>Form One</option>
                                                     <option {{ old('form_name') == 'form_two' ? 'selected' : '' }}
@@ -52,7 +50,7 @@
                                                     <select class="form-control select2bs4" id="system_name"
                                                         style="width: 100%;" name="system_name" required>
 
-                                                        <option selected="selected" disabled="disabled">Select health
+                                                        <option selected disabled="disabled">Select health
                                                             Information System
                                                         </option>
                                                         <option {{ old('system_name') == 'all' ? 'selected' : '' }}
@@ -75,32 +73,6 @@
                                         </div>
 
                                         <div class="form-row pl-3 pr-3">
-
-                                            <div class="form-group col-md-6 pr-3">
-                                                <label>Health Institution Location (Address)</label>
-
-                                                <select class="form-control select2bs4" id="institution_location"
-                                                    style="width: 100%;" name="institution_location">
-
-                                                    <option selected="selected" disabled="disabled">Select health
-                                                        Institution Location
-                                                    </option>
-                                                    <option {{ old('system_name') == 'all' ? 'selected' : '' }}
-                                                        value="all"> All </option>
-                                                    @for ($y = 0; $y < count($allInstitutions); $y++)
-                                                        <option
-                                                            {{ old('institution_location') == $allInstitutions[$y]['attributes']['address'] ? 'selected' : '' }}
-                                                            value="{{ $allInstitutions[$y]['attributes']['address'] }}"
-                                                            data-address="{{ $allInstitutions[$y]['attributes']['objectid_1'] }}">
-                                                            {{ $allInstitutions[$y]['attributes']['address'] }}
-                                                        </option>
-                                                    @endfor
-                                                </select>
-                                                @if ($errors->has('institution_location'))
-                                                    <span
-                                                        class="text-danger ">{{ $errors->first('institution_location') }}</span>
-                                                @endif
-                                            </div>
 
                                             <div class="form-group col-md-6 pr-3">
                                                 <label>Health Institution Type</label>
