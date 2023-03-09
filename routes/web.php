@@ -170,3 +170,6 @@ Route::post('/update_publish_status_two', [FormTwoController::class, "updatePubl
 
 // Form Three publish status update
 Route::post('/update_publish_status_three', [FormThreeController::class, "updatePublish"]);
+
+// Check whether form two submitted or not while continuing with form one
+Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOneID"]);

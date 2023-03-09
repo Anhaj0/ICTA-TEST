@@ -13,6 +13,7 @@ use Response;
 class FormOneController extends Controller
 {
     public function form_one(Request $request){
+      //  dd($request->all());
 
         $request->validate([
             'HIN' => 'required',

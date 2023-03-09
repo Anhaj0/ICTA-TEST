@@ -66,14 +66,13 @@
 
                           <label
                             >Health Institution Name</label>
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" readonly />
+                          <input type="text" class="form-control" name="institution_name" value="{{ $form_one_data->institution_name }}" readonly />
+                          <input type="hidden"  id="form1_id" value="{{ $form_one_data->id }}" readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Health Institution Type</label
-                          >
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" readonly/>
+                          <label>Health Institution Type</label>
+                          <input type="text" class="form-control" name="institution_type" value="{{ $form_one_data->institution_type }}" readonly/>
 
                         </div>
                       </div>
@@ -88,6 +87,7 @@
                             class="form-control"
                             id="x_coordina"
                             value="{{ $form_one_data->Longitude }}"
+                            name="long"
                             readonly
                           />
                         </div>
@@ -100,6 +100,7 @@
                             class="form-control"
                             id="y_coordina"
                             value="{{ $form_one_data->Latitude }}"
+                            name="lat"
                             readonly
                           />
                         </div>
@@ -109,7 +110,7 @@
                             >Health Institution Location (Address)</label
                           >
 
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" name="institution_location" value="{{ $form_one_data->institution_location }}" readonly/>
 
                         </div>
                       </div>
@@ -124,6 +125,8 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
+                            name="system_name"
+                            id="system_name"
                             readonly/>
 
                         </div>
@@ -136,6 +139,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
+                            name="focus_area"
                             readonly= true
                           />
 
@@ -151,6 +155,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_category }}"
+                            name="system_category"
                             readonly
                           />
                         </div>
@@ -163,6 +168,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
+                            name="system_challenges"
                             readonly
                           />
                         </div>
@@ -175,6 +181,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
+                            name="version"
                             readonly
                           />
                         </div>
@@ -185,6 +192,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
+                            name="release_year"
                             readonly
                           />
                         </div>
@@ -197,6 +205,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_workers }}"
+                            name="no_of_workers"
                             readonly
                           />
                         </div>
@@ -209,6 +218,7 @@
                             type="number"
                             class="form-control"
                             value="{{ $form_one_data->no_of_facilities }}"
+                            name="no_of_facilities"
                             readonly
                           />
                         </div>
@@ -225,6 +235,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
+                            name="main_scope"
                             readonly
                           />
                         </div>
@@ -236,7 +247,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label"
                                 >Academic (Research)</label>
                           </div>
@@ -244,7 +255,7 @@
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Operational</label>
                           </div>
                         </div>
@@ -260,6 +271,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->project_start_date }}"
+                            name="project_start_date"
                             readonly
                           />
                         </div>
@@ -271,14 +283,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-               <input type="radio" id="current_stage" value="Opportunity and Ideation" {{($form_one_data->current_stage == 'Opportunity and Ideation') ? 'checked' : 'disabled'}}>
+               <input type="radio" id="current_stage" name="current_stage" value="Opportunity and Ideation" {{($form_one_data->current_stage == 'Opportunity and Ideation') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Opportunity and Ideation</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Preparation and Completion" {{($form_one_data->current_stage == 'Preparation and Completion') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Preparation and Completion" {{($form_one_data->current_stage == 'Preparation and Completion') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Preparation and Completion</label>
                           </div>
                         </div>
@@ -287,14 +299,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Analysis and Design" {{($form_one_data->current_stage == 'Analysis and Design') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Analysis and Design" {{($form_one_data->current_stage == 'Analysis and Design') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Analysis and Design</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Implementation Planning" {{($form_one_data->current_stage == 'Implementation Planning') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Implementation Planning" {{($form_one_data->current_stage == 'Implementation Planning') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Implementation Planning</label>
                           </div>
                         </div>
@@ -303,14 +315,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Developing or Adopting Solution" {{($form_one_data->current_stage == 'Developing or Adopting Solution') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Developing or Adopting Solution" {{($form_one_data->current_stage == 'Developing or Adopting Solution') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Developing or Adopting Solution</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" value="Piloting and Evidence Generation" {{($form_one_data->current_stage == 'Piloting and Evidence Generation') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage" value="Piloting and Evidence Generation" {{($form_one_data->current_stage == 'Piloting and Evidence Generation') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Piloting and Evidence Generation</label>
                           </div>
                         </div>
@@ -319,14 +331,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage" value="Package and Advocacy" {{($form_one_data->current_stage == 'Package and Advocacy') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage" value="Package and Advocacy" {{($form_one_data->current_stage == 'Package and Advocacy') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Package and Advocacy</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Deploying" {{($form_one_data->current_stage == 'Deploying') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Deploying" {{($form_one_data->current_stage == 'Deploying') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Deploying</label>
                           </div>
                       </div>
@@ -335,14 +347,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Scaling Up" {{($form_one_data->current_stage == 'Scaling Up') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Scaling Up" {{($form_one_data->current_stage == 'Scaling Up') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Scaling Up</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="current_stage"  value="Handover or Complete" {{($form_one_data->current_stage == 'Handover or Complete') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="current_stage" name="current_stage"  value="Handover or Complete" {{($form_one_data->current_stage == 'Handover or Complete') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Handover or Complete</label>
                           </div>
                         </div>
@@ -358,7 +370,7 @@
                             >What are the Health System Challenges addressed by
                             the Digital Health Intervention?</label
                           >
-                            <textarea class="form-control"  rows="5" readonly>{{ $form_one_data->proposal_intervention }}</textarea>
+                            <textarea class="form-control" name="proposal_intervention"  rows="5" readonly>{{ $form_one_data->proposal_intervention }}</textarea>
                         </div>
                       </div>
 
@@ -367,7 +379,7 @@
                           <label
                             >Proposed Solution</label
                           >
-                             <textarea class="form-control"  rows="5" readonly >{{ $form_one_data->proposed_solution }}</textarea>
+                             <textarea class="form-control" name="proposed_solution"  rows="5" readonly >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
                       </div>
 
@@ -382,6 +394,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->rationale_of_proposed_solution }}"
+                            name="rationale_of_proposed_solution"
                             readonly
                           />
                         </div>
@@ -404,6 +417,7 @@
                             type="text"
                             class="form-control"
                             value="{{$form_one_data->other_systems }}"
+                            name="other_systems"
                             readonly
                           />
                         </div>
@@ -412,17 +426,33 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                           <label
-                            >What information security standards does your
-                            digital health project use?</label
+                            >What data standards does your digital health project use?</label
                           >
                           <input
                             type="text"
                             class="form-control"
-                            value="{{ $form_one_data->security_standards }}"
+                            value="{{ $form_one_data->data_standards }}"
+                            name="data_standards"
                             readonly
                           />
                         </div>
                       </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label
+                                >What information security standards does your
+                                    digital health project use?</label
+                                >
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    value="{{ $form_one_data->security_standards }}"
+                                    name="security_standards"
+                                    readonly
+                                />
+                            </div>
+                        </div>
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -433,6 +463,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->implementation_place }}"
+                            name="implementation_place"
                             readonly
                           />
 
@@ -460,14 +491,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="No Licensing" {{($form_one_data->licensing_type == 'No Licensing') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type"  value="No Licensing" {{($form_one_data->licensing_type == 'No Licensing') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">No Licensing</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Commercial" {{($form_one_data->licensing_type == 'Commercial') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type"  value="Commercial" {{($form_one_data->licensing_type == 'Commercial') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Commercial</label>
                           </div>
                         </div>
@@ -476,14 +507,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Freemium" {{($form_one_data->licensing_type == 'Freemium') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type"  value="Freemium" {{($form_one_data->licensing_type == 'Freemium') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Freemium</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Public Domain" {{($form_one_data->licensing_type == 'Public Domain') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Public Domain" {{($form_one_data->licensing_type == 'Public Domain') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Public Domain</label>
                           </div>
                         </div>
@@ -492,14 +523,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Non-protective Free and Open Source Software" {{($form_one_data->licensing_type == 'Non-protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Non-protective Free and Open Source Software" {{($form_one_data->licensing_type == 'Non-protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Non-protective Free and Open Source Software</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="protective Free and Open Source Software" {{($form_one_data->licensing_type == 'protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type" value="protective Free and Open Source Software" {{($form_one_data->licensing_type == 'protective Free and Open Source Software') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Protective Free and Open Source Software</label>
                           </div>
                         </div>
@@ -508,7 +539,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Owned by an entity of GoSL" {{($form_one_data->licensing_type == 'Owned by an entity of GoSL') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="licensing_type" name="licensing_type" value="Owned by an entity of GoSL" {{($form_one_data->licensing_type == 'Owned by an entity of GoSL') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Owned by an entity of GoSL</label>
                           </div>
                         </div>
@@ -523,6 +554,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->ownership }}"
+                            name="ownership"
                             readonly/>
                         </div>
                       </div>
@@ -922,6 +954,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->code_link }}"
+                            name="code_link"
                             readonly
                           />
                         </div>
@@ -935,6 +968,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->demo_link }}"
+                            name="demo_link"
                             readonly
                           />
                         </div>
@@ -950,6 +984,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->wiki_link }}"
+                            name="wiki_link"
                             readonly
                           />
                         </div>
@@ -1088,7 +1123,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : 'disabled') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_01" value="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : 'disabled') }}/>
                             <label class="form-check-label">GoSL</label>
                           </div>
                         </div>
@@ -1190,61 +1225,60 @@
                         </div>
                       </div>
 
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label >Signatures of the applicant/ applicants</label>
-                          <ul class="list-group">
-                            <li class="list-group-item">
-                              I/we/The company hereby attest that all details
-                              provided above are true to my/our/company’s
-                              knowledge.<br /><br />
-                              I understand that the Ministry of Health reserves
-                              the right, in its sole discretion, to decide on
-                              applications for enlisting and/ or verification of
-                              electronic health information systems and the
-                              Ministry of Health shall not be liable for any
-                              loss whatsoever to me/us/the company by reason of
-                              any such decision made.<br /><br />
-                              Similarly, if my/our/company’s conduct violates
-                              any policies, regulations or procedures of the
-                              Ministry of Health, I/we/the company understand
-                              that enlisting status and/ or the verification
-                              status of the concerned health information system
-                              may be withdrawn, at the sole discretion of the
-                              Ministry.
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
+{{--                      <div class="form-row pl-3 pr-3">--}}
+{{--                        <div class="form-group col-md-12 pr-3">--}}
+{{--                          <label >Signatures of the applicant/ applicants</label>--}}
+{{--                          <ul class="list-group">--}}
+{{--                            <li class="list-group-item">--}}
+{{--                              I/we/The company hereby attest that all details--}}
+{{--                              provided above are true to my/our/company’s--}}
+{{--                              knowledge.<br /><br />--}}
+{{--                              I understand that the Ministry of Health reserves--}}
+{{--                              the right, in its sole discretion, to decide on--}}
+{{--                              applications for enlisting and/ or verification of--}}
+{{--                              electronic health information systems and the--}}
+{{--                              Ministry of Health shall not be liable for any--}}
+{{--                              loss whatsoever to me/us/the company by reason of--}}
+{{--                              any such decision made.<br /><br />--}}
+{{--                              Similarly, if my/our/company’s conduct violates--}}
+{{--                              any policies, regulations or procedures of the--}}
+{{--                              Ministry of Health, I/we/the company understand--}}
+{{--                              that enlisting status and/ or the verification--}}
+{{--                              status of the concerned health information system--}}
+{{--                              may be withdrawn, at the sole discretion of the--}}
+{{--                              Ministry.--}}
+{{--                            </li>--}}
+{{--                          </ul>--}}
+{{--                        </div>--}}
+{{--                      </div>--}}
 
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label>Digital Signature of the Applicant(s) *</label>
-                          <!-- Need To Add Digital Signature -->
-                          <div class="form-group col-md-5 pr-3">
-                              <div id="sig"></div>
-                              <br>
-                        <button id="clear" class="btn btn-danger">Clear Signature</button>
+{{--                      <div class="form-row pl-3 pr-3">--}}
+{{--                        <div class="form-group col-md-12 pr-3">--}}
+{{--                          <label>Digital Signature of the Applicant(s) *</label>--}}
+{{--                          <!-- Need To Add Digital Signature -->--}}
+{{--                          <div class="form-group col-md-5 pr-3">--}}
+{{--                              <div id="sig"></div>--}}
+{{--                              <br>--}}
+{{--                        <button id="clear" class="btn btn-danger">Clear Signature</button>--}}
 
-                        <textarea id="signature" name="signed" style="display: none"></textarea>
-                          <!--   <img
-                            src="{{ $form_one_data->applicant_signature }}" style="border: 3px solid #737575"; class="img-fluid " onContextMenu="return false;"  alt="Responsive image"/> -->
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                        @if ($errors->has('signed'))
-                            <span class="text-danger">{{ $errors->first('signed') }}</span>
-                        @endif
+{{--                        <textarea id="signature" name="signed" style="display: none"></textarea>--}}
+{{--                          <!--   <img--}}
+{{--                            src="{{ $form_one_data->applicant_signature }}" style="border: 3px solid #737575"; class="img-fluid " onContextMenu="return false;"  alt="Responsive image"/> -->--}}
+{{--                          </div>--}}
+{{--                        </div>--}}
+{{--                      </div>--}}
+{{--                      <div class="form-row pl-3 pr-3">--}}
+{{--                        <div class="form-group col-md-12 pr-3">--}}
+{{--                        @if ($errors->has('signed'))--}}
+{{--                            <span class="text-danger">{{ $errors->first('signed') }}</span>--}}
+{{--                        @endif--}}
 
-                        </div>
-                      </div>
+{{--                        </div>--}}
+{{--                      </div>--}}
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Name of the Applicant *</label
-                          >
+                          <label>Name of the Applicant *</label>
                           <input
                             type="text"
                             class="form-control"
@@ -1359,6 +1393,46 @@
                         </div>
                       </div>
 
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label>Signatures of the applicant/ applicants</label>
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        I/we/The company hereby attest that all details
+                                        provided above are true to my/our/company’s
+                                        knowledge.<br /><br />
+                                        I understand that the Ministry of Health reserves
+                                        the right, in its sole discretion, to decide on
+                                        applications for enlisting and/ or verification of
+                                        electronic health information systems and the
+                                        Ministry of Health shall not be liable for any
+                                        loss whatsoever to me/us/the company by reason of
+                                        any such decision made.<br /><br />
+                                        Similarly, if my/our/company’s conduct violates
+                                        any policies, regulations or procedures of the
+                                        Ministry of Health, I/we/the company understand
+                                        that enlisting status and/ or the verification
+                                        status of the concerned health information system
+                                        may be withdrawn, at the sole discretion of the
+                                        Ministry.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <input type="radio" id="user_agree" value="agree" name="user_agree">
+                                <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
+
+                                @if ($errors->has('user_agree'))
+                                    <span class="text-danger">You need to accept the agreement</span>
+                                @endif
+                                <!-- Need To Add Digital Signature -->
+
+                            </div>
+                        </div>
+
 
 
 
@@ -1373,6 +1447,7 @@
                       <div class="row pl-2 pr-3">
                         <span id="span_submit_btn" class="text-danger"></span>
                       </div>
+                        <h3 id="hidesubmitbtn"><span class="badge badge-success">You already submitted this form</span></h3>
                     </div>
                   </form>
                 </div>
@@ -1482,6 +1557,32 @@ function load_table(){
  $('#developoers').val(myJSON);
 
   };
+
+ $(document).ready(function () {
+    // $('#hidesubmitbtn').hide();
+     var formOneId = $('#form1_id').val();
+
+    // alert(formOneId);
+
+     $.ajax({
+         url: '/check_form_one_id',
+         type: 'GET',
+         data: {formOneId: formOneId},
+         success: function(response) {
+             if (response.exists) {
+
+                 $('#submitbtn').hide();
+             }else {
+
+                 $('#hidesubmitbtn').hide();
+             }
+         },
+         error: function(jqXHR, textStatus, errorThrown) {
+             alert('Error checking Institution ID.'+ errorThrown);
+         }
+     });
+
+ });
 
 </script>
 

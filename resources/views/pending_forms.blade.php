@@ -83,8 +83,8 @@
 {{--                           <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
 {{--                           @break--}}
                          @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
-{{--                        <a href="{{ URL::to('/application_two/'.$form_one_data->id) }}">--}}
-                        <a href="{{ URL::to('/application_two/') }}">
+                        <a href="{{ URL::to('/application_two/'.$form_one_data->id) }}">
+{{--                        <a href="{{ URL::to('/application_two/') }}">--}}
                          <label class="btn btn-block btn-success btn-sm">Continue</label> </a>
                        @break
                         @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
