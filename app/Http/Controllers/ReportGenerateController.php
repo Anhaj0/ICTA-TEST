@@ -195,7 +195,7 @@ class ReportGenerateController extends Controller
             } elseif ($form == 'form_two') {
                 $this->frmTwo($data);
             } elseif ($form == 'form_three') {
-                dd($data);
+                $this->frmThree($data);
             }
         }
     }
@@ -446,8 +446,16 @@ class ReportGenerateController extends Controller
         $pdf->Output('sldha_form_one.pdf', 'D'); // Output the PDF document
     }
 
-    function frmTwo($data)
-    {
+
+
+
+
+
+
+
+    function frmTwo($data){
+
+
         $pdf = new Fpdf();
         // Define table headers(  add header and data one by one)
         $headers = array(
@@ -805,4 +813,137 @@ class ReportGenerateController extends Controller
 
         $pdf->Output('sldha_form_two.pdf', 'D'); // Output the PDF document
     }
+
+
+
+
+
+
+
+
+
+    function frmThree($data)
+    {
+        $pdf = new Fpdf();
+        // Define table headers(  add header and data one by one)
+        $headers = array(
+            'ID',
+            'Institution',
+            'Health Institution Type',
+            'Longitude',
+            'Latitude',
+            'Health Institution Location',
+            'Name of the Health Information System/Digital Health Solution',
+            'Health Focus Area',
+            'Health system category',
+            'Health system challenges',
+            'version',
+            'Release year',
+            'No of health care workers',
+            'No of health care facilities',
+            // 'Overview of digital health Implementation',
+            // 'The primary purpose of the solution',
+            // 'Start date',
+            // 'Current stage',
+            // 'Summary of the proposal',
+            // 'Proposed Solution',
+            // 'If existing solutions are available for the same scope, rationale of the proposed solution',
+            // 'What other system do you interoperate with?',
+            // 'What data standards does your digital health project use?',
+            // 'What information security standards does your digital health project use?',
+            // 'Places (category) of Implementation',
+            // 'Copyright details',
+            // 'Licensing Type',
+            // 'Ownership [Person(s) / Organisation(s)]',
+            // 'Link to code documentation (optional)',
+            // 'Link to a demo of the solution (Optional)',
+            // 'Link to the solution wiki page (Optional)',
+            // 'Technical Details',
+            // 'Nature of the development',
+            // 'Approximate cost of development',
+            // 'Conflicts of interests',
+        );
+
+        // Define table data
+        foreach ($data as $col) {
+            $date[] = array(
+                $col->id,
+                $col->institution_name,
+                $col->institution_type,
+                $col->Longitude,
+                $col->Latitude,
+                $col->institution_location,
+                $col->system_name,
+                $col->focus_area,
+                $col->system_category,
+                $col->system_challenges,
+                $col->version,
+                $col->release_year,
+                $col->no_of_workers,
+                $col->no_of_facilities,
+                // $col->main_scope,
+                // $col->primary_purpose,
+                // $col->project_start_date,
+                // $col->current_stage,
+                // $col->proposal_intervention,
+                // $col->proposed_solution,
+                // $col->rationale_of_proposed_solution,
+                // $col->other_systems,
+                // $col->data_standards,
+                // $col->security_standards,
+                // $col->implementation_place,
+                // $col->copyright_details,
+                // $col->licensing_type,
+                // $col->ownership,
+                // $col->code_link,
+                // $col->demo_link,
+                // $col->wiki_link,
+                // $col->project_start_date,
+                // $col->software_nature,
+                // $col->development_cost,
+                // $col->conflicts,
+            );
+        }
+
+
+
+
+        //starting to create the pdf
+        for ($j = 0; $j < count($data); $j++) {
+
+            //default data ( above details of developer_details )
+            $pdf->AddPage('P', 'A4');
+            $colWidth = 0;
+            $colHeight = 10;
+            $pdf->SetFont('Arial', 'B', 16);
+            $pdf->Cell(50, 30, $headers[1] . ' : ' . $date[$j][1], 0, 1, 1);
+
+            //in this for loop started with '1' because i pass a data that no need of show in pdf and add that to a key value as '0'
+            for ($i = 1; $i < count($headers); $i++) {
+
+                $row0 =  $headers[$i] . '            :  ' . $date[$j][$i];
+
+                $pdf->SetFont('Arial', 'B', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row0, 0, strlen($headers[$i]) + 3), 0, 0);
+
+                $pdf->SetFont('Arial', '', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row0, strlen($headers[$i]) + 3), 0, 1);
+            }
+
+            $pdf->Ln();
+
+        }
+
+        $pdf->Ln();
+
+        $pdf->Output('sldha_form_three.pdf', 'D'); // Output the PDF document
+    }
+
+
+
+
+
+
+
+
 }
