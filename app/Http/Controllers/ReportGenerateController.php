@@ -346,7 +346,7 @@ class ReportGenerateController extends Controller
         $pdf = new Fpdf();
         // Define table headers(  add header and data one by one)
         $headers = array(
-            'institution ID',
+            'ID',
             'Institution',
             'Health Institution Type',
             'Longitude',
@@ -374,32 +374,18 @@ class ReportGenerateController extends Controller
             'Copyright details',
             'Licensing Type',
             'Ownership [Person(s) / Organisation(s)]',
-            // 'Owners category',
-            // 'Front end user category of the proposing system',
-            // 'Deliverables',
             'Link to code documentation (optional)',
             'Link to a demo of the solution (Optional)',
             'Link to the solution wiki page (Optional)',
             'Technical Details',
             'Nature of the development',
-            // 'Funding details',
-            // 'Funding source',
             'Approximate cost of development',
             'Conflicts of interests',
-            // 'Reusability Support',
-            // 'Implementation mechanism/support',
-            // 'Training support',
-            // 'Investment Partner',
-            // 'Investment Partner contact number',
-            // 'Investment Partner email',
-            // 'Implementing Partner',
-            // 'Implementing Partner contact number',
-            // 'Implementing Partner contact email'
         );
         // Define table data
         foreach ($data as $col) {
             $date[] = array(
-                $col->institution_id,
+                $col->id,
                 $col->institution_name,
                 $col->institution_type,
                 $col->Longitude,
@@ -427,47 +413,21 @@ class ReportGenerateController extends Controller
                 $col->copyright_details,
                 $col->licensing_type,
                 $col->ownership,
-                // $noll->ownership,
-                // $noll->field_value,
-                // $col->deliverables,
                 $col->code_link,
                 $col->demo_link,
                 $col->wiki_link,
                 $col->project_start_date,
                 $col->software_nature,
-                // $col->funding_source,
-                // $nell->field_value,
                 $col->development_cost,
                 $col->conflicts,
-                // $col->project_start_date,
-                // $col->implementation_mechanism,
-                // $col->training_support,
-                // $col->investment_partner,
-                // $col->investor_contact,
-                // $col->investor_email,
-                // $col->implementing_partner,
-                // $col->implementor_contact,
-                // $col->implementor_email
-
             );
+
+            //getting and set developer details
             $developer_details = DB::table('developer_team')
-                ->where('developer_team.form_two_id', '=', $col->institution_id)
+                ->where('developer_team.form_two_id', '=', $col->id)
                 ->get();
 
-
-
-            foreach ($developer_details as $key => $result) {
-                if (empty($result->member_name)) {
-                    $result->member_name = '';
-                    dd($result->member_name);
-                }
-                if (empty($result->member_email)) {
-                    $result->member_email = '';
-                }
-
-                if (empty($result->form_two_id)) {
-                    $result->form_two_id = '';
-                }
+            foreach ($developer_details as $result) {
 
                 $other_developer_details[] = array(
                     $result->form_two_id,
@@ -475,96 +435,254 @@ class ReportGenerateController extends Controller
                     $result->member_email
                 );
             }
+
+            // getting and set owner details
+            $ownership_details = DB::table('form_two_owner_category')
+                ->where('form_two_owner_category.form_two_id', '=', $col->id)
+                ->get();
+
+            foreach ($ownership_details as $result) {
+
+                $ownership_details_arr[] = array(
+                    $result->form_two_id,
+                    $result->field_value,
+                );
+            }
+
+            //getting and set deliverable details
+            $deliverables_details = DB::table('form_two_deliverables')
+                ->where('form_two_deliverables.form_two_id', '=', $col->id)
+                ->get();
+
+            foreach ($deliverables_details as $result) {
+
+                $deliverables_details_arr[] = array(
+                    $result->form_two_id,
+                    $result->field_value,
+                );
+            }
+
+
+            //getting and set funding details
+            $funding_details = DB::table('form_two_funding_source')
+                ->where('form_two_funding_source.form_two_id', '=', $col->id)
+                ->get();
+
+            foreach ($funding_details as $result) {
+
+                $funding_details_arr[] = array(
+                    $result->form_two_id,
+                    $result->field_value,
+                );
+            }
         }
 
-
-        $headers1 = array(
-            'institution ID',
+        //developer details headers and data put into the array 
+        $developer_headers = array(
+            'ID',
             'Name of the Developer',
             'Contact Number of the Developer',
             'E-mail of the Developer',
-            // 'Names / emails of the Team Members',
             'Principal contact: Name:',
-            'Principal contact: Email:',
-            // '***Other Team Members: Developer Name',
-            // '***Other Team Members: Developer Email',
-            // 'Technical details',
-            'Software architecture document',
-            'Database structure document',
-            'Technical and the interoperability standards used',
-            'System security certificates',
-            'Piloting Duration',
-            'Institutions where the system is piloted',
+            'Principal contact: Email:'
         );
 
         foreach ($data as $col1) {
-            $dev[] = array(
-                $col1->institution_id,
+            $developer[] = array(
+                $col1->id,
                 $col1->developer_name,
                 $col1->developer_contact,
                 $col1->developer_email,
                 $col1->principal_contact,
-                $col1->principal_email,
-                $col1->software_architecture,
-                $col1->database_structure,
-                $col1->technical_standards,
-                $col1->security_certificates,
+                $col1->principal_email
+            );
+        }
+
+        //technical details headers and data put into the array 
+        $technical_headers = array(
+            'ID',
+            'Software architecture document',
+            'Database structure document',
+            'Technical and the interoperability standards used',
+            'System security certificates',
+        );
+
+        foreach ($data as $col2) {
+            $technical_details[] = array(
+                $col2->id,
+                $col2->software_architecture,
+                $col2->database_structure,
+                $col2->technical_standards,
+                $col2->security_certificates
+
+            );
+        }
+
+        //details of piloting
+
+        $pilot_headers = array(
+            'ID',
+            'Piloting Duration',
+            'Institutions where the system is piloted',
+        );
+
+        foreach ($data as $col2) {
+            $pilot_details[] = array(
+                $col2->id,
                 $col1->piloting_duration,
                 $col1->piloted_institution,
             );
         }
 
+        // dd($technical_headers);
+
+        //starting to create the pdf
         for ($j = 0; $j < count($data); $j++) {
 
+            //default data ( above details of developer_details )
             $pdf->AddPage('P', 'A4');
-
             $colWidth = 0;
             $colHeight = 10;
             $pdf->SetFont('Arial', 'B', 16);
-            $pdf->Cell(50, 30, $headers[0] . ' : ' . $date[$j][1], 0, 1, 1);
+            $pdf->Cell(50, 30, $headers[1] . ' : ' . $date[$j][1], 0, 1, 1);
 
             //in this for loop started with '1' because i pass a data that no need of show in pdf and add that to a key value as '0'
             for ($i = 1; $i < count($headers); $i++) {
 
-                $col =  $headers[$i] . '            :  ' . $date[$j][$i];
+                $row0 =  $headers[$i] . '            :  ' . $date[$j][$i];
 
                 $pdf->SetFont('Arial', 'B', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($col, 0, strlen($headers[$i]) + 3), 0, 0);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row0, 0, strlen($headers[$i]) + 3), 0, 0);
 
                 $pdf->SetFont('Arial', '', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($col, strlen($headers[$i]) + 3), 0, 1);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row0, strlen($headers[$i]) + 3), 0, 1);
             }
 
-            //developer details header and afterwards rows
+            //developer details
             $pdf->SetFont('Arial', 'U', 14);
             $pdf->Cell(50, $colHeight, 'Details of Developer', 0, 1, 1);
-            $pdf->Cell($colWidth, $colHeight, 'Other Developer Name', 1);
-            $pdf->Cell($colWidth, $colHeight, 'Other Developer Contact Email', 1);
-            $pdf->Ln();
-            foreach ($other_developer_details as $other_developer_detail) {
-                if ($other_developer_detail[0] == $dev[$j][0]) {
-                    $pdf->SetFont('Arial', 'B', 12);
-                    $pdf->MultiCell($colWidth, $colHeight, $other_developer_detail[1], 1);
 
-                    $pdf->SetFont('Arial', 'B', 12);
-                    $pdf->MultiCell($colWidth, $colHeight, $other_developer_detail[2], 1);
+            for ($i = 1; $i < count($developer_headers); $i++) {
 
-                    $pdf->Ln();
-                }
-            }
-            for ($i = 1; $i < count($headers1); $i++) {
-
-                $col1 =   $headers1[$i] . '              :   ' . $dev[$j][$i];
+                $row1 =   $developer_headers[$i] . '              :   ' . $developer[$j][$i];
                 $pdf->SetFont('Arial', 'B', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($col1, 0, strlen($headers1[$i]) + 3), 0, 0);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, 0, strlen($developer_headers[$i]) + 3), 0, 0);
 
                 $pdf->SetFont('Arial', '', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($col1, strlen($headers1[$i]) + 3), 0, 1);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, strlen($developer_headers[$i]) + 3), 0, 1);
             }
+
+
+            // Other developer table
+            $col1Width = 50;
+            $col2Width = 100;
+
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col1Width, $colHeight, 'Other Developer Name', 1);
+            $pdf->Cell($col2Width, $colHeight, 'Other Developer Contact Email', 1);
+            $pdf->Ln();
+
+            if (count($other_developer_details) != 0) {
+                foreach ($other_developer_details as $other_developer_detail) {
+                    if ($other_developer_detail[0] == $developer[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col1Width, 10, $other_developer_detail[1], 1);
+                        $pdf->Cell($col2Width, 10, $other_developer_detail[2], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+            $pdf->Ln();
+
+            // technical details 
+
+            $pdf->SetFont('Arial', 'U', 14);
+            $pdf->Cell(50, $colHeight, 'Technical Details', 0, 1, 1);
+
+            for ($i = 1; $i < count($technical_headers); $i++) {
+
+                $row2 =   $technical_headers[$i] . '              :   ' . $technical_details[$j][$i];
+                $pdf->SetFont('Arial', 'B', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row2, 0, strlen($technical_headers[$i]) + 3), 0, 0);
+
+                $pdf->SetFont('Arial', '', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row2, strlen($technical_headers[$i]) + 3), 0, 1);
+            }
+
+            $pdf->Ln();
+
+            // Details of Piloting
+            $pdf->SetFont('Arial', 'U', 14);
+            $pdf->Cell(50, $colHeight, 'Details of Piloting', 0, 1, 1);
+
+            for ($i = 1; $i < count($pilot_headers); $i++) {
+
+                $row2 =   $pilot_headers[$i] . '              :   ' . $pilot_details[$j][$i];
+                $pdf->SetFont('Arial', 'B', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row2, 0, strlen($pilot_headers[$i]) + 3), 0, 0);
+
+                $pdf->SetFont('Arial', '', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row2, strlen($pilot_headers[$i]) + 3), 0, 1);
+            }
+
+            // Ownership table
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Owner Category Details', 1);
+            $pdf->Ln();
+            
+            if (count($ownership_details_arr) != 0) {
+                foreach ($ownership_details_arr as $ownership_detail) {
+                    if ($ownership_detail[0] == $developer[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $ownership_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+
+            // Deliverables table
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Details of Deliverables', 1);
+            $pdf->Ln();
+
+            if (count($deliverables_details_arr) != 0) {
+                foreach ($deliverables_details_arr as $deliverable_detail) {
+                    if ($deliverable_detail[0] == $developer[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $deliverable_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+
+            // Details of funding
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Details of funding', 1);
+            $pdf->Ln();
+           
+            if (count($funding_details_arr) != 0) {
+                foreach ($funding_details_arr as $funding_detail) {
+                    if ($funding_detail[0] == $developer[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $funding_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+
+            // $pdf->Ln();
         }
 
         $pdf->Ln();
 
         $pdf->Output('sldha_form_two.pdf', 'D'); // Output the PDF document
     }
+
+
+
+   
 }
