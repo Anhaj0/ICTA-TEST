@@ -202,10 +202,10 @@ class ReportGenerateController extends Controller
 
     function frmOne($data)
     {
-
         $pdf = new Fpdf();
         // Define table headers(  add header and data one by one)
         $headers = array(
+            'Id',
             'Institution',
             'Health Institution Type',
             'Longitude',
@@ -255,9 +255,15 @@ class ReportGenerateController extends Controller
             'Implementing Partner contact number',
             'Implementing Partner contact email'
         );
-        // Define table data
+        // Define status of tables that retrieving data through database
+        $owner_status = 0;
+        $deliverables_details_status = 0;
+        $funding_details_status = 0;
+
+        
         foreach ($data as $col) {
             $date[] = array(
+                $col->id,
                 $col->institution_name,
                 $col->institution_type,
                 $col->Longitude,
@@ -307,9 +313,57 @@ class ReportGenerateController extends Controller
                 $col->implementor_contact,
                 $col->implementor_email
             );
+
+            // getting and set owner details
+            $ownership_details = DB::table('form_one_owner_category')
+                ->where('form_one_owner_category.form_one_id', '=', $col->id)
+                ->get();
+            if (!$ownership_details->isEmpty()) {
+                $owner_status = 1;
+            }
+
+            foreach ($ownership_details as $result) {
+                $ownership_details_arr[] = array(
+                    $result->form_one_id,
+                    $result->field_value,
+                );
+            }
+            //getting and set deliverable details
+            $deliverables_details = DB::table('form_one_deliverables')
+                ->where('form_one_deliverables.form_one_id', '=', $col->id)
+                ->get();
+            if (!$deliverables_details->isEmpty()) {
+                $deliverables_details_status = 1;
+            }
+
+            foreach ($deliverables_details as $result) {
+
+                $deliverables_details_arr[] = array(
+                    $result->form_one_id,
+                    $result->field_value,
+                );
+            }
+
+            //getting and set funding details
+            $funding_details = DB::table('form_one_funding_source')
+                ->where('form_one_funding_source.form_one_id', '=', $col->id)
+                ->get();
+
+            if (!$funding_details->isEmpty()) {
+                $funding_details_status = 1;
+            }
+
+            foreach ($funding_details as $result) {
+
+                $funding_details_arr[] = array(
+                    $result->form_one_id,
+                    $result->field_value,
+                );
+            }
         }
 
 
+        // create pdf for form one
         for ($j = 0; $j < count($data); $j++) {
             $colWidth = 0;
             $colHeight = 10;
@@ -317,8 +371,8 @@ class ReportGenerateController extends Controller
             $pdf->AddPage('P', 'A4');
             // Set font
             $pdf->SetFont('Arial', 'B', 16);
-            $pdf->Cell(50, 30, $headers[0] . ' : ' . $date[$j][0], 0, 1, 1);
-            for ($i = 0; $i < count($headers); $i++) {
+            $pdf->Cell(50, 30, $headers[1] . ' : ' . $date[$j][1], 0, 1, 1);
+            for ($i = 1; $i < count($headers); $i++) {
                 $col =  $headers[$i] . '                  : ' . $date[$j][$i];
                 // if (strlen($col) > 60) {
                 $pdf->SetFont('Arial', 'B', 12);
@@ -333,6 +387,57 @@ class ReportGenerateController extends Controller
                 //     $pdf->SetFont('Arial', '', 12);
                 //     $pdf->Cell($colWidth, $colHeight, substr($col,strlen($headers[$i]) + 3), 0, 1, 'B');
                 // }
+            }
+
+            $col2Width = 100;
+            // Ownership table
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Owner Category Details', 1);
+            $pdf->Ln();
+            if ($owner_status == 1) {
+
+                foreach ($ownership_details_arr as $ownership_detail) {
+                    if ($ownership_detail[0] == $date[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $ownership_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+
+
+            // Deliverables table
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Details of Deliverables', 1);
+            $pdf->Ln();
+            // dd($deliverables_details);
+            if ($deliverables_details_status == 1) {
+                foreach ($deliverables_details_arr as $deliverable_detail) {
+                    if ($deliverable_detail[0] == $date[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $deliverable_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
+
+
+            // Details of funding
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell($col2Width, $colHeight, 'Details of funding', 1);
+            $pdf->Ln();
+
+            if ($funding_details_status == 1) {
+                foreach ($funding_details_arr as $funding_detail) {
+                    if ($funding_detail[0] == $date[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell($col2Width, 10, $funding_detail[1], 1);
+                        $pdf->Ln();
+                    }
+                }
             }
         }
 
@@ -382,6 +487,14 @@ class ReportGenerateController extends Controller
             'Approximate cost of development',
             'Conflicts of interests',
         );
+
+         // Define status of tables that retrieving data through database
+         $owner_status = 0;
+         $deliverables_details_status = 0;
+         $funding_details_status = 0;
+         $developer_details_status = 0;
+
+
         // Define table data
         foreach ($data as $col) {
             $date[] = array(
@@ -429,6 +542,9 @@ class ReportGenerateController extends Controller
 
             foreach ($developer_details as $result) {
 
+                if (!$developer_details->isEmpty()) {
+                    $deliverables_details_status = 1;
+                }
                 $other_developer_details[] = array(
                     $result->form_two_id,
                     $result->member_name,
@@ -443,6 +559,9 @@ class ReportGenerateController extends Controller
 
             foreach ($ownership_details as $result) {
 
+                if (!$ownership_details->isEmpty()) {
+                    $owner_status = 1;
+                }
                 $ownership_details_arr[] = array(
                     $result->form_two_id,
                     $result->field_value,
@@ -455,7 +574,9 @@ class ReportGenerateController extends Controller
                 ->get();
 
             foreach ($deliverables_details as $result) {
-
+                if (!$deliverables_details->isEmpty()) {
+                    $deliverables_details_status = 1;
+                }
                 $deliverables_details_arr[] = array(
                     $result->form_two_id,
                     $result->field_value,
@@ -469,7 +590,10 @@ class ReportGenerateController extends Controller
                 ->get();
 
             foreach ($funding_details as $result) {
-
+                if (!$funding_details->isEmpty()) {
+                    $funding_details_status = 1;
+                }
+    
                 $funding_details_arr[] = array(
                     $result->form_two_id,
                     $result->field_value,
@@ -583,7 +707,7 @@ class ReportGenerateController extends Controller
             $pdf->Cell($col2Width, $colHeight, 'Other Developer Contact Email', 1);
             $pdf->Ln();
 
-            if (count($other_developer_details) != 0) {
+            if ($developer_details_status == 1) {
                 foreach ($other_developer_details as $other_developer_detail) {
                     if ($other_developer_detail[0] == $developer[$j][0]) {
                         $pdf->SetFont('Arial', '', 12);
@@ -631,8 +755,8 @@ class ReportGenerateController extends Controller
             $pdf->SetFont('Arial', 'B', 12);
             $pdf->Cell($col2Width, $colHeight, 'Owner Category Details', 1);
             $pdf->Ln();
-            
-            if (count($ownership_details_arr) != 0) {
+
+            if ($owner_status == 1) {
                 foreach ($ownership_details_arr as $ownership_detail) {
                     if ($ownership_detail[0] == $developer[$j][0]) {
                         $pdf->SetFont('Arial', '', 12);
@@ -648,7 +772,7 @@ class ReportGenerateController extends Controller
             $pdf->Cell($col2Width, $colHeight, 'Details of Deliverables', 1);
             $pdf->Ln();
 
-            if (count($deliverables_details_arr) != 0) {
+            if ($deliverables_details_status == 1) {
                 foreach ($deliverables_details_arr as $deliverable_detail) {
                     if ($deliverable_detail[0] == $developer[$j][0]) {
                         $pdf->SetFont('Arial', '', 12);
@@ -663,8 +787,8 @@ class ReportGenerateController extends Controller
             $pdf->SetFont('Arial', 'B', 12);
             $pdf->Cell($col2Width, $colHeight, 'Details of funding', 1);
             $pdf->Ln();
-           
-            if (count($funding_details_arr) != 0) {
+
+            if ($funding_details_status == 1) {
                 foreach ($funding_details_arr as $funding_detail) {
                     if ($funding_detail[0] == $developer[$j][0]) {
                         $pdf->SetFont('Arial', '', 12);
@@ -681,8 +805,4 @@ class ReportGenerateController extends Controller
 
         $pdf->Output('sldha_form_two.pdf', 'D'); // Output the PDF document
     }
-
-
-
-   
 }
