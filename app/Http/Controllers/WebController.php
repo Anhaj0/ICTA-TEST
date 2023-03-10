@@ -1800,8 +1800,9 @@ class WebController extends Controller
             ];
         }
 
-
-        return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+        $formThreeCheck = DB::table('form_three')->where('form_two_id', $id)->exists();
+       // dd($allFiles);
+        return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck'));
     }
 
 

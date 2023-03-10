@@ -15,7 +15,7 @@ class FormThreeController extends Controller
 {
 
      public function form_three(Request $request){
-        // dd($request);
+       //  dd($request->all());
         $request->validate([
             'implementation_duration'=>'',
             'implemented_place'=>'',
@@ -34,14 +34,34 @@ class FormThreeController extends Controller
             'applicant_designation'=>'required',
             'email_of_head'=>'required|email|different:applicant_email',
             'date'=>'date_format:Y-m-d|required',
-            'signed'=>'required',
+            'user_agree' => 'required',
+            //'signed'=>'required',
             'outcome'=> 'mimes:docx,pdf|max:5120',
             'implemented_details'=> 'mimes:docx,pdf|max:5120'
         ]);
 
         $status = DB::table('form_three')->updateOrInsert(
-            ['form_two_id' => $request->id],
+
             [ 'form_two_id' => $request->id,
+
+            // new
+                'institution_id' => $request->institution_id,
+                'institution_type' => $request->institution_type,
+                'institution_location' => $request->institution_location,
+                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+
+            // already exist
             'implementation_duration'=>$request->implementation_duration,
             'implemented_place'=>$request->implemented_place,
             'geographic_scope'=>$request->geographic_scope,
@@ -51,7 +71,7 @@ class FormThreeController extends Controller
             'full_users'=>$request->full_users,
             'no_of_health_workers'=>$request->no_of_health_workers,
             'developer_date'=>$request->developer_date,
-            // 'developer_name'    => $request->developer_name,
+             'developer_name'    => $request->developer_name,
             // 'developer_contact' => $request->developer_contact,
             // 'developer_email' => $request->developer_email,
             'applicant_signature' => $request->signed,
@@ -826,6 +846,18 @@ class FormThreeController extends Controller
 
         if ($updatePublish){
             return response()->json(['publish' => true]);
+        }
+    }
+
+    public function getFormThreeData(Request $request)
+    {
+        $form_two_id = $request->input('formTwoId');
+
+        $formThreeData = DB::table('form_three')->where('form_two_id', $form_two_id)->first();
+
+        if ($formThreeData){
+
+            return response()->json(['formThreeData' => $formThreeData]);
         }
     }
 
