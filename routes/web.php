@@ -147,8 +147,11 @@ Route::post('/form_three_edit', [FormThreeController::class, "form_three_edit"])
 // Check institution ID exist or not in Form_one table
 Route::get('/check_institution', [FormOneController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
 
-// Check institution ID exist or not in Form_one table
-Route::get('/check_institution_form_two', [FormTwoController::class, "checkInstitution"])->name('check-institution')->middleware('isLoggedIn');
+// Check institution ID exist or not in Form_two table
+Route::get('/check_institution_form_two', [FormTwoController::class, "checkInstitution"])->name('check-institution-two')->middleware('isLoggedIn');
+
+// Check institution ID exist or not in Form_three table
+Route::get('/check_institution_form_three', [FormThreeController::class, "checkInstitution"])->name('check-institution-three')->middleware('isLoggedIn');
 
 // Check system Name same or not
 Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
@@ -156,8 +159,23 @@ Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
 // Check institution ID exist or not in Form_one table
 Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOne"])->name('check-institution')->middleware('isLoggedIn');
 
+// Check institution ID exist or not in Form_two table
+Route::get('/check_form_two_id', [FormThreeController::class, "checkFormTwo"])->name('check-institution')->middleware('isLoggedIn');
+
 // Form One publish status update
 Route::post('/update_publish_status', [FormOneController::class, "updatePublish"]);
 
 // Form Two publish status update
 Route::post('/update_publish_status_two', [FormTwoController::class, "updatePublish"]);
+
+// Form Three publish status update
+Route::post('/update_publish_status_three', [FormThreeController::class, "updatePublish"]);
+
+// Check whether form two submitted or not while continuing with form one
+Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOneID"]);
+
+// Get the Form three data if already submit the form
+Route::get('/get_form_three_data', [FormThreeController::class, "getFormThreeData"]);
+
+// Get the Form two data if already submit the form
+Route::get('/get_form_two_data', [FormTwoController::class, "getFormTwoData"]);

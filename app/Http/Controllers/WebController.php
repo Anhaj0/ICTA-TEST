@@ -164,9 +164,9 @@ class WebController extends Controller
             ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
             ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
             ->leftjoin('form_one_comment', 'form_one_comment.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+           // ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_one.id', $id)
-            ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_one_comment.comment', 'form_one.id as id')->first();
+            ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_one_comment.comment', 'form_one.id as id')->first();
 
 
         $form_one_deliverables = DB::table('form_one_deliverables')
@@ -216,6 +216,7 @@ class WebController extends Controller
 
         //Form one user category
         $form_one_user_category = DB::table('form_one_user_category')->where('form_one_id', $id)->get();
+       // dd($form_one_user_category);
 
         if (!($form_one_user_category == Null)) {
 
@@ -248,6 +249,7 @@ class WebController extends Controller
                     "user_category_05" => $user_category_05
                 ]
             ];
+          //  dd($userCategories);
         }
 
         //form 1 deliverables
@@ -356,6 +358,7 @@ class WebController extends Controller
                 ]
             ];
         }
+      //  dd($form_one_data);
 
 
         return view('form_two', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'form_two_developer'));
@@ -884,6 +887,7 @@ class WebController extends Controller
 
 
         $formThreeCheck = DB::table('form_three')->where('user_id', '=', $id)->first();
+     //   dd($form_one_data);
 
         return view('pending_forms_02', compact('form_one_data', 'formThreeCheck'));
     }
@@ -899,31 +903,44 @@ class WebController extends Controller
 
         if ($user_category == 'MOH - Health Information Unit Users') {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                ->get();
+            $form_one_data = DB::table('form_three')->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//                ->get();
+
+//            if ($form_one_data->isEmpty()) {
+//                $form_one_data = DB::table('form_three')->get();
+//            }
         } else {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                ->where('form_one.institution_id', $institution_id)
-                ->get();
+            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'form_three.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//                ->where('form_one.institution_id', $institution_id)
+//                ->get();
+//
+//            if ($form_one_data->isEmpty()) {
+//                $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+//            }
         }
 
-        if ($form_one_data->isEmpty()) {
-            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
-        }
+//        if ($form_one_data->isEmpty()) {
+//            $form_one_data = DB::table('form_three')->where('institution_id', $institution_id)->get();
+//        }
 
         // $form_one_data = DB::table('form_one')
         //  ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
         //   ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
         //    ->select('form_one.*','form_two.*','form_three.*')->get();
+      //  dd($form_one_data);
         return view('pending_forms_03', compact('form_one_data'));
     }
 
@@ -1708,8 +1725,9 @@ class WebController extends Controller
             ];
         }
 
-
-        return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+        $formThreeCheck = DB::table('form_three')->where('form_two_id', $id)->exists();
+       // dd($allFiles);
+        return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck'));
     }
 
 
@@ -1756,183 +1774,193 @@ class WebController extends Controller
             try {
                 $id = Crypt::decryptString($token);
 
-                // dd($id);
+               //  dd($id);
 
-                $form_one_data =  DB::table('form_one')
-                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
-                    ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+//                $form_one_data =  DB::table('form_one')
+//                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
+//                    ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+//                    ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+//                    ->where('form_three.id', $id)
+//                    ->orderBy('form_three_comment.id', 'desc')
+//                    ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_three_comment.comment', 'form_three.status as status')->first();
+
+                $form_one_data =  DB::table('form_three')
                     ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+                    ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
                     ->where('form_three.id', $id)
                     ->orderBy('form_three_comment.id', 'desc')
-                    ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_three_comment.comment', 'form_three.status as status')->first();
+                    ->select('form_three.*', 'form_three_file_upload.file_path', 'form_three_file_upload.file_name', 'form_three_comment.comment')->first();
 
+               // dd($form_one_data);
 
-                $form_one_deliverables = DB::table('form_one_deliverables')
-                    ->where('form_one_id', $id)
-                    ->select('form_one_deliverables.*')->get();
+//                $form_one_deliverables = DB::table('form_one_deliverables')
+//                    ->where('form_one_id', $id)
+//                    ->select('form_one_deliverables.*')->get();
+
 
                 //Form one Owner Category
-                $form_one_owner_category = DB::table('form_one_owner_category')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_owner_category.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
-
-                if (!($form_one_owner_category == Null)) {
-                    $owners_category_01 = null;
-                    $owners_category_02 = null;
-                    $owners_category_03 = null;
-                    $owners_category_04 = null;
-                    $owners_category_05 = null;
+//                $form_one_owner_category = DB::table('form_one_owner_category')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_owner_category.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
 
 
-                    foreach ($form_one_owner_category as $form_one_owner) {
-                        if ($form_one_owner->field_value == "Local government") {
-                            $owners_category_01 = "Local government";
-                        } else if ($form_one_owner->field_value == "NGO") {
-                            $owners_category_02 = "NGO";
-                        } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
-                            $owners_category_03 = "Provincial Department of Health Services";
-                        } else if ($form_one_owner->field_value == "Private Organisation") {
-                            $owners_category_04 = "Private Organisation";
-                        } else {
-                            $owners_category_05 = $form_one_owner->field_value;
-                        }
-                    }
-
-                    $ownerCategories = [
-                        "OwnerCate" => [
-                            "owners_category_01" => $owners_category_01,
-                            "owners_category_02" => $owners_category_02,
-                            "owners_category_03" => $owners_category_03,
-                            "owners_category_04" => $owners_category_04,
-                            "owners_category_05" => $owners_category_05
-                        ]
-                    ];
-                }
+//                if (!($form_one_owner_category == Null)) {
+//                    $owners_category_01 = null;
+//                    $owners_category_02 = null;
+//                    $owners_category_03 = null;
+//                    $owners_category_04 = null;
+//                    $owners_category_05 = null;
+//
+//
+//                    foreach ($form_one_owner_category as $form_one_owner) {
+//                        if ($form_one_owner->field_value == "Local government") {
+//                            $owners_category_01 = "Local government";
+//                        } else if ($form_one_owner->field_value == "NGO") {
+//                            $owners_category_02 = "NGO";
+//                        } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
+//                            $owners_category_03 = "Provincial Department of Health Services";
+//                        } else if ($form_one_owner->field_value == "Private Organisation") {
+//                            $owners_category_04 = "Private Organisation";
+//                        } else {
+//                            $owners_category_05 = $form_one_owner->field_value;
+//                        }
+//                    }
+//
+//                    $ownerCategories = [
+//                        "OwnerCate" => [
+//                            "owners_category_01" => $owners_category_01,
+//                            "owners_category_02" => $owners_category_02,
+//                            "owners_category_03" => $owners_category_03,
+//                            "owners_category_04" => $owners_category_04,
+//                            "owners_category_05" => $owners_category_05
+//                        ]
+//                    ];
+//                }
 
                 //Form one user category
-                $form_one_user_category = DB::table('form_one_user_category')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
+//                $form_one_user_category = DB::table('form_one_user_category')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
 
-                if (!($form_one_user_category == Null)) {
-
-                    $user_category_01 = Null;
-                    $user_category_02 = Null;
-                    $user_category_03 = Null;
-                    $user_category_04 = Null;
-                    $user_category_05 = Null;
-
-                    foreach ($form_one_user_category as $user_category) {
-                        if ($user_category->field_value == "Medical Administrators") {
-                            $user_category_01 = "Medical Administrators";
-                        } else if ($user_category->field_value == "Clinicians") {
-                            $user_category_02 = "Clinicians";
-                        } else if ($user_category->field_value == "Nurses") {
-                            $user_category_03 = "Nurses";
-                        } else if ($user_category->field_value == "Paramedical professions supplementary to medicine") {
-                            $user_category_04 = "Paramedical professions supplementary to medicine";
-                        } else {
-                            $user_category_05 = $user_category->field_value;
-                        }
-                    }
-
-                    $userCategories = [
-                        "UserCate" => [
-                            "user_category_01" => $user_category_01,
-                            "user_category_02" => $user_category_02,
-                            "user_category_03" => $user_category_03,
-                            "user_category_04" => $user_category_04,
-                            "user_category_05" => $user_category_05
-                        ]
-                    ];
-                }
+//                if (!($form_one_user_category == Null)) {
+//
+//                    $user_category_01 = Null;
+//                    $user_category_02 = Null;
+//                    $user_category_03 = Null;
+//                    $user_category_04 = Null;
+//                    $user_category_05 = Null;
+//
+//                    foreach ($form_one_user_category as $user_category) {
+//                        if ($user_category->field_value == "Medical Administrators") {
+//                            $user_category_01 = "Medical Administrators";
+//                        } else if ($user_category->field_value == "Clinicians") {
+//                            $user_category_02 = "Clinicians";
+//                        } else if ($user_category->field_value == "Nurses") {
+//                            $user_category_03 = "Nurses";
+//                        } else if ($user_category->field_value == "Paramedical professions supplementary to medicine") {
+//                            $user_category_04 = "Paramedical professions supplementary to medicine";
+//                        } else {
+//                            $user_category_05 = $user_category->field_value;
+//                        }
+//                    }
+//
+//                    $userCategories = [
+//                        "UserCate" => [
+//                            "user_category_01" => $user_category_01,
+//                            "user_category_02" => $user_category_02,
+//                            "user_category_03" => $user_category_03,
+//                            "user_category_04" => $user_category_04,
+//                            "user_category_05" => $user_category_05
+//                        ]
+//                    ];
+//                }
 
                 //form 1 deliverables
-                $form_one_deliverables = DB::table('form_one_deliverables')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
+//                $form_one_deliverables = DB::table('form_one_deliverables')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
 
-                if (!($form_one_deliverables == Null)) {
-                    $deliverables_01 = Null;
-                    $deliverables_02 = Null;
-                    $deliverables_03 = Null;
-                    $deliverables_04 = Null;
-                    $deliverables_05 = Null;
-                    $deliverables_06 = Null;
-                    $deliverables_07 = Null;
-
-                    foreach ($form_one_deliverables as $deliverable) {
-                        if ($deliverable->field_value == 'Executable software') {
-                            $deliverables_01 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'Licences') {
-                            $deliverables_02 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'User Manual (for front end uses)') {
-                            $deliverables_03 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'Development Guide') {
-                            $deliverables_04 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'Technical Manual') {
-                            $deliverables_05 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'Sustainability Plan') {
-                            $deliverables_06 = $deliverable->field_value;
-                        } else if ($deliverable->field_value == 'Source Code') {
-                            $deliverables_07 = $deliverable->field_value;
-                        }
-                    }
-
-                    $deliverables = [
-                        "deliverable" => [
-                            "deliverables_01" => $deliverables_01,
-                            "deliverables_02" => $deliverables_02,
-                            "deliverables_03" => $deliverables_03,
-                            "deliverables_04" => $deliverables_04,
-                            "deliverables_05" => $deliverables_05,
-                            "deliverables_06" => $deliverables_06,
-                            "deliverables_07" => $deliverables_07
-                        ]
-                    ];
-                }
+//                if (!($form_one_deliverables == Null)) {
+//                    $deliverables_01 = Null;
+//                    $deliverables_02 = Null;
+//                    $deliverables_03 = Null;
+//                    $deliverables_04 = Null;
+//                    $deliverables_05 = Null;
+//                    $deliverables_06 = Null;
+//                    $deliverables_07 = Null;
+//
+//                    foreach ($form_one_deliverables as $deliverable) {
+//                        if ($deliverable->field_value == 'Executable software') {
+//                            $deliverables_01 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'Licences') {
+//                            $deliverables_02 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'User Manual (for front end uses)') {
+//                            $deliverables_03 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'Development Guide') {
+//                            $deliverables_04 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'Technical Manual') {
+//                            $deliverables_05 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'Sustainability Plan') {
+//                            $deliverables_06 = $deliverable->field_value;
+//                        } else if ($deliverable->field_value == 'Source Code') {
+//                            $deliverables_07 = $deliverable->field_value;
+//                        }
+//                    }
+//
+//                    $deliverables = [
+//                        "deliverable" => [
+//                            "deliverables_01" => $deliverables_01,
+//                            "deliverables_02" => $deliverables_02,
+//                            "deliverables_03" => $deliverables_03,
+//                            "deliverables_04" => $deliverables_04,
+//                            "deliverables_05" => $deliverables_05,
+//                            "deliverables_06" => $deliverables_06,
+//                            "deliverables_07" => $deliverables_07
+//                        ]
+//                    ];
+//                }
 
                 //form one funding sources
 
                 // $form_one_funding_sources = DB::table('form_one_funding_source')->where('form_one_id',$id)->get();
-                $form_one_funding_sources = DB::table('form_one_funding_source')
-                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_funding_source.form_one_id')
-                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                    ->where('form_two.id', $id)->get();
-
-                if (!($form_one_funding_sources == Null)) {
-                    $funding_source_01 = Null;
-                    $funding_source_02 = Null;
-                    $funding_source_03 = Null;
-                    $funding_source_04 = Null;
-
-                    foreach ($form_one_funding_sources as $funding) {
-                        if ($funding->field_value == 'GoSL') {
-                            $funding_source_01 = $funding->field_value;
-                        } else if ($funding->field_value == 'UN body') {
-                            $funding_source_02 = $funding->field_value;
-                        } else if ($funding->field_value == 'Private institute') {
-                            $funding_source_03 = $funding->field_value;
-                        } else if ($funding->field_value == 'Other') {
-                            $funding_source_04 = $funding->field_value;
-                        }
-                    }
-
-                    $funding_sources = [
-                        "source" => [
-                            "funding_source_01" => $funding_source_01,
-                            "funding_source_02" => $funding_source_02,
-                            "funding_source_03" => $funding_source_03,
-                            "funding_source_04" => $funding_source_04
-                        ]
-                    ];
-                }
+//                $form_one_funding_sources = DB::table('form_one_funding_source')
+//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_funding_source.form_one_id')
+//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                    ->where('form_two.id', $id)->get();
+//
+//                if (!($form_one_funding_sources == Null)) {
+//                    $funding_source_01 = Null;
+//                    $funding_source_02 = Null;
+//                    $funding_source_03 = Null;
+//                    $funding_source_04 = Null;
+//
+//                    foreach ($form_one_funding_sources as $funding) {
+//                        if ($funding->field_value == 'GoSL') {
+//                            $funding_source_01 = $funding->field_value;
+//                        } else if ($funding->field_value == 'UN body') {
+//                            $funding_source_02 = $funding->field_value;
+//                        } else if ($funding->field_value == 'Private institute') {
+//                            $funding_source_03 = $funding->field_value;
+//                        } else if ($funding->field_value == 'Other') {
+//                            $funding_source_04 = $funding->field_value;
+//                        }
+//                    }
+//
+//                    $funding_sources = [
+//                        "source" => [
+//                            "funding_source_01" => $funding_source_01,
+//                            "funding_source_02" => $funding_source_02,
+//                            "funding_source_03" => $funding_source_03,
+//                            "funding_source_04" => $funding_source_04
+//                        ]
+//                    ];
+//                }
 
 
                 //Get Files
@@ -1947,6 +1975,7 @@ class WebController extends Controller
                     ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
                     ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
                     ->where('form_three.id', $id)->get();
+             //   dd($AllFiles);
 
 
                 if (!($AllFiles == Null)) {
@@ -1973,6 +2002,7 @@ class WebController extends Controller
                             "implemented_detailsFilePath" => $implemented_detailsFilePath
                         ]
                     ];
+                  //  dd($allFiles);
                 }
 
                 // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
@@ -2022,10 +2052,10 @@ class WebController extends Controller
 
                 // }
 
-                // dd($allFiles2);
+                // dd($form_one_data);
 
 
-                return view('form_three_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+                return view('form_three_pending', compact('form_one_data',  'allFiles'));
             } catch (DecryptException $e) {
                 abort(404);
             }

@@ -15,7 +15,7 @@ class FormThreeController extends Controller
 {
 
      public function form_three(Request $request){
-        // dd($request);
+       //  dd($request->all());
         $request->validate([
             'implementation_duration'=>'',
             'implemented_place'=>'',
@@ -34,14 +34,34 @@ class FormThreeController extends Controller
             'applicant_designation'=>'required',
             'email_of_head'=>'required|email|different:applicant_email',
             'date'=>'date_format:Y-m-d|required',
-            'signed'=>'required',
+            'user_agree' => 'required',
+            //'signed'=>'required',
             'outcome'=> 'mimes:docx,pdf|max:5120',
             'implemented_details'=> 'mimes:docx,pdf|max:5120'
         ]);
 
         $status = DB::table('form_three')->updateOrInsert(
-            ['form_two_id' => $request->id],
+
             [ 'form_two_id' => $request->id,
+
+            // new
+                'institution_id' => $request->institution_id,
+                'institution_type' => $request->institution_type,
+                'institution_location' => $request->institution_location,
+                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+
+            // already exist
             'implementation_duration'=>$request->implementation_duration,
             'implemented_place'=>$request->implemented_place,
             'geographic_scope'=>$request->geographic_scope,
@@ -51,7 +71,7 @@ class FormThreeController extends Controller
             'full_users'=>$request->full_users,
             'no_of_health_workers'=>$request->no_of_health_workers,
             'developer_date'=>$request->developer_date,
-            // 'developer_name'    => $request->developer_name,
+             'developer_name'    => $request->developer_name,
             // 'developer_contact' => $request->developer_contact,
             // 'developer_email' => $request->developer_email,
             'applicant_signature' => $request->signed,
@@ -124,6 +144,7 @@ class FormThreeController extends Controller
 
     public function form_three_without_id(Request $request)
     {
+      //  dd($request->all());
         $implemented_places = $request->implemented_places_copy;
         $request->validate([
                 'institution_type' => 'required',
@@ -168,9 +189,10 @@ class FormThreeController extends Controller
            'system_name.required' => 'Health Information System field is required'
        ]
         );
-        $status = DB::table('form_three')->updateOrInsert(
+//        $status = DB::table('form_three')->updateOrInsert(
+        $id = DB::table('form_three')->insertGetId(
             [
-                'form_two_id' => 1,
+                'form_two_id' => $request->form_two_id,
                 'institution_id' => $request->HIN,
                 'institution_type' => $request->institution_type,
                 'institution_location' => $request->institution_location,
@@ -191,6 +213,7 @@ class FormThreeController extends Controller
                 //'implemented_place'=> $request->selectValue,
                 'implemented_place'=> $request->implemented_places_copy,
                 'geographic_scope'=>$request->geographic_scope,
+                'developer_name' => $request->developer_name,
                 'developer_designation'=>$request->developer_designation,
                 'clients'=>$request->clients,
                 'current_users'=>$request->current_users,
@@ -223,9 +246,9 @@ class FormThreeController extends Controller
                 "implemented_places"=> $place,
             ]);
         }
-        if($status){
-            $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
-            $id = $form_three_data->id;
+        if($id){
+//            $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
+//            $id = $form_three_data->id;
             if($id){
                 if ($request->has('implemented_places_copy')){
 //                    DB::table('form_three_implemented_place')->insert([
@@ -247,6 +270,7 @@ class FormThreeController extends Controller
                         "upload_time"=> now(),
                     ]);
                 }
+
                 if ($request->hasFile('implemented_details')) {
                     $file2 = $request->file('implemented_details');
                     $path2 = "uploads/implemented_details/";
@@ -259,6 +283,7 @@ class FormThreeController extends Controller
                         "upload_time"=> now(),
                     ]);
                 }
+
                 $token = Crypt::encryptString($id);
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
@@ -267,6 +292,7 @@ class FormThreeController extends Controller
                         Please visit and approve this application using the below link.",
                     'token' => $token
                 ];
+               // dd($request->email_of_head);
                 Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
                 return back()->with('success',"Form Submitted Successfully...!")->withInput();
             }
@@ -286,7 +312,7 @@ class FormThreeController extends Controller
 
       public function form_three_approval(Request $request){
 
-        // dd($request);
+       //  dd($request->HIN);
 
         $request->validate([
             'form_id' => 'required',
@@ -304,6 +330,34 @@ class FormThreeController extends Controller
        $result = DB::table('form_three')
             ->where('id', $id)
             ->update([
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'implementation_duration'=>$request->implementation_duration,
+                'implemented_place'=> $request->implemented_places_copy,
+                'geographic_scope'=>$request->geographic_scope,
+                'developer_name' => $request->developer_name,
+                'developer_designation'=>$request->developer_designation,
+                'clients'=>$request->clients,
+                'current_users'=>$request->current_users,
+                'full_users'=>$request->full_users,
+                'no_of_health_workers'=>$request->no_of_health_workers,
+                'developer_date'=>$request->developer_date,
+                // 'developer_contact' => $request->developer_contact,
+                // 'developer_email' => $request->developer_email,
+               // 'applicant_signature' => $request->user_agree,
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+
             'signature_of_head' => $request->signed,
             'name_of_head' => $request->name_of_head,
             'designation_of_head' => $request->designation_of_head,
@@ -321,6 +375,43 @@ class FormThreeController extends Controller
                 }
 
         if($result){
+            $implemented_places = $request->implemented_places_copy;
+            $places = explode(',', $implemented_places);
+            foreach ($places as $place)
+            {
+                DB::table('form_three_implemented_place')->insert([
+                    "form_three_id"=> $id,
+                    "institution_id"=> $request->HIN,
+                    "status"=>0,
+                    "implemented_places"=> $place,
+                ]);
+            }
+
+            if ($request->hasFile('outcome')) {
+                $file1 = $request->file('outcome');
+                $path1 = "uploads/outcome/";
+                $uploaded1 = $file1->move(public_path($path1),'outcome_'.$id.'.'.$file1->getClientOriginalExtension());
+                DB::table('form_three_file_upload')->insert([
+                    "form_three_id"=> $id,
+                    "file_type" => $file1->getClientOriginalExtension(),
+                    "file_path" => $path1,
+                    "file_name" => 'outcome_'.$id.'.'.$file1->getClientOriginalExtension(),
+                    "upload_time"=> now(),
+                ]);
+            }
+            if ($request->hasFile('implemented_details')) {
+                $file2 = $request->file('implemented_details');
+                $path2 = "uploads/implemented_details/";
+                $uploaded2 = $file2->move(public_path($path2),'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension());
+                DB::table('form_three_file_upload')->insert([
+                    "form_three_id"=> $id,
+                    "file_type" => $file2->getClientOriginalExtension(),
+                    "file_path" => $path2,
+                    "file_name" => 'implemented_details_'.$id.'.'.$file2->getClientOriginalExtension(),
+                    "upload_time"=> now(),
+                ]);
+            }
+
 
                    if($request->status == 1){
 
@@ -356,15 +447,29 @@ class FormThreeController extends Controller
     {
             // dd($id);
         $id = $id;
-       $form_one_data =  DB::table('form_one')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+
+        $form_one_data =  DB::table('form_three')
             ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-              ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+            ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
             ->where('form_three.id', $id)
-             ->orderBy('form_three_comment.id','desc')
-            ->select('form_one.*','form_two.*','form_three.*','form_three_comment.comment')->first();
+            ->orderBy('form_three_comment.id','desc')
+            ->select('form_three.*','form_three_comment.comment')->first();
+
+//       $form_one_data =  DB::table('form_one')
+//            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+//              ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+//            ->where('form_three.id', $id)
+//             ->orderBy('form_three_comment.id','desc')
+//            ->select('form_one.*','form_two.*','form_three.*','form_three_comment.comment')->first();
+     //  dd($form_one_data);
+        if ($form_one_data == null)
+        {
+           // $form_one_data = DB::table('form_three')->where('form_three.id', $id)->first();
+        }
+
 
               $AllFiles2 = DB::table('form_two_file_upload')
            ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
@@ -405,13 +510,14 @@ class FormThreeController extends Controller
 
            }
 
-           // dd($form_one_data);
+          //  dd($form_one_data);
 
        // DB::table('form_one')->where('id', $id)->get();
           return view('form_three_pending_moh',compact('form_one_data','allFiles'));
     }
 
      public function form_three_approval_moh(Request $request){
+        // dd($request->all());
 
         $request->validate([
             'form_id' => 'required',
@@ -423,6 +529,36 @@ class FormThreeController extends Controller
        $result = DB::table('form_three')
             ->where('id', $id)
             ->update([
+                //new
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges'=>$request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'implementation_duration'=>$request->implementation_duration,
+             //   'implemented_place'=> $request->implemented_places_copy,
+                'geographic_scope'=>$request->geographic_scope,
+                'developer_name' => $request->developer_name,
+                'developer_designation'=>$request->developer_designation,
+                'clients'=>$request->clients,
+                'current_users'=>$request->current_users,
+                'full_users'=>$request->full_users,
+                'no_of_health_workers'=>$request->no_of_health_workers,
+                'developer_date'=>$request->developer_date,
+                // 'developer_contact' => $request->developer_contact,
+                // 'developer_email' => $request->developer_email,
+                // 'applicant_signature' => $request->user_agree,
+                'applicant_name' => $request->applicant_name,
+                'applicant_contact' => $request->applicant_contact,
+                'applicant_email' => $request->applicant_email,
+                'applicant_designation' => $request->applicant_designation,
+                'email_of_head' => $request->email_of_head,
+
+                // already existing
             'lastupdate_user' => session('user_id'),
             'moh_status' => $request->moh_status,
             'moh_updated'=> now()
@@ -466,23 +602,33 @@ class FormThreeController extends Controller
 
       //Form three Update
     public function form_three_edit(Request $request){
+       //  dd($request->all());
 
          $id = $request->form_id;
 
         $request->validate([
-            'applicant_signature'=>'',
+          //  'applicant_signature'=>'',
             'applicant_name'=>'required',
             'applicant_contact'=>'required|numeric|digits:10',
             'applicant_email'=>'required|email',
             'applicant_designation'=>'required',
             'email_of_head'=>'required|email',
             'date'=>'date_format:Y-m-d|required',
-            'signed'=>'required',
+          //  'signed'=>'required',
             'outcome_file_new'=> 'mimes:docx,pdf|max:5120',
             'implemented_details_file_new'=> 'mimes:docx,pdf|max:5120'
         ]);
 
         $data = array();
+        $data['system_name'] = $request->system_name;
+                $data['focus_area'] = $request->focus_area;
+                $data['system_category'] = $request->system_category;
+                $data['system_challenges'] = $request->system_challenges;
+                $data['version'] = $request->version;
+                $data['release_year'] = $request->release_year;
+                $data['no_of_workers'] = $request->no_of_workers;
+                $data['no_of_facilities'] = $request->no_of_facilities;
+                $data['main_scope'] = $request->main_scope;
         $data['implementation_duration'] = $request->implementation_duration;
         $data['implemented_place'] = $request->implemented_place;
         $data['geographic_scope'] = $request->geographic_scope;
@@ -638,6 +784,81 @@ class FormThreeController extends Controller
 
         return back()->with('success',"Form Submitted Successfully...!")->withInput();
 
+    }
+
+    public function checkInstitution(Request $request)
+    {
+        //dd("hh");
+        $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
+
+        $check = DB::table('form_three')
+            ->where('institution_id', $institutionId)
+            ->where('system_name', $systemName )->exists();
+
+        if ($check)
+        {
+            $exists = DB::table('form_three')
+                ->where('institution_id', $institutionId)
+                ->where('system_name', $systemName )
+                ->where('status', 2)->exists();
+
+            if ($exists)
+            {
+                return response()->json(['exists' => true]);
+            }else {
+                return response()->json(['exists' => false]);
+            }
+
+        }else {
+            return response()->json(['exists' => true]);
+        }
+    }
+
+    public function checkFormTwo(Request $request)
+    {
+        //dd("hh");
+        $institutionId = $request->input('institutionId');
+        $systemName = $request->input('systemName');
+
+        // $exists = Institution::where('institution_id', $institutionId)->exists();
+        $exists = DB::table('form_two')->where('institution_id', $institutionId)->where('system_name', $systemName)->exists();
+
+        if ($exists){
+            //   $formOneId = DB::table('form_one')->where()
+            $formOneId = DB::table('form_two')->where('institution_id', $institutionId)
+                ->where('system_name', $systemName)->value('id');
+
+            return response()->json(['form_two_id' => $formOneId, 'exists' => $exists]);
+
+        }else{
+            return response()->json(['exists' => $exists]);
+        }
+
+    }
+
+    public function updatePublish(Request $request)
+    {
+        $form_three_id = $request->input('form_three_id');
+        $status = $request->input('publish_status');
+
+        $updatePublish = DB::table('form_three')->where('id', $form_three_id)->update(['publish_status' => $status]);
+
+        if ($updatePublish){
+            return response()->json(['publish' => true]);
+        }
+    }
+
+    public function getFormThreeData(Request $request)
+    {
+        $form_two_id = $request->input('formTwoId');
+
+        $formThreeData = DB::table('form_three')->where('form_two_id', $form_two_id)->first();
+
+        if ($formThreeData){
+
+            return response()->json(['formThreeData' => $formThreeData]);
+        }
     }
 
 

@@ -91,6 +91,7 @@
                 @csrf
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
+                        <input name="form_two_id" id="form_two_id" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
@@ -196,7 +197,7 @@
                                     </option>
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
-                                            {{ old('system_name') == $system->system_name ? 'selected' : '' }}>
+                                            {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
                                             {{ $system->system_name }}  /  {{$system->short_code}}
                                         </option>
                                     @endforeach
@@ -208,6 +209,8 @@
                                 <span class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
+                            <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
+                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered for this Institution</span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -241,7 +244,7 @@
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
-                            <input type="text" class="form-control" name="release_year"
+                            <input type="text" class="form-control" name="release_year" id="datepicker"
                                    value="{{ old('release_year') }}" />
                         </div>
 
@@ -632,7 +635,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree" >
-                            <label>This appliacation is filled by {{ session('fname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
                             @if($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -895,6 +898,57 @@
             console.log("checked:");
             $('#myModal').modal('show');
         }
+
+        var institutionId = $('#Institute_id').val();
+        var systemName = $('#system_name').val();
+
+        if(institutionId==null){
+
+            $('#is_institution_empty').prop('hidden', false);
+            $('#system_name').val('');
+        }else {
+            $('#is_institution_empty').prop('hidden', true);
+        }
+
+        // Send an AJAX request to check if the institutionId exists in the Institution table
+        $.ajax({
+            url: '/check_institution_form_three',
+            type: 'GET',
+            data: {institutionId: institutionId, systemName: systemName},
+            success: function(response) {
+                if (response.exists) {
+                    $('#is_institution_exist').prop('hidden', true);
+                }else {
+                    $('#is_institution_exist').prop('hidden', false);
+                    $('#system_name').val('');
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
+
+        $.ajax({
+            url: '/check_form_two_id',
+            type: 'GET',
+            data: {institutionId: institutionId, systemName: systemName},
+            success: function(response) {
+                if (response.exists) {
+                    if(response.form_two_id){
+                        $('#form_two_id').val(response.form_two_id);
+
+                    }
+
+                } else {
+
+                    $('#form_two_id').val(0);
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.'+ errorThrown);
+            }
+        });
+
     });
 
     // $(document).ready(function (){

@@ -1657,10 +1657,12 @@ campaign :</label
                         </div>
                    <?php      } else if($form_one_data->status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
+
                          <?php }else {
         ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
                          } } ?>
+                       </div>
+
 
                       </div>
 
@@ -1711,10 +1713,11 @@ campaign :</label
                        <h3><span class="badge badge-success">Approved</span></h3>
                    <?php      } else if($form_one_data->moh_status == 2) { ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
                          <?php }else {
                            ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
                          } } ?>
+                       </div>
+
                        </div>
 
                     </div>

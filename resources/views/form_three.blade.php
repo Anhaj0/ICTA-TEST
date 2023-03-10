@@ -61,17 +61,18 @@
                     <div class="card-body">
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-
+                            <input type="hidden" id="form_id" value="{{ $form_one_data->id }}" readonly />
+                            <input type="hidden" id="institution_id" name="institution_id" value="{{ $form_one_data->institution_id }}" readonly />
                           <label
                             >Health Institution Name</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" readonly />
+                            <input type="text" class="form-control" name="institution_name" value="{{ $form_one_data->institution_name }}" readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                           <label
                             >Health Institution Type</label
                           >
-                          <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" readonly/>
+                          <input type="text" class="form-control" name="institution_type" value="{{ $form_one_data->institution_type }}" readonly/>
                         </div>
                       </div>
 
@@ -85,6 +86,7 @@
                         class="form-control"
                         id="x_coordina"
                         value="{{  $form_one_data->Longitude }}"
+                        name="long"
                         readonly
                       />
                         </div>
@@ -97,6 +99,7 @@
                         class="form-control"
                         id="y_coordina"
                         value="{{ $form_one_data->Latitude }}"
+                        name="lat"
                         readonly
                       />
                         </div>
@@ -106,7 +109,7 @@
                             >Health Institution Location (Address)</label
                           >
 
-                          <input type="text" class="form-control" value="{{  $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" name="institution_location" value="{{  $form_one_data->institution_location }}" readonly/>
                         </div>
                       </div>
 
@@ -120,6 +123,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
+                            name="system_name"
                             readonly/>
                         </div>
 
@@ -131,6 +135,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->focus_area}}"
+                            name="focus_area"
                             readonly= true
                           />
                         </div>
@@ -145,6 +150,7 @@
                           type="text"
                           class="form-control"
                           value="{{ $form_one_data->system_category }}"
+                          name="system_category"
                           readonly
                         />
                         </div>
@@ -157,6 +163,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_challenges }}"
+                            name="system_challenges"
                             readonly
                           />
                         </div>
@@ -169,6 +176,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->version }}"
+                            name="version"
                             readonly
                           />
                         </div>
@@ -179,6 +187,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->release_year }}"
+                            name="release_year"
                             readonly
                           />
                         </div>
@@ -191,6 +200,7 @@
                           type="number"
                           class="form-control"
                           value="{{ $form_one_data->no_of_workers }}"
+                          name="no_of_workers"
                           readonly
                         />
                         </div>
@@ -203,6 +213,7 @@
                           type="number"
                           class="form-control"
                           value="{{ $form_one_data->no_of_facilities }}"
+                          name="no_of_facilities"
                           readonly
                         />
                         </div>
@@ -219,6 +230,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->main_scope }}"
+                            name="main_scope"
                             readonly
                           />
                         </div>
@@ -268,23 +280,52 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                        <label>Place/s implemented</label
-                        >
-                            <input
-                              type="text"
-                              class="form-control"
-                              name="implemented_place"
-                              value="{{ old('implemented_place') }}"
-                              placeholder="Enter place implementation"
-                              id="implemented_place"
-                              onkeyup="check_dataset(id)"
-                            />
-                            @if ($errors->has('implemented_place'))
-                               <span class="text-danger">{{ $errors->first('implemented_place') }}</span>
-                             @endif
-                             <span id="span_implemented_place" class="text-danger"></span>
+                        <label>Place/s implemented</label><br>
+
+                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
+
+                                <option value="Colombo - 06">Colombo - 06</option>
+                                <option value="Colombo - 10">Colombo - 10</option>
+                                <option value="Jaffna">Jaffna</option>
+                                <option value="Gampaha">Gampaha</option>
+                                <option value="Ampara">Ampara</option>
+                                <option value="Kandy">Kandy</option>
+                                <option value="Badhulla">Badhulla</option>
+                                <option value="Nawalapitiya">Nawalapitiya</option>
+                                <option value="Galle">Galle</option>
+                                <option value="Matara">Matara</option>
+                                <option value="Moratuwa">Moratuwa</option>
+                                <option value="Peradeniya">Peradeniya</option>
+                            </select>
+
+{{--                            <input--}}
+{{--                              type="text"--}}
+{{--                              class="form-control"--}}
+{{--                              name="implemented_place"--}}
+{{--                              value="{{ old('implemented_place') }}"--}}
+{{--                              placeholder="Enter place implementation"--}}
+{{--                              id="implemented_place"--}}
+{{--                              onkeyup="check_dataset(id)"--}}
+{{--                            />--}}
+{{--                            @if ($errors->has('implemented_place'))--}}
+{{--                               <span class="text-danger">{{ $errors->first('implemented_place') }}</span>--}}
+{{--                             @endif--}}
+{{--                             <span id="span_implemented_place" class="text-danger"></span>--}}
 
                       </div>
+                          <div>
+                              <input type="hidden" id="implemented_places_copy" name="implemented_places_copy" class="form-control">
+                          </div>
+                          <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+                          <script>
+                              function places(place){
+                                  var iplaces = $("#implemented_place").val();
+                                  $("#implemented_places_copy").val(iplaces);
+                                  console.log(iplaces);
+                              }
+
+
+                          </script>
 
                       </div>
 
@@ -435,6 +476,7 @@
                             type="number"
                             class="form-control"
                             name="clients"
+                            id="clients"
                             placeholder="Enter Your Answer"
                             value="{{ old('clients') }}"
                           />
@@ -451,6 +493,7 @@
                             type="number"
                             class="form-control"
                             name="current_users"
+                            id="current_users"
                             value="{{ old('current_users') }}"
                             placeholder="Enter Your Answer"
                           />
@@ -470,6 +513,7 @@
                             class="form-control"
                             value="{{ old('full_users') }}"
                             name="full_users"
+                            id="full_users"
                             placeholder="Enter Your Answer"
                           />
                           @if ($errors->has('full_users'))
@@ -556,6 +600,7 @@
                             class="form-control dates"
                             value="{{ old('developer_date') }}"
                             name="developer_date"
+                            id="developer_date"
                             placeholder="YYYY-MM-DD"
                           />
                           @if ($errors->has('developer_date'))
@@ -585,26 +630,24 @@
                         </div>
                       </div>
 
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label>Digital Signature of the Applicant(s) *</label>
-                          <!-- Need To Add Digital Signature -->
-                          <div class="form-group col-md-5 pr-3">
-                                <div id="sig"></div>
-                        <br>
-                        <button id="clear" class="btn btn-danger">Clear Signature</button>
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <input type="radio" id="user_agree" value="agree" name="user_agree" >
+                                <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
-                        <textarea id="signature" name="signed" style="display: none"></textarea>
-                          <!--   <img
-                            src="{{ $form_one_data->applicant_signature }}" style="border: 3px solid #737575"; class="img-fluid " onContextMenu="return false;"  alt="Responsive image"/> -->
-                          </div>
+                                @if($errors->has('user_agree'))
+                                    <span class="text-danger">You need to accept the agreement</span>
+                                @endif
+                                <!-- Need To Add Digital Signature -->
+
+                            </div>
                         </div>
-                      </div>
-                      <div class="form-row pl-3 pr-3">
-                         @if ($errors->has('signed'))
-                            <span class="text-danger">{{ $errors->first('signed') }}</span>
-                        @endif
-                      </div>
+                        <div class="form-row pl-3 pr-3">
+                            @if ($errors->has('signed'))
+                                <span class="text-danger">{{ $errors->first('signed') }}</span>
+                            @endif
+                        </div>
+
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
@@ -635,6 +678,7 @@
                             pattern="[0-9]{10}"
                             class="form-control"
                             name="applicant_contact"
+                             id="applicant_contact"
                             value="{{ old('applicant_contact') }}"
                            placeholder="0771234567 (10 Digits Only)"
                            maxlength="10"
@@ -718,6 +762,7 @@
                             class="form-control dates"
                             name="date"
                             value="{{ old('date') }}"
+                            id="submitdate"
                             placeholder="YYYY-MM-DD"
                           />
                             @if ($errors->has('date'))
@@ -727,12 +772,18 @@
                       </div>
 
                     <div class="card-footer">
-                      <button type="submit" id="submitbtn" class="btn btn-primary">
-                        Submit
-                      </button>
-                      <div class="row pl-2 pr-3">
-                        <span id="span_submit_btn" class="text-danger"></span>
-                      </div>
+                        @if($formThreeCheck)
+                            <h3><span class="badge badge-success">You already filled</span></h3>
+
+                        @else
+                            <button type="submit" id="submitbtn" class="btn btn-primary">
+                                Submit
+                            </button>
+                            <div class="row pl-2 pr-3">
+                                <span id="span_submit_btn" class="text-danger"></span>
+                            </div>
+                        @endif
+
                     </div>
                   </form>
                 </div>
@@ -751,6 +802,7 @@
   <!-- /.content-wrapper -->
   @include('admin_layout.footer')
   <script>
+
 $(document).ready(function () {
 
      $("#datepicker").datepicker({
@@ -847,7 +899,46 @@ $(document).ready(function () {
 })
 
 
+  $(document).ready(function () {
+      var formTwoId = $('#form_id').val();
+     // alert(formThreeId);
 
+      $.ajax({
+          url: '/get_form_three_data',
+          type: 'GET',
+          data: {formTwoId: formTwoId},
+          success: function (response) {
+              if (response.formThreeData){
+                 // alert(response.formThreeData.no_of_health_workers);
+
+                  $('#applicant_name').val(response.formThreeData.applicant_name);
+                  $('#applicant_contact').val(response.formThreeData.applicant_contact);
+                  $('#applicant_email').val(response.formThreeData.applicant_email);
+                  $('#applicant_designation').val(response.formThreeData.applicant_designation);
+                  $('#email_of_head').val(response.formThreeData.email_of_head);
+                  $('#submitdate').val(response.formThreeData.date);
+                  $('#developer_name').val(response.formThreeData.developer_name);
+                  $('#developer_designation').val(response.formThreeData.developer_designation);
+                  $('#developer_date').val(response.formThreeData.developer_date);
+                  $('#clients').val(response.formThreeData.clients);
+                  $('#current_users').val(response.formThreeData.current_users);
+                  $('#full_users').val(response.formThreeData.full_users);
+                 // $('#no_of_health_workers').val(response.formThreeData.no_of_health_workers);
+                  $('input[name="no_of_health_workers"][value="' + response.formThreeData.no_of_health_workers + '"]').prop('checked', true);
+                  $('#implementation_duration').val(response.formThreeData.implementation_duration);
+                  $('input[name="geographic_scope"][value="' + response.formThreeData.geographic_scope + '"]').prop('checked', true);
+
+
+
+
+              }else {
+
+              }
+          },
+      });
+
+    //  $('#applicant_name').val('Abc');
+  });
 
 
 

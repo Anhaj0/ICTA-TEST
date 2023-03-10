@@ -1291,7 +1291,7 @@
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-3 pr-3">
-                            <label class="text-success">{{ $form_one_data->applicant_name }} was Agree</label>
+                            <label class="text-success">This form prepared by {{ $form_one_data->applicant_name }}</label>
 
 
                         </div>

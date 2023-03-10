@@ -14,7 +14,7 @@ class FormTwoController extends Controller
 {
     public function form_two(Request $request)
     {
-
+     //   dd($request->all());
 
         $devArray = json_decode($request->developer);
 
@@ -30,20 +30,59 @@ class FormTwoController extends Controller
             'principal_email' => '',
             'piloting_duration' => '',
             'piloted_institution' => '',
-            'applicant_signature' => '',
+          //  'applicant_signature' => '',
             'applicant_name' => 'required',
             'applicant_contact' => 'required|numeric|digits:10',
             'applicant_email' => 'required|email',
             'applicant_designation' => 'required',
             'email_of_head' => 'required|email|different:applicant_email',
             'date' => 'date_format:Y-m-d|required',
-            'signed' => 'required'
+          //  'signed' => 'required'
+            'user_agree' => 'required',
         ]);
 
         $status = DB::table('form_two')->updateOrInsert(
             ['form_one_id' => $request->id],
             [
                 'form_one_id' => $request->id,
+
+                //new
+                'institution_id'    => $request->HIN,
+                'institution_type' => $request->institution_type,
+                'institution_location' => $request->institution_location,
+                'institution_name' => $request->institution_name,
+                'Longitude' => $request->long,
+                'Latitude' => $request->lat,
+                'system_name' => $request->system_name,
+                'focus_area' => $request->focus_area,
+                'system_category' => $request->system_category,
+                'system_challenges' => $request->system_challenges,
+                'version' => $request->version,
+                'release_year' => $request->release_year,
+                'no_of_workers' => $request->no_of_workers,
+                'no_of_facilities' => $request->no_of_facilities,
+                'main_scope' => $request->main_scope,
+                'primary_purpose' => $request->primary_purpose,
+                'project_start_date' => $request->project_start_date,
+                'current_stage' => $request->current_stage,
+                'proposal_intervention' => $request->proposal_intervention,
+                'proposed_solution' => $request->proposed_solution,
+                'rationale_of_proposed_solution' => $request->rationale_of_proposed_solution,
+                'other_systems' => $request->other_systems,
+                'data_standards' => $request->data_standards,
+                'security_standards' => $request->security_standards,
+                'implementation_place' => $request->implementation_place,
+                'ownership' => $request->ownership,
+                'licensing_type' => $request->licensing_type,
+                'code_link' => $request->code_link,
+                'demo_link' => $request->demo_link,
+                'wiki_link' => $request->wiki_link,
+                'development_nature' => $request->development_nature,
+                'software_nature' => $request->software_nature,
+                'development_cost' => $request->development_cost,
+                'conflicts' => $request->conflicts,
+
+                // already exist
                 'developer_name'    => $request->developer_name,
                 'developer_contact' => $request->developer_contact,
                 'developer_email' => $request->developer_email,
@@ -186,7 +225,7 @@ class FormTwoController extends Controller
     public function form_two_approval(Request $request)
     {
 
-        // dd($request);
+       //  dd($request->all());
 
         $request->validate([
             //new
@@ -779,6 +818,7 @@ class FormTwoController extends Controller
             ->where('form_two.id', $id)
             ->orderBy('form_two_comment.id', 'desc')
             ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment', 'form_two.*')->first();
+      //  dd($form_one_data);
 
         $form_two_developer = DB::table('developer_team')
             ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
@@ -1781,6 +1821,36 @@ class FormTwoController extends Controller
 
         if ($updatePublish){
             return response()->json(['publish' => true]);
+        }
+    }
+
+    public function checkFormOneID(Request $request)
+    {
+        //dd("hh");
+        $formOneId = $request->input('formOneId');
+
+
+        $check = DB::table('form_two')
+            ->where('form_one_id', $formOneId )->exists();
+
+        if ($check)
+        {
+            return response()->json(['exists' => true]);
+
+        }else {
+            return response()->json(['exists' => false]);
+        }
+    }
+
+    public function getFormTwoData(Request $request)
+    {
+        $form_one_id = $request->input('formOneId');
+
+        $formTwoData = DB::table('form_two')->where('form_one_id', $form_one_id)->first();
+
+        if ($formTwoData){
+
+            return response()->json(['formTwoData' => $formTwoData]);
         }
     }
 
