@@ -665,6 +665,7 @@
                             pattern="[0-9]{10}"
                             class="form-control"
                             name="developer_contact"
+                            id="developer_contact"
                             value="{{ old('developer_contact') }}"
                             placeholder="0771234567 (10 Digits Only)"
                             maxlength="10"
@@ -706,6 +707,7 @@
                             class="form-control"
                             pattern="[0-9]{10}"
                             name="principal_contact"
+                            id="principal_contact"
                             value="{{ old('principal_contact') }}"
                             placeholder="0771234567 (10 Digits Only)"
                             maxlength="10"
@@ -1304,6 +1306,7 @@
                             class="form-control"
                             value="{{ old('applicant_contact') }}"
                             name="applicant_contact"
+                            id="applicant_contact"
                               placeholder="0771234567 (10 Digits Only)"
                               maxlength="10"
                           />
@@ -1385,6 +1388,7 @@
                             class="form-control dates"
                             value="{{ old('date') }}"
                               name="date"
+                            id="date"
                               placeholder="YYYY-MM-DD"
                           />
                             @if ($errors->has('date'))
@@ -1583,6 +1587,47 @@ function load_table(){
      });
 
  });
+
+$(document).ready(function () {
+    var formOneId = $('#form1_id').val();
+   //  alert(formOneId);
+
+    $.ajax({
+        url: '/get_form_two_data',
+        type: 'GET',
+        data: {formOneId: formOneId},
+        success: function (response) {
+            if (response.formTwoData){
+              //  alert(response.formTwoData.developer_name);
+
+                $('#piloting_duration').val(response.formTwoData.piloting_duration);
+                $('#piloted_institution').val(response.formTwoData.piloted_institution);
+                $('#applicant_name').val(response.formTwoData.applicant_name);
+                $('#applicant_contact').val(response.formTwoData.applicant_contact);
+                $('#applicant_email').val(response.formTwoData.applicant_email);
+                $('#applicant_designation').val(response.formTwoData.applicant_designation);
+                $('#email_of_head').val(response.formTwoData.email_of_head);
+                $('#date').val(response.formTwoData.date);
+                $('#developer_name').val(response.formTwoData.developer_name);
+                $('#developer_contact').val(response.formTwoData.developer_contact);
+                $('#developer_email').val(response.formTwoData.developer_email);
+                $('#principal_contact').val(response.formTwoData.principal_contact);
+                $('#principal_email').val(response.formTwoData.principal_email);
+
+
+              //  $('input[name="geographic_scope"][value="' + response.formTwoData.geographic_scope + '"]').prop('checked', true);
+
+
+
+
+            }else {
+
+            }
+        },
+    });
+
+    //  $('#applicant_name').val('Abc');
+});
 
 </script>
 

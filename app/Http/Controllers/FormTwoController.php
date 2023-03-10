@@ -1842,4 +1842,16 @@ class FormTwoController extends Controller
         }
     }
 
+    public function getFormTwoData(Request $request)
+    {
+        $form_one_id = $request->input('formOneId');
+
+        $formTwoData = DB::table('form_two')->where('form_one_id', $form_one_id)->first();
+
+        if ($formTwoData){
+
+            return response()->json(['formTwoData' => $formTwoData]);
+        }
+    }
+
 }

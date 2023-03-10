@@ -173,3 +173,9 @@ Route::post('/update_publish_status_three', [FormThreeController::class, "update
 
 // Check whether form two submitted or not while continuing with form one
 Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOneID"]);
+
+// Get the Form three data if already submit the form
+Route::get('/get_form_three_data', [FormThreeController::class, "getFormThreeData"]);
+
+// Get the Form two data if already submit the form
+Route::get('/get_form_two_data', [FormTwoController::class, "getFormTwoData"]);
