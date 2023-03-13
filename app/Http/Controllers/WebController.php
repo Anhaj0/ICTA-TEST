@@ -1753,7 +1753,7 @@ class WebController extends Controller
 
             $allInstitutions = $institutions_list["features"];
         }
-       // dd($allFiles);
+
         return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions'));
     }
 
