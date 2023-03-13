@@ -330,7 +330,7 @@
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
