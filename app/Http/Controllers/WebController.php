@@ -458,7 +458,7 @@ class WebController extends Controller
         ) AS t"))
             ->select('system_name', 'institution_name')
             ->get();
-// dd($health_systems);
+        // dd($health_systems);
         return view('overview', compact(
             'health_systems',
             'id'
@@ -822,79 +822,6 @@ class WebController extends Controller
             return response()->json($response);
         }
     }
-
-    public function report_generate_hospital()
-    {
-        $curl = curl_init();
-
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_TIMEOUT => 30000,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "GET",
-            CURLOPT_HTTPHEADER => array(
-                // Set Here Your Requesred Headers
-                'Content-Type: application/json',
-            ),
-        ));
-        $response = curl_exec($curl);
-        $err = curl_error($curl);
-        curl_close($curl);
-
-        if ($err) {
-            echo "cURL Error #:" . $err;
-        } else {
-
-            $institutions_list = json_decode($response, true);
-
-            $allInstitutions = $institutions_list["features"];
-        }
-
-        $systems = DB::select('select * from health_system where status= 1');
-
-        // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
-
-        return view('report_hospital', compact('allInstitutions', 'systems'));
-    }
-
-    public function report_approved_software()
-    {
-        $curl = curl_init();
-
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_TIMEOUT => 30000,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "GET",
-            CURLOPT_HTTPHEADER => array(
-                // Set Here Your Requesred Headers
-                'Content-Type: application/json',
-            ),
-        ));
-        $response = curl_exec($curl);
-        $err = curl_error($curl);
-        curl_close($curl);
-
-        if ($err) {
-            echo "cURL Error #:" . $err;
-        } else {
-
-            $institutions_list = json_decode($response, true);
-
-            $allInstitutions = $institutions_list["features"];
-        }
-
-        $systems = DB::select('select * from health_system where status= 1');
-
-        // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
-
-        return view('report_approved_software', compact('allInstitutions', 'systems'));
-    }
-
 
 
     public function load_submitted_forms_one()
@@ -1263,14 +1190,14 @@ class WebController extends Controller
 
                 // dd($id);
 
-//                $form_one_data =  DB::table('form_one')
-//                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
-//                    ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
-//                    ->where('form_two.id', $id)
-//                    ->orderBy('form_two_comment.id', 'desc')
-//                    ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_two_comment.comment')->first();
+                //                $form_one_data =  DB::table('form_one')
+                //                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+                //                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
+                //                    ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+                //                    ->where('form_two.id', $id)
+                //                    ->orderBy('form_two_comment.id', 'desc')
+                //                    ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_two_comment.comment')->first();
 
                 $form_one_data =  DB::table('form_two')
                     ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
@@ -1279,10 +1206,10 @@ class WebController extends Controller
                     ->where('form_two.id', $id)
                     ->orderBy('form_two_comment.id', 'desc')
                     ->select('form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
-//                if ($form_one_data == null){
-//                    $form_one_data = DB::table('form_two')->where('form_two.id', $id)->first();
-//                }
-             //  dd($form_one_data);
+                //                if ($form_one_data == null){
+                //                    $form_one_data = DB::table('form_two')->where('form_two.id', $id)->first();
+                //                }
+                //  dd($form_one_data);
 
 
                 $form_two_developer = DB::table('developer_team')
@@ -1294,8 +1221,8 @@ class WebController extends Controller
                     ->where('form_one_id', $id)
                     ->select('form_one_deliverables.*')->get();
 
-//                $form_two_comment_array = DB::table('form_two_comment')->where('form_two_id', $id)->get();
-//                $form_two_comment = $form_two_comment_array[0]->comment;
+                //                $form_two_comment_array = DB::table('form_two_comment')->where('form_two_id', $id)->get();
+                //                $form_two_comment = $form_two_comment_array[0]->comment;
                 //  dd($form_two_comment);
 
                 //Form one Owner Category
@@ -1304,9 +1231,8 @@ class WebController extends Controller
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
 
-                if ($form_one_owner_category->isEmpty()){
+                if ($form_one_owner_category->isEmpty()) {
                     $form_one_owner_category = DB::table('form_two_owner_category')->where('form_two_id', $id)->get();
-
                 }
 
 
@@ -1345,10 +1271,10 @@ class WebController extends Controller
 
                 //Form one user category
 
-//                $form_one_user_category = DB::table('form_one_user_category')
-//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//                    ->where('form_two.id', $id)->get();
+                //                $form_one_user_category = DB::table('form_one_user_category')
+                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
+                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+                //                    ->where('form_two.id', $id)->get();
                 $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
                 // dd($form_one_user_category);
@@ -1393,7 +1319,7 @@ class WebController extends Controller
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
 
-                if ($form_one_deliverables->isEmpty()){
+                if ($form_one_deliverables->isEmpty()) {
                     $form_one_deliverables = DB::table('form_two_deliverables')->where('form_two_id', $id)->get();
                 }
 
@@ -1445,7 +1371,7 @@ class WebController extends Controller
                     ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
                     ->where('form_two.id', $id)->get();
 
-                if ($form_one_funding_sources->isEmpty()){
+                if ($form_one_funding_sources->isEmpty()) {
                     $form_one_funding_sources = DB::table('form_two_funding_source')->where('form_two_id', $id)->get();
                 }
 
@@ -1479,14 +1405,14 @@ class WebController extends Controller
 
 
                 //Get Files
-                 $AllFiles = DB::table('form_two_file_upload')->where('form_two_id',$id)->get();
+                $AllFiles = DB::table('form_two_file_upload')->where('form_two_id', $id)->get();
 
-//                $AllFiles = DB::table('form_one_file_upload')
-//                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
-//                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//                    ->where('form_two.id', $id)->get();
+                //                $AllFiles = DB::table('form_one_file_upload')
+                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
+                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+                //                    ->where('form_two.id', $id)->get();
 
-              //  dd($AllFiles);
+                //  dd($AllFiles);
 
 
                 if (!($AllFiles == Null)) {
@@ -1563,11 +1489,10 @@ class WebController extends Controller
 
                 // dd($allFiles2);
                 // dd("done");
-             //   dd($form_one_data);
+                //   dd($form_one_data);
 
 
                 return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
-
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -2386,9 +2311,8 @@ class WebController extends Controller
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
 
-        if ($form_one_owner_category->isEmpty()){
+        if ($form_one_owner_category->isEmpty()) {
             $form_one_owner_category = DB::table('form_two_owner_category')->where('form_two_id', $id)->get();
-
         }
 
         if (!($form_one_owner_category == Null)) {
@@ -2425,10 +2349,10 @@ class WebController extends Controller
         }
 
         //Form one user category
-//        $form_one_user_category = DB::table('form_one_user_category')
-//            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-//            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//            ->where('form_two.id', $id)->get();
+        //        $form_one_user_category = DB::table('form_one_user_category')
+        //            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
+        //            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+        //            ->where('form_two.id', $id)->get();
         $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
 
@@ -2471,7 +2395,7 @@ class WebController extends Controller
             ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
-        if ($form_one_deliverables->isEmpty()){
+        if ($form_one_deliverables->isEmpty()) {
             $form_one_deliverables = DB::table('form_two_deliverables')->where('form_two_id', $id)->get();
         }
 
@@ -2522,7 +2446,7 @@ class WebController extends Controller
             ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
             ->where('form_two.id', $id)->get();
 
-        if ($form_one_funding_sources->isEmpty()){
+        if ($form_one_funding_sources->isEmpty()) {
             $form_one_funding_sources = DB::table('form_two_funding_source')->where('form_two_id', $id)->get();
         }
 
@@ -2932,6 +2856,81 @@ class WebController extends Controller
         // DB::table('form_one')->where('id', $id)->get();
         return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3'));
     }
+
+    public function report_generate_hospital()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $institutions_list = json_decode($response, true);
+
+            $allInstitutions = $institutions_list["features"];
+        }
+
+        $systems = DB::select('select * from health_system where status= 1');
+
+        $groupedData = collect($allInstitutions)->groupBy('attributes.hospital_c');
+        $h_category = $groupedData->keys();
+
+
+        return view('report_hospital', compact('allInstitutions', 'systems' , 'h_category'));
+    }
+
+    public function report_approved_software()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $institutions_list = json_decode($response, true);
+
+            $allInstitutions = $institutions_list["features"];
+        }
+
+        $systems = DB::select('select * from health_system where status= 1');
+
+        // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
+
+        return view('report_approved_software', compact('allInstitutions', 'systems'));
+    }
+
 
     // This function is to get the designation and Institute from User table... still not written
 }

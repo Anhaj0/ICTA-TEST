@@ -30,7 +30,7 @@
                                                 <label>Form Name (form number) *</label>
                                                 <select id="form_name" class="form-control select2bs4"
                                                     style="width: 100%;" name="form_name" required>
-                                                    <option selected="selected" disabled>Select Form</option>
+                                                    <option selected disabled>Select Form</option>
                                                     <option {{ old('form_name') == 'form_one' ? 'selected' : '' }}
                                                         value='form_one'>Form One</option>
                                                     <option {{ old('form_name') == 'form_two' ? 'selected' : '' }}
@@ -50,7 +50,7 @@
                                                     <select class="form-control select2bs4" id="system_name"
                                                         style="width: 100%;" name="system_name" required>
 
-                                                        <option selected="selected" disabled="disabled">Select health
+                                                        <option selected disabled="disabled">Select health
                                                             Information System
                                                         </option>
                                                         <option {{ old('system_name') == 'all' ? 'selected' : '' }}
@@ -75,67 +75,41 @@
                                         <div class="form-row pl-3 pr-3">
 
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Health Institution Location (Address)</label>
-
-                                                <select class="form-control select2bs4" id="institution_location"
-                                                    style="width: 100%;" name="institution_location">
-
-                                                    <option selected="selected" disabled="disabled">Select health
-                                                        Institution Location
-                                                    </option>
-                                                    <option {{ old('system_name') == 'all' ? 'selected' : '' }}
-                                                        value="all"> All </option>
-                                                    @for ($y = 0; $y < count($allInstitutions); $y++)
-                                                        <option
-                                                            {{ old('institution_location') == $allInstitutions[$y]['attributes']['address'] ? 'selected' : '' }}
-                                                            value="{{ $allInstitutions[$y]['attributes']['address'] }}"
-                                                            data-address="{{ $allInstitutions[$y]['attributes']['objectid_1'] }}">
-                                                            {{ $allInstitutions[$y]['attributes']['address'] }}
-                                                        </option>
-                                                    @endfor
-                                                </select>
-                                                @if ($errors->has('institution_location'))
-                                                    <span
-                                                        class="text-danger ">{{ $errors->first('institution_location') }}</span>
-                                                @endif
-                                            </div>
-
-                                            <div class="form-group col-md-6 pr-3">
                                                 <label>Health Institution Type</label>
                                                 <div style="display: flex; margin-top:5px;">
-                                                    <div class="form-check ml-1">
+                                                    <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault1" value='Approved'>
+                                                            name="form_status" id="flexRadioDefault1" value='all'>
                                                         <label class="form-check-label" for="flexRadioDefault1">
+                                                            All
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="form_status" id="flexRadioDefault2" value='Approved'>
+                                                        <label class="form-check-label" for="flexRadioDefault2">
                                                             Approved
                                                         </label>
                                                     </div>
-                                                    <div class="form-check ml-1">
+                                                    <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault2" value='Pending'>
-                                                        <label class="form-check-label" for="flexRadioDefault2">
+                                                            name="form_status" id="flexRadioDefault3" value='Pending'>
+                                                        <label class="form-check-label" for="flexRadioDefault3">
                                                             Pending
                                                         </label>
                                                     </div>
-                                                    <div class="form-check ml-1">
+                                                    <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault2" value='Rejected'>
-                                                        <label class="form-check-label" for="flexRadioDefault2">
+                                                            name="form_status" id="flexRadioDefault4" value='Rejected'>
+                                                        <label class="form-check-label" for="flexRadioDefault4">
                                                             Rejected
                                                         </label>
                                                     </div>
-                                                    <div class="form-check ml-1">
+                                                    <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault3" value='Reverted'>
-                                                        <label class="form-check-label" for="flexRadioDefault3">
+                                                            name="form_status" id="flexRadioDefault5" value='Reverted'>
+                                                        <label class="form-check-label" for="flexRadioDefault5">
                                                             Reverted
-                                                        </label>
-                                                    </div>
-                                                    <div class="form-check ml-1">
-                                                        <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault4" value='all'>
-                                                        <label class="form-check-label" for="flexRadioDefault4">
-                                                            All
                                                         </label>
                                                     </div>
                                                 </div>
