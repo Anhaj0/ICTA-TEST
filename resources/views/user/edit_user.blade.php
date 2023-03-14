@@ -28,6 +28,9 @@
                 <div class="col-md-12">
                     <!-- general form elements -->
                     <div class="card card-primary">
+                        <div class="alert alert-danger" id="errorMessage">
+                            The data is currently unavailable and cannot be displayed at this time.
+                        </div>
                         <div class="card-header">
                             <h3 class="card-title">
                                 User Details
@@ -39,7 +42,7 @@
 
                         <form>
                             <input readonly type="text" class="form-control" id="id"
-                                value="{{ $user_details->id }}" hidden />
+                                value={{ $user_details->id }} hidden />
                             <div class="card-body">
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
@@ -57,10 +60,35 @@
 
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
-                                        <label for="exampleInputEmail1">Organization</label>
-                                        <input readonly type="text" class="form-control" id="organization"
-                                            value="{{$specificInstitution}}"
-                                            placeholder="Enter Organization" />
+
+                                        <?php json_encode($allInstitutions); ?>
+                                        <label>Health Institution Name * (The institution you chose when user
+                                            registering)</label>
+                                        <select id="organization" class="form-control select2bs4" style="width: 100%;">
+                                            {{-- <option selected="selected" disabled>Select health institution Name</option> --}}
+                                            @if ($specificInstitution == "Institution can't be found")
+                                                <option value="{{ $specificInstitution }}" selected disabled>
+                                                    {{ $specificInstitution }}
+                                                </option>
+                                                @for ($i = 0; $i < count($allInstitutions); $i++)
+                                                    <option
+                                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                                        data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                        {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                                @endfor
+                                            @else
+                                                @for ($i = 0; $i < count($allInstitutions); $i++)
+                                                    <option
+                                                        {{ $specificInstitution == $allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
+                                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                                        data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                        {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                                @endfor
+                                            @endif
+                                        </select>
+                                        @if ($errors->has('HIN'))
+                                            <span class="text-danger ">{{ $errors->first('HIN') }}</span>
+                                        @endif
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
@@ -73,8 +101,8 @@
                                 <div class="form-row pl-3 pr-3">
                                     <div class="form-group col-md-6 pr-3">
                                         <label for="exampleInputEmail1">User Category</label>
-                                        <input readonly type="text" class="form-control" name="user_category"
-                                            value="{{ $user_details->user_category }}" />
+                                        <input id="user_cat" readonly type="text" class="form-control"
+                                            name="user_category" value="{{ $user_details->user_category }}" />
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
@@ -112,31 +140,38 @@
 
                                 <div class="form-group col-md-12 pr-6">
                                     <p id="status_to_btn_approve" style="display: none;">{{ $num }}</p>
-                                    <p style="font-size: 20px" id="message"><strong>{{ $already_approved }}</strong></p>
+                                    <p style="font-size: 20px" id="message">
+                                        <strong>{{ $already_approved }}</strong>
+                                    </p>
                                 </div>
 
                                 <div class="card-footer">
                                     <div class="form-row pl-3 pr-3">
                                         @if ($user_details->moh_status == 0)
                                             <div class="form-group col-md-2 pr-3">
-                                                <button type="button" value="2"
+                                                <button id="button" type="button" value="2"
                                                     class="btn btn-block btn-danger">Reject</button>
                                             </div>
                                             <div class="form-group col-md-2 pr-3">
-                                                <button id="myButton" type="button" value="1"
+                                                <button id="button" type="button" value="1"
                                                     class="btn btn-block btn-success">Approve</button>
                                             </div>
                                         @elseif ($user_details->moh_status == 1)
                                             <div class="form-group col-md-2 pr-3">
                                                 <button type="button" value="2"
-                                                    class="btn btn-block btn-danger">Reject</button>
+                                                    class="btn btn-block btn-danger" id="button">Reject</button>
                                             </div>
                                         @else
                                             <div class="form-group col-md-2 pr-3">
                                                 <button type="button" value="1"
-                                                    class="btn btn-block btn-success">Approve</button>
+                                                    class="btn btn-block btn-success" id="button">Approve</button>
                                             </div>
                                         @endif
+
+                                        <div class="form-group col-md-2 pr-3">
+                                            <button type="button" value="update_user"
+                                                class="btn btn-block btn-primary" id="update_user">Update</button>
+                                        </div>
                                     </div>
 
                                 </div>
@@ -160,13 +195,55 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
-        var specificInstitution = $('#organization').val();
+        $('#update_user').hide();
+        $("#errorMessage").hide();
 
-        if(specificInstitution == "Institution can't be found"){
-            $('#organization').css('background-color', '#FFCCCB');
-        }else{
-            $('#organization').css('gray');
-        }
+        $('#organization').on('change', function() {
+
+            $('#update_user').show();
+
+        });
+
+        $('#update_user').on('click', function() {
+
+            var organization_id = $('#organization').val();
+            var organization = $('option:selected', '#organization').data('name');
+            var user_id = $('#id').val();
+            var user_cat = $('#user_cat').val();
+
+
+
+            console.log(organization, user_id, organization_id);
+            $.ajax({
+                url: "{{ route('update_user') }}",
+                type: 'POST',
+                data: {
+                    organization_id: organization_id,
+                    organization: organization,
+                    user_id: user_id,
+                    user_cat: user_cat
+                },
+                success: function(response) {
+                    if (response.success == false) {
+                        $("#errorMessage").show();
+                        setTimeout(function() {
+                            window.location.reload();
+                        },2000);
+                    } else {
+                        toastr.success(response.message);
+                        setTimeout(function() {
+                            window.location.reload();
+                            // window.location.href = "/users";
+                        }, 3000);
+                    }
+                },
+                error: function(error) {
+                    console.error('Form Updation failed!');
+                    console.error('Error details:', xhr, status, error);
+                }
+            });
+        });
+
 
         var myParagraph = $("#status_to_btn_approve");
         var value = myParagraph.text();
@@ -178,8 +255,8 @@
             console.log("hide");
             myButton.hide();
         }
-        
-        if (value == '1' || value == '2'){
+
+        if (value == '1' || value == '2') {
             var message = $("#message");
             message.hide();
         }
@@ -197,7 +274,7 @@
             "positionClass": "toast-top-right"
         };
 
-        $('button').on('click', function() {
+        $('#button').on('click', function() {
 
             var status = $(this).val();
             var id = $("#id").val();

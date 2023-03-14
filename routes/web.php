@@ -37,6 +37,8 @@ Route::post('overview_new', [WebController::class, 'overview_new'])->name('map.o
 
 Route::post('/register', [UserController::class, "user_register"])->name('user.register');
 
+Route::post('/update_user', [UserController::class, 'update_user'])->name('update_user');
+
 Route::post('/addNewOrg', [UserController::class, 'other_addNewOrg']);
 
 Route::post('/login', [UserController::class, "user_login"])->name('user.login');

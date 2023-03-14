@@ -127,6 +127,32 @@ class UserController extends Controller
             $specificInstitution = "Institution can't be found";
         }
 
+        $curl1 = curl_init();
+        curl_setopt_array($curl1, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+
+        $response1 = curl_exec($curl1);
+        $err1 = curl_error($curl1);
+        curl_close($curl1);
+
+        if ($err1) {
+            echo "cURL Error #:" . $err1;
+        } else {
+
+            $institutions_list = json_decode($response1, true);
+
+            $allInstitutions = $institutions_list["features"];
+        }
         //find another approver or data entry officer is available
         $user_details->organization_id;
         $user_details->user_category;
@@ -140,30 +166,61 @@ class UserController extends Controller
                 ->where("user_category", "=", $user_details->user_category)
                 ->get();
 
-            if($al->isEmpty()){
+            if ($al->isEmpty()) {
                 if ($user_details->moh_status == 1) {
                     $already_approved = 'This user is already approved as a ' . $user_details->user_category;
                     $num = '2';
-                }else{
+                } else {
                     $already_approved = 'There are no any Data Approvers to this Institutions ,Able to approve';
                     $num = '1';
                 }
-            }else{
+            } else {
                 foreach ($al as $item) {
-                        $fname = $item->first_name;
-                        $lname = $item->last_name;
-                        $userCategory = $item->user_category;
-                    }
-                $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory. '(only one user can be available at the same time)';
+                    $fname = $item->first_name;
+                    $lname = $item->last_name;
+                    $userCategory = $item->user_category;
+                }
+                $already_approved = $fname . ' ' . $lname . ' has already registered for this institution as ' . $userCategory . '(only one user can be available at the same time)';
                 $num = '0';
             }
-
         } else {
             $already_approved = 'More than one users, such as additional MOH-Admins and Observers, can be added to the system';
             $num = '1';
         }
 
-        return view('user.edit_user', compact('user_details', 'already_approved', 'num','specificInstitution'));
+        return view('user.edit_user', compact('user_details', 'already_approved', 'num', 'specificInstitution', 'allInstitutions'));
+    }
+
+
+
+    public function update_user(Request $request)
+    {
+        $organization = $request->input('organization');
+        $organization_id = $request->input('organization_id');
+        $user_id = $request->input('user_id');
+        $user_cat = $request->input('user_cat');
+
+        if ($user_cat == 'Data Entry Officer' || $user_cat == 'Data Approver') {
+            $al = DB::table("user")
+                ->select("id", "first_name", "last_name", "moh_status", "user_category")
+                ->where("organization_id", "=", $organization_id)
+                ->where("moh_status", "=", 1)
+                ->where('id', 'NOT LIKE', $user_id)
+                ->where("user_category", "=", $user_cat)
+                ->get();
+
+            if ($al->isEmpty()) {
+
+                DB::table('user')
+                    ->where('id', '=', $user_id)
+                    ->update(['organization_id' => $organization_id, 'organisation' => $organization]);
+                return response()->json(['success' => true, 'message' => 'Data Updated']);
+
+            } else {
+
+                return response()->json(['success' => false, 'message' => "One user is already registered as a' .$user_cat"]);
+            }
+        }
     }
 
     public function user_profile()
