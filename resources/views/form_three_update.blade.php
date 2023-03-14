@@ -877,7 +877,7 @@
                        </div>
 
 
-                      </div>
+{{--                      </div>--}}
 
 
                        <div class="form-row pl-3 pr-3">
@@ -940,6 +940,7 @@
                     <button type="submit" id="submitbtn" class="btn btn-primary">
                         Update Form
                     </button>
+                    <a href="#" class="btn btn-secondary">Cancel</a>
 
                     <div class="row pl-2 pr-3">
                         <span id="span_submit_btn" class="text-danger"></span>
@@ -950,9 +951,9 @@
                 <!-- /.card -->
               </div>
               <!--/.col (right) -->
-            </div>
+{{--            </div>--}}
             <!-- /.row -->
-          </div>
+{{--          </div>--}}
           <!-- /.container-fluid -->
         </section>
     <!-- /.content -->

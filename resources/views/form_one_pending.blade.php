@@ -1414,7 +1414,7 @@
                             <label>Recommended and forwarded,</label><br>
                             <?php if($form_one_data->status == Null) { ?>
 
-                            <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+                            <input style="" type="radio" id="signature" value="approver_agree" name="signed">
                             @if(session()->has("is_data_approver_login"))
                                 <label for="signature">This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
                                 {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}

@@ -1042,7 +1042,7 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="funding_source_01" valu="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }}/>
+                            <input class="form-check-input" type="checkbox" name="funding_source_01" value="GoSL" {{ (($funding_sources["source"]['funding_source_01'] == 'GoSL') ? 'checked' : '') }}/>
                             <label class="form-check-label">GoSL</label>
                           </div>
                         </div>

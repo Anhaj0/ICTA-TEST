@@ -68,6 +68,7 @@
                             >Health Institution Name</label>
                           <input type="text" class="form-control" name="institution_name" value="{{ $form_one_data->institution_name }}" readonly />
                           <input type="hidden"  id="form1_id" value="{{ $form_one_data->id }}" readonly />
+                          <input type="hidden" name="institution_id" id="institution_id" value="{{ $form_one_data->institution_id }}" readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -1001,7 +1002,7 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Bespoke" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
+                                <input type="radio" id="development_nature" name="development_nature" value="Bespoke" {{($form_one_data->development_nature == 'Bespoke') ? 'checked' : ''}}>
                                 <label class="form-check-label">Bespoke</label>
                           </div>
                         </div>
@@ -1010,7 +1011,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Off_the_shelf" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="development_nature" name="development_nature" value="Off_the_shelf" {{($form_one_data->development_nature == 'Off_the_shelf') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Off the shelf</label>
                           </div>
                         </div>
@@ -1019,7 +1020,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="development_nature"  value="Customised" {{($form_one_data->development_nature == 'Customised') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="development_nature" name="development_nature" value="Customised" {{($form_one_data->development_nature == 'Customised') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Customised</label>
                           </div>
                         </div>
@@ -1031,14 +1032,14 @@
                         >
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Stand-alone" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" name="software_nature" value="Stand-alone" {{($form_one_data->software_nature == 'Stand-alone') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Stand-alone</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Web-based" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" name="software_nature" value="Web-based" {{($form_one_data->software_nature == 'Web-based') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Web-based</label>
                           </div>
                         </div>
@@ -1047,14 +1048,14 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Predominantly Mobile-based" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" name="software_nature" value="Predominantly Mobile-based" {{($form_one_data->software_nature == 'Predominantly Mobile-based') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Predominantly Mobile-based</label>
                           </div>
                         </div>
 
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
-                                <input type="radio" id="software_nature" value="Mixed" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : 'disabled'}}>
+                                <input type="radio" id="software_nature" name="software_nature" value="Mixed" {{($form_one_data->software_nature == 'Mixed') ? 'checked' : 'disabled'}}>
                                 <label class="form-check-label">Mixed</label>
                           </div>
                         </div>
@@ -1165,6 +1166,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->development_cost }}"
+                            name="development_cost"
                             readonly
                           />
                         </div>
@@ -1177,6 +1179,7 @@
                               type="text"
                               class="form-control"
                               value="{{ $form_one_data->conflicts }}"
+                              name="conflicts"
                               readonly
                             />
                             @if ($errors->has('conflicts'))
