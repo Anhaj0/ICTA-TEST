@@ -260,7 +260,7 @@ class ReportGenerateController extends Controller
         $deliverables_details_status = 0;
         $funding_details_status = 0;
 
-        
+
         foreach ($data as $col) {
             $date[] = array(
                 $col->id,
@@ -453,7 +453,8 @@ class ReportGenerateController extends Controller
 
 
 
-    function frmTwo($data){
+    function frmTwo($data)
+    {
 
 
         $pdf = new Fpdf();
@@ -496,11 +497,11 @@ class ReportGenerateController extends Controller
             'Conflicts of interests',
         );
 
-         // Define status of tables that retrieving data through database
-         $owner_status = 0;
-         $deliverables_details_status = 0;
-         $funding_details_status = 0;
-         $developer_details_status = 0;
+        // Define status of tables that retrieving data through database
+        $owner_status = 0;
+        $deliverables_details_status = 0;
+        $funding_details_status = 0;
+        $developer_details_status = 0;
 
 
         // Define table data
@@ -601,7 +602,7 @@ class ReportGenerateController extends Controller
                 if (!$funding_details->isEmpty()) {
                     $funding_details_status = 1;
                 }
-    
+
                 $funding_details_arr[] = array(
                     $result->form_two_id,
                     $result->field_value,
@@ -903,6 +904,23 @@ class ReportGenerateController extends Controller
                 // $col->development_cost,
                 // $col->conflicts,
             );
+
+
+            //getting and set funding details
+            $implemented_places = DB::table('form_three_implemented_place')
+                ->where('form_three_implemented_place.form_three_id', '=', $col->id)
+                ->get();
+
+            foreach ($implemented_places as $result) {
+                if (!$implemented_places->isEmpty()) {
+                    $implemented_places_status = 1;
+                }
+
+                $implemented_places_arr[] = array(
+                    $result->form_three_id,
+                    $result->implemented_places,
+                );
+            }
         }
 
 
@@ -932,18 +950,25 @@ class ReportGenerateController extends Controller
 
             $pdf->Ln();
 
+            // Details of implemented places
+            $pdf->ln();
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell(100, $colHeight, 'Implemented Places', 1);
+            $pdf->Ln();
+
+            if ($implemented_places_status == 1) {
+                foreach ($implemented_places_arr as $implemented_place) {
+                    if ($implemented_place[0] == $date[$j][0]) {
+                        $pdf->SetFont('Arial', '', 12);
+                        $pdf->Cell(100, 10, $implemented_place[1], 1);
+                        $pdf->Ln();
+                    }
+                }
+            }
         }
 
         $pdf->Ln();
 
         $pdf->Output('sldha_form_three.pdf', 'D'); // Output the PDF document
     }
-
-
-
-
-
-
-
-
 }
