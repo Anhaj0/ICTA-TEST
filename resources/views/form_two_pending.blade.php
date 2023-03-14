@@ -1440,9 +1440,7 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Date</label
-                            >
+                            <label> Date </label>
                             <input
                                 type="text"
                                 class="form-control dates"
@@ -1458,21 +1456,22 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Recommended and forwarded,</label><br>
+
                             <?php if($form_one_data->status == Null) { ?>
 
 
                             @if(session()->has("is_data_approver_login"))
                                 <label for="signature">
-                                    <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+                                    <input style="" type="radio" id="signature" value="approver_agree" name="signed">
                                     This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
-                                {{--                            <textarea id="signature" name="signed" style="display: none"></textarea>--}}
+
                                 <br>
                             @else
                                     <?php
 
                                     ?>
                                 <label>
-                                    <input style="margin-top: 25%;" type="radio" id="signature" value="approver_agree" name="signed">
+                                    <input style="" type="radio" id="signature" value="approver_agree" name="signed">
                                     This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
                             @endif
 

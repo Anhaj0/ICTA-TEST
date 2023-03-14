@@ -1412,11 +1412,14 @@
                       </div>
 
                       <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-3 pr-3">
-                          <label
-                            >Digital Signature of the Applicant(s) *</label
-                          >
-                          <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->applicant_signature }}">
+                        <div class="form-group col-md-6 pr-3">
+
+                            <input type="radio" id="user_agree" value="agree" name="user_agree">
+                            <label>This appliacation is approved by {{ session('fname') }}</label>
+
+                            @if ($errors->has('user_agree'))
+                                <span class="text-danger">You need to accept the agreement</span>
+                            @endif
 
 
                         </div>
@@ -1548,34 +1551,27 @@
                        <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
-                          <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature" name="signed" style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
-                          <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
 
-                             <?php }  ?>
+                            <label>Recommended and forwarded,</label><br>
+                            <?php if($form_one_data->status == Null) { ?>
+                            <label>Not approved</label>
+                            <?php }  else { ?>
+                            <label>{{ $form_one_data->designation_of_head }} of {{ $form_one_data->institution_name }}</label>
 
-                        <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                        @if ($errors->has('signed'))
-                            <span class="text-danger">{{ $errors->first('signed') }}</span>
-                        @endif
+                            <?php }  ?>
 
-                        </div>
-                      </div>
+                            <div class="form-row pl-3 pr-3">
+                                <div class="form-group col-md-12 pr-3">
+                                    @if ($errors->has('signed'))
+                                        <span class="text-danger">{{ $errors->first('signed') }}</span>
+                                    @endif
 
-
+                                </div>
+                            </div>
 
                         </div>
                           <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Comments Of Head</label
+                          <label> Comments Of Head </label
                           >
                           <textarea class="form-control"  readonly name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
@@ -1720,7 +1716,7 @@ campaign :</label
 
                        </div>
 
-                    </div>
+{{--                    </div>--}}
                     <div class="card-footer">
                         <button type="submit" id="submitbtn" class="btn btn-primary">Update Form</button> &nbsp;
                         <a href="#" class="btn btn-secondary">Cancel</a>
@@ -1731,13 +1727,7 @@ campaign :</label
                   </form>
 
                 </div>
-                <!-- /.card -->
-              </div>
-              <!--/.col (right) -->
-            </div>
-            <!-- /.row -->
-          </div>
-          <!-- /.container-fluid -->
+
         </section>
     <!-- /.content -->
   </div>

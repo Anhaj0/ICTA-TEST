@@ -1448,26 +1448,26 @@
                         </div>
                       </div>
 
-                                 <div class="form-row pl-3 pr-3">
+                       <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special campaign :</label>
-                          <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature"  style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
-                          <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
 
-                             <?php }  ?>
+                            <label>Recommended and forwarded,</label><br>
+                            <?php if($form_one_data->status == Null) { ?>
+                            <label>Not approved</label>
+                            <?php }  else { ?>
+                            <label>{{ $form_one_data->designation_of_head }} of {{ $form_one_data->institution_name }}</label>
 
-                        <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
+                            <?php }  ?>
 
+                            <div class="form-row pl-3 pr-3">
+                                <div class="form-group col-md-12 pr-3">
+                                    @if ($errors->has('signed'))
+                                        <span class="text-danger">{{ $errors->first('signed') }}</span>
+                                    @endif
 
-                        </div>
-                      </div>
+                                </div>
+                            </div>
 
 
 

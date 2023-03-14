@@ -14,7 +14,7 @@ class FormTwoController extends Controller
 {
     public function form_two(Request $request)
     {
-     //   dd($request->all());
+      //  dd($request->all());
 
         $devArray = json_decode($request->developer);
 
@@ -47,7 +47,7 @@ class FormTwoController extends Controller
                 'form_one_id' => $request->id,
 
                 //new
-                'institution_id'    => $request->HIN,
+                'institution_id'    => $request->institution_id,
                 'institution_type' => $request->institution_type,
                 'institution_location' => $request->institution_location,
                 'institution_name' => $request->institution_name,
@@ -113,6 +113,49 @@ class FormTwoController extends Controller
             $id = $form_two_data->id;
 
             if ($id) {
+
+                // update the form_two other tables
+
+                $ocArray = [$request->owners_category_01, $request->owners_category_02, $request->owners_category_03, $request->owners_category_04, $request->owners_category_05];
+                foreach ($ocArray as $ownership) {
+                    if (!$ownership == null) {
+                        DB::table('form_two_owner_category')->insert([
+                            'form_two_id' => $id,
+                            'field_value' => $ownership,
+                        ]);
+                    }
+                }
+
+                $ucArray = [$request->user_category_01, $request->user_category_02, $request->user_category_03, $request->user_category_04];
+                foreach ($ucArray as $user_category) {
+                    if (!$user_category == null) {
+                        DB::table('form_two_user_category')->insert([
+                            'form_two_id' => $id,
+                            'field_value' => $user_category,
+                        ]);
+                    }
+                }
+
+                $delArray = [$request->deliverables_01, $request->deliverables_02, $request->deliverables_03, $request->deliverables_04, $request->deliverables_05, $request->deliverables_06, $request->deliverables_07];
+                foreach ($delArray as $deliverable) {
+                    if (!$deliverable == null) {
+                        DB::table('form_two_deliverables')->insert([
+                            'form_two_id' => $id,
+                            'field_value' => $deliverable,
+                        ]);
+                    }
+                }
+
+                $fundingArray = [$request->funding_source_01, $request->funding_source_02, $request->funding_source_03, $request->funding_source_04];
+                foreach ($fundingArray as $funding) {
+                    if (!$funding == null) {
+                        DB::table('form_two_funding_source')->insert([
+                            'form_two_id' => $id,
+                            'field_value' => $funding,
+                        ]);
+                    }
+                }
+
                 if ($devArray != null) {
                     $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
                     foreach ($devArray as $dev) {
