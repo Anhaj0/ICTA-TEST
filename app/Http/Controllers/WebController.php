@@ -2079,10 +2079,41 @@ class WebController extends Controller
 
                 // }
 
-                // dd($form_one_data);
+                // dd($id);
+                $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->get();
+             //   dd($implemented_places);
+
+                $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => "",
+                    CURLOPT_TIMEOUT => 30000,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => "GET",
+                    CURLOPT_HTTPHEADER => array(
+                        // Set Here Your Requesred Headers
+                        'Content-Type: application/json',
+                    ),
+                ));
+                $response = curl_exec($curl);
+                $err = curl_error($curl);
+                curl_close($curl);
+
+                if ($err) {
+                    echo "cURL Error #:" . $err;
+                } else {
+
+                    $institutions_list = json_decode($response, true);
+
+                    $allInstitutions = $institutions_list["features"];
+                }
+
+               // dd($implemented_places);
 
 
-                return view('form_three_pending', compact('form_one_data',  'allFiles'));
+                return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions'));
             } catch (DecryptException $e) {
                 abort(404);
             }

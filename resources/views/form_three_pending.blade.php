@@ -281,21 +281,31 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Place/s implemented</label>
+                            <?php json_encode($allInstitutions); ?>
 
                             <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
 
-                                <option value="Colombo - 06">Colombo - 06</option>
-                                <option value="Colombo - 10">Colombo - 10</option>
-                                <option value="Jaffna">Jaffna</option>
-                                <option value="Gampaha">Gampaha</option>
-                                <option value="Ampara">Ampara</option>
-                                <option value="Kandy">Kandy</option>
-                                <option value="Badhulla">Badhulla</option>
-                                <option value="Nawalapitiya">Nawalapitiya</option>
-                                <option value="Galle">Galle</option>
-                                <option value="Matara">Matara</option>
-                                <option value="Moratuwa">Moratuwa</option>
-                                <option value="Peradeniya">Peradeniya</option>
+                                <option disabled>Select health institution Name</option>
+                                @for($i=0; $i < count($implemented_places); $i++)
+                                    <option selected>{{ $implemented_places[$i]->implemented_places }}</option>
+                                @endfor
+
+                                @for ($i = 0; $i < count($allInstitutions); $i++)
+                                    <option
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
+
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+
+
+
+                                        data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
+                                        data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
+                                        data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
+                                        data-address="{{ $allInstitutions[$i]['attributes']['address'] }}"
+                                        data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                        {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                @endfor
+
                             </select>
 
                             @if ($errors->has('implemented_place'))
@@ -942,6 +952,11 @@
 <script>
 
     $(document).ready(function () {
+     //   $('#implemented_place').select2();
+
+        // Saving the default selected implemented_places into implemented_places_copy
+        var iplaces = $("#implemented_place").val();
+        $("#implemented_places_copy").val(iplaces);
 
         $("#datepicker").datepicker({
             format: "yyyy",
@@ -964,7 +979,6 @@
         });
 
     });
-
 
 
 
