@@ -145,9 +145,9 @@
    <script>
        require(["esri/Map", "esri/views/MapView", "esri/Graphic",
            "esri/layers/FeatureLayer", "esri/tasks/QueryTask", "esri/geometry/SpatialReference",
-           "esri/widgets/Legend",
+           "esri/widgets/Legend","esri/widgets/Search",
            "esri/layers/GraphicsLayer", "dojo/dom", "dojo/on"
-       ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, GraphicsLayer, dom, on) => {
+       ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, Search, GraphicsLayer, dom, on) => {
            const map = new Map({
                // basemap: "streets-vector"
                basemap: "topo-vector"
@@ -330,6 +330,35 @@
            map.add(PMCU);
            map.add(Specialized_Hospital);
            map.add(Teaching_Hospital);
+
+
+           const searchWidget = new Search({
+        view: view,
+        allPlaceholder: "Place Name",
+        includeDefaultSources: false,
+        locationEnabled: false,
+        sources: [{
+          layer: All_Hospital,
+          searchFields: ["hospital_n"],
+          exactMatch: false,
+          suggestionTemplate: "{hospital_n}:{hospital_c}",
+          outFields: ["*"],
+          name: "Hospital",
+          placeholder: "Karapitiya",
+          popupTemplate: {
+            title: "{hospital_n }",
+            content: "Name in Tamil - {hospital_n }<br>Sinhala Name- {hospital_n }"
+          },
+          zoomScale: 5000,
+        }]
+      });
+
+      // Add the search widget to the top left corner of the view
+      view.ui.add(searchWidget, {
+        position: "top-right"
+      });
+
+
 
            var SearchEvt = dom.byId("search");
 
