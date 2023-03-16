@@ -16,6 +16,8 @@ class FormThreeController extends Controller
 
      public function form_three(Request $request){
        //  dd($request->all());
+
+         $implemented_places = $request->implemented_places_copy;
         $request->validate([
             'implementation_duration'=>'',
             'implemented_place'=>'',
@@ -90,6 +92,18 @@ class FormThreeController extends Controller
          $form_three_data = DB::table('form_three')->where('form_two_id', $request->id)->first();
         $id = $form_three_data->id;
          if($id){
+
+             $places = explode(',', $implemented_places);
+             foreach ($places as $place)
+             {
+                 DB::table('form_three_implemented_place')->insert([
+                     "form_three_id"=> $id,
+                     "institution_id"=> $request->institution_id,
+                     "status"=>0,
+                     "implemented_places"=> $place,
+                 ]);
+             }
+
             if ($request->hasFile('outcome')) {
                 $file1 = $request->file('outcome');
                 $path1 = "uploads/outcome/";
@@ -312,7 +326,7 @@ class FormThreeController extends Controller
 
       public function form_three_approval(Request $request){
 
-       //  dd($request->HIN);
+       //  dd($request->all());
 
         $request->validate([
             'form_id' => 'required',
@@ -377,7 +391,11 @@ class FormThreeController extends Controller
         if($result){
             $implemented_places = $request->implemented_places_copy;
             $places = explode(',', $implemented_places);
-            foreach ($places as $place)
+            $unique_places = array_unique($places); // Remove duplicates
+
+            DB::table('form_three_implemented_place')->where('form_three_id', $id) ->delete();
+
+            foreach ($unique_places as $place)
             {
                 DB::table('form_three_implemented_place')->insert([
                     "form_three_id"=> $id,
@@ -513,7 +531,38 @@ class FormThreeController extends Controller
           //  dd($form_one_data);
 
        // DB::table('form_one')->where('id', $id)->get();
-          return view('form_three_pending_moh',compact('form_one_data','allFiles'));
+
+          $curl = curl_init();
+
+          curl_setopt_array($curl, array(
+              CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_TIMEOUT => 30000,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "GET",
+              CURLOPT_HTTPHEADER => array(
+                  // Set Here Your Requesred Headers
+                  'Content-Type: application/json',
+              ),
+          ));
+          $response = curl_exec($curl);
+          $err = curl_error($curl);
+          curl_close($curl);
+
+          if ($err) {
+              echo "cURL Error #:" . $err;
+          } else {
+
+              $institutions_list = json_decode($response, true);
+
+              $allInstitutions = $institutions_list["features"];
+          }
+
+          $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->get();
+
+         // dd($implemented_places);
+          return view('form_three_pending_moh',compact('form_one_data','allFiles', 'allInstitutions', 'implemented_places'));
     }
 
      public function form_three_approval_moh(Request $request){
@@ -565,6 +614,22 @@ class FormThreeController extends Controller
         ]);
 
         if($result){
+
+            $implemented_places = $request->implemented_places_copy;
+            $places = explode(',', $implemented_places);
+            $unique_places = array_unique($places); // Remove duplicates
+
+            DB::table('form_three_implemented_place')->where('form_three_id', $id) ->delete();
+
+            foreach ($unique_places as $place)
+            {
+                DB::table('form_three_implemented_place')->insert([
+                    "form_three_id"=> $id,
+                    "institution_id"=> $request->institution_id,
+                    "status"=>0,
+                    "implemented_places"=> $place,
+                ]);
+            }
 
         if($request->moh_status == 1){
 
