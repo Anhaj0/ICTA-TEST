@@ -28,8 +28,7 @@
                 <div class="col-md-12">
                     <!-- general form elements -->
                     <div class="card card-primary">
-                        <div class="alert alert-danger" id="errorMessage">
-                            The data is currently unavailable and cannot be displayed at this time.
+                        <div class="alert alert-danger" id="errorMessage" hidden>
                         </div>
                         <div class="card-header">
                             <h3 class="card-title">
@@ -170,7 +169,7 @@
 
                                         <div class="form-group col-md-2 pr-3">
                                             <button type="button" value="update_user"
-                                                class="btn btn-block btn-primary" id="update_user">Update</button>
+                                                class="btn btn-block btn-primary" id="update_user" hidden>Update</button>
                                         </div>
                                     </div>
 
@@ -195,12 +194,9 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
-        $('#update_user').hide();
-        $("#errorMessage").hide();
-
         $('#organization').on('change', function() {
 
-            $('#update_user').show();
+            $('#update_user').removeAttr('hidden');
 
         });
 
@@ -210,6 +206,8 @@
             var organization = $('option:selected', '#organization').data('name');
             var user_id = $('#id').val();
             var user_cat = $('#user_cat').val();
+
+            console.log(organization_id,organization,user_id,user_cat);
 
 
 
@@ -225,19 +223,20 @@
                 },
                 success: function(response) {
                     if (response.success == false) {
-                        $("#errorMessage").show();
+                        console.log(response.success);
+                        $('#errorMessage').text(response.message).removeAttr('hidden');
                         setTimeout(function() {
                             window.location.reload();
-                        },2000);
+                        },3500);
                     } else {
                         toastr.success(response.message);
                         setTimeout(function() {
                             window.location.reload();
-                            // window.location.href = "/users";
                         }, 3000);
                     }
                 },
                 error: function(error) {
+                    $('#errorMessage').text(xhr.response).removeAttr('hidden');
                     console.error('Form Updation failed!');
                     console.error('Error details:', xhr, status, error);
                 }
