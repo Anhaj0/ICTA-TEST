@@ -1287,11 +1287,12 @@
                           <input
                             type="text"
                             class="form-control"
-                            value="{{ old('applicant_name') }}"
+                            value="{{ session('fname'). ' '. session('lname') }}"
                             name="applicant_name"
                             id="applicant_name"
                             onkeyup="check_string(id)"
                             placeholder="Enter name of the applicant"
+                            readonly
                           />
                           @if ($errors->has('applicant_name'))
                              <span class="text-danger">{{ $errors->first('applicant_name') }}</span>
@@ -1307,11 +1308,12 @@
                            type="tel"
                             pattern="[0-9]{10}"
                             class="form-control"
-                            value="{{ old('applicant_contact') }}"
+                            value="{{ session('mobile') }}"
                             name="applicant_contact"
                             id="applicant_contact"
                               placeholder="0771234567 (10 Digits Only)"
                               maxlength="10"
+                           readonly
                           />
                            @if ($errors->has('applicant_contact'))
                              <span class="text-danger">{{ $errors->first('applicant_contact') }}</span>
@@ -1327,11 +1329,12 @@
                           <input
                             type="email"
                             class="form-control"
-                            value="{{ old('applicant_email') }}"
+                            value="{{ session('email') }}"
                                name="applicant_email"
                                id="applicant_email"
                                onkeyup="check_email(id)"
                                placeholder="Enter Contact Email"
+                            readonly
 
                           />
                             @if ($errors->has('applicant_email'))
@@ -1347,11 +1350,12 @@
                           <input
                             type="text"
                             class="form-control"
-                            value="{{ old('applicant_designation') }}"
+                            value="{{ session('designation') }}"
                            name="applicant_designation"
                            id="applicant_designation"
                            onkeyup="check_string(id)"
                            placeholder="Enter designation"
+                            readonly
                           />
                            @if ($errors->has('applicant_designation'))
                             <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
