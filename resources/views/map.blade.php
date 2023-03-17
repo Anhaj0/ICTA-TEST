@@ -18,23 +18,15 @@
                        </div>
                        <div class="card-body pl-3">
 
-                           <div class="form-check ">
-                               <input class="form-check-input pl-3" type="checkbox" id="HHIMS" value="HHIMS">
-                               <label class="form-check-label pl-2" for="HHIMS">HHIMS</label>
-                           </div>
-                           <div class="form-check ">
-                               <input class="form-check-input" type="checkbox" id="HIMS" value="HIMS">
-                               <label class="form-check-label pl-2" for="HIMS">HIMS</label>
-                           </div>
-                           <div class="form-check ">
-                               <input class="form-check-input" type="checkbox" id="HIMS_C" value="HIMS_C">
-                               <label class="form-check-label pl-2" for="HIMS_C">HIMS - Cloud</label>
-                           </div>
-                           <div class="form-check ">
-                               <input class="form-check-input" type="checkbox" id="OPENMRS" value="OPENMRS">
-                               <label class="form-check-label pl-2" for="OPENMRS">Open MRS</label>
-                           </div>
-
+                           @foreach ($health_systems as $key => $health_system)
+                               <div class="form-check ">
+                                   <input class="form-check-input pl-3" type="checkbox" name="systems[]"
+                                       id={{ $health_system->short_code }} value={{ $health_system->short_code }}>
+                                   <label class="form-check-label pl-2" for={{ $health_system->short_code }}>
+                                       {{ $health_system->short_code }}
+                                   </label>
+                               </div>
+                           @endforeach
                        </div>
                    </div>
 
@@ -145,9 +137,10 @@
    <script>
        require(["esri/Map", "esri/views/MapView", "esri/Graphic",
            "esri/layers/FeatureLayer", "esri/tasks/QueryTask", "esri/geometry/SpatialReference",
-           "esri/widgets/Legend","esri/widgets/Search",
+           "esri/widgets/Legend", "esri/widgets/Search",
            "esri/layers/GraphicsLayer", "dojo/dom", "dojo/on"
-       ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, Search, GraphicsLayer, dom, on) => {
+       ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, Search, GraphicsLayer, dom,
+           on) => {
            const map = new Map({
                // basemap: "streets-vector"
                basemap: "topo-vector"
@@ -333,30 +326,30 @@
 
 
            const searchWidget = new Search({
-        view: view,
-        allPlaceholder: "Place Name",
-        includeDefaultSources: false,
-        locationEnabled: false,
-        sources: [{
-          layer: All_Hospital,
-          searchFields: ["hospital_n"],
-          exactMatch: false,
-          suggestionTemplate: "{hospital_n}:{hospital_c}",
-          outFields: ["*"],
-          name: "Hospital",
-          placeholder: "Karapitiya",
-          popupTemplate: {
-            title: "{hospital_n }",
-            content: "Name in Tamil - {hospital_n }<br>Sinhala Name- {hospital_n }"
-          },
-          zoomScale: 5000,
-        }]
-      });
+               view: view,
+               allPlaceholder: "Place Name",
+               includeDefaultSources: false,
+               locationEnabled: false,
+               sources: [{
+                   layer: All_Hospital,
+                   searchFields: ["hospital_n"],
+                   exactMatch: false,
+                   suggestionTemplate: "{hospital_n}:{hospital_c}",
+                   outFields: ["*"],
+                   name: "Hospital",
+                   placeholder: "Karapitiya",
+                   popupTemplate: {
+                       title: "{hospital_n }",
+                       content: "Name in Tamil - {hospital_n }<br>Sinhala Name- {hospital_n }"
+                   },
+                   zoomScale: 5000,
+               }]
+           });
 
-      // Add the search widget to the top left corner of the view
-      view.ui.add(searchWidget, {
-        position: "top-right"
-      });
+           // Add the search widget to the top left corner of the view
+           view.ui.add(searchWidget, {
+               position: "top-right"
+           });
 
 
 
@@ -387,30 +380,37 @@
 
                    var where2 = "'No2'";
 
-                   var HHIMS = dom.byId("HHIMS").checked;
-                   var HIMS = dom.byId("HIMS").checked;
-                   var HIMS_C = dom.byId("HIMS_C").checked;
-                   var OPENMRS = dom.byId("OPENMRS").checked;
+                   var checkedValues = $('input[name="systems[]"]:checked').map(function() {
+                       return $(this).val();
+                   }).get();
+                   var where2 = checkedValues.map(value => `'${value}'`).join(', ');
 
-                   if (HHIMS) {
-                       map.add(PMCU);
-                       where2 = where2 + ", 'HHIMS' ";
-                   }
+                //    console.log(where2);
 
-                   if (HIMS) {
-                       map.add(MOH);
-                       where2 = where2 + ", 'HIMS' ";
-                   }
+                //    var HHIMS = dom.byId("HHIMS").checked;
+                //    var HIMS = dom.byId("HIMS").checked;
+                //    var HIMS_C = dom.byId("HIMS_C").checked;
+                //    var OPENMRS = dom.byId("OPENMRS").checked;
 
-                   if (HIMS_C) {
-                       map.add(Teaching_Hospital);
-                       where2 = where2 + ", 'HIMS_C Hospital' ";
-                   }
+                //    if (HHIMS) {
+                //        map.add(PMCU);
+                //        where2 = where2 + ", 'HHIMS' ";
+                //    }
 
-                   if (OPENMRS) {
-                       map.add(Specialized_Hospital);
-                       where2 = where2 + ", 'OPENMRS' ";
-                   }
+                //    if (HIMS) {
+                //        map.add(MOH);
+                //        where2 = where2 + ", 'HIMS' ";
+                //    }
+
+                //    if (HIMS_C) {
+                //        map.add(Teaching_Hospital);
+                //        where2 = where2 + ", 'HIMS_C Hospital' ";
+                //    }
+
+                //    if (OPENMRS) {
+                //        map.add(Specialized_Hospital);
+                //        where2 = where2 + ", 'OPENMRS' ";
+                //    }
 
                    if (where2 == "'No2'") {
                        where2New = " '1' = '1' ";
@@ -578,7 +578,7 @@
                        // do something with the result graphic
                        $('body').prepend(
                            '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
-                           );
+                       );
                        if ($(this).hasClass('pull-bs-canvas-right'))
                            $('.bs-canvas-right').addClass('mr-0');
                        else

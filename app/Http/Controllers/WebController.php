@@ -18,7 +18,9 @@ class WebController extends Controller
 
     public function index()
     {
-        return view('map');
+        $health_systems = DB::select('select * from health_system');
+
+        return view('map' , compact('health_systems'));
     }
 
     public function register()

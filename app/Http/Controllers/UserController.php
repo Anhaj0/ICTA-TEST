@@ -218,9 +218,14 @@ class UserController extends Controller
 
             } else {
 
-                return response()->json(['success' => false, 'message' => "One user is already registered as a' .$user_cat"]);
+                return response()->json(['success' => false, 'message' => "One user is already registered as a $user_cat for $organization"]);
             }
         }
+
+        DB::table('user')
+            ->where('id', '=', $user_id)
+            ->update(['organization_id' => $organization_id, 'organisation' => $organization]);
+        return response()->json(['success' => true, 'message' => 'Data Updated']);
     }
 
     public function user_profile()

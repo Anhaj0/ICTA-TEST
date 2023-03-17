@@ -148,7 +148,7 @@
                                 <div class="card-footer">
                                     <div class="form-row pl-3 pr-3">
                                         <div class="form-group col-md-2 pr-3">
-                                            <button type="button" class="btn btn-block btn-success">Update</button>
+                                            <button type="button" class="btn btn-block btn-success" id="update_button">Update</button>
                                         </div>
                                     </div>
                                 </div>
@@ -192,7 +192,7 @@
             $('#organization').css('gray');
         }
 
-        $('button').on('click', function() {
+        $('#update_button').on('click', function() {
 
             data = $('#profile_form').serializeArray();
 
