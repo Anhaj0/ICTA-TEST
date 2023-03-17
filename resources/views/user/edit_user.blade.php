@@ -139,7 +139,7 @@
 
                                 <div class="form-group col-md-12 pr-6">
                                     <p id="status_to_btn_approve" style="display: none;">{{ $num }}</p>
-                                    <p style="font-size: 20px" id="message">
+                                    <p style="font-size: 20px" id="message" hidden>
                                         <strong>{{ $already_approved }}</strong>
                                     </p>
                                 </div>
@@ -148,28 +148,31 @@
                                     <div class="form-row pl-3 pr-3">
                                         @if ($user_details->moh_status == 0)
                                             <div class="form-group col-md-2 pr-3">
-                                                <button id="button" type="button" value="2"
+                                                <button id="statusButton0" type="button" value="2"
                                                     class="btn btn-block btn-danger">Reject</button>
                                             </div>
                                             <div class="form-group col-md-2 pr-3">
-                                                <button id="button" type="button" value="1"
+                                                <button id="statusButton1" type="button" value="1"
                                                     class="btn btn-block btn-success">Approve</button>
                                             </div>
                                         @elseif ($user_details->moh_status == 1)
                                             <div class="form-group col-md-2 pr-3">
                                                 <button type="button" value="2"
-                                                    class="btn btn-block btn-danger" id="button">Reject</button>
+                                                    class="btn btn-block btn-danger"
+                                                    id="statusButton0">Reject</button>
                                             </div>
                                         @else
                                             <div class="form-group col-md-2 pr-3">
                                                 <button type="button" value="1"
-                                                    class="btn btn-block btn-success" id="button">Approve</button>
+                                                    class="btn btn-block btn-success"
+                                                    id="statusButton1">Approve</button>
                                             </div>
                                         @endif
 
                                         <div class="form-group col-md-2 pr-3">
                                             <button type="button" value="update_user"
-                                                class="btn btn-block btn-primary" id="update_user" hidden>Update</button>
+                                                class="btn btn-block btn-primary" id="update_user"
+                                                hidden>Update</button>
                                         </div>
                                     </div>
 
@@ -207,7 +210,7 @@
             var user_id = $('#id').val();
             var user_cat = $('#user_cat').val();
 
-            console.log(organization_id,organization,user_id,user_cat);
+            console.log(organization_id, organization, user_id, user_cat);
 
 
 
@@ -227,7 +230,7 @@
                         $('#errorMessage').text(response.message).removeAttr('hidden');
                         setTimeout(function() {
                             window.location.reload();
-                        },3500);
+                        }, 3500);
                     } else {
                         toastr.success(response.message);
                         setTimeout(function() {
@@ -248,16 +251,13 @@
         var value = myParagraph.text();
         console.log(value);
 
-        if (value == "0") {
-            console.log("hide");
-            var myButton = $("#myButton");
-            console.log("hide");
-            myButton.hide();
-        }
 
-        if (value == '1' || value == '2') {
-            var message = $("#message");
-            message.hide();
+        //if already having data approver or data entry officer for 
+        // same institution hide approve button and show the message
+        if (value == "0") {
+            $('#statusButton1').attr('hidden', '');
+            $('#message').removeAttr('hidden');
+            console.log("hide");
         }
 
         $.ajaxSetup({
@@ -273,10 +273,12 @@
             "positionClass": "toast-top-right"
         };
 
-        $('#button').on('click', function() {
+        $('#statusButton0 , #statusButton1').on('click', function() {
 
             var status = $(this).val();
             var id = $("#id").val();
+
+            console.log(status, id);
 
             $.ajax({
                 type: "POST",
