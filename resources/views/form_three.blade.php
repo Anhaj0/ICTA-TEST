@@ -295,7 +295,7 @@
 
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
 
-                                      
+
 
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
@@ -666,10 +666,11 @@
                             type="text"
                             class="form-control"
                             name="applicant_name"
-                            value="{{ old('applicant_name') }}"
+                            value="{{ session('fname'). ' '. session('lname') }}"
                             placeholder="Enter Applicant Name"
                             id="applicant_name"
                             onkeyup="check_string(id)"
+                            readonly
                           />
                             @if ($errors->has('applicant_name'))
                              <span class="text-danger">{{ $errors->first('applicant_name') }}</span>
@@ -688,9 +689,10 @@
                             class="form-control"
                             name="applicant_contact"
                              id="applicant_contact"
-                            value="{{ old('applicant_contact') }}"
+                            value="{{ session('mobile') }}"
                            placeholder="0771234567 (10 Digits Only)"
                            maxlength="10"
+                             readonly
                           />
                            @if ($errors->has('applicant_contact'))
                              <span class="text-danger">{{ $errors->first('applicant_contact') }}</span>
@@ -707,10 +709,11 @@
                             type="email"
                             class="form-control"
                             name="applicant_email"
-                            value="{{ old('applicant_email') }}"
+                            value="{{ session('email')}}"
                             placeholder="Enter Contact email"
                             id="applicant_email"
                             onkeyup="check_email(id)"
+                            readonly
                           />
                            @if ($errors->has('applicant_email'))
                              <span class="text-danger">{{ $errors->first('applicant_email') }}</span>
@@ -727,10 +730,11 @@
                             type="text"
                             class="form-control"
                             name="applicant_designation"
-                            value="{{ old('applicant_designation') }}"
+                            value="{{ session('designation') }}"
                             placeholder="Enter Designation"
                             id="applicant_designation"
                             onkeyup="check_string(id)"
+                            readonly
                           />
                            @if ($errors->has('applicant_designation'))
                             <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
