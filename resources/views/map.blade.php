@@ -1,5 +1,6 @@
    @include('web_layout.header')
 
+
    <body>
 
        <div class="container-fluid h-custom">
@@ -68,15 +69,10 @@
                                <input class="form-check-input institute" type="checkbox" id="Base" value="Base">
                                <label class="form-check-label" for="Base">Base Hospitals</label>
                            </div>
-                           <!-- <div class="form-check ">
-  <input class="form-check-input" type="checkbox" id="inlineCheckbox3" value="option3">
-  <label class="form-check-label" for="inlineCheckbox3">Base Hospital Type B</label>
-</div> -->
-                           <!-- <div class="form-check ">
-                 <input class="form-check-input" type="checkbox" id="Special" value="Special" checked>
-                 <label class="form-check-label" for="Special">Special</label>
-               </div> -->
-
+                           <div class="form-check ">
+                               <input class="form-check-input institute" type="checkbox" id="Other" value="Other">
+                               <label class="form-check-label" for="Other">Other Organizations</label>
+                           </div>
 
                            <div class="h-equal">
                                <div class="form-check form-check-inline pt-3">
@@ -128,6 +124,11 @@
            <!-- left menu end -->
 
            <div id="viewDiv">
+           </div>
+
+           <div id="sketch" style="background-color: #fff;	width:240px; font-size: 10px; padding:10px;">
+
+               <div id="count">0</div>
            </div>
 
        </div>
@@ -266,6 +267,11 @@
            };
 
 
+           const SL_Boundary = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Srilanka/Boundaries/MapServer/3",
+           });
+
+
            const District_General_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/2",
                popupTemplate: template,
@@ -308,6 +314,12 @@
                labelingInfo: [labelClass],
            });
 
+           //    const Other_Organization = new FeatureLayer({
+           //        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
+           //        popupTemplate: template,
+           //        labelingInfo: [labelClass],
+           //    });
+
            const All_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
            });
@@ -323,6 +335,10 @@
            map.add(PMCU);
            map.add(Specialized_Hospital);
            map.add(Teaching_Hospital);
+           map.add(SL_Boundary);
+        //    map.add(Other_Organization);
+
+
 
 
            const searchWidget = new Search({
@@ -366,11 +382,12 @@
                var Teaching = dom.byId("Teaching").checked;
                var Specialized = dom.byId("Specialized").checked;
                var Base = dom.byId("Base").checked;
+               var Other = dom.byId("Other").checked;
                // var Special = dom.byId("Special").checked;
 
 
                if (District == false && Divisional == false && PMCULayer == false && MOHLayer == false &&
-                   Teaching == false && Specialized == false && Base == false) {
+                   Teaching == false && Specialized == false && Base == false && Other == false) {
                    $("#empty_msg").removeClass("d-none");
                } else {
                    $("#empty_msg").addClass("d-none");
@@ -385,34 +402,7 @@
                    }).get();
                    var where2 = checkedValues.map(value => `'${value}'`).join(', ');
 
-                //    console.log(where2);
-
-                //    var HHIMS = dom.byId("HHIMS").checked;
-                //    var HIMS = dom.byId("HIMS").checked;
-                //    var HIMS_C = dom.byId("HIMS_C").checked;
-                //    var OPENMRS = dom.byId("OPENMRS").checked;
-
-                //    if (HHIMS) {
-                //        map.add(PMCU);
-                //        where2 = where2 + ", 'HHIMS' ";
-                //    }
-
-                //    if (HIMS) {
-                //        map.add(MOH);
-                //        where2 = where2 + ", 'HIMS' ";
-                //    }
-
-                //    if (HIMS_C) {
-                //        map.add(Teaching_Hospital);
-                //        where2 = where2 + ", 'HIMS_C Hospital' ";
-                //    }
-
-                //    if (OPENMRS) {
-                //        map.add(Specialized_Hospital);
-                //        where2 = where2 + ", 'OPENMRS' ";
-                //    }
-
-                   if (where2 == "'No2'") {
+                   if (where2 == "") {
                        where2New = " '1' = '1' ";
 
                    } else {
@@ -426,6 +416,7 @@
                    MOH.definitionExpression = (where2New);
                    Teaching_Hospital.definitionExpression = (where2New);
                    Specialized_Hospital.definitionExpression = (where2New);
+                //    Other_Organization.definitionExpression = (where2New);
                    //////////////////////////////////////////////////////////////////////////////
 
                    if (Base) {
@@ -456,6 +447,10 @@
                        map.add(Specialized_Hospital);
                        where = where + ", 'Specialized Hospital' ";
                    }
+                   //    if (Other) {
+                   //        map.add(Other_institution);
+                   //        where = where + ", 'Other Organization' ";
+                   //    }
 
                    if (where == "'No'") {
                        whereNew = " '1' = '1' ";
@@ -465,6 +460,8 @@
                    }
 
                    var whereJoin = whereNew + " AND " + where2New;
+
+                   console.log(whereJoin);
                    queryHospitalCount(whereJoin).then(displayResults);
 
                }
@@ -493,6 +490,7 @@
 
                var hospitalCount = (results.features.length);
 
+               document.getElementById("count").innerHTML = "Count - " + hospitalCount;
                resultsLayer.removeAll();
 
                const point = { //Create a point
@@ -562,14 +560,23 @@
            queryHospitalCount(where).then(displayResults);;
 
            // Get the screen point from the view's click event
+
+           SL_Boundary.on("click", function(event) {
+
+               console.log('hi');
+           });
            view.on("click", function(event) {
                var screenPoint = {
                    x: event.x,
                    y: event.y
                };
 
+
                // Search for graphics at the clicked location
                view.hitTest(screenPoint).then(function(response) {
+
+
+
                    if (response.results.length) {
                        var graphic = response.results.filter(function(result) {
                            // check if the graphic belongs to the layer of interest
@@ -644,6 +651,19 @@
                }
 
            });
+
+
+
+           //    const PickPoint =  new Expand({
+           // 	expandIconClass: "esri-widget--button esri-interactive esri-icon-plus-circled",
+           // 	expandTooltip: "Point Pick",
+           // 	content: document.getElementById("sketch"),
+           // 	view: view,
+           // 	group: "top-left"
+           // });			
+           view.ui.add(document.getElementById("sketch"), "top-right");
+
+
 
        });
 
