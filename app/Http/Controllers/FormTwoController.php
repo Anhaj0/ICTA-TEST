@@ -14,9 +14,10 @@ class FormTwoController extends Controller
 {
     public function form_two(Request $request)
     {
-      //  dd($request->all());
+       // dd($request->all());
 
         $devArray = json_decode($request->developer);
+      //  dd($devArray);
 
         $request->validate([
             'security_certificates_file' => 'mimes:docx,pdf|max:5120',
@@ -543,7 +544,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
-         // dd($request->all());
+        //  dd($request->all());
 
         $request->validate(
             [

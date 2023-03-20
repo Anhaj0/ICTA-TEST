@@ -668,6 +668,7 @@
                                 name="applicant_name"
                                 value="{{$form_one_data->applicant_name }}"
                                 placeholder="Enter Applicant Name"
+                                readonly
 
                             />
                         </div>
@@ -682,6 +683,7 @@
                                 name="applicant_contact"
                                 value="{{ $form_one_data->applicant_contact }}"
                                 placeholder="Enter Contact Number"
+                                readonly
 
                             />
                         </div>
@@ -698,6 +700,7 @@
                                 name="applicant_email"
                                 value="{{ $form_one_data->applicant_email }}"
                                 placeholder="Enter Contact email"
+                                readonly
 
                             />
                         </div>
@@ -712,6 +715,7 @@
                                 name="applicant_designation"
                                 value="{{ $form_one_data->applicant_designation }}"
                                 placeholder="Enter Designation"
+                                readonly
 
                             />
                         </div>

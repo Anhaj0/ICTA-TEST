@@ -1617,7 +1617,7 @@
 
 
 
-                    <input hidden name="developer" id="developoers">
+                    <input hidden name="developer" id="developoers" value="{{ old('developer') }}">
 
                     <div class="card-footer">
                         <button type="submit" id="submitbtn" class="btn btn-primary">
@@ -1871,5 +1871,22 @@
         });
 
 
+    });
+
+
+    $(document).ready(function() {
+        // Retrieve the data from the hidden input field
+        var dataString = $('#developoers').val();
+        var data = JSON.parse(dataString);
+
+        // Loop through the data and populate the table
+        $.each(data, function(index, value){
+            var row = '<tr>';
+            row += '<td><input type="checkbox" name="select" value="'+index+'"></td>';
+            row += '<td>'+value.member_name+'</td>';
+            row += '<td>'+value.member_email+'</td>';
+            row += '</tr>';
+            $('#developer_tbl tbody').append(row);
+        });
     });
 </script>

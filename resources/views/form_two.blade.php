@@ -788,13 +788,13 @@
                                             </tr>
                                         </thead>
                                         <tbody >
-                                            @foreach($form_two_developer as $dev)
-                                            <tr>
-                                             <td><input type='checkbox' id='devChecked' name='select'></td>
-                                                <td>{{ $dev->member_name }}</td>
-                                                <td>{{ $dev->member_email }}</td>
-                                            </tr>
-                                             @endforeach
+{{--                                            @foreach($form_two_developer as $dev)--}}
+{{--                                            <tr>--}}
+{{--                                             <td><input type='checkbox' id='devChecked' name='select'></td>--}}
+{{--                                                <td>{{ $dev->member_name }}</td>--}}
+{{--                                                <td>{{ $dev->member_email }}</td>--}}
+{{--                                            </tr>--}}
+{{--                                             @endforeach--}}
                                         </tbody>
                                 </table>
                                   </div>
@@ -1449,7 +1449,7 @@
 
 
 
-<input hidden name="developer" id="developoers">
+<input hidden name="developer" id="developoers" value="{{ old('developer') }}">
 
                     <div class="card-footer">
                       <button type="submit" id="submitbtn" class="btn btn-primary">
@@ -1538,6 +1538,8 @@ $(document).ready(function () {
                 $(this).parents("#developer_tbl tr").remove();
             }
         });
+
+
         load_table();
     });
 
@@ -1635,6 +1637,23 @@ $(document).ready(function () {
 
     //  $('#applicant_name').val('Abc');
 });
+
+$(document).ready(function() {
+    // Retrieve the data from the hidden input field
+    var dataString = $('#developoers').val();
+    var data = JSON.parse(dataString);
+
+    // Loop through the data and populate the table
+    $.each(data, function(index, value){
+        var row = '<tr>';
+        row += '<td><input type="checkbox" name="select" value="'+index+'"></td>';
+        row += '<td>'+value.member_name+'</td>';
+        row += '<td>'+value.member_email+'</td>';
+        row += '</tr>';
+        $('#developer_tbl tbody').append(row);
+    });
+});
+
 
 </script>
 
