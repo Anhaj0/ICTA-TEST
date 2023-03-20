@@ -1377,6 +1377,7 @@
                                 class="form-control"
                                 value="{{ $form_one_data->applicant_name }}"
                                 name="applicant_name"
+                                readonly
 
                             />
                         </div>
@@ -1391,6 +1392,7 @@
                                 value="{{ $form_one_data->applicant_contact }}"
                                 name="applicant_contact"
                                 maxlength="10"
+                                readonly
 
                             />
                         </div>
@@ -1406,6 +1408,7 @@
                                 class="form-control"
                                 value="{{$form_one_data->applicant_email }}"
                                 name="applicant_email"
+                                readonly
 
                             />
                         </div>
@@ -1419,6 +1422,7 @@
                                 class="form-control"
                                 value="{{ $form_one_data->applicant_designation }}"
                                 name="applicant_designation"
+                                readonly
 
                             />
                         </div>

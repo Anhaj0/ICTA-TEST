@@ -2590,9 +2590,10 @@ class WebController extends Controller
             ];
         }
 
+        $check_developer_table_load = true;
 
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_two_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+        return view('form_two_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer', 'check_developer_table_load'));
     }
 
     public function form_three_edit_page($id)

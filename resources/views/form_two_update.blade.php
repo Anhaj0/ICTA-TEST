@@ -790,8 +790,9 @@
 
                           <div class="card-header " id="cardBody">
                                 <div class="table-responsive">
+{{--                                    <input type="hidden" id="checkloadtable" value="{{ $check_developer_table_load }}">--}}
 
-                                 <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
+                                    <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
                                         <thead class="bg-primary">
                                             <tr>
                                             <th>Select</th>
@@ -800,13 +801,15 @@
                                             </tr>
                                         </thead>
                                         <tbody >
+
                                             @foreach($form_two_developer as $dev)
-                                            <tr>
-                                             <td><input type='checkbox' id='devChecked' name='select'></td>
-                                                <td>{{ $dev->member_name }}</td>
-                                                <td>{{ $dev->member_email }}</td>
-                                            </tr>
-                                             @endforeach
+                                                <tr id="hidedeveloper">
+                                                    <td><input type='checkbox' id='devChecked' name='select'></td>
+                                                    <td>{{ $dev->member_name }}</td>
+                                                    <td>{{ $dev->member_email }}</td>
+                                                </tr>
+                                            @endforeach
+
                                         </tbody>
                                 </table>
                                   </div>
@@ -1553,11 +1556,15 @@
                          <label for="exampleSelectBorder" >Head of Institution Status Update</label>
                         <?php if($form_one_data->status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                        </div>
-                   <?php      } else { ?>
+{{--                        </div>--}}
+                   <?php      } else if($form_one_data->status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>
+
+                         <?php }else {
+                             ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         } } ?>
+                       </div>
+
 
                       </div>
 
@@ -1626,10 +1633,13 @@
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
+                   <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>
+
+                         <?php }else {
+                             ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                         } } ?>
+                       </div>
                        </div>
 
 
@@ -1770,7 +1780,7 @@ campaign :</label
                     <div class="row pl-2 pr-3">
                         <span id="span_submit_btn" class="text-danger"></span>
                       </div>
-<input hidden name="developer" id="developoers">
+<input hidden name="developer" id="developoers" value="{{ old('developer') }}">
                 </div>
                  </form>
                 <!-- /.card -->
@@ -1866,7 +1876,39 @@ function load_table(){
   const myJSON = JSON.stringify(data);
  $('#developoers').val(myJSON);
 
-  };
+};
+
+$(document).ready(function() {
+    // Retrieve the data from the hidden input field
+    var dataString = $('#developoers').val();
+    var data = JSON.parse(dataString);
+
+    // Loop through the data and populate the table
+    $.each(data, function(index, value){
+        var row = '<tr>';
+        row += '<td><input type="checkbox" name="select" value="'+index+'"></td>';
+        row += '<td>'+value.member_name+'</td>';
+        row += '<td>'+value.member_email+'</td>';
+        row += '</tr>';
+
+        // Check if the row is unique before adding it to the table
+        var isDuplicate = false;
+        $('#developer_tbl tbody tr').each(function(){
+            if ($(this).find('td:nth-child(2)').text() === value.member_name &&
+                $(this).find('td:nth-child(3)').text() === value.member_email) {
+                isDuplicate = true;
+                return false; // break out of the loop
+            }
+        });
+
+        if (!isDuplicate) {
+            $('#developer_tbl tbody').append(row);
+        }
+      //  $('#developer_tbl tbody').append(row);
+    });
+
+});
+
 
 </script>
 

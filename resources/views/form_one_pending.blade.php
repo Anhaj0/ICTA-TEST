@@ -145,6 +145,7 @@
                                 name="system_name"
                                 value="{{ $form_one_data->system_name }}"
                                 placeholder="Enter Name of the Health Information System/Digital Health Solution"
+                                readonly
 
                             />
                             @if ($errors->has('system_name'))
@@ -1181,6 +1182,7 @@
                                 name="investor_contact"
                                 value="{{ $form_one_data->investor_contact }}"
                                 placeholder="Enter Investment Partner contact number"
+                                maxlength="10"
 
                             />
                             @if ($errors->has('investor_contact'))
@@ -1236,6 +1238,7 @@
                                 name="implementor_contact"
                                 value="{{ $form_one_data->implementor_contact }}"
                                 placeholder="Enter Implementing Partner contact number"
+                                maxlength="10"
 
                             />
                             @if ($errors->has('implementor_contact'))
@@ -1307,6 +1310,7 @@
                                 name="applicant_name"
                                 value="{{ $form_one_data->applicant_name }}"
                                 placeholder="Enter Applicant Name"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_name'))
@@ -1325,6 +1329,7 @@
                                 value="{{ $form_one_data->applicant_contact }}"
                                 placeholder="Enter Contact Number"
                                 maxlength="10"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_contact'))
@@ -1344,6 +1349,7 @@
                                 name="applicant_email"
                                 value="{{ $form_one_data->applicant_email }}"
                                 placeholder="Enter Contact email"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_email'))
@@ -1361,6 +1367,7 @@
                                 name="applicant_designation"
                                 value="{{ $form_one_data->applicant_designation }}"
                                 placeholder="Enter Designation"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_designation'))

@@ -146,6 +146,7 @@
                             name="system_name"
                             value="{{ $form_one_data->system_name }}"
                             placeholder="Enter Name of the Health Information System/Digital Health Solution"
+                            readonly
 
                           />
                           @if ($errors->has('system_name'))
@@ -1182,6 +1183,7 @@
                             name="investor_contact"
                             value="{{ $form_one_data->investor_contact }}"
                             placeholder="Enter Investment Partner contact number"
+                            maxlength="10"
 
                           />
                           @if ($errors->has('investor_contact'))
@@ -1237,6 +1239,7 @@
                             name="implementor_contact"
                             value="{{ $form_one_data->implementor_contact }}"
                             placeholder="Enter Implementing Partner contact number"
+                            maxlength="10"
 
                           />
                           @if ($errors->has('implementor_contact'))
