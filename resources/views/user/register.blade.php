@@ -1,16 +1,53 @@
 @include('web_layout.header')
 
-<body style="background-color: #9EDDFF;" class="h-center">
+<style>
+    /* Default styles */
+    .badge {
+        display: inline-block;
+        padding: 0.25em 0.4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: normal;
+        vertical-align: baseline;
+        border-radius: 0.25rem;
+        transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
 
+    @media (max-width: 575.98px) {
+        .p-2 {
+            padding: 0rem !important;
+        }
+
+        .p-5 {
+            padding: 1rem !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25em 0.4em;
+            font-size: 50%;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: normal;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+            transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+    }
+</style>
+
+<body style="background-color: #9EDDFF;" class="h-center">
 
     <div class="container h-custom">
         <div class="container p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;" id="card">
                 <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
-                    <h1 style="text-align: center; max-width: 100%;"><strong>Sri Lanka Digital Health Atlas User
-                            Register</strong></h1>
+                    <h1><span class="badge">Sri Lanka Digital Health Atlas User Register</span></h1>
                     <br>
-                    <div class="card" style="max-width:800px;" id="card2">
+                    <div class="card" style="max-width:650px;" id="card2" hidden>
                         <div class="card-body">
                             <h6 style="text-align: center;" id="narrative">
                                 If your institution intendeds to add data to the Atlas you need to create two users. One
@@ -59,7 +96,7 @@
                 }
                 @endif --}}
 
-                <div class="card-body p-5 text-center">
+                <div class="card-body p-3 text-center">
 
                     {{-- Modal for the add new Other Organization --}}
                     <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
@@ -173,7 +210,7 @@
 
 
                         {{-- Select Other Organization --}}
-                        <div class="form-group row p-2 center" id="select_org_other">
+                        <div class="form-group row p-2 center" id="select_org_other" hidden>
                             <div class="col-8" style="text-align:left">
                                 <div>
                                     <select class="form-control select2bs4" name="other_org"
@@ -210,7 +247,7 @@
 
 
                         {{-- Select Ministry Organizations --}}
-                        <div class="form-group row p-2 center" id="select_org_ministry">
+                        <div class="form-group row p-2 center" id="select_org_ministry" hidden>
                             <div class="col-10" style="text-align:left">
                                 <select class="form-control select2bs4" name="organization_id"
                                     id="select_organization">
@@ -331,8 +368,14 @@
                             </div>
                         </div>
 
-                        <p>Already have an account ? <a href="{{ URL::to('/login') }}" class="link-info">Login
-                                here</a></p>
+                        <p>Already have an account ?
+                            {{-- @if ($cardWidth <= 575.98)
+                                <br/>
+                            @endif --}}
+                            <a href="{{ URL::to('/login') }}" class="link-info">
+                                Login here
+                            </a>
+                        </p>
                     </form>
 
                 </div>
@@ -351,31 +394,28 @@
             $('#test').val(this.value == 0 ? '' : this.value);
         });
 
-
-        $('#select_org_ministry').hide();
-        $('#select_org_other').hide();
         $('#addNewOther').hide();
 
         //narrative hide when page show
-        $('#card2').hide();
+        // $('#card2').hide();
         //after 3 seconds narrative will show
         setTimeout(function() {
-            $('#card2').show();
-        }, 3000);
+            $('#card2').removeAttr('hidden');
+        }, 2000);
         $("#narrative_btn").click(function() {
-            $('#card2').hide();
+            $('#card2').attr('hidden', true);
         });
 
         $('#organization_type').click(function() {
             if ($(this).val() == 'ministry') {
 
-                $('#select_org_ministry').show();
-                $('#select_org_other').hide();
+                $('#select_org_ministry').removeAttr('hidden');
+                $('#select_org_other').attr('hidden', true);
 
             } else if ($(this).val() == 'other') {
 
-                $('#select_org_other').show();
-                $('#select_org_ministry').hide();
+                $('#select_org_other').removeAttr('hidden');
+                $('#select_org_ministry').attr('hidden', true);
 
             }
         });
