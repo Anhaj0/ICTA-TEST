@@ -1511,7 +1511,7 @@ $(document).ready(function () {
         if(!(name === "" || email === "" )){
 
            if(email.match(mailformat)){
-           //  $("#cardBody").show();
+             $("#cardBody").show();
         var ligne = "<tr><td><input type='checkbox' id='devChecked' name='select'></td><td>" + name + "</td><td>" + email + "</td></tr>";
         $("table.test").append(ligne);
         $("#developer").val('');
