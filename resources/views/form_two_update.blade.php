@@ -790,26 +790,23 @@
 
                           <div class="card-header " id="cardBody">
                                 <div class="table-responsive">
-{{--                                    <input type="hidden" id="checkloadtable" value="{{ $check_developer_table_load }}">--}}
 
                                     <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
                                         <thead class="bg-primary">
-                                            <tr>
+                                        <tr>
                                             <th>Select</th>
-                                                <th>Developer Name</th>
-                                                <th>Developer Email</th>
-                                            </tr>
+                                            <th>Developer Name</th>
+                                            <th>Developer Email</th>
+                                        </tr>
                                         </thead>
                                         <tbody >
-
-                                            @foreach($form_two_developer as $dev)
-                                                <tr id="hidedeveloper">
-                                                    <td><input type='checkbox' id='devChecked' name='select'></td>
-                                                    <td>{{ $dev->member_name }}</td>
-                                                    <td>{{ $dev->member_email }}</td>
-                                                </tr>
-                                            @endforeach
-
+                                        @foreach($form_two_developer as $dev)
+                                            <tr>
+                                                <td><input type='checkbox' id='devChecked' name='select'></td>
+                                                <td>{{ $dev->member_name }}</td>
+                                                <td>{{ $dev->member_email }}</td>
+                                            </tr>
+                                        @endforeach
                                         </tbody>
                                 </table>
                                   </div>
