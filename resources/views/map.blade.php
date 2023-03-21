@@ -268,7 +268,7 @@
 
 
            const SL_Boundary = new FeatureLayer({
-               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Srilanka/Boundaries/MapServer/3",
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/1",
            });
 
 
@@ -314,11 +314,12 @@
                labelingInfo: [labelClass],
            });
 
-           //    const Other_Organization = new FeatureLayer({
-           //        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
-           //        popupTemplate: template,
-           //        labelingInfo: [labelClass],
-           //    });
+           const Other_Organization = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/7",
+               popupTemplate: template,
+               title: "Hospital All - Country Boundary",
+               labelingInfo: [labelClass],
+           });
 
            const All_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
@@ -336,7 +337,7 @@
            map.add(Specialized_Hospital);
            map.add(Teaching_Hospital);
            map.add(SL_Boundary);
-        //    map.add(Other_Organization);
+           map.add(Other_Organization);
 
 
 
@@ -416,7 +417,7 @@
                    MOH.definitionExpression = (where2New);
                    Teaching_Hospital.definitionExpression = (where2New);
                    Specialized_Hospital.definitionExpression = (where2New);
-                //    Other_Organization.definitionExpression = (where2New);
+                   Other_Organization.definitionExpression = (where2New);
                    //////////////////////////////////////////////////////////////////////////////
 
                    if (Base) {
@@ -447,10 +448,10 @@
                        map.add(Specialized_Hospital);
                        where = where + ", 'Specialized Hospital' ";
                    }
-                   //    if (Other) {
-                   //        map.add(Other_institution);
-                   //        where = where + ", 'Other Organization' ";
-                   //    }
+                   if (Other) {
+                       map.add(Other_Organization);
+                       where_other = " 'hospital_type' = 'Other' ";
+                   }
 
                    if (where == "'No'") {
                        whereNew = " '1' = '1' ";
@@ -459,7 +460,7 @@
                        var whereNew = " hospital_c IN (" + where + ") ";
                    }
 
-                   var whereJoin = whereNew + " AND " + where2New;
+                   var whereJoin = whereNew + " AND " + where2New + " OR " + where_other;
 
                    console.log(whereJoin);
                    queryHospitalCount(whereJoin).then(displayResults);
@@ -575,12 +576,16 @@
                // Search for graphics at the clicked location
                view.hitTest(screenPoint).then(function(response) {
 
-
+                   console.log(response);
 
                    if (response.results.length) {
+
+
                        var graphic = response.results.filter(function(result) {
                            // check if the graphic belongs to the layer of interest
-                           return result.graphic.layer === resultsLayer;
+                           console.log(result.graphic.layer.title, Other_Organization
+                               .title);
+                           return result.graphic.layer.title == Other_Organization.title;
                        })[0].graphic;
                        // do something with the result graphic
                        $('body').prepend(
