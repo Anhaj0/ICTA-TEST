@@ -15,20 +15,6 @@ class ReportGenerateController extends Controller
     public function report_hospital_submit(Request $request)
     {
 
-        $request->validate(
-            [
-                "HIN" => 'required',
-                'institution_type' => 'required',
-                "system_name" => 'required',
-                'form_name' => 'required',
-            ],
-            [
-                "HIN.required" => 'field is required to genereate report',
-                "institution_type.required" => 'field is required to genereate report',
-                "form_name.required" => 'field is required to genereate report',
-                "system_name.required" => 'field is required to genereate report'
-            ],
-        );
 
         $HIN = $request->input('HIN');
         $institutionType = $request->input('institution_type');
@@ -107,7 +93,7 @@ class ReportGenerateController extends Controller
                         'no_of_facilities'
                     ));
             } else {
-                $subquery = DB::table($form)->select(
+                $subquery->select(
                     'institution_name',
                     'institution_type',
                     'Longitude',
@@ -121,7 +107,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities'
-                );
+                )
+                    ->from($form);
             }
         }, 'allForms');
 
@@ -143,9 +130,9 @@ class ReportGenerateController extends Controller
 
         $data = $query->get();
 
-        if ($request->validate->fails()) {
-            return response()->json(['errors' => $request->validate->errors()]);
-        }
+        // if ($request->validate->fails()) {
+        //     return response()->json(['errors' => $request->validate->errors()]);
+        // }
 
         return response()->json(['success' => true, 'message' => 'Data received', 'data' => $data]);
     }

@@ -349,21 +349,10 @@
                     },
                     error: function(xhr, status, error) {
 
-                        if (response.errors) {
-                            $.each(response.errors, function(field, errors) {
-                                // display the error messages for each field
-                                alert(response.errors);
-                            });
-                        }else{
-                            $('#errorMessage').removeAttr('hidden');
-                        }
-                        var err = eval("(" + xhr.responseText + ")");
-                        //  alert(err);
-                        console.log(err.message);
-                        
-                        // setTimeout(function() {
-                        //     location.reload();
-                        // }, 2000);
+                        $('#errorMessage').removeAttr('hidden');
+                        setTimeout(function() {
+                            location.reload();
+                        }, 2000);
                     }
                 });
         });
