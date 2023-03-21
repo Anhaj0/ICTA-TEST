@@ -127,8 +127,10 @@
            </div>
 
            <div id="sketch" style="background-color: #fff;	width:240px; font-size: 10px; padding:10px;">
+               <strong>
+                   <div id="count">0</div>
+               </strong>
 
-               <div id="count">0</div>
            </div>
 
        </div>
@@ -450,17 +452,19 @@
                    }
                    if (Other) {
                        map.add(Other_Organization);
-                       where_other = " 'hospital_type' = 'Other' ";
+                       whereOther = "hospital_type =  'Other' ";
+                   } else {
+                       whereOther = "'1' =  '0' ";
                    }
 
                    if (where == "'No'") {
-                       whereNew = " '1' = '1' ";
+                       whereNew = whereOther;
 
                    } else {
-                       var whereNew = " hospital_c IN (" + where + ") ";
+                       var whereNew = " hospital_c IN (" + where + ")  OR (" + whereOther + ")";
                    }
 
-                   var whereJoin = whereNew + " AND " + where2New + " OR " + where_other;
+                   var whereJoin = whereNew + " AND " + where2New
 
                    console.log(whereJoin);
                    queryHospitalCount(whereJoin).then(displayResults);
@@ -494,67 +498,67 @@
                document.getElementById("count").innerHTML = "Count - " + hospitalCount;
                resultsLayer.removeAll();
 
-               const point = { //Create a point
-                   type: "point",
-                   longitude: 80.776157,
-                   latitude: 7.638300
-               };
-               const simpleMarkerSymbol = {
-                   type: "simple-marker",
-                   color: [226, 119, 40], // Orange
-                   outline: {
-                       color: [255, 255, 255], // White
-                       width: 1
-                   }
-               };
+            //    const point = { //Create a point
+            //        type: "point",
+            //        longitude: 80.776157,
+            //        latitude: 7.638300
+            //    };
+            //    const simpleMarkerSymbol = {
+            //        type: "simple-marker",
+            //        color: [226, 119, 40], // Orange
+            //        outline: {
+            //            color: [255, 255, 255], // White
+            //            width: 1
+            //        }
+            //    };
 
-               var red = {
-                   type: "picture-marker", // autocasts as new PictureMarkerSymbol()
-                   url: "location.png",
-                   width: "140px",
-                   height: "140px"
-               };
+            //    var red = {
+            //        type: "picture-marker", // autocasts as new PictureMarkerSymbol()
+            //        url: "location.png",
+            //        width: "140px",
+            //        height: "140px"
+            //    };
 
-               // count number
-               let textSymbol = {
-                   type: "text", // autocasts as new TextSymbol()
-                   color: "red",
-                   haloColor: "white",
-                   weight: 'bold',
-                   haloSize: "2px",
-                   text: hospitalCount,
-                   xoffset: -1,
-                   yoffset: 6,
-                   font: { // autocasts as new Font()
-                       size: 11,
-                       family: "Arial",
-                       style: "normal",
-                       weight: 'bold'
-                   }
-               };
+            //    // count number
+            //    let textSymbol = {
+            //        type: "text", // autocasts as new TextSymbol()
+            //        color: "red",
+            //        haloColor: "white",
+            //        weight: 'bold',
+            //        haloSize: "2px",
+            //        text: hospitalCount,
+            //        xoffset: -1,
+            //        yoffset: 6,
+            //        font: { // autocasts as new Font()
+            //            size: 11,
+            //            family: "Arial",
+            //            style: "normal",
+            //            weight: 'bold'
+            //        }
+            //    };
 
 
-               const pointGraphic = new Graphic({
-                   geometry: point,
-                   symbol: red
-               });
-               resultsLayer.add(pointGraphic);
+            //    const pointGraphic = new Graphic({
+            //        geometry: point,
+            //        symbol: red
+            //    });
+            //    resultsLayer.add(pointGraphic);
 
-               const textGraphic = new Graphic({
-                   geometry: point,
-                   symbol: textSymbol
-               });
-               resultsLayer.add(textGraphic);
-               //var features = results.features.map(function(graphic) {
-               //  graphic.symbol = simpleFillSymbol;
-               //graphic.popupTemplate = popupTemplate;
-               //  return graphic;
+            //    const textGraphic = new Graphic({
+            //        geometry: point,
+            //        symbol: textSymbol
+            //    });
+            //    resultsLayer.add(textGraphic);
+            //    //var features = results.features.map(function(graphic) {
+            //    //  graphic.symbol = simpleFillSymbol;
+            //    //graphic.popupTemplate = popupTemplate;
+            //    //  return graphic;
 
-               //});
-               // view.goTo(features);
-               //view.zoom = 16;
-               // resultsLayer.addMany(features);
-               //console.log(features);
+            //    //});
+            //    // view.goTo(features);
+            //    //view.zoom = 16;
+            //    // resultsLayer.addMany(features);
+            //    //console.log(features);
            }
            var where = " '1' = '1' ";
 
