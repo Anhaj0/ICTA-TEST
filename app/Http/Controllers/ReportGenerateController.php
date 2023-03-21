@@ -11,20 +11,31 @@ use function PHPUnit\Framework\isEmpty;
 
 class ReportGenerateController extends Controller
 {
-    // public function report_generate_system()
-    // {
-    //     return view ('report_system', compact('data'));
-    // }
 
     public function report_hospital_submit(Request $request)
     {
+
+        $request->validate(
+            [
+                "HIN" => 'required',
+                'institution_type' => 'required',
+                "system_name" => 'required',
+                'form_name' => 'required',
+            ],
+            [
+                "HIN.required" => 'field is required to genereate report',
+                "institution_type.required" => 'field is required to genereate report',
+                "form_name.required" => 'field is required to genereate report',
+                "system_name.required" => 'field is required to genereate report'
+            ],
+        );
+
         $HIN = $request->input('HIN');
         $institutionType = $request->input('institution_type');
         $systemName = $request->input('system_name');
         $form = $request->input('form_name');
         $form_status = $request->input('form_status');
 
-        // dd($form);
 
         switch ($form_status) {
             case 'Approved':
@@ -131,6 +142,10 @@ class ReportGenerateController extends Controller
         }
 
         $data = $query->get();
+
+        if ($request->validate->fails()) {
+            return response()->json(['errors' => $request->validate->errors()]);
+        }
 
         return response()->json(['success' => true, 'message' => 'Data received', 'data' => $data]);
     }
