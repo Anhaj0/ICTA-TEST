@@ -320,7 +320,7 @@
                             <label>Place/s implemented</label><br>
 
                             <?php json_encode($allInstitutions); ?>
-                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
+                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place[]" id="implemented_place" class="form-control select2bs4" multiple>
 
 {{--                                <option value="Colombo - 06">Colombo - 06</option>--}}
 {{--                                <option value="Colombo - 10">Colombo - 10</option>--}}
@@ -354,6 +354,12 @@
                                 var iplaces = $("#implemented_place").val();
                                 $("#implemented_places_copy").val(iplaces);
                                 console.log(iplaces);
+
+                                // var selectedPlaces = []; // create an empty array to store selected values
+                                // $("#implemented_place option:selected").each(function(){ // loop through all selected options
+                                //     selectedPlaces.push($(this).val()); // push the value of each selected option to the array
+                                // });
+                                // console.log(selectedPlaces); // log the array to the console
                             }
 
 
@@ -897,6 +903,7 @@
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
         };
+
     });
 
     $('#system_name').change(function() {
@@ -959,20 +966,87 @@
 
     });
 
-    // $(document).ready(function (){
-    //    $("#submitbtn").click(function (){
-    //       var implaces = $("#implace").serialize();
-    //
-    //       $.ajax({
-    //           url: "/save-implemented-place",
-    //           type: "post",
-    //           data: implaces,
-    //           success: function (response){
-    //               console.log("implemented places saved");
-    //           }
-    //       });
-    //    });
-    // });
+
+    $(document).ready(function (){
+       $("#submitbtn").click(function (){
+           // $passeddata = $('#implemented_place').val();
+          var form_three_id = 1;
+          var institute_id = $('#Institute_id').val();
+          var system_name = $('#system_name').val();
+
+          console.log('hi');
+
+
+          // console.log($passeddata);
+
+           // calling the function which save the data in NSDI;
+
+           require([
+               "esri/Map",
+               "esri/views/MapView",
+               "esri/layers/FeatureLayer",
+               "esri/Graphic",
+               "esri/widgets/Expand",
+               "esri/widgets/FeatureForm", "esri/geometry/SpatialReference",
+               "esri/widgets/FeatureTemplates", "esri/geometry/Point",
+               "dojo/dom", "esri/config", "esri/core/urlUtils",
+               "esri/layers/GraphicsLayer",
+               "dojo/on"
+           ], function(
+               Map,
+               MapView,
+               FeatureLayer,
+               Graphic,
+               Expand,
+               FeatureForm, SpatialReference,
+               FeatureTemplates, Point, dom, esriConfig, urlUtils,
+               GraphicsLayer, on
+           ) {
+
+               var features = [{
+                   "attributes": {
+                       "form_three_id" : form_three_id,
+                       "institution_id" : institute_id,
+                       "system_name"  : system_name,
+                       "status" : 0,
+                       "implemented_places" : ['colombo', 'kandy']
+                   }
+               }];
+
+               console.log("going");
+
+               var layer_ = new FeatureLayer({
+                   url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+               });
+
+               const edits = {
+                   addFeatures: features
+               };
+
+               console.log(edits);
+               applyEditsToIncidents(edits);
+
+               function applyEditsToIncidents(params) {
+
+                   layer_.applyEdits(params).then(function(editsResult) {
+                       console.log("Added", editsResult);
+                   })
+                       .catch(function(error) {
+                           console.log(
+                               "==============================================="
+                           );
+                           console.error(
+                               "[ applyEdits ] FAILURE: ",
+                               error.code,
+                               error.name,
+                               error.message
+                           );
+                           console.log("error = ", error);
+                       });
+               }
+           });
+       });
+    });
 
 
 </script>

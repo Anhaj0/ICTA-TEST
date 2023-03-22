@@ -35,14 +35,15 @@
                   <tr>
                     <th>Institution</th>
                     <th>System</th>
-                    <th>Focus Area</th>
-                    <th>System Category</th>
-                    <th>System Challenges</th>
+{{--                    <th>Focus Area</th>--}}
+{{--                    <th>System Category</th>--}}
+{{--                    <th>System Challenges</th>--}}
                     <th>Submitted Date</th>
                     <th>Hospital Status</th>
                     <th>MOH Status</th>
                     <th>Publish Status</th>
                     <th>Action</th>
+                    <th>View</th>
                   </tr>
                   </thead>
                  <tbody>
@@ -50,9 +51,9 @@
                   <tr>
                     <td>{{ $form_one_data->institution_name }}</td>
                     <td>{{ $form_one_data->system_name }}</td>
-                    <td>{{ $form_one_data->focus_area }}</td>
-                    <td>{{ $form_one_data->system_category }}</td>
-                    <td>{{ $form_one_data->system_challenges }}</td>
+{{--                    <td>{{ $form_one_data->focus_area }}</td>--}}
+{{--                    <td>{{ $form_one_data->system_category }}</td>--}}
+{{--                    <td>{{ $form_one_data->system_challenges }}</td>--}}
                     <td>{{ date('Y-m-d', strtotime($form_one_data->created_date )) }}</td>
                     <td> @if($form_one_data->status == 1 ) <label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label>@elseif($form_one_data->status == 3 ) <label class="unclickable btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
                     <td>
@@ -111,6 +112,14 @@
                          @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
                        <?php   } ?>
                     </td>
+
+                      <td>
+                          <button class="btn btn-outline-secondary">
+                              <a href="{{ URL::to('/preview_form_two/'.$form_one_data->id) }}">Preview</a>
+
+                          </button>
+
+                      </td>
                   </tr>
                   @endforeach
                   </tbody>

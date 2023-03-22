@@ -181,3 +181,12 @@ Route::get('/get_form_three_data', [FormThreeController::class, "getFormThreeDat
 
 // Get the Form two data if already submit the form
 Route::get('/get_form_two_data', [FormTwoController::class, "getFormTwoData"]);
+
+// Preview the Form_one
+Route::get('/preview_form_one/{id}', [WebController::class, 'preview_form_one'])->name('preview_form_one')->middleware('isLoggedIn');
+
+// Preview the Form_two
+Route::get('/preview_form_two/{id}', [WebController::class, 'preview_form_two'])->name('preview_form_two')->middleware('isLoggedIn');
+
+// Preview the Form_three
+Route::get('/preview_form_three/{id}', [WebController::class, 'preview_form_three'])->name('preview_form_three')->middleware('isLoggedIn');
