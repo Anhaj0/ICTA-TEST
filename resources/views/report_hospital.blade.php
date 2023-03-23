@@ -9,7 +9,7 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="alert alert-danger" id="errorMessage" hidden>
-                    The data is currently unavailable.
+                    All Drop down fields are required. Fill out all the fields before press click generate button
                 </div>
                 <div class="row">
                     <div class="col-12">
@@ -352,7 +352,7 @@
                         $('#errorMessage').removeAttr('hidden');
                         setTimeout(function() {
                             location.reload();
-                        }, 2000);
+                        }, 2500);
                     }
                 });
         });
