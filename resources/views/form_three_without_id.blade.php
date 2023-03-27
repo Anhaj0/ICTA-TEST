@@ -7,32 +7,17 @@
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
-        <!--   <div class="container-fluid">
-            <div class="row mb-2">
-              <div class="col-sm-6">
-                <h1>General Form</h1>
-              </div>
-              <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                  <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item active">General Form</li>
-                </ol>
-              </div>
-            </div>
-          </div> -->
-        <!-- /.container-fluid -->
     </section>
-
-
     <!-- Main content -->
+
     <section class="content">
         @if (Session::has('success'))
             <div class="alert alert-success container">
                 {{ Session::get('success') }}
-                @php
+                {{-- @php
                     Session::forget('success');
                     header('refresh:3;url=/load_applications_three');
-                @endphp
+                @endphp --}}
             </div>
         @endif
 
@@ -62,8 +47,8 @@
                                         placeholder="System Name" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <input type="text" name="health_system_short_name" class="form-control" id="health_system_short_name"
-                                        placeholder="Short Name" required>
+                                    <input type="text" name="health_system_short_name" class="form-control"
+                                        id="health_system_short_name" placeholder="Short Name" required>
                                 </div>
                             </div>
                             <div class="text-center">
@@ -86,7 +71,6 @@
             </div>
             <!-- /.card-header -->
             <!-- form start -->
-
             <form action={{ route('form.form_three_without_id') }} method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="card-body">
@@ -198,7 +182,7 @@
                                     @foreach ($systems as $system)
                                         <option value="{{ $system->short_code }}"
                                             {{ old('system_name') == $system->short_code ? 'selected' : '' }}>
-                                            {{ $system->system_name }}  /  {{$system->short_code}}
+                                            {{ $system->system_name }} / {{ $system->short_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -210,13 +194,14 @@
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
                             <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
-                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered for this Institution</span>
+                            <span id="is_institution_exist" class="text-danger" hidden>This System Already Registered
+                                for this Institution</span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
                             <input type="text" class="form-control" name="focus_area"
-                                   value="{{ old('focus_area') }}" />
+                                value="{{ old('focus_area') }}" />
                         </div>
                     </div>
 
@@ -224,14 +209,13 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Category</label>
                             <input type="text" class="form-control" name="system_category"
-                                   value="{{ old('system_category') }}" />
+                                value="{{ old('system_category') }}" />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Challenges</label>
                             <input type="text" class="form-control" id="system_challenges"
-                                   name="system_challenges"
-                                   value="{{ old('system_challenges') }}" />
+                                name="system_challenges" value="{{ old('system_challenges') }}" />
                         </div>
                     </div>
 
@@ -239,25 +223,25 @@
                         <div class="form-group col-md-3 pr-3">
                             <label>Version</label>
                             <input type="text" class="form-control" name="version"
-                                   value="{{ old('version') }}" />
+                                value="{{ old('version') }}" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
                             <input type="text" class="form-control" name="release_year" id="datepicker"
-                                   value="{{ old('release_year') }}" />
+                                value="{{ old('release_year') }}" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Health Care Workers</label>
                             <input type="number" class="form-control" name="no_of_workers"
-                                   value="{{ old('no_of_workers') }}" />
+                                value="{{ old('no_of_workers') }}" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Facilities</label>
                             <input type="number" class="form-control" name="no_of_facilities"
-                                   value="{{ old('no_of_facilities') }}" />
+                                value="{{ old('no_of_facilities') }}" />
                         </div>
                     </div>
 
@@ -267,7 +251,7 @@
                                 Supplies)/Overview of digital health
                                 Implementation</label>
                             <input type="text" class="form-control" name="main_scope"
-                                   value="{{ old('main_scope') }}" />
+                                value="{{ old('main_scope') }}" />
                         </div>
                     </div>
 
@@ -307,12 +291,12 @@
                         </div>
                         <br>
 
-{{--                        <div>--}}
-{{--                            <form id="implace">--}}
-{{--                                <label>Implemented places</label>--}}
-{{--                                <input type="text" name="implace" >--}}
-{{--                            </form>--}}
-{{--                        </div>--}}
+                        {{--                        <div> --}}
+                        {{--                            <form id="implace"> --}}
+                        {{--                                <label>Implemented places</label> --}}
+                        {{--                                <input type="text" name="implace" > --}}
+                        {{--                            </form> --}}
+                        {{--                        </div> --}}
 
 
 
@@ -320,19 +304,19 @@
                             <label>Place/s implemented</label><br>
 
                             <?php json_encode($allInstitutions); ?>
-                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
+                            <select onchange="places(this)" data-placeholder="Search and Select"
+                                name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                multiple>
 
-{{--                                <option value="Colombo - 06">Colombo - 06</option>--}}
-{{--                                <option value="Colombo - 10">Colombo - 10</option>--}}
+                                {{--                                <option value="Colombo - 06">Colombo - 06</option> --}}
+                                {{--                                <option value="Colombo - 10">Colombo - 10</option> --}}
 
                                 <option disabled>Select health institution Name</option>
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
-
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
@@ -346,31 +330,30 @@
                         </div>
 
                         <div>
-                            <input type="hidden" id="implemented_places_copy" name="implemented_places_copy" class="form-control">
+                            <input type="hidden" id="implemented_places_copy" name="implemented_places_copy"
+                                class="form-control">
                         </div>
-                        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+                        {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
                         <script>
-                            function places(place){
+                            function places(place) {
                                 var iplaces = $("#implemented_place").val();
                                 $("#implemented_places_copy").val(iplaces);
                                 console.log(iplaces);
                             }
-
-
                         </script>
 
 
-                        {{--                        <div class="form-group col-md-6 pr-3">--}}
-{{--                            <label>Place/s implemented</label>--}}
-{{--                            <input type="text" class="form-control" name="implemented_place"--}}
-{{--                                value="{{ old('implemented_place') }}" placeholder="Enter place implementation"--}}
-{{--                                id="implemented_place" onkeyup="check_dataset(id)" />--}}
-{{--                            @if ($errors->has('implemented_place'))--}}
-{{--                                <span class="text-danger">{{ $errors->first('implemented_place') }}</span>--}}
-{{--                            @endif--}}
-{{--                            <span id="span_implemented_place" class="text-danger"></span>--}}
+                        {{--                        <div class="form-group col-md-6 pr-3"> --}}
+                        {{--                            <label>Place/s implemented</label> --}}
+                        {{--                            <input type="text" class="form-control" name="implemented_place" --}}
+                        {{--                                value="{{ old('implemented_place') }}" placeholder="Enter place implementation" --}}
+                        {{--                                id="implemented_place" onkeyup="check_dataset(id)" /> --}}
+                        {{--                            @if ($errors->has('implemented_place')) --}}
+                        {{--                                <span class="text-danger">{{ $errors->first('implemented_place') }}</span> --}}
+                        {{--                            @endif --}}
+                        {{--                            <span id="span_implemented_place" class="text-danger"></span> --}}
 
-{{--                        </div>--}}
+                        {{--                        </div> --}}
 
                     </div>
 
@@ -642,10 +625,11 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <input type="radio" id="user_agree" value="agree" name="user_agree" >
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                            <input type="radio" id="user_agree" value="agree" name="user_agree">
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                                {{ session('user_category') }} ) of {{ session('institute') }}</label>
 
-                            @if($errors->has('user_agree'))
+                            @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
                             @endif
                             <!-- Need To Add Digital Signature -->
@@ -661,8 +645,9 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Applicant *</label>
                             <input type="text" class="form-control" name="applicant_name"
-                                value="{{ session('fname'). ' ' .session('lname') }}" placeholder="Enter Applicant Name"
-                                id="applicant_name" onkeyup="check_string(id)" readonly/>
+                                value="{{ session('fname') . ' ' . session('lname') }}"
+                                placeholder="Enter Applicant Name" id="applicant_name" onkeyup="check_string(id)"
+                                readonly />
                             @if ($errors->has('applicant_name'))
                                 <span class="text-danger">{{ $errors->first('applicant_name') }}</span>
                             @endif
@@ -674,7 +659,7 @@
                             <label>Contact Number *</label>
                             <input type="tel" pattern="[0-9]{10}" class="form-control" name="applicant_contact"
                                 value="{{ session('mobile') }}" placeholder="0771234567 (10 Digits Only)"
-                                maxlength="10" readonly/>
+                                maxlength="10" readonly />
                             @if ($errors->has('applicant_contact'))
                                 <span class="text-danger">{{ $errors->first('applicant_contact') }}</span>
                             @endif
@@ -686,7 +671,7 @@
                             <label>Contact email *</label>
                             <input type="email" class="form-control" name="applicant_email"
                                 value="{{ session('email') }}" placeholder="Enter Contact email"
-                                id="applicant_email" onkeyup="check_email(id)" readonly/>
+                                id="applicant_email" onkeyup="check_email(id)" readonly />
                             @if ($errors->has('applicant_email'))
                                 <span class="text-danger">{{ $errors->first('applicant_email') }}</span>
                             @endif
@@ -698,7 +683,7 @@
                             <label>Designation *</label>
                             <input type="text" class="form-control" name="applicant_designation"
                                 value="{{ session('designation') }}" placeholder="Enter Designation"
-                                id="applicant_designation" onkeyup="check_string(id)" readonly/>
+                                id="applicant_designation" onkeyup="check_string(id)" readonly />
                             @if ($errors->has('applicant_designation'))
                                 <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
                             @endif
@@ -910,11 +895,11 @@
         var institutionId = $('#Institute_id').val();
         var systemName = $('#system_name').val();
 
-        if(institutionId==null){
+        if (institutionId == null) {
 
             $('#is_institution_empty').prop('hidden', false);
             $('#system_name').val('');
-        }else {
+        } else {
             $('#is_institution_empty').prop('hidden', true);
         }
 
@@ -922,27 +907,33 @@
         $.ajax({
             url: '/check_institution_form_three',
             type: 'GET',
-            data: {institutionId: institutionId, systemName: systemName},
+            data: {
+                institutionId: institutionId,
+                systemName: systemName
+            },
             success: function(response) {
                 if (response.exists) {
                     $('#is_institution_exist').prop('hidden', true);
-                }else {
+                } else {
                     $('#is_institution_exist').prop('hidden', false);
                     $('#system_name').val('');
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
+                alert('Error checking Institution ID.' + errorThrown);
             }
         });
 
         $.ajax({
             url: '/check_form_two_id',
             type: 'GET',
-            data: {institutionId: institutionId, systemName: systemName},
+            data: {
+                institutionId: institutionId,
+                systemName: systemName
+            },
             success: function(response) {
                 if (response.exists) {
-                    if(response.form_two_id){
+                    if (response.form_two_id) {
                         $('#form_two_id').val(response.form_two_id);
 
                     }
@@ -953,7 +944,7 @@
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
+                alert('Error checking Institution ID.' + errorThrown);
             }
         });
 
@@ -961,18 +952,117 @@
 
     // $(document).ready(function (){
     //    $("#submitbtn").click(function (){
-    //       var implaces = $("#implace").serialize();
-    //
-    //       $.ajax({
-    //           url: "/save-implemented-place",
-    //           type: "post",
-    //           data: implaces,
-    //           success: function (response){
-    //               console.log("implemented places saved");
-    //           }
-    //       });
+    //     <?php if(isset($jsonData)): ?>
+    //     var implemented_places = <?php echo $jsonImplemented_places; ?>;
+    //     // var hobbies = implemented_places.hobbies;
+
+    //     // Now you can use hobbies as a JavaScript array
+    //     console.log(implemented_places); // Output: "reading"
+    //     <?php endif; ?>
     //    });
     // });
-
-
 </script>
+
+<body>
+
+    <script src="https://js.arcgis.com/4.15/"></script>
+    @if (Session::has('implemented_places') && Session::has('system_name'))
+        <script type="text/javascript">
+            (function() {
+                var implemented = {!! json_encode(session('implemented_places')) !!};
+                var system_name = {!! json_encode(session('system_name')) !!};
+
+                console.log(implemented);
+
+                var implementedArray = []; // Initialize an empty array to hold the JSON objects
+
+                for (var i = 0; i < implemented.length; i++) {
+
+                     
+                     var implementedObject = {
+                        "implemented_places": implemented[i].implemented_places,
+                        "institution_id": implemented[i].institution_id,
+                        "status": implemented[i].status,
+                        "form_three_id": implemented[i].form_three_id,
+                        "system_name": system_name
+                    };
+
+                    var arr2 = {"attributes" :implementedObject}
+                    
+                    implementedArray.push(arr2);
+                }
+
+                require([
+                    "esri/Map",
+                    "esri/views/MapView",
+                    "esri/layers/FeatureLayer",
+                    "esri/Graphic",
+                    "esri/widgets/Expand",
+                    "esri/geometry/SpatialReference",
+                    "esri/geometry/Point",
+                    "dojo/dom", "esri/config", "esri/core/urlUtils",
+                    "esri/layers/GraphicsLayer",
+                    "dojo/on"
+                ], function(
+                    Map,
+                    MapView,
+                    FeatureLayer,
+                    Graphic,
+                    Expand,
+                    SpatialReference,
+                    Point, dom, esriConfig, urlUtils,
+                    GraphicsLayer, on
+                ) {
+
+
+                    urlUtils.addProxyRule({
+                        urlPrefix: "gisapps.nsdi.gov.lk/server",
+                        proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+                    });
+
+
+                    console.log('nsdi');
+                    // var features = [{
+                    //     implementedJSON
+                    // }];
+
+                    var layer_ = new FeatureLayer({
+                        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+                    });
+
+                    const edits = {
+                        addFeatures: implementedArray
+                    };
+
+                    // const edits = {
+                    //     addFeatures: implementedArray.map(item => ({
+                    //         attributes: item
+                    //     }))
+                    // };
+                    console.log(edits);
+                    applyEditsToIncidents(edits);
+
+                    function applyEditsToIncidents(params) {
+
+                        layer_.applyEdits(params).then(function(editsResult) {
+                                console.log("Added", editsResult);
+                            })
+                            .catch(function(error) {
+                                console.log(
+                                    "==============================================="
+                                );
+                                console.error(
+                                    "[ applyEdits ] FAILURE: ",
+                                    error.code,
+                                    error.name,
+                                    error.message
+                                );
+                                console.log("error = ", error);
+                            });
+                    }
+                });
+
+            })();
+        </script>
+    @endif
+</body>

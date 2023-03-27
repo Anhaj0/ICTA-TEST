@@ -31,10 +31,9 @@
 
 
     {{-- map for select lat long in register modal --}}
-    {{-- <script src="https://js.arcgis.com/4.16/"></script> --}}
+    
     <link rel="stylesheet" href="https://js.arcgis.com/4.25/esri/themes/light/main.css" />
-
-
+    
     <style type="text/css">
         .kbw-signature {
             width: 40%;
