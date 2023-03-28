@@ -435,9 +435,9 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
-        // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
+        $implemented_places = [];
 
-        return view('form_three', compact('allInstitutions'));
+        return view('form_three', compact('allInstitutions','implemented_places'));
     }
 
     public function overview(Request $request)

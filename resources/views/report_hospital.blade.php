@@ -8,8 +8,8 @@
         <!-- Main content -->
         <section class="content">
             <div class="container-fluid">
-                <div class="alert alert-danger" id="errorMessage">
-                    The data is currently unavailable and cannot be displayed at this time.
+                <div class="alert alert-danger" id="errorMessage" hidden>
+                    All Drop down fields are required. Fill out all the fields before press click generate button
                 </div>
                 <div class="row">
                     <div class="col-12">
@@ -32,8 +32,8 @@
                                                     name="HIN">
                                                     <option selected="selected" disabled>Select health institution Name
                                                     </option>
-                                                    <option {{ old('HIN') == 'all' ? 'selected' : '' }}
-                                                        value="all"> All </option>
+                                                    <option {{ old('HIN') == 'all' ? 'selected' : '' }} value="all">
+                                                        All </option>
 
                                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                                         <option
@@ -165,7 +165,7 @@
 
                                         <div class="form-row pl-3 pr-3 mr-3" style="float: right">
                                             <button style="width: 150px; " type="button" class="btn btn-secondary"
-                                                id="reset">Reset</button>
+                                                id="reset" hidden>Reset</button>
                                             <button style="width: 150px;" type="submit" class="btn btn-success ml-2"
                                                 id="set">Generate Report</button>
                                         </div>
@@ -177,7 +177,7 @@
                                 <hr>
                                 <br>
 
-                                <div class="card" id="table">
+                                <div class="card" id="table" hidden>
                                     <div class="card-header">
                                         <h3 class="card-title">Report</h3>
                                     </div>
@@ -218,143 +218,143 @@
 
 <script>
     $(document).ready(function() {
-        $("#table").hide();
-        $("#reset").hide();
-        $("#errorMessage").hide();
 
         $("#set").click(function() {
-            $("#set").hide();
-            $("#reset").show();
+            $("#set").attr('hidden', true);
+            $("#reset").removeAttr('hidden');
         });
 
         $("#form").submit(function(e) {
             e.preventDefault();
-            console.log('done',$("#form").serialize()),
-            $.ajax({
-                type: "POST",
-                url: "report_hospital_submit",
-                data: $("#form").serialize(),
-                success: function(response) {
-                    // Handle the returned data
+            console.log('done', $("#form").serialize()),
+                $.ajax({
+                    type: "POST",
+                    url: "report_hospital_submit",
+                    data: $("#form").serialize(),
+                    success: function(response) {
+                        // Handle the returned data
 
 
-                    if (response.data) {
-                        $("#table").show();
-                    }
-
-                    console.log(response);
-                    console.log(response.data);
-
-                    $.each(response.data, function(index, item) {
-                        // Append a new row to the table for each item
-                        $("#table-body").append(
-                            "<tr><td>" + item.institution_name +
-                            "</td><td>" + item.institution_type +
-                            "</td><td>" + item.Longitude +
-                            "</td><td>" + item.Latitude +
-                            "</td><td>" + item.institution_location +
-                            "</td><td>" + item.system_name +
-                            "</td><td>" + item.focus_area +
-                            "</td><td>" + item.system_category +
-                            "</td><td>" + item.system_challenges +
-                            "</td><td>" + item.version +
-                            "</td><td>" + item.release_year +
-                            "</td><td>" + item.no_of_workers +
-                            "</td><td>" + item.no_of_facilities +
-                            "</td></tr>"
-                        );
-                    });
-
-                    $("#pending_users").DataTable({
-                        "responsive": true,
-                        "lengthChange": false,
-                        "autoWidth": false,
-                        "buttons": [{
-                                extend: 'excel',
-                                text: 'Download Excel',
-                                exportOptions: {
-                                    columns: ':visible'
-                                }
-                            },
-                            {
-                                extend: 'pdf',
-                                text: 'Download PDF',
-                                exportOptions: {
-                                    columns: ':visible'
-                                }
-                            },
-                            'colvis'
-                        ],
-                        columnDefs: [{
-                            targets: [8, 9, 10, 11, 12],
-                            visible: false
-                        }]
-                    }).buttons().container().appendTo(
-                        '#pending_users_wrapper .col-md-6:eq(0)');
-                    $('#example2').DataTable({
-                        "paging": true,
-                        "lengthChange": false,
-                        "searching": false,
-                        "ordering": true,
-                        "info": true,
-                        "autoWidth": false,
-                        "responsive": true,
-                    });
-
-                    // Handle ColVis events
-                    table.on('column-visibility.dt', function(e, settings, column, state) {
-                        // Update Excel download button with visible columns when column visibility changes
-                        var visibleColumns = table.columns().visible().toArray();
-                        table.button('.buttons-excel').options({
-                            columns: visibleColumns
-                        });
-                        generatePDF();
-                    });
-
-                    // Convert data to Excel file and download it
-                    function downloadExcel(data, filename) {
-                        var workbook = XLSX.utils.book_new();
-                        var worksheet = XLSX.utils.aoa_to_sheet(data);
-                        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
-                        XLSX.writeFile(workbook, filename + '.xlsx');
-                    }
-
-                    $(document).on('click', '.buttons-excel', function() {
-                        var data = table.buttons.exportData({
-                            columns: ':visible'
-                        });
-                        var visibleColumns = table.columns().visible().toArray();
-                        var visibleData = data.map(function(row) {
-                            return visibleColumns.map(function(colIdx) {
-                                return row[colIdx];
-                            });
-                        });
-                        downloadExcel(visibleData, 'table');
-                    });
-
-                    $(document).on('click', '.buttons-pdf', function() {
-                        function generatePDF() {
-                            var visibleColumns = table.columns().visible()
-                                .toArray();
-                            var doc = new jsPDF();
-                            doc.autoTable({
-                                html: '#example',
-                                columns: visibleColumns.map(function(
-                                    colIdx) {
-                                    return table.column(colIdx)
-                                        .header()
-                                        .textContent.trim();
-                                })
-                            });
-                            doc.save('table.pdf');
+                        if (response.data) {
+                            $("#table").removeAttr('hidden');
                         }
-                    })
 
-                },
-                error: function(xhr, status, error) {
-                    $("#errorMessage").show();
-                }
-            });
+                        console.log(response.data);
+
+                        $.each(response.data, function(index, item) {
+                            // Append a new row to the table for each item
+                            $("#table-body").append(
+                                "<tr><td>" + item.institution_name +
+                                "</td><td>" + item.institution_type +
+                                "</td><td>" + item.Longitude +
+                                "</td><td>" + item.Latitude +
+                                "</td><td>" + item.institution_location +
+                                "</td><td>" + item.system_name +
+                                "</td><td>" + item.focus_area +
+                                "</td><td>" + item.system_category +
+                                "</td><td>" + item.system_challenges +
+                                "</td><td>" + item.version +
+                                "</td><td>" + item.release_year +
+                                "</td><td>" + item.no_of_workers +
+                                "</td><td>" + item.no_of_facilities +
+                                "</td></tr>"
+                            );
+                        });
+
+                        $("#pending_users").DataTable({
+                            "responsive": true,
+                            "lengthChange": false,
+                            "autoWidth": false,
+                            "buttons": [{
+                                    extend: 'excel',
+                                    text: 'Download Excel',
+                                    exportOptions: {
+                                        columns: ':visible'
+                                    }
+                                },
+                                {
+                                    extend: 'pdf',
+                                    text: 'Download PDF',
+                                    exportOptions: {
+                                        columns: ':visible'
+                                    }
+                                },
+                                'colvis'
+                            ],
+                            columnDefs: [{
+                                targets: [8, 9, 10, 11, 12],
+                                visible: false
+                            }]
+                        }).buttons().container().appendTo(
+                            '#pending_users_wrapper .col-md-6:eq(0)');
+                        $('#example2').DataTable({
+                            "paging": true,
+                            "lengthChange": false,
+                            "searching": false,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+                        });
+
+                        // Handle ColVis events
+                        table.on('column-visibility.dt', function(e, settings, column, state) {
+                            // Update Excel download button with visible columns when column visibility changes
+                            var visibleColumns = table.columns().visible().toArray();
+                            table.button('.buttons-excel').options({
+                                columns: visibleColumns
+                            });
+                            generatePDF();
+                        });
+
+                        // Convert data to Excel file and download it
+                        function downloadExcel(data, filename) {
+                            var workbook = XLSX.utils.book_new();
+                            var worksheet = XLSX.utils.aoa_to_sheet(data);
+                            XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+                            XLSX.writeFile(workbook, filename + '.xlsx');
+                        }
+
+                        $(document).on('click', '.buttons-excel', function() {
+                            var data = table.buttons.exportData({
+                                columns: ':visible'
+                            });
+                            var visibleColumns = table.columns().visible().toArray();
+                            var visibleData = data.map(function(row) {
+                                return visibleColumns.map(function(colIdx) {
+                                    return row[colIdx];
+                                });
+                            });
+                            downloadExcel(visibleData, 'table');
+                        });
+
+                        $(document).on('click', '.buttons-pdf', function() {
+                            function generatePDF() {
+                                var visibleColumns = table.columns().visible()
+                                    .toArray();
+                                var doc = new jsPDF();
+                                doc.autoTable({
+                                    html: '#example',
+                                    columns: visibleColumns.map(function(
+                                        colIdx) {
+                                        return table.column(colIdx)
+                                            .header()
+                                            .textContent.trim();
+                                    })
+                                });
+                                doc.save('table.pdf');
+                            }
+                        })
+
+                    },
+                    error: function(xhr, status, error) {
+
+                        $('#errorMessage').removeAttr('hidden');
+                        setTimeout(function() {
+                            location.reload();
+                        }, 2500);
+                    }
+                });
         });
 
         $("#reset").click(function() {
