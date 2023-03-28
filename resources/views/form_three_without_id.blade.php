@@ -899,6 +899,7 @@
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
         };
+
     });
 
     $('#system_name').change(function() {
