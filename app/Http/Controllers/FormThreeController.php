@@ -134,15 +134,17 @@ class FormThreeController extends Controller
                 ]);
             }
 
-              $token = Crypt::encryptString($id);
+             $token = Crypt::encryptString($id);
+             $institution = $request->institution_name;
 
-               $details = [
-                    'title' => "Enlistment Application Status for SLDHA",
-                    'user' => "Dear sir,",
-                    'body' => "There was a request to approve Enlistment Application form for SLDHA.
-                        Please visit and approve this application using the below link.",
-                    'token' => $token
-                ];
+             $details = [
+                 'title' => "Enlistment Application Status for SLDHA",
+                 'user' => "Dear sir,",
+                 'body' => "There was a request to approve Enlistment Application form for SLDHA.
+        Please visit and approve this application using the below link.",
+                 'institution' => $institution,
+                 'token' => $token
+             ];
 
          Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
 
@@ -299,11 +301,14 @@ class FormThreeController extends Controller
                 }
 
                 $token = Crypt::encryptString($id);
+                $institution = $request->institution_name;
+
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
-                        Please visit and approve this application using the below link.",
+        Please visit and approve this application using the below link.",
+                    'institution' => $institution,
                     'token' => $token
                 ];
                // dd($request->email_of_head);
@@ -393,7 +398,7 @@ class FormThreeController extends Controller
             $places = explode(',', $implemented_places);
             $unique_places = array_unique($places); // Remove duplicates
 
-            DB::table('form_three_implemented_place')->where('form_three_id', $id) ->delete();
+        DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $request->system_name) ->delete();
 
             foreach ($unique_places as $place)
             {
@@ -560,7 +565,7 @@ class FormThreeController extends Controller
               $allInstitutions = $institutions_list["features"];
           }
 
-          $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->get();
+          $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
 
          // dd($implemented_places);
           return view('form_three_pending_moh',compact('form_one_data','allFiles', 'allInstitutions', 'implemented_places'));
@@ -620,7 +625,7 @@ class FormThreeController extends Controller
             $places = explode(',', $implemented_places);
             $unique_places = array_unique($places); // Remove duplicates
 
-            DB::table('form_three_implemented_place')->where('form_three_id', $id) ->delete();
+        DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $request->system_name) ->delete();
 
             foreach ($unique_places as $place)
             {

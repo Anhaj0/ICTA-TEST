@@ -2081,8 +2081,8 @@ class WebController extends Controller
 
                 // }
 
-                // dd($id);
-                $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->get();
+                // dd($form_one_data);
+                $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
              //   dd($implemented_places);
 
                 $curl = curl_init();
