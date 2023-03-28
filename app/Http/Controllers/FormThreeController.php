@@ -100,8 +100,9 @@ class FormThreeController extends Controller
                 foreach ($places as $place) {
                     DB::table('form_three_implemented_place')->insert([
                         "form_three_id" => $id,
-                        "institution_id" => $request->institution_id,
+                        "institution_id" => $request->HIN,
                         "status" => 0,
+                        "system_name" => $request->system_name,
                         "implemented_places" => $place,
                     ]);
                 }
@@ -137,12 +138,14 @@ class FormThreeController extends Controller
                 }
 
                 $token = Crypt::encryptString($id);
+                $institution = $request->institution_name;
 
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
-                        Please visit and approve this application using the below link.",
+        Please visit and approve this application using the below link.",
+                    'institution' => $institution,
                     'token' => $token
                 ];
 
@@ -249,14 +252,16 @@ class FormThreeController extends Controller
                 'lastupdate' => now()
             ]
         );
+
         //save the implemented place to another table
-        $latestId = DB::getPdo()->lastInsertId();
+        // $latestId = DB::getPdo()->lastInsertId();
         $places = explode(',', $implemented_places);
         foreach ($places as $place) {
             DB::table('form_three_implemented_place')->insert([
-                "form_three_id" => $latestId,
+                "form_three_id" => $id,
                 "institution_id" => $request->HIN,
                 "status" => 0,
+                "system_name" => $request->system_name,
                 "implemented_places" => $place,
             ]);
         }
@@ -303,21 +308,22 @@ class FormThreeController extends Controller
                 // dd($jsonImplemented_places);
                 // $jsonImplemented_places = json_decode($implemented_places);
                 $token = Crypt::encryptString($id);
+                $institution = $request->institution_name;
+
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
-                        Please visit and approve this application using the below link.",
+        Please visit and approve this application using the below link.",
+                    'institution' => $institution,
                     'token' => $token
                 ];
-                $system_name = $request->system_name;
                 // dd($request->email_of_head);
                 Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
 
                 return redirect()->back()
-                ->with('system_name' , $system_name)
-                ->with('implemented_places',$implemented_places )
-                ->with('success', "Form Submitted Successfully...!");
+                    ->with('implemented_places', $implemented_places)
+                    ->with('success', "Form Submitted Successfully...!");
             }
         } else {
             return back()->with('fail', "Something went wrong..!")->withInput();
@@ -918,5 +924,3 @@ class FormThreeController extends Controller
         }
     }
 }
-
-
