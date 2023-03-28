@@ -14,10 +14,10 @@
         @if (Session::has('success'))
             <div class="alert alert-success container">
                 {{ Session::get('success') }}
-                {{-- @php
+                @php
                     Session::forget('success');
                     header('refresh:3;url=/load_applications_three');
-                @endphp --}}
+                @endphp
             </div>
         @endif
 
@@ -966,11 +966,10 @@
 <body>
 
     <script src="https://js.arcgis.com/4.15/"></script>
-    @if (Session::has('implemented_places') && Session::has('system_name'))
+    @if (Session::has('implemented_places'))
         <script type="text/javascript">
             (function() {
                 var implemented = {!! json_encode(session('implemented_places')) !!};
-                var system_name = {!! json_encode(session('system_name')) !!};
 
                 console.log(implemented);
 
@@ -984,7 +983,7 @@
                         "institution_id": implemented[i].institution_id,
                         "status": implemented[i].status,
                         "form_three_id": implemented[i].form_three_id,
-                        "system_name": system_name
+                        "system_name": implemented[i].system_name
                     };
 
                     var arr2 = {"attributes" :implementedObject}
