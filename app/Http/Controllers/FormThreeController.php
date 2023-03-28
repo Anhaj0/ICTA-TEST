@@ -136,14 +136,12 @@ class FormThreeController extends Controller
             }
 
               $token = Crypt::encryptString($id);
-             $institution = $request->institution_name;
 
                $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
                         Please visit and approve this application using the below link.",
-                   'institution' => $institution,
                     'token' => $token
                 ];
 
@@ -306,14 +304,11 @@ class FormThreeController extends Controller
                 }
 
                 $token = Crypt::encryptString($id);
-                $institution = $request->institution_name;
-
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
                         Please visit and approve this application using the below link.",
-                    'institution' => $institution,
                     'token' => $token
                 ];
                // dd($request->email_of_head);
