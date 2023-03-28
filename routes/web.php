@@ -87,11 +87,11 @@ Route::get('/load_applications_two', [WebController::class, 'load_submitted_form
 
 Route::get('/load_applications_three', [WebController::class, 'load_submitted_forms_three'])->name('load_applications_three')->middleware('isLoggedIn');
 
-Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"]);
+Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"])->name('load_request_approval_form')->middleware('isLoggedIn');
 
-Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"]);
+Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"])->name('load_request_approval_form_two')->middleware('isLoggedIn');
 
-Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"]);
+Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"])->name('load_request_approval_form_three')->middleware('isLoggedIn');
 
 Route::post('/downloadfile/{file_path}', [FormOneController::class, "downloadfile"])->name('downloadfile');
 
