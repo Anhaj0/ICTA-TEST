@@ -14,10 +14,10 @@
         @if (Session::has('success'))
             <div class="alert alert-success container">
                 {{ Session::get('success') }}
-                @php
+                {{-- @php
                     Session::forget('success');
                     header('refresh:3;url=/load_applications_three');
-                @endphp
+                @endphp --}}
             </div>
         @endif
 
@@ -986,8 +986,10 @@
                         "system_name": implemented[i].system_name
                     };
 
-                    var arr2 = {"attributes" :implementedObject}
-                    
+                    var arr2 = {
+                        "attributes": implementedObject
+                    }
+
                     implementedArray.push(arr2);
                 }
 
