@@ -93,17 +93,16 @@ class FormThreeController extends Controller
         $id = $form_three_data->id;
          if($id){
 
-             $places = explode(',', $implemented_places);
-             foreach ($places as $place)
-             {
-                 DB::table('form_three_implemented_place')->insert([
-                     "form_three_id"=> $id,
-                     "institution_id"=> $request->institution_id,
-                     "system_name" => $request->system_name,
-                     "status"=>0,
-                     "implemented_places"=> $place,
-                 ]);
-             }
+                $places = explode(',', $implemented_places);
+                foreach ($places as $place) {
+                    DB::table('form_three_implemented_place')->insert([
+                        "form_three_id" => $id,
+                        "institution_id" => $request->HIN,
+                        "status" => 0,
+                        "system_name" => $request->system_name,
+                        "implemented_places" => $place,
+                    ]);
+                }
 
             if ($request->hasFile('outcome')) {
                 $file1 = $request->file('outcome');
@@ -159,10 +158,8 @@ class FormThreeController extends Controller
 
     public function form_three_without_id(Request $request)
     {
-       // dd($request->all());
+      //  dd($request->all());
         $implemented_places = $request->implemented_places_copy;
-
-       // dd($implemented_places);
         $request->validate([
                 'institution_type' => 'required',
                 'institution_name' => 'required',
@@ -252,17 +249,15 @@ class FormThreeController extends Controller
                 'lastupdate'=> now()
             ]);
         //save the implemented place to another table
-        $latestId = DB::getPdo()->lastInsertId();
-        $implemented_place_array = $request->implemented_place;
-      //  $places = explode(',', $implemented_places);
-        foreach ($implemented_place_array as $place)
-        {
+        // $latestId = DB::getPdo()->lastInsertId();
+        $places = explode(',', $implemented_places);
+        foreach ($places as $place) {
             DB::table('form_three_implemented_place')->insert([
-                "form_three_id"=> $latestId,
-                "institution_id"=> $request->HIN,
+                "form_three_id" => $id,
+                "institution_id" => $request->HIN,
+                "status" => 0,
                 "system_name" => $request->system_name,
-                "status"=>0,
-                "implemented_places"=> $place,
+                "implemented_places" => $place,
             ]);
         }
         if($id){

@@ -11,20 +11,17 @@ use function PHPUnit\Framework\isEmpty;
 
 class ReportGenerateController extends Controller
 {
-    // public function report_generate_system()
-    // {
-    //     return view ('report_system', compact('data'));
-    // }
 
     public function report_hospital_submit(Request $request)
     {
+
+
         $HIN = $request->input('HIN');
         $institutionType = $request->input('institution_type');
         $systemName = $request->input('system_name');
         $form = $request->input('form_name');
         $form_status = $request->input('form_status');
 
-        // dd($form);
 
         switch ($form_status) {
             case 'Approved':
@@ -96,7 +93,7 @@ class ReportGenerateController extends Controller
                         'no_of_facilities'
                     ));
             } else {
-                $subquery = DB::table($form)->select(
+                $subquery->select(
                     'institution_name',
                     'institution_type',
                     'Longitude',
@@ -110,7 +107,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities'
-                );
+                )
+                    ->from($form);
             }
         }, 'allForms');
 
@@ -131,6 +129,10 @@ class ReportGenerateController extends Controller
         }
 
         $data = $query->get();
+
+        // if ($request->validate->fails()) {
+        //     return response()->json(['errors' => $request->validate->errors()]);
+        // }
 
         return response()->json(['success' => true, 'message' => 'Data received', 'data' => $data]);
     }
