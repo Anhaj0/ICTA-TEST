@@ -6,23 +6,7 @@
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <!--   <div class="container-fluid">
-            <div class="row mb-2">
-              <div class="col-sm-6">
-                <h1>General Form</h1>
-              </div>
-              <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                  <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item active">General Form</li>
-                </ol>
-              </div>
-            </div>
-          </div> -->
-        <!-- /.container-fluid -->
-    </section>
-
+    <section class="content-header"></section>
 
     <!-- Main content -->
     <section class="content">
@@ -307,15 +291,6 @@
                         </div>
                         <br>
 
-{{--                        <div>--}}
-{{--                            <form id="implace">--}}
-{{--                                <label>Implemented places</label>--}}
-{{--                                <input type="text" name="implace" >--}}
-{{--                            </form>--}}
-{{--                        </div>--}}
-
-
-
                         <div class="form-group col-md-6 pr-3">
                             <label>Place/s implemented</label><br>
 
@@ -324,16 +299,13 @@
                                 name="implemented_place" id="implemented_place" class="form-control select2bs4"
                                 multiple>
 
-{{--                                <option value="Colombo - 06">Colombo - 06</option>--}}
-{{--                                <option value="Colombo - 10">Colombo - 10</option>--}}
-
                                 <option disabled>Select health institution Name</option>
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
 
-                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
 
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
@@ -360,19 +332,6 @@
 
 
                         </script>
-
-
-                        {{--                        <div class="form-group col-md-6 pr-3">--}}
-{{--                            <label>Place/s implemented</label>--}}
-{{--                            <input type="text" class="form-control" name="implemented_place"--}}
-{{--                                value="{{ old('implemented_place') }}" placeholder="Enter place implementation"--}}
-{{--                                id="implemented_place" onkeyup="check_dataset(id)" />--}}
-{{--                            @if ($errors->has('implemented_place'))--}}
-{{--                                <span class="text-danger">{{ $errors->first('implemented_place') }}</span>--}}
-{{--                            @endif--}}
-{{--                            <span id="span_implemented_place" class="text-danger"></span>--}}
-
-{{--                        </div>--}}
 
                     </div>
 
@@ -431,34 +390,6 @@
                             @endif
                         </div>
                     </div>
-
-                    <!--   <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label
-                            >If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution is to be
-                            implemented. (Please attach a detailed list if applicable)</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            name="implemented_details"
-                            value="{{ old('implemented_details') }}"
-                            placeholder="Enter Your Solution"
-                          />
-                          @if ($errors->has(''))
-<span class="text-danger">{{ $errors->first('') }}</span>
-@endif
-                    </div>
-                  </div> -->
-
-                    <!--  <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-5 pr-3">
-                          <input type="file" name="implemented_details_file" class="form-control"/>
-                        </div>
-                        @if ($errors->has(''))
-<span class="text-danger">{{ $errors->first('') }}</span>
-@endif
-                    </div> -->
 
                     <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12">How many health workers will use the system? (Please
@@ -567,28 +498,6 @@
                             <span id="span_developer_name" class="text-danger"></span>
 
                         </div>
-
-                        <!-- <label class="form-lable col-md-12"
-                     >Designation</label
-                   >
-                   <div class="input-group col-md-5 pr-3">
-                    <input
-                    type="text"
-                    class="form-control"
-                    value="{{ old('developer_designation') }}"
-                    name="developer_designation"
-                  />
-                   </div>
-                      </div>
-
-                      <div class="form-group col-md-5 pr-3">
-                        <label class="form-lable col-md-12" >Date</label>
-                        <input
-                            type="text"
-                            class="form-control dates"
-                            value="{{ old('developer_date') }}"
-                            name="developer_date"
-                          /> -->
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -786,31 +695,10 @@
     });
 
 
-
-    //  function cTrig(clickedid) {
-    //       if (document.getElementById(clickedid).checked == true) {
-    //         return false;
-    //       } else {
-    //        var box= confirm("Are you sure you want to do this?");
-    //         if (box==true){
-    //             return true;
-    //         }
-    //         else{
-    //             document.getElementById(clickedid).checked = true;
-    //         }
-    //       }
-    //     }
-
     $('input:radio[name="changed"]').change(
         function() {
             if ($(this).is(':checked') && $(this).val() == 'Yes') {
-                //    var box= confirm("Are you sure you want to do this?");
-                // if (box==true){
-                // var result = window.location.href.split('/').reverse()[0];
-                // window.location.href = `/form_two_edit_page/${result}`
-                // }else{
-                // $("#no").prop("checked", true);
-                // }
+
                 $(`<div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
@@ -962,17 +850,6 @@
 
     });
 
-    // $(document).ready(function (){
-    //    $("#submitbtn").click(function (){
-    //     <?php if(isset($jsonData)): ?>
-    //     var implemented_places = <?php echo $jsonImplemented_places; ?>;
-    //     // var hobbies = implemented_places.hobbies;
-
-    //     // Now you can use hobbies as a JavaScript array
-    //     console.log(implemented_places); // Output: "reading"
-    //     <?php endif; ?>
-    //    });
-    // });
 </script>
 
 <body>
@@ -1035,9 +912,6 @@
 
 
                 console.log('nsdi');
-                // var features = [{
-                //     implementedJSON
-                // }];
 
                 var layer_ = new FeatureLayer({
                     url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
@@ -1047,11 +921,6 @@
                     addFeatures: implementedArray
                 };
 
-                // const edits = {
-                //     addFeatures: implementedArray.map(item => ({
-                //         attributes: item
-                //     }))
-                // };
                 console.log(edits);
                 applyEditsToIncidents(edits);
 
