@@ -87,11 +87,11 @@ Route::get('/load_applications_two', [WebController::class, 'load_submitted_form
 
 Route::get('/load_applications_three', [WebController::class, 'load_submitted_forms_three'])->name('load_applications_three')->middleware('isLoggedIn');
 
-Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"]);
+Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"])->name('load_request_approval_form')->middleware('isLoggedIn');
 
-Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"]);
+Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"])->name('load_request_approval_form_two')->middleware('isLoggedIn');
 
-Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"]);
+Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"])->name('load_request_approval_form_three')->middleware('isLoggedIn');
 
 Route::post('/downloadfile/{file_path}', [FormOneController::class, "downloadfile"])->name('downloadfile');
 
@@ -181,3 +181,12 @@ Route::get('/get_form_three_data', [FormThreeController::class, "getFormThreeDat
 
 // Get the Form two data if already submit the form
 Route::get('/get_form_two_data', [FormTwoController::class, "getFormTwoData"]);
+
+// Preview the Form_one
+Route::get('/preview_form_one/{id}', [WebController::class, 'preview_form_one'])->name('preview_form_one')->middleware('isLoggedIn');
+
+// Preview the Form_two
+Route::get('/preview_form_two/{id}', [WebController::class, 'preview_form_two'])->name('preview_form_two')->middleware('isLoggedIn');
+
+// Preview the Form_three
+Route::get('/preview_form_three/{id}', [WebController::class, 'preview_form_three'])->name('preview_form_three')->middleware('isLoggedIn');
