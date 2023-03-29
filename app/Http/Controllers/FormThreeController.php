@@ -253,15 +253,28 @@ class FormThreeController extends Controller
         //save the implemented place to another table
         // $latestId = DB::getPdo()->lastInsertId();
         $places = explode(',', $implemented_places);
-        foreach ($places as $place) {
+
+        for ($i = 0; $i < count($places); $i += 2){
+            $institution_id = $places[$i];
+            $institution_name = $places[$i+1];
+        
             DB::table('form_three_implemented_place')->insert([
                 "form_three_id" => $id,
-                "institution_id" => $request->HIN,
+                "institution_id" => $institution_id,
                 "status" => 0,
                 "system_name" => $request->system_name,
-                "implemented_places" => $place,
+                "implemented_places" => $institution_name,
             ]);
         }
+        // foreach ($places as $place) {
+        //     DB::table('form_three_implemented_place')->insert([
+        //         "form_three_id" => $id,
+        //         "institution_id" => $request->HIN,
+        //         "status" => 0,
+        //         "system_name" => $request->system_name,
+        //         "implemented_places" => $place,
+        //     ]);
+        // }
         if($id){
 //            $form_three_data = DB::table('form_three')->where('form_two_id', 1)->first();
 //            $id = $form_three_data->id;
@@ -314,7 +327,7 @@ class FormThreeController extends Controller
                     'institution' => $institution,
                     'token' => $token
                 ];
-                $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->get();
+                $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->where("system_name", "=", $request->system_name)->get();
                 Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
                 return redirect()->back()
                     ->with('implemented_places', $implemented_places)
@@ -464,7 +477,11 @@ class FormThreeController extends Controller
 
          }
 
-            return back()->with('success',"Form Submitted Successfully...!")->withInput();
+            $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->where("system_name", "=", $request->system_name)->get();
+
+            return redirect()->back()
+                    ->with('implemented_places', $implemented_places)
+                    ->with('success', "Form Submitted Successfully...!");
         }else{
             return back()->with('fail',"Something went wrong..!")->withInput();
 
