@@ -307,13 +307,18 @@ class FormThreeController extends Controller
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
-        Please visit and approve this application using the below link.",
+        Please visit and approve this application using the below link.@php
+        Session::forget('success');
+        header('refresh:3;url=/load_applications_three');
+    @endphp",
                     'institution' => $institution,
                     'token' => $token
                 ];
-               // dd($request->email_of_head);
+                $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->get();
                 Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationthree($details));
-                return back()->with('success',"Form Submitted Successfully...!")->withInput();
+                return redirect()->back()
+                    ->with('implemented_places', $implemented_places)
+                    ->with('success', "Form Submitted Successfully...!");
             }
         }else{
             return back()->with('fail',"Something went wrong..!")->withInput();
