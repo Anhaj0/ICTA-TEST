@@ -289,14 +289,14 @@
 
                                 <option disabled>Select health institution Name</option>
                                 @for($i=0; $i < count($implemented_places); $i++)
-                                    <option selected>{{ $implemented_places[$i]->implemented_places }}</option>
+                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>{{ $implemented_places[$i]->implemented_places }}</option>
                                 @endfor
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
 
-                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
 
 
 

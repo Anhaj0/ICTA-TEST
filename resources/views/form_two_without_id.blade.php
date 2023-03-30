@@ -106,8 +106,8 @@
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
@@ -132,7 +132,7 @@
                                     <option
                                         {{ old('institution_type') == $allInstitutions[$k]['attributes']['hospital_c'] ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$k]['attributes']['hospital_c'] }}"
-                                        data-type="{{ $allInstitutions[$k]['attributes']['objectid_1'] }}">
+                                        data-type="{{ $allInstitutions[$k]['attributes']['hospital_i'] }}">
                                         {{ $allInstitutions[$k]['attributes']['hospital_c'] }}</option>
                                 @endfor
 
@@ -178,7 +178,7 @@
                                     <option
                                         {{ old('institution_location') == $allInstitutions[$y]['attributes']['address'] ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$y]['attributes']['address'] }}"
-                                        data-address="{{ $allInstitutions[$y]['attributes']['objectid_1'] }}">
+                                        data-address="{{ $allInstitutions[$y]['attributes']['hospital_i'] }}">
                                         {{ $allInstitutions[$y]['attributes']['address'] }}</option>
                                 @endfor
                             </select>
