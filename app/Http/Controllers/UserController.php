@@ -216,7 +216,6 @@ class UserController extends Controller
                     ->where('id', '=', $user_id)
                     ->update(['organization_id' => $organization_id, 'organisation' => $organization]);
                 return response()->json(['success' => true, 'message' => 'Data Updated']);
-
             } else {
 
                 return response()->json(['success' => false, 'message' => "One user is already registered as a $user_cat for $organization"]);
@@ -300,18 +299,26 @@ class UserController extends Controller
             ]
         );
 
-        $data = array();
+        $max_id = DB::table('other_institution')->max('hospital_i');
 
-        // $data['id'] = $id;
+        if($max_id < 10001 || $max_id == null){
+            $hospital_i  = 10001;
+        }else{
+            $hospital_i = $max_id + 1;
+        }
+
+        $data = array();
         $data['institution_name'] = $request->institution_name;
         $data['latitude'] = $request->latitude;
         $data['longitude'] = $request->longitude;
         $data['location'] = $request->location;
         $data['institution_type'] = $request->institution_type;
+        $data['hospital_i'] = $hospital_i;
 
-        $other_institution = DB::table('other_institution')->insert($data);
+        DB::table('other_institution')->insert($data);
 
-        return response()->json(['message' => 'Form submitted successfully']);
+        // send the ID variable with the response
+        return response()->json(['hospital_i' => $hospital_i, 'message' => 'Form submitted successfully']);
     }
 
 

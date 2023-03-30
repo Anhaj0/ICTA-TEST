@@ -463,7 +463,7 @@
             data: $("#addNewOrg").serialize(),
             success: function(response) {
                 // Handle the API response
-                console.log('Form submitted to API successfully');
+                console.log(response.hospital_i);
 
                 //calling the function which save the data in NSDI
                 require([
@@ -502,7 +502,8 @@
                             "hospital_type": "Other",
                             "hospital_c": hospital_type,
                             "x_coordina": lat,
-                            "y_coordina": lon
+                            "y_coordina": lon,
+                            "hospital_i": response.hospital_i
                         }
                     }];
 

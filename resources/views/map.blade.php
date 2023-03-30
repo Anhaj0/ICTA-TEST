@@ -269,6 +269,26 @@
            };
 
 
+           const labelClassCount = {
+               // autocasts as new LabelClass()
+               symbol: {
+                   type: "text", // autocasts as new TextSymbol()
+                   color: "green",
+                   font: {
+                       // autocast as new Font()
+                       family: "Merriweather",
+                       size: 16
+                   }
+               },
+               labelPlacement: "center-right",
+               labelExpressionInfo: {
+                   expression: "'-'+$feature.cnt"
+               },
+               where: "cnt > '0'"
+           };
+
+
+
            const SL_Boundary = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/1",
            });
@@ -283,44 +303,44 @@
            const Divisional_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/1",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const Base_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/0",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const MOH = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/3",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const PMCU = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass],labelClassCount,
            });
 
            const Specialized_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/6",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const Teaching_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
                popupTemplate: template,
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const Other_Organization = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/7",
                popupTemplate: template,
                title: "Hospital All - Country Boundary",
-               labelingInfo: [labelClass],
+               labelingInfo: [labelClass,labelClassCount],
            });
 
            const All_Hospital = new FeatureLayer({
