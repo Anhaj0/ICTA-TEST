@@ -94,15 +94,28 @@ class FormThreeController extends Controller
          if($id){
 
                 $places = explode(',', $implemented_places);
-                foreach ($places as $place) {
-                    DB::table('form_three_implemented_place')->insert([
-                        "form_three_id" => $id,
-                        "institution_id" => $request->HIN,
-                        "status" => 0,
-                        "system_name" => $request->system_name,
-                        "implemented_places" => $place,
-                    ]);
-                }
+
+             for ($i = 0; $i < count($places); $i += 2){
+                 $institution_id = $places[$i];
+                 $institution_name = $places[$i+1];
+
+                 DB::table('form_three_implemented_place')->insert([
+                     "form_three_id" => $id,
+                     "institution_id" => $institution_id,
+                     "status" => 0,
+                     "system_name" => $request->system_name,
+                     "implemented_places" => $institution_name,
+                 ]);
+             }
+//                foreach ($places as $place) {
+//                    DB::table('form_three_implemented_place')->insert([
+//                        "form_three_id" => $id,
+//                        "institution_id" => $request->HIN,
+//                        "status" => 0,
+//                        "system_name" => $request->system_name,
+//                        "implemented_places" => $place,
+//                    ]);
+//                }
 
             if ($request->hasFile('outcome')) {
                 $file1 = $request->file('outcome');
@@ -257,7 +270,7 @@ class FormThreeController extends Controller
         for ($i = 0; $i < count($places); $i += 2){
             $institution_id = $places[$i];
             $institution_name = $places[$i+1];
-        
+
             DB::table('form_three_implemented_place')->insert([
                 "form_three_id" => $id,
                 "institution_id" => $institution_id,
@@ -320,10 +333,7 @@ class FormThreeController extends Controller
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
-        Please visit and approve this application using the below link.@php
-        Session::forget('success');
-        header('refresh:3;url=/load_applications_three');
-    @endphp",
+        Please visit and approve this application using the below link.",
                     'institution' => $institution,
                     'token' => $token
                 ];
@@ -418,16 +428,28 @@ class FormThreeController extends Controller
 
         DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $request->system_name) ->delete();
 
-            foreach ($unique_places as $place)
-            {
+            for ($i = 0; $i < count($places); $i += 2){
+                $institution_id = $places[$i];
+                $institution_name = $places[$i+1];
+
                 DB::table('form_three_implemented_place')->insert([
-                    "form_three_id"=> $id,
-                    "institution_id"=> $request->HIN,
+                    "form_three_id" => $id,
+                    "institution_id" => $institution_id,
+                    "status" => 0,
                     "system_name" => $request->system_name,
-                    "status"=>0,
-                    "implemented_places"=> $place,
+                    "implemented_places" => $institution_name,
                 ]);
             }
+//            foreach ($unique_places as $place)
+//            {
+//                DB::table('form_three_implemented_place')->insert([
+//                    "form_three_id"=> $id,
+//                    "institution_id"=> $request->HIN,
+//                    "system_name" => $request->system_name,
+//                    "status"=>0,
+//                    "implemented_places"=> $place,
+//                ]);
+//            }
 
             if ($request->hasFile('outcome')) {
                 $file1 = $request->file('outcome');
@@ -563,7 +585,7 @@ class FormThreeController extends Controller
           $curl = curl_init();
 
           curl_setopt_array($curl, array(
-              CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+              CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
               CURLOPT_RETURNTRANSFER => true,
               CURLOPT_ENCODING => "",
               CURLOPT_TIMEOUT => 30000,
@@ -649,16 +671,28 @@ class FormThreeController extends Controller
 
         DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $request->system_name) ->delete();
 
-            foreach ($unique_places as $place)
-            {
+            for ($i = 0; $i < count($places); $i += 2){
+                $institution_id = $places[$i];
+                $institution_name = $places[$i+1];
+
                 DB::table('form_three_implemented_place')->insert([
-                    "form_three_id"=> $id,
-                    "institution_id"=> $request->institution_id,
+                    "form_three_id" => $id,
+                    "institution_id" => $institution_id,
+                    "status" => 0,
                     "system_name" => $request->system_name,
-                    "status"=>0,
-                    "implemented_places"=> $place,
+                    "implemented_places" => $institution_name,
                 ]);
             }
+//            foreach ($unique_places as $place)
+//            {
+//                DB::table('form_three_implemented_place')->insert([
+//                    "form_three_id"=> $id,
+//                    "institution_id"=> $request->institution_id,
+//                    "system_name" => $request->system_name,
+//                    "status"=>0,
+//                    "implemented_places"=> $place,
+//                ]);
+//            }
 
         if($request->moh_status == 1){
 
