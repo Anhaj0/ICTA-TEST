@@ -291,9 +291,9 @@
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
 
-                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
 
 
 

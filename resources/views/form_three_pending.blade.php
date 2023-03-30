@@ -206,13 +206,19 @@
 
                                 <option disabled>Select health institution Name</option>
                                 @for ($i = 0; $i < count($implemented_places); $i++)
-                                    <option selected>{{ $implemented_places[$i]->implemented_places }}</option>
+                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>{{ $implemented_places[$i]->implemented_places }}</option>
+{{--                                    <option--}}
+{{--                                        {{ old('HIN') == $implemented_places[$i]->implemented_places ? 'selected' : '' }}--}}
+
+{{--                                        value="{{ $implemented_places[$i]->implemented_places }}"--}}
+
+{{--                                    ></option>--}}
                                 @endfor
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                        value="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
@@ -562,7 +568,7 @@
                                 <br>
                             @else
                                 <?php
-                                
+
                                 ?>
                                 <label>
                                     <input style="margin-top: 25%;" type="radio" id="signature"
@@ -805,7 +811,7 @@
                             implemented[0].system_name + "'");
                         query.where = " form_three_id = '" + implemented[0].form_three_id +
                             "' AND system_name = '" + implemented[0].system_name + "' ";
-                        //query.outSpatialReference = new SpatialReference(4326); 
+                        //query.outSpatialReference = new SpatialReference(4326);
                         console.log(query.where);
                         return (layer_.queryFeatures(query));
                     }
@@ -814,11 +820,11 @@
 
                         console.log("form_three_Data", results);
                         var features = results.features;
-                        // var features = results.features.map(function(graphic) { 
+                        // var features = results.features.map(function(graphic) {
                         //     graphic.symbol = simpleFillSymbol; //graphic.popupTemplate = popupTemplate; return graphic;
-                        // }); 
+                        // });
                         // view.goTo(features); //view.zoom = 16; resultsLayer.addMany(features); //console.log(features);
-                        // queryDSList().then(displayDSList);; 
+                        // queryDSList().then(displayDSList);;
 
                         console.log("Features - ", features);
 
