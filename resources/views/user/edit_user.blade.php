@@ -71,7 +71,7 @@
                                                 </option>
                                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                                     <option
-                                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
                                                         data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                         {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
                                                 @endfor
@@ -79,7 +79,7 @@
                                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                                     <option
                                                         {{ $specificInstitution == $allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
-                                                        value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }}"
+                                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
                                                         data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                         {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
                                                 @endfor
