@@ -279,21 +279,19 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Place/s implemented</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="implemented_place"
-                                value="{{ $form_one_data->implemented_place }}"
-                                placeholder="Enter place implementation"
-                                id="implemented_place"
-                                onkeyup="check_dataset(id)"
-                            />
-                            @if ($errors->has('implemented_place'))
-                                <span class="text-danger">{{ $errors->first('implemented_place') }}</span>
-                            @endif
-                            <span id="span_implemented_place" class="text-danger"></span>
+                            <label>Place/s implemented</label>
+
+                            <select onchange="places(this)" data-placeholder="Search and Select"
+                                    name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                    multiple>
+
+                                @for ($i = 0; $i < count($implemented_places); $i++)
+                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>
+                                        {{ $implemented_places[$i]->implemented_places }}</option>
+                                @endfor
+
+
+                            </select>
                         </div>
 
                     </div>

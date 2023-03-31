@@ -3481,14 +3481,22 @@ class WebController extends Controller
     public function preview_form_three($id)
     {
         $id = $id;
-        $form_one_data =  DB::table('form_one')
-            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//        $form_one_data =  DB::table('form_one')
+//            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+//            ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+//            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+//            ->where('form_three.id', $id)
+//            ->orderBy('form_three_comment.id', 'desc')
+//            ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
+
+        $form_one_data =  DB::table('form_three')
             ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
             ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
             ->where('form_three.id', $id)
             ->orderBy('form_three_comment.id', 'desc')
-            ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
+            ->select('form_three.*', 'form_three_file_upload.file_path', 'form_three_file_upload.file_name', 'form_three_comment.comment')->first();
+
 
         //Form one Owner Category
         $form_one_owner_category = DB::table('form_one_owner_category')
@@ -3767,9 +3775,10 @@ class WebController extends Controller
 
         // dd($allFiles3);
         //dd($form_one_data);
+        $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
 
         // DB::table('form_one')->where('id', $id)->get();
-        return view('preview_form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3'));
+        return view('preview_form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3', 'implemented_places'));
 
     }
 
