@@ -122,6 +122,7 @@
                             type="text"
                             class="form-control"
                             value="{{ $form_one_data->system_name}}"
+                            name="system_name"
                             readonly/>
                         </div>
 
@@ -279,21 +280,51 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                        <label>Place/s implemented</label
-                        >
-                            <input
-                              type="text"
-                              class="form-control"
-                              name="implemented_place"
-                              value="{{ $form_one_data->implemented_place }}"
-                              placeholder="Enter place implementation"
-                              id="implemented_place"
-                              onkeyup="check_dataset(id)"
-                            />
+                        <label>Place/s implemented</label>
+                            
+                        <?php json_encode($allInstitutions); ?>
+
+                            <select onchange="places(this)" data-placeholder="Search and Select"
+                                name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                multiple>
+
+                                <option disabled>Select health institution Name</option>
+                                @for ($i = 0; $i < count($implemented_places); $i++)
+                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>
+                                      {{ $implemented_places[$i]->implemented_places }}</option>
+                                @endfor
+
+                                @for ($i = 0; $i < count($allInstitutions); $i++)
+                                    <option
+                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                        value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                        data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
+                                        data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
+                                        data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
+                                        data-address="{{ $allInstitutions[$i]['attributes']['address'] }}"
+                                        data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                        {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                @endfor
+
+                            </select>
                             @if ($errors->has('implemented_place'))
                                <span class="text-danger">{{ $errors->first('implemented_place') }}</span>
                              @endif
                              <span id="span_implemented_place" class="text-danger"></span>
+
+                             <div>
+                              <input type="hidden" id="implemented_places_copy" name="implemented_places_copy"
+                                  class="form-control">
+                          </div>
+
+                             <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+                        <script>
+                            function places(place) {
+                                var iplaces = $("#implemented_place").val();
+                                $("#implemented_places_copy").val(iplaces);
+                                console.log(iplaces);
+                            }
+                        </script>
                       </div>
 
                       </div>
@@ -1056,6 +1087,103 @@ $(document).ready(function () {
 
 
 </script>
+
+<body>
+
+  <script src="https://js.arcgis.com/4.15/"></script>
+  @if (Session::has('implemented_places'))
+      <script type="text/javascript">
+          (function() {
+              var implemented = {!! json_encode(session('implemented_places')) !!};
+  
+              console.log(implemented);
+  
+              var implementedArray = []; // Initialize an empty array to hold the JSON objects
+  
+              for (var i = 0; i < implemented.length; i++) {
+  
+  
+                   var implementedObject = {
+                      "implemented_places": implemented[i].implemented_places,
+                      "institution_id": implemented[i].institution_id,
+                      "status": implemented[i].status,
+                      "form_three_id": implemented[i].form_three_id,
+                      "system_name": implemented[i].system_name
+                  };
+  
+                  var arr2 = {
+                      "attributes": implementedObject
+                  }
+  
+                  implementedArray.push(arr2);
+              }
+  
+              require([
+                  "esri/Map",
+                  "esri/views/MapView",
+                  "esri/layers/FeatureLayer",
+                  "esri/Graphic",
+                  "esri/widgets/Expand",
+                  "esri/geometry/SpatialReference",
+                  "esri/geometry/Point",
+                  "dojo/dom", "esri/config", "esri/core/urlUtils",
+                  "esri/layers/GraphicsLayer",
+                  "dojo/on"
+              ], function(
+                  Map,
+                  MapView,
+                  FeatureLayer,
+                  Graphic,
+                  Expand,
+                  SpatialReference,
+                  Point, dom, esriConfig, urlUtils,
+                  GraphicsLayer, on
+              ) {
+  
+  
+                  urlUtils.addProxyRule({
+                      urlPrefix: "gisapps.nsdi.gov.lk/server",
+                      proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+                  });
+  
+  
+                  console.log('nsdi');
+  
+                  var layer_ = new FeatureLayer({
+                      url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+                  });
+  
+                  const edits = {
+                      addFeatures: implementedArray
+                  };
+  
+                  console.log(edits);
+                  applyEditsToIncidents(edits);
+  
+                  function applyEditsToIncidents(params) {
+  
+                      layer_.applyEdits(params).then(function(editsResult) {
+                              console.log("Added", editsResult);
+                          })
+                          .catch(function(error) {
+                              console.log(
+                                  "==============================================="
+                              );
+                              console.error(
+                                  "[ applyEdits ] FAILURE: ",
+                                  error.code,
+                                  error.name,
+                                  error.message
+                              );
+                              console.log("error = ", error);
+                          });
+                  }
+              });
+  
+          })();
+      </script>
+  @endif
+  </body>
 
 
 
