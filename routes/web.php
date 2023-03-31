@@ -89,9 +89,18 @@ Route::get('/load_applications_three', [WebController::class, 'load_submitted_fo
 
 Route::get('/approval_request/{token}', [WebController::class, "load_request_approval_form"])->name('load_request_approval_form')->middleware('isLoggedIn');
 
+// Data approvar can login the system and approve the application
+Route::get('/approval_request_login/{id}', [WebController::class, "load_request_approval_form_login"])->name('load_request_approval_form')->middleware('isLoggedIn');
+
 Route::get('/approval_request_two/{token}', [WebController::class, "load_request_approval_form_two"])->name('load_request_approval_form_two')->middleware('isLoggedIn');
 
+// Data approvar can login the system and approve the application
+Route::get('/approval_request_two_login/{id}', [WebController::class, "load_request_approval_form_two_login"])->name('load_request_approval_form_two')->middleware('isLoggedIn');
+
 Route::get('/approval_request_three/{token}', [WebController::class, "load_request_approval_form_three"])->name('load_request_approval_form_three')->middleware('isLoggedIn');
+
+// Data approvar can login the system and approve the application
+Route::get('/approval_request_three_login/{id}', [WebController::class, "load_request_approval_form_three_login"])->name('load_request_approval_form_three')->middleware('isLoggedIn');
 
 Route::post('/downloadfile/{file_path}', [FormOneController::class, "downloadfile"])->name('downloadfile');
 

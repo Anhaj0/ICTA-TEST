@@ -79,31 +79,40 @@
                       </td>
 
                      <td>
-                       <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   { ?>
-                        @switch(true)
-{{--                        @case($formThreeCheck)--}}
-{{--                        <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
-{{--                        @break--}}
+                       <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   {
+                              if(session('user_category') == 'Data Approver'){
+                             ?>
+                         <a href="{{ URL::to('/approval_request_two_login/'.$form_one_data->id) }}">
+                             <label class="btn btn-block btn-warning btn-sm">Pending</label> </a>
+                             <?php
+                              }else{
+                             ?>
+                         @switch(true)
+                             {{--                        @case($formThreeCheck)--}}
+                             {{--                        <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
+                             {{--                        @break--}}
 
-                         @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
-                        <a href="{{ URL::to('/application_three/'.$form_one_data->id) }}">
-                         <label class="btn btn-block btn-success btn-sm">Continue</label> </a>
-                         @break
-                        @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
-{{--                          <a href="{{ URL::to('/form_two_edit_page/'.$form_one_data->id) }}">--}}
-{{--                         <label class="btn btn-block btn-danger btn-sm">Edit</label> </a>--}}
+                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
+                                 <a href="{{ URL::to('/application_three/'.$form_one_data->id) }}">
+                                     <label class="btn btn-block btn-success btn-sm">Continue</label> </a>
+                                 @break
+                             @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
+                                 {{--                          <a href="{{ URL::to('/form_two_edit_page/'.$form_one_data->id) }}">--}}
+                                 {{--                         <label class="btn btn-block btn-danger btn-sm">Edit</label> </a>--}}
                                  <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
-                          @break
+                                 @break
                              @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
                                  <a href="{{ URL::to('/form_two_edit_page/'.$form_one_data->id) }}">
                                      <label class="btn btn-block btn-primary btn-sm">Edit</label>  </a>
                                  @break
-                          @default
-                          <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                             @default
+                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
                          @endswitch
 
 
-                          <?php        }  else { ?>
+                             <?php
+                              }
+                         }  else { ?>
                          @if($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1) <label data-status="0" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
                          @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0) <label data-status="1" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-success btn-sm publish">Publish</label>
                          @elseif($form_one_data->moh_status == 2 || $form_one_data->status == 2 ) <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>

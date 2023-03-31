@@ -221,8 +221,8 @@
                                         @for ($i = 0; $i < count($allInstitutions); $i++)
                                             @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
                                                 <option
-                                                    {{ old('organization_id') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                                    value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                    {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                                    value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                     {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                                 </option>
                                             @endif
@@ -256,8 +256,8 @@
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
-                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['objectid_1'] ? 'selected' : '' }}
-                                                value="{{ $allInstitutions[$i]['attributes']['objectid_1'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                                value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                 {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                             </option>
                                         @endif
