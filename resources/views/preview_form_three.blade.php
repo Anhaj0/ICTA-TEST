@@ -834,9 +834,7 @@
 
                 <div class="form-row pl-3 pr-3">
                     <div class="form-group col-md-6 pr-3">
-                        <label
-                        >Institution Head Status Update Date</label
-                        >
+                        <label>Institution Head Status Update Date</label>
                         <input
                             type="text"
                             class="form-control dates"
@@ -850,14 +848,10 @@
                         @endif
                     </div>
                     <?php if($form_one_data->status == Null) { ?>
-                    <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
+                    <div class=" form-group col-md-6 pr-3 pl-3 pb-3 ">
+                        <label for="exampleSelectBorder" >Head of Institution Status Update</label>
+                        <h3><span class="badge badge-warning">Pending</span></h3>
 
-                        <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                         <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
-                            <option class="text-muted" selected disabled>Approve or Reject</option>
-                           <option class="text-success h4" value="1">Approve</option>
-                           <option class="text-danger h4" value="2">Reject</option>
-                         </select> -->
                     </div>
                     <?php }  else { ?>
                     <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
@@ -880,9 +874,7 @@
 
                 <div class="form-row pl-3 pr-3">
                     <div class="form-group col-md-6 pr-3">
-                        <label
-                        >MOH Status Update Date</label
-                        >
+                        <label>MOH Status Update Date</label>
                         @if ($form_one_data->moh_updated)
                             <input
                                 type="text"
