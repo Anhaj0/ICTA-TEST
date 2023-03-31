@@ -2599,14 +2599,22 @@ class WebController extends Controller
     {
 
         $id = $id;
-        $form_one_data =  DB::table('form_one')
-            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-            ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
-            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-            ->where('form_three.id', $id)
-            ->orderBy('form_three_comment.id', 'desc')
-            ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
+        // $form_one_data =  DB::table('form_one')
+        //     ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+        //     ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
+        //     ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+        //     ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+        //     ->where('form_three.id', $id)
+        //     ->orderBy('form_three_comment.id', 'desc')
+        //     ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
+
+        $form_one_data =  DB::table('form_three')
+                    ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
+                    ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
+                    ->where('form_three.id', $id)
+                    ->orderBy('form_three_comment.id', 'desc')
+                    ->select('form_three.*', 'form_three_file_upload.file_path', 'form_three_file_upload.file_name', 'form_three_comment.comment')->first();
+
 
         //Form one Owner Category
         $form_one_owner_category = DB::table('form_one_owner_category')
@@ -2886,8 +2894,38 @@ class WebController extends Controller
         // dd($allFiles3);
         //dd($form_one_data);
 
+        $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
+             //   dd($implemented_places);
+
+                $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => "",
+                    CURLOPT_TIMEOUT => 30000,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => "GET",
+                    CURLOPT_HTTPHEADER => array(
+                        // Set Here Your Requesred Headers
+                        'Content-Type: application/json',
+                    ),
+                ));
+                $response = curl_exec($curl);
+                $err = curl_error($curl);
+                curl_close($curl);
+
+                if ($err) {
+                    echo "cURL Error #:" . $err;
+                } else {
+
+                    $institutions_list = json_decode($response, true);
+
+                    $allInstitutions = $institutions_list["features"];
+                }
+
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3'));
+        return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3', 'implemented_places', 'allInstitutions'));
     }
 
     public function report_generate_hospital()
