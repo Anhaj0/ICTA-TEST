@@ -54,6 +54,8 @@ class UserController extends Controller
                     $request->session()->put("is_data_approver_login", true);
                     if ($userData->user_category == 'MOH - Health Information Unit Users') {
                         return redirect("/users");
+                    }else if($userData->user_category == 'Data Approver'){
+                        return redirect("/load_applications_one");
                     } else {
                         $formOnecheck = DB::table('form_one')->where('user_id', '=', $userData->id)->orWhere('institution_id', '=', $userData->organization_id)->first();
                         if ($formOnecheck) {
@@ -105,7 +107,7 @@ class UserController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/$institution_id?f=json", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=hospital_i+%3D+%27$institution_id%27&f=pjson&outFields=*", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -120,10 +122,9 @@ class UserController extends Controller
         $response = curl_exec($curl);
         $response_decode = json_decode($response, true);
 
-
         curl_close($curl);
-        if (isset($response_decode['feature']['attributes']['hospital_n'])) {
-            $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
+        if (isset($response_decode['features'][0]['attributes']['hospital_n'])) {
+            $specificInstitution = $response_decode['features'][0]['attributes']['hospital_n'];
         } else {
             $specificInstitution = "Institution can't be found";
         }
@@ -238,11 +239,13 @@ class UserController extends Controller
         // dd($user_details);
 
         $institution_id = $user_details->organization_id;
-        // dd($institution_id);
+        dd($institution_id);
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/$institution_id?f=json", // your preferred link
+
+            
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=hospital_i+%3D+%27$institution_id%27&f=pjson&outFields=*", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -257,11 +260,11 @@ class UserController extends Controller
         $response = curl_exec($curl);
         $response_decode = json_decode($response, true);
 
-        // dd($response_decode);
+        dd($response_decode);
 
         curl_close($curl);
-        if (isset($response_decode['feature']['attributes']['hospital_n'])) {
-            $specificInstitution = $response_decode['feature']['attributes']['hospital_n'];
+        if (isset($response_decode['features'][0]['attributes']['hospital_n'])) {
+            $specificInstitution = $response_decode['features'][0]['attributes']['hospital_n'];
         } else {
             $specificInstitution = "Institution can't be found";
         }
