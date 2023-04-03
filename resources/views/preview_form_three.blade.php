@@ -858,7 +858,7 @@
                         <label for="exampleSelectBorder" >Head of Institution Status Update</label>
                             <?php if($form_one_data->status == 1) { ?>
                         <h3><span class="badge badge-success">Approved</span></h3>
-                    </div>
+{{--                    </div>--}}
                     <?php      } else if($form_one_data->moh_status == 2){ ?>
                     <h3><span class="badge badge-danger">Rejected</span></h3>
 
@@ -869,7 +869,7 @@
                 </div>
 
 
-                {{--                      </div>--}}
+                                      </div>
 
 
                 <div class="form-row pl-3 pr-3">

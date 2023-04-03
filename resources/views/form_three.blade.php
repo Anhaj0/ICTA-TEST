@@ -351,6 +351,9 @@
                           @if ($errors->has('outcome'))
                              <span class="text-danger">{{ $errors->first('outcome') }}</span>
                           @endif
+                               @if ($errors->any())
+                                   <span class="text-danger"> Please add the file again.</span>
+                               @endif
                     </div>
                   </div>
                     <div class="form-row pl-3 pr-3">
@@ -389,6 +392,9 @@
                            @if ($errors->has('implemented_details'))
                              <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
                           @endif
+                               @if ($errors->any())
+                                   <span class="text-danger"> Please add the file again.</span>
+                               @endif
                     </div>
                   </div>
 
@@ -964,14 +970,14 @@ $(document).ready(function () {
       <script type="text/javascript">
           (function() {
               var implemented = {!! json_encode(session('implemented_places')) !!};
-  
+
               console.log(implemented);
-  
+
               var implementedArray = []; // Initialize an empty array to hold the JSON objects
-  
+
               for (var i = 0; i < implemented.length; i++) {
-  
-  
+
+
                    var implementedObject = {
                       "implemented_places": implemented[i].implemented_places,
                       "institution_id": implemented[i].institution_id,
@@ -979,14 +985,14 @@ $(document).ready(function () {
                       "form_three_id": implemented[i].form_three_id,
                       "system_name": implemented[i].system_name
                   };
-  
+
                   var arr2 = {
                       "attributes": implementedObject
                   }
-  
+
                   implementedArray.push(arr2);
               }
-  
+
               require([
                   "esri/Map",
                   "esri/views/MapView",
@@ -1008,29 +1014,29 @@ $(document).ready(function () {
                   Point, dom, esriConfig, urlUtils,
                   GraphicsLayer, on
               ) {
-  
-  
+
+
                   urlUtils.addProxyRule({
                       urlPrefix: "gisapps.nsdi.gov.lk/server",
                       proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
                   });
-  
-  
+
+
                   console.log('nsdi');
-  
+
                   var layer_ = new FeatureLayer({
                       url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
                   });
-  
+
                   const edits = {
                       addFeatures: implementedArray
                   };
-  
+
                   console.log(edits);
                   applyEditsToIncidents(edits);
-  
+
                   function applyEditsToIncidents(params) {
-  
+
                       layer_.applyEdits(params).then(function(editsResult) {
                               console.log("Added", editsResult);
                           })
@@ -1048,7 +1054,7 @@ $(document).ready(function () {
                           });
                   }
               });
-  
+
           })();
       </script>
   @endif
