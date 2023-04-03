@@ -452,11 +452,11 @@ class WebController extends Controller
             UNION
             SELECT system_name, institution_name
             FROM form_two
-            WHERE institution_id = $id
+            WHERE institution_id = $id publish_status = 1
             UNION
             SELECT system_name , institution_name
             FROM form_three
-            WHERE institution_id = $id
+            WHERE institution_id = $id publish_status = 1
         ) AS t"))
             ->select('system_name', 'institution_name')
             ->get();

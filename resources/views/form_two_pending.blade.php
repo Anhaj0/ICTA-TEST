@@ -1520,7 +1520,7 @@
                                 type="text"
                                 class="form-control"
                                 name="name_of_head"
-                                value="{{ old('name_of_head') }}"
+                                value="{{ $form_one_data->name_of_head }}"
                                 placeholder="Enter Name"
                             />
                             @if ($errors->has('name_of_head'))
@@ -1536,7 +1536,7 @@
                                 type="text"
                                 class="form-control"
                                 name="designation_of_head"
-                                value="{{ old('designation_of_head') }}"
+                                value="{{ $form_one_data->designation_of_head }}"
                                 placeholder="Enter Designation"
                             />
                             @if ($errors->has('designation_of_head'))
@@ -1571,7 +1571,7 @@
                                 type="text"
                                 class="form-control dates"
                                 name="approve_revert_date"
-                                value="{{ old('approve_revert_date') }}"
+                                value="{{ $form_one_data->approve_revert_date }}"
                                 placeholder="YYYY-MM-DD"
 
                             />

@@ -1661,9 +1661,7 @@
 
                 <div class="form-row pl-3 pr-3">
                     <div class="form-group col-md-6 pr-3">
-                        <label
-                        >MOH Status Update Date</label
-                        >
+                        <label>MOH Status Update Date</label>
                         @if ($form_one_data->moh_updated)
                             <input
                                 type="text"
