@@ -1656,7 +1656,7 @@
                     </div>
 
 
-                </div>
+
 
 
                 <div class="form-row pl-3 pr-3">
@@ -1711,6 +1711,7 @@
                 </div>
 
                 {{--                    </div>--}}
+                </div>
             </form>
 
         </div>
