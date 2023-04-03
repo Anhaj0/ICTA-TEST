@@ -298,42 +298,49 @@
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/2",
                popupTemplate: template,
                labelingInfo: [labelClass],
+               outFields: ["*"],
            });
 
            const Divisional_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/1",
                popupTemplate: template,
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const Base_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/0",
                popupTemplate: template,
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const MOH = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/3",
                popupTemplate: template,
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const PMCU = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
                popupTemplate: template,
                labelingInfo: [labelClass],labelClassCount,
+               outFields: ["*"],
            });
 
            const Specialized_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/6",
                popupTemplate: template,
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const Teaching_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
                popupTemplate: template,
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const Other_Organization = new FeatureLayer({
@@ -341,6 +348,7 @@
                popupTemplate: template,
                title: "Hospital All - Country Boundary",
                labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
            });
 
            const All_Hospital = new FeatureLayer({
@@ -600,18 +608,21 @@
                // Search for graphics at the clicked location
                view.hitTest(screenPoint).then(function(response) {
 
-                   console.log(response);
+                   console.log(response.results);
 
-                   if (response.results.length) {
+                   if (response.results.length == 2) {
 
 
                        var graphic = response.results.filter(function(result) {
                            // check if the graphic belongs to the layer of interest
-                           console.log(result.graphic.layer.title, Other_Organization
-                               .title);
+                          // console.log(result.graphic.layer.title, Other_Organization.title);
+
                            return result.graphic.layer.title == Other_Organization.title;
                        })[0].graphic;
                        // do something with the result graphic
+
+
+
                        $('body').prepend(
                            '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
                        );
@@ -620,6 +631,7 @@
                        else
                            $('.bs-canvas-left').addClass('ml-0');
                        return false;
+
                    }
                });
            })
@@ -672,7 +684,7 @@
 
                    // var lati = event.target.location.latitude;
                    //var langi = event.target.location.longitude;
-                   const institute_id = view.popup.selectedFeature.attributes.objectid_1;
+                   const institute_id = view.popup.selectedFeature.attributes.hospital_i;
                    var url = "{{ route('map.overview', 'd=id') }}";
                    url = url.replace('id', institute_id);
                    window.open(url);
