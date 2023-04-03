@@ -348,6 +348,9 @@
                             @if ($errors->has('outcome'))
                                 <span class="text-danger">{{ $errors->first('outcome') }}</span>
                             @endif
+                            @if ($errors->any())
+                                <span class="text-danger"> Please add the file again.</span>
+                            @endif
                         </div>
                     </div>
                     <div class="form-row pl-3 pr-3">
@@ -387,6 +390,9 @@
                             </div>
                             @if ($errors->has('implemented_details'))
                                 <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
+                            @endif
+                            @if ($errors->any())
+                                <span class="text-danger"> Please add the file again.</span>
                             @endif
                         </div>
                     </div>

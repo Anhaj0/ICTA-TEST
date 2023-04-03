@@ -614,7 +614,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Name</label>
                             <input type="text" class="form-control" name="name_of_head"
-                                value="{{ old('name_of_head') }}" placeholder="Enter Name" />
+                                value="{{ $form_one_data->name_of_head }}" placeholder="Enter Name" />
                             @if ($errors->has('name_of_head'))
                                 <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
                             @endif
@@ -623,7 +623,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Designation</label>
                             <input type="text" class="form-control" name="designation_of_head"
-                                value="{{ old('designation_of_head') }}" placeholder="Enter Designation" />
+                                value="{{ $form_one_data->designation_of_head }}" placeholder="Enter Designation" />
                             @if ($errors->has('designation_of_head'))
                                 <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
                             @endif
@@ -635,7 +635,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Date</label>
                             <input type="text" class="form-control dates" name="approve_revert_date"
-                                value="{{ old('approve_revert_date') }}" placeholder="YYYY-MM-DD" />
+                                value="{{ $form_one_data->approve_revert_date }}" placeholder="YYYY-MM-DD" />
                             @if ($errors->has('approve_revert_date'))
                                 <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                             @endif

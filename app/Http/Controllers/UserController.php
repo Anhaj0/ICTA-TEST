@@ -272,6 +272,8 @@ class UserController extends Controller
 
     public function other_addNewOrg(Request $request)
     {
+
+      //  dd($request->all());
         $request->validate(
             [
                 "institution_name"  => 'required',
