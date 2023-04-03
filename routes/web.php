@@ -41,6 +41,8 @@ Route::post('/update_user', [UserController::class, 'update_user'])->name('updat
 
 Route::post('/addNewOrg', [UserController::class, 'other_addNewOrg']);
 
+Route::post('/addNewHealthSystem', [WebController::class, "addNew_health_system"])->middleware('isLoggedIn');
+
 Route::post('/login', [UserController::class, "user_login"])->name('user.login');
 
 Route::get('/users', [UserController::class, "users"])->name('user.pending_users')->middleware('isLoggedIn');
