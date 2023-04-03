@@ -143,10 +143,7 @@
                     </td>
 
                       <td>
-                          <button class="btn btn-outline-secondary">
-                              <a href="{{ URL::to('/preview_form_one/'.$form_one_data->id) }}">Preview</a>
-
-                          </button>
+                          <a href="{{ URL::to('/preview_form_one/'.$form_one_data->id) }}"> <label class="btn btn-secondary btn-sm">Preview</label> </a>
 
                       </td>
                   </tr>
