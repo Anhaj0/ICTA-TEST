@@ -522,6 +522,9 @@
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
                         @endif
+                        @if ($errors->any())
+                            <span class="text-danger"> Please add the file again.</span>
+                        @endif
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -590,6 +593,9 @@
                         </div>
                         @if ($errors->has('licensing_type_file'))
                             <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
+                        @endif
+                        @if ($errors->any())
+                            <span class="text-danger"> Please add the file again.</span>
                         @endif
                     </div>
 
