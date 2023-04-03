@@ -42,7 +42,7 @@
                             @csrf
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
-                                    <input type="text" name=" " class="form-control" id="health_system_name"
+                                    <input type="text" name="health_system_name" class="form-control" id="health_system_name"
                                         placeholder="System Name" required>
                                 </div>
                                 <div class="col-md-6 mb-3">

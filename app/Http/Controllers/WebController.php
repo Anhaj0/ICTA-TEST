@@ -4422,6 +4422,24 @@ class WebController extends Controller
 
     }
 
+    public function addNew_health_system(Request $request){
 
-    // This function is to get the designation and Institute from User table... still not written
+        // $request->validate(
+        //     [
+        //         "system_name"  => 'required',
+        //         "short_code"          => 'required'
+        //     ],
+        // );
+
+
+        $data = array();
+        
+        $data['system_name'] = $request -> health_system_name;
+        $data['short_code'] = $request -> health_system_short_name;
+        $data['status'] = '1';
+        
+        DB::table('health_system')->insert($data);
+
+        return redirect()->back();
+    }
 }
