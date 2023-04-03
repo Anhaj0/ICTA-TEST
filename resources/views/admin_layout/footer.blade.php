@@ -10,7 +10,7 @@
     <!-- Control sidebar content goes here -->
   </aside>
   <!-- /.control-sidebar -->
-</div>
+{{--</div>--}}
 <!-- ./wrapper -->
 
 <!-- jQuery -->
@@ -35,7 +35,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/js/bootstrap-datepicker.min.js"></script>
 
 <script src="{{asset('admin/plugins/select2/js/select2.full.min.js')}}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
 
 <!-- AdminLTE for demo purposes -->
 <!-- <script src="{{asset('admin/dist/js/demo.js')}}"></script> -->
