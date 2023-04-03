@@ -239,7 +239,7 @@ class UserController extends Controller
         // dd($user_details);
 
         $institution_id = $user_details->organization_id;
-        dd($institution_id);
+        // dd($institution_id);
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -260,7 +260,7 @@ class UserController extends Controller
         $response = curl_exec($curl);
         $response_decode = json_decode($response, true);
 
-        dd($response_decode);
+        // dd($response_decode);
 
         curl_close($curl);
         if (isset($response_decode['features'][0]['attributes']['hospital_n'])) {
