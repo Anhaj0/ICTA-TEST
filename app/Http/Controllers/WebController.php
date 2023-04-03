@@ -448,15 +448,15 @@ class WebController extends Controller
         $health_systems = DB::table(DB::raw("(
             SELECT system_name,institution_name
             FROM form_one
-            WHERE institution_id = $id AND publish_status = 1
+            WHERE form_one.institution_id = $id AND form_one.publish_status = 1
             UNION
             SELECT system_name, institution_name
             FROM form_two
-            WHERE institution_id = $id publish_status = 1
+            WHERE form_two.institution_id = $id AND form_two.publish_status = 1
             UNION
             SELECT system_name , institution_name
             FROM form_three
-            WHERE institution_id = $id publish_status = 1
+            WHERE form_three.institution_id = $id AND form_three.publish_status = 1
         ) AS t"))
             ->select('system_name', 'institution_name')
             ->get();
