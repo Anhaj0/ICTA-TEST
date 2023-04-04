@@ -325,7 +325,7 @@
            const PMCU = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
                popupTemplate: template,
-               labelingInfo: [labelClass],labelClassCount,
+               labelingInfo: [labelClass,labelClassCount],
                outFields: ["*"],
            });
 
