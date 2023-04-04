@@ -305,7 +305,7 @@
                 success: function(response) {
                     if (response.publish) {
 
-                        location.reload();
+                        // location.reload();
                     } else {
                         // alert('Unable to update publish status');
                     }
@@ -395,6 +395,8 @@
 
                     layer_.applyEdits(params).then(function(editsResult) {
                             console.log("Added", editsResult);
+
+                            location.reload();
                         })
                         .catch(function(error) {
                             console.log(
