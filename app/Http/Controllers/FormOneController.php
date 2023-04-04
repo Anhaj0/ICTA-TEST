@@ -1046,7 +1046,7 @@ class FormOneController extends Controller
 
     public function form_one_edit(Request $request){
         $request->validate([
-            'system_name'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -1353,6 +1353,7 @@ class FormOneController extends Controller
                 ]);
             }
         }
+        $institution = $request->HIN;
 
         $token = Crypt::encryptString($id);
 
@@ -1361,7 +1362,8 @@ class FormOneController extends Controller
                     'user' => "Dear sir,",
                     'body' => "There was a request to approve Enlistment Application form for SLDHA.
                         Please visit and approve this application using the below link.",
-                    'token' => $token
+                    'token' => $token ,
+                    'institution' => $institution
                 ];
 
         Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplication($details));
