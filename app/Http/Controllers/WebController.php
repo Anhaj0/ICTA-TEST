@@ -1939,21 +1939,23 @@ class WebController extends Controller
     public function form_three_get($id)
     {
 
-        $form_one_data =  DB::table('form_one')
-            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_one_comment', 'form_one_comment.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->where('form_two.id', $id)
-            ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_one_comment.comment')->first();
+        $form_one_datas =  DB::table('form_two')->where('form_two.id', $id)->get();
+
+        // dd($form_one_datas);
+            // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two', 'form_two.form_two_id', '=', 'form_two.id')
+            // ->where('form_two.id', $id)
+            // ->select('form_two.*', 'form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
 
 
-        $form_one_deliverables = DB::table('form_one_deliverables')
-            ->where('form_one_id', $id)
-            ->select('form_one_deliverables.*')->get();
+        $form_one_deliverables = DB::table('form_two_deliverables')
+            ->where('form_two_id', $id)
+            ->select('form_two_deliverables.*')->get();
 
         //Form one Owner Category
-        $form_one_owner_category = DB::table('form_one_owner_category')->where('form_one_id', $id)->get();
+        $form_one_owner_category = DB::table('form_two_owner_category')->where('form_two_id', $id)->get();
 
         if (!($form_one_owner_category == Null)) {
             $owners_category_01 = null;
@@ -1989,7 +1991,7 @@ class WebController extends Controller
         }
 
         //Form one user category
-        $form_one_user_category = DB::table('form_one_user_category')->where('form_one_id', $id)->get();
+        $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
         if (!($form_one_user_category == Null)) {
 
@@ -2026,7 +2028,7 @@ class WebController extends Controller
 
         //form 1 deliverables
 
-        $form_one_deliverables = DB::table('form_one_deliverables')->where('form_one_id', $id)->get();
+        $form_one_deliverables = DB::table('form_two_deliverables')->where('form_two_id', $id)->get();
 
         if (!($form_one_deliverables == Null)) {
             $deliverables_01 = Null;
@@ -2070,7 +2072,7 @@ class WebController extends Controller
 
         //form one funding sources
 
-        $form_one_funding_sources = DB::table('form_one_funding_source')->where('form_one_id', $id)->get();
+        $form_one_funding_sources = DB::table('form_two_funding_source')->where('form_two_id', $id)->get();
 
         if (!($form_one_funding_sources == Null)) {
             $funding_source_01 = Null;
@@ -2102,7 +2104,7 @@ class WebController extends Controller
 
 
         //Get Files
-        $AllFiles = DB::table('form_one_file_upload')->where('form_one_id', $id)->get();
+        $AllFiles = DB::table('form_two_file_upload')->where('form_two_id', $id)->get();
 
 
         if (!($AllFiles == Null)) {
@@ -2160,7 +2162,7 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
-        return view('form_three', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions'));
+        return view('form_three', compact('form_one_datas', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions'));
     }
 
 
