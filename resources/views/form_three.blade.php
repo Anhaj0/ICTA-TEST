@@ -456,6 +456,7 @@
                   />
                    </div>
                       </div>
+
                       <div class="form-group col-md-5 pr-3">
                         <label class="form-lable col-md-12" >Date</label>
                         <input
@@ -644,6 +645,7 @@
 @include('admin_layout.footer')
 <script>
     $(document).ready(function() {
+
         var institution_name = $('#institution_name').val();
         var institution_id = $('#institution_id').val();
         console.log(institution_id, institution_name)
@@ -652,19 +654,25 @@
             text: institution_name,
             selected: true
         }));
+
         var iplaces = $("#implemented_place").val();
         $("#implemented_places_copy").val(iplaces);
         console.log(iplaces);
+
+
         $("#datepicker").datepicker({
             format: "yyyy",
             viewMode: "years",
             minViewMode: "years",
             autoclose: true
         });
+
+
         $(".dates").datepicker({
             format: 'yyyy-mm-dd',
             autoclose: true
         });
+
         var sig = $('#sig').signature({
             syncField: '#signature',
             syncFormat: 'PNG'
@@ -674,7 +682,11 @@
             sig.signature('clear');
             $("#signature").val('');
         });
+
     });
+
+
+
     //  function cTrig(clickedid) {
     //       if (document.getElementById(clickedid).checked == true) {
     //         return false;
@@ -688,6 +700,7 @@
     //         }
     //       }
     //     }
+
     $('input:radio[name="changed"]').change(
         function() {
             if ($(this).is(':checked') && $(this).val() == 'Yes') {
@@ -716,20 +729,25 @@
                 </div>
             </div>
             </div>`).appendTo('body');
+
                 //Trigger the modal
                 $("#myModal").modal({
                     backdrop: 'static',
                     keyboard: false
                 });
+
                 //Remove the modal once it is closed.
                 $("#myModal").on('hidden.bs.modal', function() {
                     $("#myModal").remove();
                 });
+
                 //Pass true to callback function
                 $(".btn-yes").click(function() {
                     var result = window.location.href.split('/').reverse()[0];
                     window.location.href = `/form_two_edit_page/${result}`
+
                 });
+
                 //Pass false to the callback function
                 $(".btn-no").click(function() {
                     $("#no").prop("checked", true);
@@ -737,9 +755,12 @@
                 });
             }
         })
+
+
     $(document).ready(function() {
         var formTwoId = $('#form_id').val();
         // alert(formThreeId);
+
         $.ajax({
             url: '/get_form_three_data',
             type: 'GET',
@@ -749,6 +770,7 @@
             success: function(response) {
                 if (response.formThreeData) {
                     // alert(response.formThreeData.no_of_health_workers);
+
                     $('#applicant_name').val(response.formThreeData.applicant_name);
                     $('#applicant_contact').val(response.formThreeData.applicant_contact);
                     $('#applicant_email').val(response.formThreeData.applicant_email);
@@ -768,10 +790,16 @@
                         .implementation_duration);
                     $('input[name="geographic_scope"][value="' + response.formThreeData
                         .geographic_scope + '"]').prop('checked', true);
+
+
+
+
                 } else {
+
                 }
             },
         });
+
         //  $('#applicant_name').val('Abc');
     });
 </script>
@@ -783,9 +811,14 @@
     <script type="text/javascript">
         (function() {
             var implemented = {!! json_encode(session('implemented_places')) !!};
+
             console.log(implemented);
+
             var implementedArray = []; // Initialize an empty array to hold the JSON objects
+
             for (var i = 0; i < implemented.length; i++) {
+
+
                 var implementedObject = {
                     "implemented_places": implemented[i].implemented_places,
                     "institution_id": implemented[i].institution_id,
@@ -793,11 +826,14 @@
                     "form_three_id": implemented[i].form_three_id,
                     "system_name": implemented[i].system_name
                 };
+
                 var arr2 = {
                     "attributes": implementedObject
                 }
+
                 implementedArray.push(arr2);
             }
+
             require([
                 "esri/Map",
                 "esri/views/MapView",
@@ -819,20 +855,29 @@
                 Point, dom, esriConfig, urlUtils,
                 GraphicsLayer, on
             ) {
+
+
                 urlUtils.addProxyRule({
                     urlPrefix: "gisapps.nsdi.gov.lk/server",
                     proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
                 });
+
+
                 console.log('nsdi');
+
                 var layer_ = new FeatureLayer({
                     url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
                 });
+
                 const edits = {
                     addFeatures: implementedArray
                 };
+
                 console.log(edits);
                 applyEditsToIncidents(edits);
+
                 function applyEditsToIncidents(params) {
+
                     layer_.applyEdits(params).then(function(editsResult) {
                         console.log("Added", editsResult);
                     })
@@ -850,6 +895,7 @@
                         });
                 }
             });
+
         })();
     </script>
 @endif
