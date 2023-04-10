@@ -1942,12 +1942,12 @@ class WebController extends Controller
         $form_one_datas =  DB::table('form_two')->where('form_two.id', $id)->get();
 
         // dd($form_one_datas);
-        // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
-        // ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
-        // ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
-        // ->leftjoin('form_two', 'form_two.form_two_id', '=', 'form_two.id')
-        // ->where('form_two.id', $id)
-        // ->select('form_two.*', 'form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
+            // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+            // ->leftjoin('form_two', 'form_two.form_two_id', '=', 'form_two.id')
+            // ->where('form_two.id', $id)
+            // ->select('form_two.*', 'form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
 
 
         $form_one_deliverables = DB::table('form_two_deliverables')
@@ -2104,7 +2104,7 @@ class WebController extends Controller
 
 
         //Get Files
-        $AllFiles = DB::table('form_one_file_upload')->where('form_one_id', $id)->get();
+        $AllFiles = DB::table('form_two_file_upload')->where('form_two_id', $id)->get();
 
 
         if (!($AllFiles == Null)) {
