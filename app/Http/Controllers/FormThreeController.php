@@ -67,7 +67,7 @@ class FormThreeController extends Controller
 
                 // already exist
                 'implementation_duration' => $request->implementation_duration,
-                'implemented_place' => $request->implemented_places_copy,
+                'implemented_place' => $request->implemented_place,
                 'geographic_scope' => $request->geographic_scope,
                 'developer_designation' => $request->developer_designation,
                 'clients' => $request->clients,
