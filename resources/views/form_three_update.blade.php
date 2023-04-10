@@ -987,6 +987,9 @@
 
 $(document).ready(function () {
 
+    var iplaces = $("#implemented_place").val();
+    $("#implemented_places_copy").val(iplaces);
+
      $("#datepicker").datepicker({
      format: "yyyy",
      viewMode: "years",
