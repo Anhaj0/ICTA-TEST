@@ -57,23 +57,23 @@
             <!-- form start -->
             @foreach ($form_one_datas as $form_one_data)
                 <form action={{ route('form.form_three', $form_one_data->id) }} method="POST"
-                    enctype="multipart/form-data">
+                      enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-6 pr-3">
                                 <input type="hidden" id="form_id" value="{{ $form_one_data->id }}" readonly />
                                 <input type="hidden" id="institution_id" name="institution_id"
-                                    value="{{ $form_one_data->institution_id }}" readonly />
+                                       value="{{ $form_one_data->institution_id }}" readonly />
                                 <label>Health Institution Name</label>
                                 <input type="text" class="form-control" id="institution_name" name="institution_name"
-                                    value="{{ $form_one_data->institution_name }}" readonly />
+                                       value="{{ $form_one_data->institution_name }}" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health Institution Type</label>
                                 <input type="text" class="form-control" name="institution_type"
-                                    value="{{ $form_one_data->institution_type }}" readonly />
+                                       value="{{ $form_one_data->institution_type }}" readonly />
                             </div>
                         </div>
 
@@ -82,20 +82,20 @@
                             <div class="form-group col-md-3 pr-3">
                                 <label>Health Institution Location (Longitude)</label>
                                 <input type="text" class="form-control" id="x_coordina"
-                                    value="{{ $form_one_data->Longitude }}" name="long" readonly />
+                                       value="{{ $form_one_data->Longitude }}" name="long" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>Health Institution Location (Latitude)</label>
                                 <input type="text" class="form-control" id="y_coordina"
-                                    value="{{ $form_one_data->Latitude }}" name="lat" readonly />
+                                       value="{{ $form_one_data->Latitude }}" name="lat" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health Institution Location (Address)</label>
 
                                 <input type="text" class="form-control" name="institution_location"
-                                    value="{{ $form_one_data->institution_location }}" readonly />
+                                       value="{{ $form_one_data->institution_location }}" readonly />
                             </div>
                         </div>
 
@@ -104,13 +104,13 @@
                                 <label>Name of the Health Information System/Digital
                                     Health Solution</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->system_name }}"
-                                    name="system_name" readonly />
+                                       name="system_name" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health Focus Area</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->focus_area }}"
-                                    name="focus_area" readonly=true />
+                                       name="focus_area" readonly=true />
                             </div>
                         </div>
 
@@ -118,14 +118,14 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health System Category</label>
                                 <input type="text" class="form-control"
-                                    value="{{ $form_one_data->system_category }}" name="system_category" readonly />
+                                       value="{{ $form_one_data->system_category }}" name="system_category" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health System Challenges</label>
                                 <input type="text" class="form-control"
-                                    value="{{ $form_one_data->system_challenges }}" name="system_challenges"
-                                    readonly />
+                                       value="{{ $form_one_data->system_challenges }}" name="system_challenges"
+                                       readonly />
                             </div>
                         </div>
 
@@ -133,25 +133,25 @@
                             <div class="form-group col-md-3 pr-3">
                                 <label>Version</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->version }}"
-                                    name="version" readonly />
+                                       name="version" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>Release Year</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->release_year }}"
-                                    name="release_year" readonly />
+                                       name="release_year" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>No Of Health Care Workers</label>
                                 <input type="number" class="form-control" value="{{ $form_one_data->no_of_workers }}"
-                                    name="no_of_workers" readonly />
+                                       name="no_of_workers" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>No Of Facilities</label>
                                 <input type="number" class="form-control"
-                                    value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
+                                       value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
                             </div>
                         </div>
 
@@ -161,7 +161,7 @@
                                     Supplies)/Overview of digital health
                                     Implementation</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->main_scope }}"
-                                    name="main_scope" readonly />
+                                       name="main_scope" readonly />
                             </div>
                         </div>
 
@@ -191,8 +191,8 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Duration</label>
                                 <input type="text" class="form-control" name="implementation_duration"
-                                    value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
-                                    id="implementation_duration" onkeyup="check_dataset(id)" />
+                                       value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
+                                       id="implementation_duration" onkeyup="check_dataset(id)" />
                                 @if ($errors->has('implementation_duration'))
                                     <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
                                 @endif
@@ -202,11 +202,11 @@
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Place/s implemented</label><br>
-                                <?php json_encode($allInstitutions); ?>
+                                    <?php json_encode($allInstitutions); ?>
 
                                 <select onchange="places(this)" data-placeholder="Search and Select"
-                                    name="implemented_place" id="implemented_place" class="form-control select2bs4"
-                                    multiple>
+                                        name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                        multiple>
 
                                     {{--                                <option value="Colombo - 06">Colombo - 06</option> --}}
 
@@ -229,7 +229,7 @@
                             </div>
                             <div>
                                 <input type="hidden" id="implemented_places_copy" name="implemented_places_copy"
-                                    class="form-control">
+                                       class="form-control">
                             </div>
                             <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
                             <script>
@@ -268,7 +268,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="geographic_scope" name="geographic_scope"
-                                        value="National"
+                                           value="National"
                                         {{ old('geographic_scope') == 'National' ? 'checked' : '' }}>
                                     <label class="form-check-label">National</label>
                                 </div>
@@ -277,7 +277,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="geographic_scope" name="geographic_scope"
-                                        value="Sub National"{{ old('geographic_scope') == 'Sub National' ? 'checked' : '' }}>
+                                           value="Sub National"{{ old('geographic_scope') == 'Sub National' ? 'checked' : '' }}>
                                     <label class="form-check-label">Sub National</label>
                                 </div>
                             </div>
@@ -291,7 +291,7 @@
                                 <div class="custom-file col-md-5 pr-3">
                                     <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
                                     <input type="file" class="custom-file-input" name="implemented_details"
-                                        id="implemented_details">
+                                           id="implemented_details">
                                     <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF
                                         or .docx files only, 5MB max file size)</label>
 
@@ -319,7 +319,7 @@
                             placeholder="Enter Your Solution"
                           />
                           @if ($errors->has(''))
-<span class="text-danger">{{ $errors->first('') }}</span>
+                            <span class="text-danger">{{ $errors->first('') }}</span>
 @endif
                         </div>
                       </div> -->
@@ -329,9 +329,9 @@
                           <input type="file" name="implemented_details_file" class="form-control"/>
                         </div>
                         @if ($errors->has(''))
-<span class="text-danger">{{ $errors->first('') }}</span>
+                            <span class="text-danger">{{ $errors->first('') }}</span>
 @endif
-                      </div> -->
+                        </div> -->
 
                         <div class="form-row pl-3 pr-3">
                             <label class="form-lable col-md-12">How many health workers will use the system? (Please
@@ -342,7 +342,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
-                                        value="1-10" {{ old('no_of_health_workers') == '1-10' ? 'checked' : '' }}>
+                                           value="1-10" {{ old('no_of_health_workers') == '1-10' ? 'checked' : '' }}>
                                     <label class="form-check-label">1-10</label>
                                 </div>
                             </div>
@@ -350,7 +350,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
-                                        value="10-100"
+                                           value="10-100"
                                         {{ old('no_of_health_workers') == '10-100' ? 'checked' : '' }}>
                                     <label class="form-check-label">10-100</label>
                                 </div>
@@ -361,7 +361,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
-                                        value="100-1000"
+                                           value="100-1000"
                                         {{ old('no_of_health_workers') == '100-1000' ? 'checked' : '' }}>
                                     <label class="form-check-label">100-1000</label>
                                 </div>
@@ -370,7 +370,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
-                                        value="1000-10000"
+                                           value="1000-10000"
                                         {{ old('no_of_health_workers') == '1000-10000' ? 'checked' : '' }}>
                                     <label class="form-check-label">1000-10000</label>
                                 </div>
@@ -381,7 +381,7 @@
                             <div class="form-group col-md-4">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
-                                        value=">10000"
+                                           value=">10000"
                                         {{ old('no_of_health_workers') == '>10000' ? 'checked' : '' }}>
                                     <label class="form-check-label">>10000</label>
                                 </div>
@@ -401,7 +401,7 @@
                                 <label>How many clients will use the system? (Please provide an approximate value)
                                     ?</label>
                                 <input type="number" class="form-control" name="clients" id="clients"
-                                    placeholder="Enter Your Answer" value="{{ old('clients') }}" />
+                                       placeholder="Enter Your Answer" value="{{ old('clients') }}" />
                                 @if ($errors->has('clients'))
                                     <span class="text-danger">{{ $errors->first('clients') }}</span>
                                 @endif
@@ -410,7 +410,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label> Current users (at the date of submission of the form)?</label>
                                 <input type="number" class="form-control" name="current_users" id="current_users"
-                                    value="{{ old('current_users') }}" placeholder="Enter Your Answer" />
+                                       value="{{ old('current_users') }}" placeholder="Enter Your Answer" />
                                 @if ($errors->has('current_users'))
                                     <span class="text-danger">{{ $errors->first('current_users') }}</span>
                                 @endif
@@ -421,7 +421,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Users after full implementation</label>
                                 <input type="number" class="form-control" value="{{ old('full_users') }}"
-                                    name="full_users" id="full_users" placeholder="Enter Your Answer" />
+                                       name="full_users" id="full_users" placeholder="Enter Your Answer" />
                                 @if ($errors->has('full_users'))
                                     <span class="text-danger">{{ $errors->first('full_users') }}</span>
                                 @endif
@@ -435,8 +435,8 @@
                             <div class="form-group col-md-12 pr-3">
                                 <label>Name of the Developer</label>
                                 <input type="text" class="form-control" value="{{ old('developer_name') }}"
-                                    name="developer_name" id="developer_name" onkeyup="check_string(id)"
-                                    placeholder="Enter name of the Developer" />
+                                       name="developer_name" id="developer_name" onkeyup="check_string(id)"
+                                       placeholder="Enter name of the Developer" />
                                 @if ($errors->has('developer_name'))
                                     <span class="text-danger">{{ $errors->first('developer_name') }}</span>
                                 @endif
@@ -471,9 +471,9 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Designation:</label>
                                 <input type="text" class="form-control"
-                                    value="{{ old('developer_designation') }}" name="developer_designation"
-                                    id="developer_designation" placeholder="Enter designation of the developer"
-                                    onkeyup="check_string(id)" />
+                                       value="{{ old('developer_designation') }}" name="developer_designation"
+                                       id="developer_designation" placeholder="Enter designation of the developer"
+                                       onkeyup="check_string(id)" />
                                 @if ($errors->has('developer_designation'))
                                     <span class="text-danger">{{ $errors->first('developer_designation') }}</span>
                                 @endif
@@ -484,7 +484,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Date</label>
                                 <input type="text" class="form-control dates" value="{{ old('developer_date') }}"
-                                    name="developer_date" id="developer_date" placeholder="YYYY-MM-DD" />
+                                       name="developer_date" id="developer_date" placeholder="YYYY-MM-DD" />
                                 @if ($errors->has('developer_date'))
                                     <span class="text-danger">{{ $errors->first('developer_date') }}</span>
                                 @endif
@@ -542,9 +542,9 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Name of the Applicant *</label>
                                 <input type="text" class="form-control" name="applicant_name"
-                                    value="{{ session('fname') . ' ' . session('lname') }}"
-                                    placeholder="Enter Applicant Name" id="applicant_name" onkeyup="check_string(id)"
-                                    readonly />
+                                       value="{{ session('fname') . ' ' . session('lname') }}"
+                                       placeholder="Enter Applicant Name" id="applicant_name" onkeyup="check_string(id)"
+                                       readonly />
                                 @if ($errors->has('applicant_name'))
                                     <span class="text-danger">{{ $errors->first('applicant_name') }}</span>
                                 @endif
@@ -555,8 +555,8 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Contact Number *</label>
                                 <input type="tel" pattern="[0-9]{10}" class="form-control"
-                                    name="applicant_contact" id="applicant_contact" value="{{ session('mobile') }}"
-                                    placeholder="0771234567 (10 Digits Only)" maxlength="10" readonly />
+                                       name="applicant_contact" id="applicant_contact" value="{{ session('mobile') }}"
+                                       placeholder="0771234567 (10 Digits Only)" maxlength="10" readonly />
                                 @if ($errors->has('applicant_contact'))
                                     <span class="text-danger">{{ $errors->first('applicant_contact') }}</span>
                                 @endif
@@ -567,8 +567,8 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Contact email *</label>
                                 <input type="email" class="form-control" name="applicant_email"
-                                    value="{{ session('email') }}" placeholder="Enter Contact email"
-                                    id="applicant_email" onkeyup="check_email(id)" readonly />
+                                       value="{{ session('email') }}" placeholder="Enter Contact email"
+                                       id="applicant_email" onkeyup="check_email(id)" readonly />
                                 @if ($errors->has('applicant_email'))
                                     <span class="text-danger">{{ $errors->first('applicant_email') }}</span>
                                 @endif
@@ -579,8 +579,8 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Designation *</label>
                                 <input type="text" class="form-control" name="applicant_designation"
-                                    value="{{ session('designation') }}" placeholder="Enter Designation"
-                                    id="applicant_designation" onkeyup="check_string(id)" readonly />
+                                       value="{{ session('designation') }}" placeholder="Enter Designation"
+                                       id="applicant_designation" onkeyup="check_string(id)" readonly />
                                 @if ($errors->has('applicant_designation'))
                                     <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
                                 @endif
@@ -594,8 +594,8 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Email of the Head of Institution: *</label>
                                 <input type="email" class="form-control" value="{{ old('email_of_head') }}"
-                                    name="email_of_head" placeholder="Enter Email of the Head of Institution:"
-                                    id="email_of_head" onkeyup="check_email(id)" />
+                                       name="email_of_head" placeholder="Enter Email of the Head of Institution:"
+                                       id="email_of_head" onkeyup="check_email(id)" />
                                 @if ($errors->has('email_of_head'))
                                     <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
                                 @endif
@@ -606,7 +606,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Date *</label>
                                 <input type="text" class="form-control dates" name="date"
-                                    value="{{ old('date') }}" id="submitdate" placeholder="YYYY-MM-DD" />
+                                       value="{{ old('date') }}" id="submitdate" placeholder="YYYY-MM-DD" />
                                 @if ($errors->has('date'))
                                     <span class="text-danger">{{ $errors->first('date') }}</span>
                                 @endif
@@ -806,97 +806,97 @@
 
 <body>
 
-    <script src="https://js.arcgis.com/4.15/"></script>
-    @if (Session::has('implemented_places'))
-        <script type="text/javascript">
-            (function() {
-                var implemented = {!! json_encode(session('implemented_places')) !!};
+<script src="https://js.arcgis.com/4.15/"></script>
+@if (Session::has('implemented_places'))
+    <script type="text/javascript">
+        (function() {
+            var implemented = {!! json_encode(session('implemented_places')) !!};
 
-                console.log(implemented);
+            console.log(implemented);
 
-                var implementedArray = []; // Initialize an empty array to hold the JSON objects
+            var implementedArray = []; // Initialize an empty array to hold the JSON objects
 
-                for (var i = 0; i < implemented.length; i++) {
+            for (var i = 0; i < implemented.length; i++) {
 
 
-                    var implementedObject = {
-                        "implemented_places": implemented[i].implemented_places,
-                        "institution_id": implemented[i].institution_id,
-                        "status": implemented[i].status,
-                        "form_three_id": implemented[i].form_three_id,
-                        "system_name": implemented[i].system_name
-                    };
+                var implementedObject = {
+                    "implemented_places": implemented[i].implemented_places,
+                    "institution_id": implemented[i].institution_id,
+                    "status": implemented[i].status,
+                    "form_three_id": implemented[i].form_three_id,
+                    "system_name": implemented[i].system_name
+                };
 
-                    var arr2 = {
-                        "attributes": implementedObject
-                    }
-
-                    implementedArray.push(arr2);
+                var arr2 = {
+                    "attributes": implementedObject
                 }
 
-                require([
-                    "esri/Map",
-                    "esri/views/MapView",
-                    "esri/layers/FeatureLayer",
-                    "esri/Graphic",
-                    "esri/widgets/Expand",
-                    "esri/geometry/SpatialReference",
-                    "esri/geometry/Point",
-                    "dojo/dom", "esri/config", "esri/core/urlUtils",
-                    "esri/layers/GraphicsLayer",
-                    "dojo/on"
-                ], function(
-                    Map,
-                    MapView,
-                    FeatureLayer,
-                    Graphic,
-                    Expand,
-                    SpatialReference,
-                    Point, dom, esriConfig, urlUtils,
-                    GraphicsLayer, on
-                ) {
+                implementedArray.push(arr2);
+            }
+
+            require([
+                "esri/Map",
+                "esri/views/MapView",
+                "esri/layers/FeatureLayer",
+                "esri/Graphic",
+                "esri/widgets/Expand",
+                "esri/geometry/SpatialReference",
+                "esri/geometry/Point",
+                "dojo/dom", "esri/config", "esri/core/urlUtils",
+                "esri/layers/GraphicsLayer",
+                "dojo/on"
+            ], function(
+                Map,
+                MapView,
+                FeatureLayer,
+                Graphic,
+                Expand,
+                SpatialReference,
+                Point, dom, esriConfig, urlUtils,
+                GraphicsLayer, on
+            ) {
 
 
-                    urlUtils.addProxyRule({
-                        urlPrefix: "gisapps.nsdi.gov.lk/server",
-                        proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
-                    });
-
-
-                    console.log('nsdi');
-
-                    var layer_ = new FeatureLayer({
-                        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
-                    });
-
-                    const edits = {
-                        addFeatures: implementedArray
-                    };
-
-                    console.log(edits);
-                    applyEditsToIncidents(edits);
-
-                    function applyEditsToIncidents(params) {
-
-                        layer_.applyEdits(params).then(function(editsResult) {
-                                console.log("Added", editsResult);
-                            })
-                            .catch(function(error) {
-                                console.log(
-                                    "==============================================="
-                                );
-                                console.error(
-                                    "[ applyEdits ] FAILURE: ",
-                                    error.code,
-                                    error.name,
-                                    error.message
-                                );
-                                console.log("error = ", error);
-                            });
-                    }
+                urlUtils.addProxyRule({
+                    urlPrefix: "gisapps.nsdi.gov.lk/server",
+                    proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
                 });
 
-            })();
-        </script>
-    @endif
+
+                console.log('nsdi');
+
+                var layer_ = new FeatureLayer({
+                    url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+                });
+
+                const edits = {
+                    addFeatures: implementedArray
+                };
+
+                console.log(edits);
+                applyEditsToIncidents(edits);
+
+                function applyEditsToIncidents(params) {
+
+                    layer_.applyEdits(params).then(function(editsResult) {
+                        console.log("Added", editsResult);
+                    })
+                        .catch(function(error) {
+                            console.log(
+                                "==============================================="
+                            );
+                            console.error(
+                                "[ applyEdits ] FAILURE: ",
+                                error.code,
+                                error.name,
+                                error.message
+                            );
+                            console.log("error = ", error);
+                        });
+                }
+            });
+
+        })();
+    </script>
+@endif
 </body>

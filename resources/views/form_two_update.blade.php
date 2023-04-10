@@ -1538,17 +1538,7 @@
                               <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                           @endif
                         </div>
-<?php if($form_one_data->status == Null) { ?>
-                          <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
 
-                 <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                  <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
-                    <option class="text-success h4" value="1">Approve</option>
-                    <option class="text-danger h4" value="2">Reject</option>
-                  </select> -->
-                  </div>
-                    <?php }  else { ?>
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                          <label for="exampleSelectBorder" >Head of Institution Status Update</label>
                         <?php if($form_one_data->status == 1) { ?>
@@ -1557,9 +1547,11 @@
                    <?php      } else if($form_one_data->status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                         <?php }else {
+                         <?php }else if($form_one_data->status == 3) {
                              ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                         } } ?>
+                         } else {
+                          ?><h3><span class="badge badge-warning">Pending</span></h3><?php
+                           } ?>
                        </div>
 
 
@@ -1614,18 +1606,6 @@
 
                         @endif
 
-<?php if($form_one_data->moh_status == Null) { ?>
-                          <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                              <label for="exampleSelectBorder" >MOH Status</label>
-                            <h3><span class="badge badge-warning">Pending</span></h3>
-                 <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                  <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
-                    <option class="text-success h4" value="1">Approve</option>
-                    <option class="text-danger h4" value="2">Reject</option>
-                  </select> -->
-                  </div>
-                    <?php }  else { ?>
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                          <label for="exampleSelectBorder" >MOH Status</label>
                         <?php if($form_one_data->moh_status == 1) { ?>
@@ -1633,144 +1613,15 @@
                    <?php      } else if($form_one_data->moh_status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                         <?php }else {
+                         <?php }else if($form_one_data->moh_status == 3) {
                              ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                         } } ?>
+                         } else {
+                         ?><h3><span class="badge badge-warning">Pending</span></h3><?php
+                           } ?>
                        </div>
                        </div>
 
 
-                     <!--  <div class="form-row pl-3 pr-3">
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label>Recommended and forwarded,<br>Digital Signature of the Head of the institution, Head of decentralised unit/ special
-campaign :</label
-                          >
-                          <?php if($form_one_data->status == Null) { ?>
-                          <div id="sig"></div>
-                          <textarea id="signature" name="signed" style="display: none"></textarea>
-                        <br>
-                          <button id="clear" class="btn btn-danger">Clear Signature</button>
-                          <?php }  else { ?>
- <img class="img-fluid pad" onContextMenu="return false;" src="{{ $form_one_data->signature_of_head }}">
-
-                             <?php }  ?>
-
-                        <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                        @if ($errors->has('signed'))
-                            <span class="text-danger">{{ $errors->first('signed') }}</span>
-                        @endif
-
-                        </div>
-                      </div>
-
-
-
-                        </div>
-                          <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Comments Of Head</label
-                          >
-                          <textarea class="form-control"  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
-                          @if ($errors->has('comments_of_head'))
-                             <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
-                          @endif
-                        </div>
-
-
-                      </div> -->
-
-                      <!--   <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Name</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            name="name_of_head"
-                            value="{{ $form_one_data->name_of_head }}"
-                            placeholder="Enter Name"
-                          />
-                          @if ($errors->has('name_of_head'))
-                             <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
-                          @endif
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Designation</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            name="designation_of_head"
-                            value="{{ $form_one_data->designation_of_head }}"
-                            placeholder="Enter Designation"
-                          />
-                          @if ($errors->has('designation_of_head'))
-                            <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
-                         @endif
-                        </div>
-                      </div> -->
-
-                               <div class="form-row pl-3 pr-3">
-                       <!--  <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Email of the Head of Institution:</label
-                          >
-                          <input
-                            type="email"
-                            class="form-control"
-                            value="{{ $form_one_data->email_of_head }}"
-                            name="email_of_head"
-                            placeholder="Enter Email of the Head of Institution:"
-                            readonly
-                          />
-                          @if ($errors->has('email_of_head'))
-                              <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
-                          @endif
-                        </div> -->
-
-                <!--         <div class="form-group col-md-6 pr-3">
-                          <label
-                            >Date</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control dates"
-                            name="approve_revert_date"
-                            value="{{$form_one_data->approve_revert_date }}"
-
-                          />
-                          @if ($errors->has('approve_revert_date'))
-                              <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
-                          @endif
-                        </div>
-<?php if($form_one_data->status == Null) { ?>
-                          <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
-
-                  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                  <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
-                    <option class="text-success h4" value="1">Approve</option>
-                    <option class="text-danger h4" value="0">Reject</option>
-                  </select>
-                  </div>
-                    <?php }  else { ?>
-                       <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                         <label for="exampleSelectBorder" >Status</label>
-                        <?php if($form_one_data->status == 1) { ?>
-                       <h3><span class="badge badge-success">Approved</span></h3>
-                   <?php      } else { ?>
- <h3><span class="badge badge-danger">Rejected</span></h3>
-                         </div>
-                         <?php } } ?>    -->
-
-                                </div>
-
-                </div>
                 <div class="card-footer">
                     <button type="submit" id="submitbtn" class="btn btn-primary">Update Form</button> &nbsp;
                     <a href="#" class="btn btn-secondary">Cancel</a>
@@ -1779,13 +1630,14 @@ campaign :</label
                       </div>
 <input hidden name="developer" id="developoers" value="{{ old('developer') }}">
                 </div>
+                    </div>
                  </form>
                 <!-- /.card -->
               </div>
               <!--/.col (right) -->
-            </div>
+{{--            </div>--}}
             <!-- /.row -->
-          </div>
+{{--          </div>--}}
           <!-- /.container-fluid -->
         </section>
     <!-- /.content -->
