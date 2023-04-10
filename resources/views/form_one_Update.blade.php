@@ -1635,35 +1635,28 @@
                               <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                           @endif
                         </div>
-<?php if($form_one_data->status == Null) { ?>
-                          <div class=" form-group col-md-6 pr-3 pl-3 pb-3 bg-secondary">
 
-                 <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                  <select class="custom-select h4 form-control" name="status" id="exampleSelectBorder">
-                     <option class="text-muted" selected disabled>Approve or Reject</option>
-                    <option class="text-success h4" value="1">Approve</option>
-                    <option class="text-danger h4" value="2">Reject</option>
-                  </select> -->
-                  </div>
-                    <?php }  else { ?>
+
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                          <label for="exampleSelectBorder" >Head of Institution Status Update</label>
                         <?php if($form_one_data->status == 1) { ?>
                        <h3><span class="badge badge-success">Approved</span></h3>
-                        </div>
                    <?php      } else if($form_one_data->status == 2){ ?>
  <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                         <?php }else {
+                         <?php }else if($form_one_data->status == 3) {
         ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                         } } ?>
+                         } else {
+        ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                           }  ?>
                        </div>
 
 
 
 
 
-                 
+
+
 
                    </div>
 
@@ -1695,32 +1688,21 @@
                           <span class="text-danger">{{ $errors->first('moh_updated') }}</span>
                       @endif
                     </div>
-<?php if($form_one_data->moh_status == Null) { ?>
-                      <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                          <label for="exampleSelectBorder" >MOH Status</label>
-                        <h3><span class="badge badge-warning">Pending</span></h3>
-             <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-              <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
-                 <option class="text-muted" selected disabled>Approve or Reject</option>
-                <option class="text-success h4" value="1">Approve</option>
-                <option class="text-danger h4" value="2">Reject</option>
-              </select> -->
-              </div>
-              
-              
-                <?php }  else { ?>
+
                    <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                      <label for="exampleSelectBorder" >MOH Status</label>
                     <?php if($form_one_data->moh_status == 1) { ?>
                    <h3><span class="badge badge-success">Approved</span></h3>
                <?php      } else if($form_one_data->moh_status == 2) { ?>
-<h3><span class="badge badge-danger">Rejected</span></h3>
-                     <?php }else {
+                  <h3><span class="badge badge-danger">Rejected</span></h3>
+                     <?php }else if($form_one_data->moh_status == 3) {
                        ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                     } } ?>
+                     } else {
+                       ?><h3><span class="badge badge-warning">Pending</span></h3><?php
+                       }  ?>
                    </div>
 
-                   
+
                 </div>
                     <div class="card-footer">
                         <button type="submit" id="submitbtn" class="btn btn-primary">Update Form</button> &nbsp;

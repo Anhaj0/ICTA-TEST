@@ -1538,13 +1538,6 @@
                                 <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                             @endif
                         </div>
-                        <?php if($form_one_data->status == Null) { ?>
-                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3 ">
-
-                            <label for="exampleSelectBorder" >Head of Institution Status Update</label>
-                            <h3><span class="badge badge-warning">Pending</span></h3>
-                        </div>
-                        <?php }  else { ?>
                         <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                             <label for="exampleSelectBorder" >Head of Institution Status Update</label>
                                 <?php if($form_one_data->status == 1) { ?>
@@ -1553,9 +1546,11 @@
                             <?php      } else if($form_one_data->status == 2){ ?>
                             <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                            <?php }else {
+                            <?php }else if($form_one_data->status == 3) {
                                 ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                                                                                            } } ?>
+                                 } else {
+                                 ?><h3><span class="badge badge-warning">Pending</span></h3><?php
+                            }  ?>
                         </div>
 
 
