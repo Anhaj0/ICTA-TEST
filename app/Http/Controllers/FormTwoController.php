@@ -1436,7 +1436,6 @@ class FormTwoController extends Controller
 
         $data = array();
         //  dd($request->developer_contact);
-
         // new
         $data['system_name'] = $request->system_name;
         $data['focus_area'] = $request->focus_area;
@@ -1803,7 +1802,8 @@ class FormTwoController extends Controller
             'user' => "Dear sir,",
             'body' => "There was a request to approve Enlistment Application form for SLDHA.
                         Please visit and approve this application using the below link.",
-            'token' => $token
+            'token' => $token,
+            'institution' => $institution
         ];
 
         Mail::to($request->email_of_head)->send(new \App\Mail\Pendingapplicationtwo($details));
