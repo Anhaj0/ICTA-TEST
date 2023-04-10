@@ -49,6 +49,12 @@ Route::get('/users', [UserController::class, "users"])->name('user.pending_users
 
 Route::get('/edit_users/{id}', [UserController::class, "edit_users"])->name('user.edit_user')->middleware('isLoggedIn');
 
+Route::get('/decommission_list', [WebController::class, "decommission_list"])->middleware('isLoggedIn');
+
+Route::post('/dicontinue_form', [WebController::class, "dicontinue_form"])->name('dicontinue_form');
+
+Route::post('/update-implemented-places', [WebController::class,"update_implemented_places"]);
+
 Route::post('/update_status', [UserController::class, "update_status"]);
 
 Route::post('/forgot', [UserController::class, "forgetpassword"])->name('user.forgot');
