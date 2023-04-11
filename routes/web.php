@@ -53,7 +53,7 @@ Route::get('/decommission_list', [WebController::class, "decommission_list"])->m
 
 Route::post('/dicontinue_form', [WebController::class, "dicontinue_form"])->name('dicontinue_form');
 
-Route::post('/update-implemented-places', [WebController::class,"update_implemented_places"]);
+// Route::post('/update-implemented-places', [WebController::class,"update_implemented_places"]);
 
 Route::post('/update_status', [UserController::class, "update_status"]);
 
