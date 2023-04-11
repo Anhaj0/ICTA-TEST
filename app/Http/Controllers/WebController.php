@@ -4362,22 +4362,12 @@ class WebController extends Controller
 
         ]);
 
-        return response(['message' => 'Implemented place updated successfully'], 200);
-    }
-
-    public function update_implemented_places(Request $request)
-    {
-        $form_three_id = $request->input('form_three_id');
-        $institution_id = $request->input('institution_id');
-        $status = $request->input('status');
-
-        // dd($form_three_id,$institution_id);
-
         DB::table('form_three_implemented_place')
             ->where('form_three_id', $form_three_id)
             ->where('institution_id', $institution_id)
             ->update(['status' => $status]);
 
-        return response(['message' => 'Implemented place updated successfully']);
+
+        return response(['message' => 'Implemented place updated successfully'], 200);
     }
 }

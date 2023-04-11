@@ -976,9 +976,15 @@ class FormThreeController extends Controller
         $form_three_id = $request->input('form_three_id');
         $status = $request->input('publish_status');
 
-        $updatePublish = DB::table('form_three')->where('id', $form_three_id)->update(['publish_status' => $status]);
+        $updatePublish = DB::table('form_three')
+            ->where('id', $form_three_id)
+            ->update(['publish_status' => $status]);
 
-        if ($updatePublish) {
+        $updatePublishImplemented = DB::table('form_three_implemented_place')
+            ->where('form_three_id', $form_three_id)
+            ->update(['status' => $status]);
+
+        if ($updatePublish && $updatePublishImplemented) {
             return response()->json(['publish' => true]);
         }
     }
