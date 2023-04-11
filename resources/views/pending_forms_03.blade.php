@@ -1,4 +1,5 @@
 @include('admin_layout.header')
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="wrapper">
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -285,7 +286,9 @@
     });
 </script>
 
-<script>
+
+<script src="https://js.arcgis.com/4.15/"></script>
+<script type="text/javascript">
     $(document).ready(function() {
 
         // Update the Publish status
@@ -295,15 +298,107 @@
             //  alert($form_three_id);
 
             $.ajax({
-                url: '/update_publish_status_three',
-                method: 'POST',
+                url: '/update_publish_status_three', // Replace with the URL of the web controller method
+                type: 'POST', // Use POST method to submit data
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 data: {
                     form_three_id: $form_three_id,
-                    publish_status: $publish_status,
-                    _token: '{{ csrf_token() }}'
+                    publish_status: $publish_status
                 },
                 success: function(response) {
+
                     if (response.publish) {
+                        console.log('publish status updated successfully');
+
+                        require([
+                            "esri/Map",
+                            "esri/views/MapView",
+                            "esri/layers/FeatureLayer",
+                            "esri/Graphic",
+                            "esri/widgets/Expand",
+                            "esri/geometry/SpatialReference",
+                            "esri/geometry/Point",
+                            "dojo/dom", "esri/config", "esri/core/urlUtils",
+                            "esri/layers/GraphicsLayer",
+                            "dojo/on"
+                        ], function(
+                            Map,
+                            MapView,
+                            FeatureLayer,
+                            Graphic,
+                            Expand,
+                            SpatialReference,
+                            Point, dom, esriConfig, urlUtils,
+                            GraphicsLayer, on
+                        ) {
+
+
+                            urlUtils.addProxyRule({
+                                urlPrefix: "gisapps.nsdi.gov.lk/server",
+                                proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+                            });
+
+
+                            console.log($publish_status);
+
+                            var layer_ = new FeatureLayer({
+                                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+                            });
+
+                            queryFormThree().then(displayResults);
+
+                            function queryFormThree() {
+                                var query = layer_.createQuery();
+
+                                query.where = " form_three_id = '" + $form_three_id + "' ";
+
+                                console.log(query.where);
+                                return (layer_.queryFeatures(query));
+                            }
+
+                            function displayResults(results) {
+
+                                console.log("form_three_Data", results);
+                                var features = results.features;
+
+                                console.log("Features - ", features);
+
+                                // Update the publish_status value of each feature
+                                for (var i = 0; i < features.length; i++) {
+                                    features[i].attributes.status = $publish_status;
+                                }
+
+                                const edits = {
+                                    updateFeatures: features
+                                };
+
+                                applyEditsToIncidents(edits);
+                            }
+
+                            function applyEditsToIncidents(params) {
+
+                                layer_.applyEdits(params).then(function(
+                                        editsResult) {
+                                        console.log("Added", editsResult);
+
+                                        location.reload();
+                                    })
+                                    .catch(function(error) {
+                                        console.log(
+                                            "==============================================="
+                                        );
+                                        console.error(
+                                            "[ applyEdits ] FAILURE: ",
+                                            error.code,
+                                            error.name,
+                                            error.message
+                                        );
+                                        console.log("error = ", error);
+                                    });
+                            }
+                        });
 
                         // location.reload();
                     } else {
@@ -318,7 +413,7 @@
     })
 </script>
 
-<script src="https://js.arcgis.com/4.15/"></script>
+{{-- <script src="https://js.arcgis.com/4.15/"></script>
 <script type="text/javascript">
     $(document).ready(function() {
         $(document).on("click", ".publish", function() {
@@ -366,7 +461,7 @@
                 function queryFormThree() {
                     var query = layer_.createQuery();
 
-                    query.where = " form_three_id = '" + $form_three_id +"' ";
+                    query.where = " form_three_id = '" + $form_three_id + "' ";
 
                     console.log(query.where);
                     return (layer_.queryFeatures(query));
@@ -415,7 +510,7 @@
 
         });
     });
-</script>
+</script> --}}
 </body>
 
 </html>

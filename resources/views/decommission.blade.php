@@ -41,16 +41,17 @@
                                                 <td>{{ $formThreeImplementedPlace->institution_id }}</td>
                                                 <td>{{ $formThreeImplementedPlace->system_name }}</td>
                                                 <td>{{ $formThreeImplementedPlace->implemented_places }}</td>
-                                                @if ($formThreeImplementedPlace->implemented_places == 1)
-                                                <td> implemented </td>
-                                                <td><button type="button" id="discontinue_row"
-                                                        class="btn btn-submit btn-danger btn-sm">Discontinued</button>
-                                                </td>
-                                                @else
-                                                <td> <b> Discontinued </b></td>
-                                                <td><button type="button" id="discontinue_row"
-                                                        class="btn btn-submit btn-danger btn-sm" disabled>Discontinue</button>
-                                                </td>
+                                                @if ($formThreeImplementedPlace->status == 1)
+                                                    <td> implemented </td>
+                                                    <td><button type="button" id="discontinue_row"
+                                                            class="btn btn-submit btn-danger btn-sm">Discontinue</button>
+                                                    </td>
+                                                @elseif($formThreeImplementedPlace->status == 2)
+                                                    <td> <b> Discontinued </b></td>
+                                                    <td><button type="button" id="discontinue_row"
+                                                            class="btn btn-submit btn-danger btn-sm"
+                                                            disabled>Discontinued</button>
+                                                    </td>
                                                 @endif
                                                 <input type="hidden" name="form_three_id"
                                                     value="{{ $formThreeImplementedPlace->form_three_id }}">
@@ -185,7 +186,7 @@
                 console.log("Features - ", features);
 
                 features.forEach(function(feature) {
-                    feature.setAttribute("status", 1);
+                    feature.setAttribute("status", 2);
                 });
 
                 const updates = {
@@ -202,28 +203,6 @@
                         console.log("Added", editsResult);
 
                         $.ajax({
-                            url: '/update-implemented-places', // Replace with the URL of the web controller method
-                            type: 'POST', // Use POST method to submit data
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            data: {
-                                form_three_id: form_three_id, // Replace with the data you want to send to the controller method
-                                institution_id: institution_id,
-                                status: status,
-                            },
-                            success: function(response) {
-                                // Handle successful response here
-                                console.log(response.message);
-
-                            },
-                            error: function(jqXHR, textStatus, errorThrown) {
-                                // Handle error here
-                                console.log(jqXHR, textStatus, errorThrown);
-                            }
-                        });
-
-                        $.ajax({
                             url: "{{ route('dicontinue_form') }}", // replace with your route URL
                             type: "POST",
                             headers: {
@@ -237,14 +216,15 @@
                                 status: status
                             },
                             success: function(response) {
-                                console.log(response.message); 
-                                location.reload();
+                                console.log(response.message);
+                                // location.reload();
                                 // log success message to console
                                 // $('#success-message').text(response.message); // display success message in HTML element
                             },
                             error: function(xhr, status, error) {
                                 console.log(error); // log error to console
-                                $('#error-message').text('An error occurred: ' + error); // display error message in HTML element
+                                $('#error-message').text('An error occurred: ' +
+                                    error); // display error message in HTML element
                             }
                         });
                     })
