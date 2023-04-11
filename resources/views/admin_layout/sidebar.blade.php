@@ -219,6 +219,20 @@
                         </li>
                         <?php }  ?>
 
+                        <?php  if(session('user_category') == 'MOH - Health Information Unit Users')   { ?>
+                            <li
+                                class="nav-item {{ request()->is('decommission*') ? 'active menu-is-opening menu-open' : '' }}">
+                                <a href="{{ URL::to('/decommission_list') }}"
+                                    class="nav-link {{ request()->is('decommission*') ? 'active' : '' }}">
+                                    <i class="nav-icon fas  fa-copy"></i>
+                                    <p>
+                                        Decommission List
+                                        {{-- <i class="right fas fa-angle-left"></i> --}}
+                                    </p>
+                                </a>
+                            </li>
+                            <?php }  ?>
+
 
                     </ul>
                 </nav>

@@ -552,10 +552,11 @@ class WebController extends Controller
         }
         // dd($formThreeIds);
         //  form_three_Data
-        if(count($formThreeIds) > 0) {
-            // dd('work');
-;            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
-        }else{
+        if (count($formThreeIds) > 0) {
+                // dd('work');
+            ;
+            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+        } else {
             // dd('no id');
             $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
         }
@@ -1942,12 +1943,12 @@ class WebController extends Controller
         $form_one_datas =  DB::table('form_two')->where('form_two.id', $id)->get();
 
         // dd($form_one_datas);
-            // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
-            // ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
-            // ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
-            // ->leftjoin('form_two', 'form_two.form_two_id', '=', 'form_two.id')
-            // ->where('form_two.id', $id)
-            // ->select('form_two.*', 'form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
+        // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
+        // ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
+        // ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+        // ->leftjoin('form_two', 'form_two.form_two_id', '=', 'form_two.id')
+        // ->where('form_two.id', $id)
+        // ->select('form_two.*', 'form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
 
 
         $form_one_deliverables = DB::table('form_two_deliverables')
@@ -4319,5 +4320,64 @@ class WebController extends Controller
         DB::table('health_system')->insert($data);
 
         return redirect()->back();
+    }
+
+
+    public function decommission_list()
+    {
+
+        $id = session('user_id');
+
+        $formThreeImplementedPlaces = DB::table('form_three_implemented_place')->whereIn('status', [1, 2])->get();
+
+        return view('decommission', compact('formThreeImplementedPlaces'));
+    }
+
+    public function dicontinue_form(Request $request)
+    {
+
+        $form_three_id = $request->input('form_three_id');
+        $institution_id = $request->input('institution_id');
+        $system_name = $request->input('system_name');
+        $implemented_places = $request->input('implemented_places');
+        $status = $request->input('status');
+        // Get the current time
+        // $current_time = date('Y-m-d H:i:s');
+        $users = DB::table('user')->where('id', session('user_id'))->get();
+
+        // Get the name of the submit data
+        $user_name = null;
+        foreach ($users as $user) {
+            $user_name = $user->first_name . ' ' . $user->last_name;
+        }
+
+        // dd($user_name);
+
+        $id = DB::table('discontinues_implemented_place')->insertGetId([
+            'form_three_id' => $form_three_id,
+            'institution_id' => $institution_id,
+            'system_name' => $system_name,
+            'institution' => $implemented_places,
+            'status' => $status,
+
+        ]);
+
+        return response(['message' => 'Implemented place updated successfully'], 200);
+    }
+
+    public function update_implemented_places(Request $request)
+    {
+        $form_three_id = $request->input('form_three_id');
+        $institution_id = $request->input('institution_id');
+        $status = $request->input('status');
+
+        // dd($form_three_id,$institution_id);
+
+        DB::table('form_three_implemented_place')
+            ->where('form_three_id', $form_three_id)
+            ->where('institution_id', $institution_id)
+            ->update(['status' => $status]);
+
+        return response(['message' => 'Implemented place updated successfully']);
     }
 }
