@@ -244,7 +244,7 @@ class UserController extends Controller
 
         curl_setopt_array($curl, array(
 
-            
+
             CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=hospital_i+%3D+%27$institution_id%27&f=pjson&outFields=*", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
@@ -349,6 +349,7 @@ class UserController extends Controller
                         ->numbers()
                         ->symbols()
                         ->uncompromised()
+                        ->message('Your password is very weak. Try to enter a strong password.')
                 ],
                 "confirm_password" => 'required|min:8|same:password',
             ],
