@@ -103,6 +103,16 @@
                         aria-labelledby="exampleModalLabel">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 70%;">
                             <div class="modal-content">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <button id="hide-add-new-institution" type="button" class="close" aria-label="Close" style="font-size: 1.5em;">
+                                            <span class="text-danger rounded d-flex justify-content-center align-items-center" aria-hidden="true" style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                                        </button>
+
+
+                                    </div>
+                                </div>
+
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="exampleModalCenterTitle">Add New Other Institution</h5>
                                 </div>
@@ -389,6 +399,9 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
+        $('#hide-add-new-institution').click(function (){
+            $('#myModal').modal('hide');
+        });
 
         $("#select_organization").change(function() {
             $('#test').val(this.value == 0 ? '' : this.value);
