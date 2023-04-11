@@ -1796,6 +1796,7 @@ class FormTwoController extends Controller
         }
 
         $token = Crypt::encryptString($id);
+        $institution = $request->institution_name;
 
         $details = [
             'title' => "Enlistment Application Status for SLDHA",
