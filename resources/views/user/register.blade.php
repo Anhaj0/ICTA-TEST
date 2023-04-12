@@ -145,13 +145,17 @@
                                         {{-- load map --}}
                                         <div id="viewDiv" style="max-height: 300px"></div>
                                         <br>
+
+
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <input type="text" name="location" class="form-control"
-                                                    id="location" placeholder="location" value="{{ old('location') }}">
+                                                    id="other_location" placeholder="location" value="{{ old('location') }}">
                                                 <span class="text-danger" id="inst_location"></span>
                                             </div>
                                         </div>
+
+
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <select class="form-control select2bs4" name="institution_type"
@@ -617,6 +621,7 @@
                     // Extract the error messages from the 'errors' object
                     var latitudeErrors = errors.latitude;
                     var longitudeErrors = errors.longitude;
+                    var locationErrors = errors.location;
                     var nameErrors = errors.institution_name;
                     var typeErrors = errors.institution_type;
 
@@ -625,6 +630,7 @@
                     console.log(longitudeErrors);
                     console.log(nameErrors);
                     console.log(typeErrors);
+                    console.log(locationErrors);
 
 
                     if (latitudeErrors && latitudeErrors.length > 0) {
@@ -633,36 +639,35 @@
                             errorLat.innerText = latitudeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorLat.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (longitudeErrors && longitudeErrors.length > 0) {
                         var errorLong = document.getElementById('inst_long');
                         if (errorLong) {
                             errorLong.innerText = longitudeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorLong.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (nameErrors && nameErrors.length > 0) {
                         var errorName = document.getElementById('inst_name');
                         if (errorName) {
                             errorName.innerText = nameErrors[0];
                         }
                     }
-                    // else{
-                    //     errorName.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (typeErrors && typeErrors.length > 0) {
                         var errorType = document.getElementById('inst_type');
                         if (errorType) {
                             errorType.innerText = typeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorType.replaceWith(...errorType.childNodes);
-                    // }
+
+                    if (locationErrors && locationErrors.length > 0) {
+                        var errorLocation = document.getElementById('inst_location');
+                        if (errorLocation) {
+                            errorLocation.innerText = locationErrors[0];
+                        }
+                    }
+
                 }
             }
         });
