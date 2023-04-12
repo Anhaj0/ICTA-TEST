@@ -244,7 +244,7 @@ class UserController extends Controller
 
         curl_setopt_array($curl, array(
 
-            
+
             CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=hospital_i+%3D+%27$institution_id%27&f=pjson&outFields=*", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
@@ -330,7 +330,7 @@ class UserController extends Controller
 
     public function user_register(Request $request)
     {
-
+       // dd($request->all());
         $request->validate(
             [
                 "fname" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
@@ -348,7 +348,7 @@ class UserController extends Controller
                         ->mixedCase()
                         ->numbers()
                         ->symbols()
-                        ->uncompromised()
+                      //  ->uncompromised()
                 ],
                 "confirm_password" => 'required|min:8|same:password',
             ],
@@ -380,6 +380,7 @@ class UserController extends Controller
 
             ]
         );
+       // dd($request->all());
 
         $data = array();
 
@@ -387,9 +388,8 @@ class UserController extends Controller
         $data['last_name'] = $request->lname;
         $data['designation'] = $request->designation;
 
-        $ministry_org = explode(',', $request->organization_id);
-        $other_org = explode(',', $request->other_org);
-
+        $ministry_org = explode(',', $request->ministry_organization_copy);
+        $other_org = explode(',', $request->other_organization_copy);
         // dd($tag[0],$tag[1]);
 
         $other_inst_id = DB::table("other_institution")
