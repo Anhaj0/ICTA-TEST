@@ -223,15 +223,15 @@
                         <div class="form-group row p-2 center" id="select_org_other" hidden>
                             <div class="col-8" style="text-align:left">
                                 <div>
-                                    <select class="form-control select2bs4" name="other_org"
+                                    <select class="form-control select2bs4" name="other_organization"
                                         id="select_other_organization">
-                                        <option value="{{ old('other_org') }}" selected disabled>
+                                        <option selected disabled>
                                             Select Other Organization
                                         </option>
                                         @for ($i = 0; $i < count($allInstitutions); $i++)
                                             @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
                                                 <option
-                                                    {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                                    {{ old('other_organization') == $allInstitutions[$i]['attributes']['hospital_i']. ','.$allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
                                                     value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                     {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                                 </option>
@@ -240,9 +240,9 @@
 
                                     </select>
                                 </div>
-                                <input type="text" name="ksksk" id="test_org" hidden>
-                                @if ($errors->has('organization_id'))
-                                    <span class="text-danger center">{{ $errors->first('organization_id') }}</span>
+                                <input type="text" value="{{ old('other_organization_copy') }}" name="other_organization_copy" id="other_organization_copy" hidden>
+                                @if ($errors->has('other_organization'))
+                                    <span class="text-danger center">{{ $errors->first('other_organization') }}</span>
                                 @endif
                             </div>
                             <div class="col-2">
@@ -259,27 +259,28 @@
                         {{-- Select Ministry Organizations --}}
                         <div class="form-group row p-2 center" id="select_org_ministry" hidden>
                             <div class="col-10" style="text-align:left">
-                                <select class="form-control select2bs4" name="organization_id"
+                                <select class="form-control select2bs4" name="ministry_organization"
                                     id="select_organization">
-                                    <option value="{{ old('organization_id') }}" selected disabled>Select MOH
+                                    <option selected disabled>Select MOH
                                         Institutions</option>
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
-                                                {{ old('organization_id') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                                {{ old('ministry_organization') == $allInstitutions[$i]['attributes']['hospital_i']. ','.$allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
                                                 value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                 {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                             </option>
                                         @endif
                                     @endfor
                                 </select>
-                                <input class="save_input" type="text" name="org" id="test"
-                                    value="" hidden>
-                                @if ($errors->has('organization_id'))
-                                    <span class="text-danger center">{{ $errors->first('organization_id') }}</span>
+                                <input  class="save_input" type="text" name="ministry_organization_copy" id="ministry_organization_copy" value="{{ old('ministry_organization_copy') }}" hidden>
+                                @if ($errors->has('ministry_organization'))
+                                    <span class="text-danger center">{{ $errors->first('ministry_organization') }}</span>
                                 @endif
                             </div>
                         </div>
+{{--                        <input value="{{ old('select_org_ministry_copy') }}" type="hidden" name="select_org_ministry_copy" id="select_org_ministry_copy">--}}
+{{--                        <input type="hidden" name="select_org_other_copy" id="select_org_other_copy">--}}
 
 
 
@@ -399,12 +400,42 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
+            if ($('#organization_type').val() == 'ministry') {
+
+                $('#select_org_ministry').removeAttr('hidden');
+                $('#select_org_other').attr('hidden', true);
+                // $('#select_org_other').hide();
+                // $('#select_org_ministry').show();
+
+
+            } else if ($('#organization_type').val() == 'other') {
+
+                $('#select_org_other').removeAttr('hidden');
+                $('#select_org_ministry').attr('hidden', true);
+                // $('#select_org_other').show();
+                // $('#select_org_ministry').hide();
+
+            } else {
+                $('#select_org_ministry').attr('hidden', true);
+                $('#select_org_other').attr('hidden', true);
+                // $('#select_org_other').hide();
+                // $('#select_org_ministry').hide();
+
+            }
+
         $('#hide-add-new-institution').click(function (){
             $('#myModal').modal('hide');
         });
 
         $("#select_organization").change(function() {
-            $('#test').val(this.value == 0 ? '' : this.value);
+            $('#ministry_organization_copy').val(this.value == 0 ? '' : this.value);
+            // var selectedMohInstitution = $('#select_organization').val();
+            // $('#select_org_ministry_copy').val(selectedMohInstitution);
+        });
+
+        $("#select_other_organization").change(function() {
+            $('#other_organization_copy').val(this.value == 0 ? '' : this.value);
+
         });
 
         $('#addNewOther').hide();
@@ -424,11 +455,15 @@
 
                 $('#select_org_ministry').removeAttr('hidden');
                 $('#select_org_other').attr('hidden', true);
+                // $('#select_org_other').hide();
+                // $('#select_org_ministry').show();
 
             } else if ($(this).val() == 'other') {
 
                 $('#select_org_other').removeAttr('hidden');
                 $('#select_org_ministry').attr('hidden', true);
+                // $('#select_org_other').show();
+                // $('#select_org_ministry').hide();
 
             }
         });
@@ -442,6 +477,9 @@
             console.log("checked:");
             $('#myModal').modal('show');
         }
+        // var selectedOtherOrg = $('#select_other_organization').val();
+        // $('#select_org_other_copy').val(selectedOtherOrg);
+       // alert(selectedOtherOrg);
     });
 
     // Example: add an event listener to the submit button
@@ -558,7 +596,11 @@
 
                 $("#newOrgNotifi").append(
                     "<div class='alert alert-success m-2' id='newOrg_success'>New Other organization added successfully</div>"
-                ), (2000);
+                );
+
+                setTimeout(function() {
+                    location.reload();
+                }, 2000);
             },
             error: function(xhr, status, error, response) {
                 // Handle the API error
