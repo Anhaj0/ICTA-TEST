@@ -282,6 +282,7 @@ class UserController extends Controller
                 "institution_name"  => 'required',
                 "latitude"          => 'required|numeric|between:5,10.00',
                 "longitude"         => 'required|numeric|between:79,82.00',
+                "location"         => 'required',
                 "institution_type"  => 'required'
 
             ],
@@ -289,6 +290,7 @@ class UserController extends Controller
             [
                 "institution_name.required" => "Institution Name field is Required",
                 "institution_name.regex"    => 'Institution Name field may only contain letters and numbers.',
+                "location.required"         => 'Location field is Required',
                 "institution_name.max"      => 'The Institution Name may not be greater than 255 characters.',
                 "latitude.required"         =>  "Latitude field is Required",
                 "latitude.integer"          =>  "Latitude field should be integer or float value",

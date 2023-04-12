@@ -105,8 +105,12 @@
                             <div class="modal-content">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <button id="hide-add-new-institution" type="button" class="close" aria-label="Close" style="font-size: 1.5em;">
-                                            <span class="text-danger rounded d-flex justify-content-center align-items-center" aria-hidden="true" style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                                        <button id="hide-add-new-institution" type="button" class="close"
+                                            aria-label="Close" style="font-size: 1.5em;">
+                                            <span
+                                                class="text-danger rounded d-flex justify-content-center align-items-center"
+                                                aria-hidden="true"
+                                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
                                         </button>
 
 
@@ -145,13 +149,18 @@
                                         {{-- load map --}}
                                         <div id="viewDiv" style="max-height: 300px"></div>
                                         <br>
+
+
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <input type="text" name="location" class="form-control"
-                                                    id="location" placeholder="location" value="{{ old('location') }}">
+                                                    id="other_location" placeholder="location"
+                                                    value="{{ old('location') }}">
                                                 <span class="text-danger" id="inst_location"></span>
                                             </div>
                                         </div>
+
+
                                         <div class="form-row">
                                             <div class="col-md-12 mb-3">
                                                 <select class="form-control select2bs4" name="institution_type"
@@ -231,7 +240,7 @@
                                         @for ($i = 0; $i < count($allInstitutions); $i++)
                                             @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')
                                                 <option
-                                                    {{ old('other_organization') == $allInstitutions[$i]['attributes']['hospital_i']. ','.$allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
+                                                    {{ old('other_organization') == $allInstitutions[$i]['attributes']['hospital_i'] . ',' . $allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
                                                     value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                     {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                                 </option>
@@ -240,7 +249,8 @@
 
                                     </select>
                                 </div>
-                                <input type="text" value="{{ old('other_organization_copy') }}" name="other_organization_copy" id="other_organization_copy" hidden>
+                                <input type="text" value="{{ old('other_organization_copy') }}"
+                                    name="other_organization_copy" id="other_organization_copy" hidden>
                                 @if ($errors->has('other_organization'))
                                     <span class="text-danger center">{{ $errors->first('other_organization') }}</span>
                                 @endif
@@ -266,21 +276,24 @@
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
-                                                {{ old('ministry_organization') == $allInstitutions[$i]['attributes']['hospital_i']. ','.$allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
+                                                {{ old('ministry_organization') == $allInstitutions[$i]['attributes']['hospital_i'] . ',' . $allInstitutions[$i]['attributes']['hospital_n'] ? 'selected' : '' }}
                                                 value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                                 {{ $allInstitutions[$i]['attributes']['hospital_n'] }}
                                             </option>
                                         @endif
                                     @endfor
                                 </select>
-                                <input  class="save_input" type="text" name="ministry_organization_copy" id="ministry_organization_copy" value="{{ old('ministry_organization_copy') }}" hidden>
+                                <input class="save_input" type="text" name="ministry_organization_copy"
+                                    id="ministry_organization_copy" value="{{ old('ministry_organization_copy') }}"
+                                    hidden>
                                 @if ($errors->has('ministry_organization'))
-                                    <span class="text-danger center">{{ $errors->first('ministry_organization') }}</span>
+                                    <span
+                                        class="text-danger center">{{ $errors->first('ministry_organization') }}</span>
                                 @endif
                             </div>
                         </div>
-{{--                        <input value="{{ old('select_org_ministry_copy') }}" type="hidden" name="select_org_ministry_copy" id="select_org_ministry_copy">--}}
-{{--                        <input type="hidden" name="select_org_other_copy" id="select_org_other_copy">--}}
+                        {{--                        <input value="{{ old('select_org_ministry_copy') }}" type="hidden" name="select_org_ministry_copy" id="select_org_ministry_copy"> --}}
+                        {{--                        <input type="hidden" name="select_org_other_copy" id="select_org_other_copy"> --}}
 
 
 
@@ -349,10 +362,10 @@
                             <div class="col-10">
                                 <input type="password" name="password" class="form-control"
                                     placeholder="Password must be at least 8 characters">
+                                @if ($errors->has('password'))
+                                    <span class="text-danger">{{ $errors->first('password') }}</span>
+                                @endif
                             </div>
-                            @if ($errors->has('password'))
-                                <span class="text-danger">{{ $errors->first('password') }}</span>
-                            @endif
                         </div>
                         <div class="form-group row p-2 center">
                             <!-- <label for="inputPassword3" class="col-4 col-form-label">Password</label> -->
@@ -400,30 +413,30 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
-            if ($('#organization_type').val() == 'ministry') {
+        if ($('#organization_type').val() == 'ministry') {
 
-                $('#select_org_ministry').removeAttr('hidden');
-                $('#select_org_other').attr('hidden', true);
-                // $('#select_org_other').hide();
-                // $('#select_org_ministry').show();
+            $('#select_org_ministry').removeAttr('hidden');
+            $('#select_org_other').attr('hidden', true);
+            // $('#select_org_other').hide();
+            // $('#select_org_ministry').show();
 
 
-            } else if ($('#organization_type').val() == 'other') {
+        } else if ($('#organization_type').val() == 'other') {
 
-                $('#select_org_other').removeAttr('hidden');
-                $('#select_org_ministry').attr('hidden', true);
-                // $('#select_org_other').show();
-                // $('#select_org_ministry').hide();
+            $('#select_org_other').removeAttr('hidden');
+            $('#select_org_ministry').attr('hidden', true);
+            // $('#select_org_other').show();
+            // $('#select_org_ministry').hide();
 
-            } else {
-                $('#select_org_ministry').attr('hidden', true);
-                $('#select_org_other').attr('hidden', true);
-                // $('#select_org_other').hide();
-                // $('#select_org_ministry').hide();
+        } else {
+            $('#select_org_ministry').attr('hidden', true);
+            $('#select_org_other').attr('hidden', true);
+            // $('#select_org_other').hide();
+            // $('#select_org_ministry').hide();
 
-            }
+        }
 
-        $('#hide-add-new-institution').click(function (){
+        $('#hide-add-new-institution').click(function() {
             $('#myModal').modal('hide');
         });
 
@@ -445,7 +458,7 @@
         //after 3 seconds narrative will show
         setTimeout(function() {
             $('#card2').removeAttr('hidden');
-        }, 2000);
+        });
         $("#narrative_btn").click(function() {
             $('#card2').attr('hidden', true);
         });
@@ -479,7 +492,7 @@
         }
         // var selectedOtherOrg = $('#select_other_organization').val();
         // $('#select_org_other_copy').val(selectedOtherOrg);
-       // alert(selectedOtherOrg);
+        // alert(selectedOtherOrg);
     });
 
     // Example: add an event listener to the submit button
@@ -617,6 +630,7 @@
                     // Extract the error messages from the 'errors' object
                     var latitudeErrors = errors.latitude;
                     var longitudeErrors = errors.longitude;
+                    var locationErrors = errors.location;
                     var nameErrors = errors.institution_name;
                     var typeErrors = errors.institution_type;
 
@@ -625,6 +639,7 @@
                     console.log(longitudeErrors);
                     console.log(nameErrors);
                     console.log(typeErrors);
+                    console.log(locationErrors);
 
 
                     if (latitudeErrors && latitudeErrors.length > 0) {
@@ -633,36 +648,35 @@
                             errorLat.innerText = latitudeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorLat.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (longitudeErrors && longitudeErrors.length > 0) {
                         var errorLong = document.getElementById('inst_long');
                         if (errorLong) {
                             errorLong.innerText = longitudeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorLong.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (nameErrors && nameErrors.length > 0) {
                         var errorName = document.getElementById('inst_name');
                         if (errorName) {
                             errorName.innerText = nameErrors[0];
                         }
                     }
-                    // else{
-                    //     errorName.replaceWith(...errorType.childNodes);
-                    // }
+
                     if (typeErrors && typeErrors.length > 0) {
                         var errorType = document.getElementById('inst_type');
                         if (errorType) {
                             errorType.innerText = typeErrors[0];
                         }
                     }
-                    // else{
-                    //     errorType.replaceWith(...errorType.childNodes);
-                    // }
+
+                    if (locationErrors && locationErrors.length > 0) {
+                        var errorLocation = document.getElementById('inst_location');
+                        if (errorLocation) {
+                            errorLocation.innerText = locationErrors[0];
+                        }
+                    }
+
                 }
             }
         });

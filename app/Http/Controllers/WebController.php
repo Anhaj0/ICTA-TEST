@@ -30,7 +30,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC",
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -82,7 +83,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC",
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -122,43 +124,6 @@ class WebController extends Controller
 
         return view('form_one', compact('allInstitutions', 'user', 'systems'));
     }
-
-    //  public function form_two_new()
-    // {
-
-    //      $curl = curl_init();
-
-    // curl_setopt_array($curl, array(
-    //     CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false",// your preferred link
-    //     CURLOPT_RETURNTRANSFER => true,
-    //     CURLOPT_ENCODING => "",
-    //     CURLOPT_TIMEOUT => 30000,
-    //     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-    //     CURLOPT_CUSTOMREQUEST => "GET",
-    //     CURLOPT_HTTPHEADER => array(
-    //         // Set Here Your Requesred Headers
-    //         'Content-Type: application/json',
-    //     ),
-    // ));
-    // $response = curl_exec($curl);
-    // $err = curl_error($curl);
-    // curl_close($curl);
-
-    // if ($err) {
-    //     echo "cURL Error #:" . $err;
-    // } else {
-
-    //   $institutions_list = json_decode($response, true);
-
-    //   $allInstitutions = $institutions_list["features"];
-
-    // }
-
-    //   // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
-
-    //    return view('form_two',compact('allInstitutions'));
-
-    // }
 
     public function form_two_get($id)
     {
@@ -373,7 +338,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC",
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -413,7 +379,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC",
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -2172,7 +2139,7 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -2210,201 +2177,12 @@ class WebController extends Controller
             try {
                 $id = Crypt::decryptString($token);
 
-                //  dd($id);
-
-                //                $form_one_data =  DB::table('form_one')
-                //                    ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                //                    ->leftjoin('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-                //                    ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
-                //                    ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-                //                    ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
-                //                    ->where('form_three.id', $id)
-                //                    ->orderBy('form_three_comment.id', 'desc')
-                //                    ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_one_deliverables.field_value', 'form_three_comment.comment', 'form_three.status as status')->first();
-
                 $form_one_data =  DB::table('form_three')
                     ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
                     ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
                     ->where('form_three.id', $id)
                     ->orderBy('form_three_comment.id', 'desc')
                     ->select('form_three.*', 'form_three_file_upload.file_path', 'form_three_file_upload.file_name', 'form_three_comment.comment')->first();
-
-                // dd($form_one_data);
-
-                //                $form_one_deliverables = DB::table('form_one_deliverables')
-                //                    ->where('form_one_id', $id)
-                //                    ->select('form_one_deliverables.*')->get();
-
-
-                //Form one Owner Category
-                //                $form_one_owner_category = DB::table('form_one_owner_category')
-                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_owner_category.form_one_id')
-                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                //                    ->where('form_two.id', $id)->get();
-
-
-                //                if (!($form_one_owner_category == Null)) {
-                //                    $owners_category_01 = null;
-                //                    $owners_category_02 = null;
-                //                    $owners_category_03 = null;
-                //                    $owners_category_04 = null;
-                //                    $owners_category_05 = null;
-                //
-                //
-                //                    foreach ($form_one_owner_category as $form_one_owner) {
-                //                        if ($form_one_owner->field_value == "Local government") {
-                //                            $owners_category_01 = "Local government";
-                //                        } else if ($form_one_owner->field_value == "NGO") {
-                //                            $owners_category_02 = "NGO";
-                //                        } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
-                //                            $owners_category_03 = "Provincial Department of Health Services";
-                //                        } else if ($form_one_owner->field_value == "Private Organisation") {
-                //                            $owners_category_04 = "Private Organisation";
-                //                        } else {
-                //                            $owners_category_05 = $form_one_owner->field_value;
-                //                        }
-                //                    }
-                //
-                //                    $ownerCategories = [
-                //                        "OwnerCate" => [
-                //                            "owners_category_01" => $owners_category_01,
-                //                            "owners_category_02" => $owners_category_02,
-                //                            "owners_category_03" => $owners_category_03,
-                //                            "owners_category_04" => $owners_category_04,
-                //                            "owners_category_05" => $owners_category_05
-                //                        ]
-                //                    ];
-                //                }
-
-                //Form one user category
-                //                $form_one_user_category = DB::table('form_one_user_category')
-                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                //                    ->where('form_two.id', $id)->get();
-
-                //                if (!($form_one_user_category == Null)) {
-                //
-                //                    $user_category_01 = Null;
-                //                    $user_category_02 = Null;
-                //                    $user_category_03 = Null;
-                //                    $user_category_04 = Null;
-                //                    $user_category_05 = Null;
-                //
-                //                    foreach ($form_one_user_category as $user_category) {
-                //                        if ($user_category->field_value == "Medical Administrators") {
-                //                            $user_category_01 = "Medical Administrators";
-                //                        } else if ($user_category->field_value == "Clinicians") {
-                //                            $user_category_02 = "Clinicians";
-                //                        } else if ($user_category->field_value == "Nurses") {
-                //                            $user_category_03 = "Nurses";
-                //                        } else if ($user_category->field_value == "Paramedical professions supplementary to medicine") {
-                //                            $user_category_04 = "Paramedical professions supplementary to medicine";
-                //                        } else {
-                //                            $user_category_05 = $user_category->field_value;
-                //                        }
-                //                    }
-                //
-                //                    $userCategories = [
-                //                        "UserCate" => [
-                //                            "user_category_01" => $user_category_01,
-                //                            "user_category_02" => $user_category_02,
-                //                            "user_category_03" => $user_category_03,
-                //                            "user_category_04" => $user_category_04,
-                //                            "user_category_05" => $user_category_05
-                //                        ]
-                //                    ];
-                //                }
-
-                //form 1 deliverables
-                //                $form_one_deliverables = DB::table('form_one_deliverables')
-                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_deliverables.form_one_id')
-                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                //                    ->where('form_two.id', $id)->get();
-
-                //                if (!($form_one_deliverables == Null)) {
-                //                    $deliverables_01 = Null;
-                //                    $deliverables_02 = Null;
-                //                    $deliverables_03 = Null;
-                //                    $deliverables_04 = Null;
-                //                    $deliverables_05 = Null;
-                //                    $deliverables_06 = Null;
-                //                    $deliverables_07 = Null;
-                //
-                //                    foreach ($form_one_deliverables as $deliverable) {
-                //                        if ($deliverable->field_value == 'Executable software') {
-                //                            $deliverables_01 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'Licences') {
-                //                            $deliverables_02 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'User Manual (for front end uses)') {
-                //                            $deliverables_03 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'Development Guide') {
-                //                            $deliverables_04 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'Technical Manual') {
-                //                            $deliverables_05 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'Sustainability Plan') {
-                //                            $deliverables_06 = $deliverable->field_value;
-                //                        } else if ($deliverable->field_value == 'Source Code') {
-                //                            $deliverables_07 = $deliverable->field_value;
-                //                        }
-                //                    }
-                //
-                //                    $deliverables = [
-                //                        "deliverable" => [
-                //                            "deliverables_01" => $deliverables_01,
-                //                            "deliverables_02" => $deliverables_02,
-                //                            "deliverables_03" => $deliverables_03,
-                //                            "deliverables_04" => $deliverables_04,
-                //                            "deliverables_05" => $deliverables_05,
-                //                            "deliverables_06" => $deliverables_06,
-                //                            "deliverables_07" => $deliverables_07
-                //                        ]
-                //                    ];
-                //                }
-
-                //form one funding sources
-
-                // $form_one_funding_sources = DB::table('form_one_funding_source')->where('form_one_id',$id)->get();
-                //                $form_one_funding_sources = DB::table('form_one_funding_source')
-                //                    ->leftjoin('form_one', 'form_one.id', '=', 'form_one_funding_source.form_one_id')
-                //                    ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                //                    ->where('form_two.id', $id)->get();
-                //
-                //                if (!($form_one_funding_sources == Null)) {
-                //                    $funding_source_01 = Null;
-                //                    $funding_source_02 = Null;
-                //                    $funding_source_03 = Null;
-                //                    $funding_source_04 = Null;
-                //
-                //                    foreach ($form_one_funding_sources as $funding) {
-                //                        if ($funding->field_value == 'GoSL') {
-                //                            $funding_source_01 = $funding->field_value;
-                //                        } else if ($funding->field_value == 'UN body') {
-                //                            $funding_source_02 = $funding->field_value;
-                //                        } else if ($funding->field_value == 'Private institute') {
-                //                            $funding_source_03 = $funding->field_value;
-                //                        } else if ($funding->field_value == 'Other') {
-                //                            $funding_source_04 = $funding->field_value;
-                //                        }
-                //                    }
-                //
-                //                    $funding_sources = [
-                //                        "source" => [
-                //                            "funding_source_01" => $funding_source_01,
-                //                            "funding_source_02" => $funding_source_02,
-                //                            "funding_source_03" => $funding_source_03,
-                //                            "funding_source_04" => $funding_source_04
-                //                        ]
-                //                    ];
-                //                }
-
-
-                //Get Files
-                // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
-                //    $AllFiles2 = DB::table('form_two_file_upload')
-                // ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
-                // ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-                // ->where('form_two.id',$id)->get();
 
                 $AllFiles = DB::table('form_three_file_upload')
                     ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
@@ -2441,53 +2219,6 @@ class WebController extends Controller
                     //  dd($allFiles);
                 }
 
-                // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
-                //   $AllFiles2 = DB::table('form_two_file_upload')
-                // ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
-                // ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-                // ->where('form_two.id',$id)->get();
-
-                // if(!($AllFiles2 == Null)){
-                //      $software_architectureFile = Null;
-                //      $software_architecturePath = Null;
-                //      $database_structureFile = Null;
-                //      $database_structurePath = Null;
-                //      $technical_standardsFile = Null;
-                //      $technical_standardsPath = Null;
-                //      $security_certificatesFile = Null;
-                //      $security_certificatesPath = Null;
-
-                //      foreach($AllFiles2 as $file){
-                //          if($file->file_path == 'uploads/software_architecture/'){
-                //              $software_architectureFile = $file->file_name;
-                //              $software_architecturePath =  "software_architecture";
-                //          }else if($file->file_path == 'uploads/database_structure/'){
-                //              $database_structureFile = $file->file_name;
-                //              $database_structurePath = "database_structure";
-                //          } else if($file->file_path == 'uploads/techAndinteratibility/'){
-                //              $technical_standardsFile = $file->file_name;
-                //              $technical_standardsPath = "techAndinteratibility";
-                //          } else if ($file->file_path == 'uploads/security_certificates/'){
-                //              $security_certificatesFile = $file->file_name;
-                //              $security_certificatesPath = "security_certificates";
-                //          }
-                //      }
-
-                //      $allFiles2 = [
-                //          "files" => [
-                //              "software_architectureFile"=> $software_architectureFile,
-                //              "database_structureFile"=> $database_structureFile,
-                //              "technical_standardsFile"=> $technical_standardsFile,
-                //              "security_certificatesFile"=> $security_certificatesFile,
-                //              "software_architecturePath"=> $software_architecturePath,
-                //              "database_structurePath"=> $database_structurePath,
-                //              "technical_standardsPath"=> $technical_standardsPath,
-                //              "security_certificatesPath"=> $security_certificatesPath
-                //          ]
-                //      ];
-
-                // }
-
                 // dd($form_one_data);
                 $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
                 //   dd($implemented_places);
@@ -2495,7 +2226,7 @@ class WebController extends Controller
                 $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
                     CURLOPT_RETURNTRANSFER => true,
                     CURLOPT_ENCODING => "",
                     CURLOPT_TIMEOUT => 30000,
@@ -2592,7 +2323,7 @@ class WebController extends Controller
                 $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+                    CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
                     CURLOPT_RETURNTRANSFER => true,
                     CURLOPT_ENCODING => "",
                     CURLOPT_TIMEOUT => 30000,
@@ -2826,13 +2557,6 @@ class WebController extends Controller
     {
 
         $id = $id;
-        //        $form_one_data =  DB::table('form_one')
-        //            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-        //            ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
-        //            ->where('form_two.id', $id)
-        //            ->orderBy('form_two_comment.id', 'desc')
-        //            ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment')->first();
 
         $form_one_data =  DB::table('form_two')
             ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
@@ -2895,11 +2619,6 @@ class WebController extends Controller
             ];
         }
 
-        //Form one user category
-        //        $form_one_user_category = DB::table('form_one_user_category')
-        //            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-        //            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //            ->where('form_two.id', $id)->get();
         $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
 
@@ -3113,14 +2832,6 @@ class WebController extends Controller
     {
 
         $id = $id;
-        // $form_one_data =  DB::table('form_one')
-        //     ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //     ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-        //     ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
-        //     ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-        //     ->where('form_three.id', $id)
-        //     ->orderBy('form_three_comment.id', 'desc')
-        //     ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
 
         $form_one_data =  DB::table('form_three')
             ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
@@ -3294,84 +3005,6 @@ class WebController extends Controller
             ];
         }
 
-
-        //Get Files
-        // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
-
-
-        // if(!($AllFiles == Null)){
-        //      $licenFile = Null;
-        //      $licenFilePath = Null;
-        //      $proposedSolutionFile = Null;
-        //      $proposedSolutionFilePath = Null;
-
-        //      foreach($AllFiles as $file){
-        //          if($file->file_path == 'uploads/proposed_solution/'){
-        //              $proposedSolutionFile = $file->file_name;
-        //              $proposedSolutionFilePath =  "proposed_solution";
-        //          }else if($file->file_path == 'uploads/licensing_type/'){
-        //              $licenFile = $file->file_name;
-        //              $licenFilePath = "licensing_type";
-        //          }
-        //      }
-
-        //      $allFiles = [
-        //          "files" => [
-        //              "licenFile"=> $licenFile,
-        //              "proposedSolutionFile"=> $proposedSolutionFile,
-        //              "licenFilePath"=> $licenFilePath,
-        //              "proposedSolutionFilePath"=> $proposedSolutionFilePath
-        //          ]
-        //      ];
-
-        // }
-
-        //        $AllFiles2 = DB::table('form_two_file_upload')
-        // ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
-        // ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-        // ->where('form_two.id',$id)->get();
-
-        // if(!($AllFiles2 == Null)){
-        //      $software_architectureFile = Null;
-        //      $software_architecturePath = Null;
-        //      $database_structureFile = Null;
-        //      $database_structurePath = Null;
-        //      $technical_standardsFile = Null;
-        //      $technical_standardsPath = Null;
-        //      $security_certificatesFile = Null;
-        //      $security_certificatesPath = Null;
-
-        //      foreach($AllFiles2 as $file){
-        //          if($file->file_path == 'uploads/software_architecture/'){
-        //              $software_architectureFile = $file->file_name;
-        //              $software_architecturePath =  "software_architecture";
-        //          }else if($file->file_path == 'uploads/database_structure/'){
-        //              $database_structureFile = $file->file_name;
-        //              $database_structurePath = "database_structure";
-        //          } else if($file->file_path == 'uploads/techAndinteratibility/'){
-        //              $technical_standardsFile = $file->file_name;
-        //              $technical_standardsPath = "techAndinteratibility";
-        //          } else if ($file->file_path == 'uploads/security_certificates/'){
-        //              $security_certificatesFile = $file->file_name;
-        //              $security_certificatesPath = "security_certificates";
-        //          }
-        //      }
-
-        //      $allFiles2 = [
-        //          "files" => [
-        //              "software_architectureFile"=> $software_architectureFile,
-        //              "database_structureFile"=> $database_structureFile,
-        //              "technical_standardsFile"=> $technical_standardsFile,
-        //              "security_certificatesFile"=> $security_certificatesFile,
-        //              "software_architecturePath"=> $software_architecturePath,
-        //              "database_structurePath"=> $database_structurePath,
-        //              "technical_standardsPath"=> $technical_standardsPath,
-        //              "security_certificatesPath"=> $security_certificatesPath
-        //          ]
-        //      ];
-
-        // }
-
         $AllFiles3 = DB::table('form_three_file_upload')
             ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
             ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
@@ -3414,7 +3047,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -3447,7 +3081,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -3485,7 +3120,8 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
+            // CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_c%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -3716,13 +3352,6 @@ class WebController extends Controller
     public function preview_form_two($id)
     {
         $id = $id;
-        //        $form_one_data =  DB::table('form_one')
-        //            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
-        //            ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
-        //            ->where('form_two.id', $id)
-        //            ->orderBy('form_two_comment.id', 'desc')
-        //            ->select('form_one.*', 'form_two.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment')->first();
 
         $form_one_data =  DB::table('form_two')
             ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
@@ -3782,11 +3411,6 @@ class WebController extends Controller
             ];
         }
 
-        //Form one user category
-        //        $form_one_user_category = DB::table('form_one_user_category')
-        //            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_user_category.form_one_id')
-        //            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //            ->where('form_two.id', $id)->get();
         $form_one_user_category = DB::table('form_two_user_category')->where('form_two_id', $id)->get();
 
 
@@ -4000,14 +3624,6 @@ class WebController extends Controller
     public function preview_form_three($id)
     {
         $id = $id;
-        //        $form_one_data =  DB::table('form_one')
-        //            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-        //            ->join('form_three', 'form_three.form_two_id', '=', 'form_two.id')
-        //            ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
-        //            ->leftjoin('form_three_comment', 'form_three_comment.form_three_id', '=', 'form_three.id')
-        //            ->where('form_three.id', $id)
-        //            ->orderBy('form_three_comment.id', 'desc')
-        //            ->select('form_one.*', 'form_two.*', 'form_three.*', 'form_three_comment.comment')->first();
 
         $form_one_data =  DB::table('form_three')
             ->leftjoin('form_three_file_upload', 'form_three_file_upload.form_three_id', '=', 'form_three.id')
@@ -4181,84 +3797,6 @@ class WebController extends Controller
             ];
         }
 
-
-        //Get Files
-        // $AllFiles = DB::table('form_one_file_upload')->where('form_one_id',$id)->get();
-
-
-        // if(!($AllFiles == Null)){
-        //      $licenFile = Null;
-        //      $licenFilePath = Null;
-        //      $proposedSolutionFile = Null;
-        //      $proposedSolutionFilePath = Null;
-
-        //      foreach($AllFiles as $file){
-        //          if($file->file_path == 'uploads/proposed_solution/'){
-        //              $proposedSolutionFile = $file->file_name;
-        //              $proposedSolutionFilePath =  "proposed_solution";
-        //          }else if($file->file_path == 'uploads/licensing_type/'){
-        //              $licenFile = $file->file_name;
-        //              $licenFilePath = "licensing_type";
-        //          }
-        //      }
-
-        //      $allFiles = [
-        //          "files" => [
-        //              "licenFile"=> $licenFile,
-        //              "proposedSolutionFile"=> $proposedSolutionFile,
-        //              "licenFilePath"=> $licenFilePath,
-        //              "proposedSolutionFilePath"=> $proposedSolutionFilePath
-        //          ]
-        //      ];
-
-        // }
-
-        //        $AllFiles2 = DB::table('form_two_file_upload')
-        // ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
-        // ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-        // ->where('form_two.id',$id)->get();
-
-        // if(!($AllFiles2 == Null)){
-        //      $software_architectureFile = Null;
-        //      $software_architecturePath = Null;
-        //      $database_structureFile = Null;
-        //      $database_structurePath = Null;
-        //      $technical_standardsFile = Null;
-        //      $technical_standardsPath = Null;
-        //      $security_certificatesFile = Null;
-        //      $security_certificatesPath = Null;
-
-        //      foreach($AllFiles2 as $file){
-        //          if($file->file_path == 'uploads/software_architecture/'){
-        //              $software_architectureFile = $file->file_name;
-        //              $software_architecturePath =  "software_architecture";
-        //          }else if($file->file_path == 'uploads/database_structure/'){
-        //              $database_structureFile = $file->file_name;
-        //              $database_structurePath = "database_structure";
-        //          } else if($file->file_path == 'uploads/techAndinteratibility/'){
-        //              $technical_standardsFile = $file->file_name;
-        //              $technical_standardsPath = "techAndinteratibility";
-        //          } else if ($file->file_path == 'uploads/security_certificates/'){
-        //              $security_certificatesFile = $file->file_name;
-        //              $security_certificatesPath = "security_certificates";
-        //          }
-        //      }
-
-        //      $allFiles2 = [
-        //          "files" => [
-        //              "software_architectureFile"=> $software_architectureFile,
-        //              "database_structureFile"=> $database_structureFile,
-        //              "technical_standardsFile"=> $technical_standardsFile,
-        //              "security_certificatesFile"=> $security_certificatesFile,
-        //              "software_architecturePath"=> $software_architecturePath,
-        //              "database_structurePath"=> $database_structurePath,
-        //              "technical_standardsPath"=> $technical_standardsPath,
-        //              "security_certificatesPath"=> $security_certificatesPath
-        //          ]
-        //      ];
-
-        // }
-
         $AllFiles3 = DB::table('form_three_file_upload')
             ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
             ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
@@ -4302,14 +3840,6 @@ class WebController extends Controller
 
     public function addNew_health_system(Request $request)
     {
-
-        // $request->validate(
-        //     [
-        //         "system_name"  => 'required',
-        //         "short_code"          => 'required'
-        //     ],
-        // );
-
 
         $data = array();
 
