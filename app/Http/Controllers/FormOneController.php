@@ -1046,7 +1046,7 @@ class FormOneController extends Controller
 
     public function form_one_edit(Request $request){
         $request->validate([
-            
+
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
