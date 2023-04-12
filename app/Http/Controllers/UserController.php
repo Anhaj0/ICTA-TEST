@@ -279,7 +279,7 @@ class UserController extends Controller
       //  dd($request->all());
         $request->validate(
             [
-                "institution_name"  => 'required',
+                "institution_name"  => 'required|unique:other_institution',
                 "latitude"          => 'required|numeric|between:5,10.00',
                 "longitude"         => 'required|numeric|between:79,82.00',
                 "location"         => 'required',
@@ -462,7 +462,7 @@ We’ll review your account and notify once reviewed."
             $details = [
                 'title' => "New User Registration",
                 'user' => "Dear sir,",
-                'body' => "Your Account has been approved by SLDHA.Please use user credentials to login to the system."
+                'body' => "Your Account has been approved by SLDHA. Please use user credentials to login to the system."
             ];
 
             try {
