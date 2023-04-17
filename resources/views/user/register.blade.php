@@ -224,6 +224,9 @@
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
                                         Oraganizations</option>
                                 </select>
+                                @if($errors->has('organization_type'))
+                                    <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
+                                @endif
                             </div>
                         </div>
 
@@ -248,6 +251,7 @@
                                         @endfor
 
                                     </select>
+
                                 </div>
                                 <input type="text" value="{{ old('other_organization_copy') }}"
                                     name="other_organization_copy" id="other_organization_copy" hidden>
@@ -261,6 +265,13 @@
                                     New
                                 </button>
                             </div>
+                            @if($errors->has('organization_type'))
+                                <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
+                            @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
+                                <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
+                            @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
+                                <div class="text-danger center">{{ $errors->first('other_organization_copy') }}</div>
+                            @endif
                         </div>
 
 
@@ -283,6 +294,14 @@
                                         @endif
                                     @endfor
                                 </select>
+                                @if($errors->has('organization_type'))
+                                    <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
+                                @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
+                                    <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
+                                @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
+                                    <div class="text-danger center">{{ $errors->first('other_organization_copy') }}</div>
+                                @endif
+
                                 <input class="save_input" type="text" name="ministry_organization_copy"
                                     id="ministry_organization_copy" value="{{ old('ministry_organization_copy') }}"
                                     hidden>
