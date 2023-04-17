@@ -342,7 +342,18 @@ class UserController extends Controller
                 "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:150',
                 "reason" =>  'required|regex:/^[\pL\s\0-9]+$/u|max:255',
                 "contact_num" => 'required|numeric|digits:10',
-                "email" => 'required|email|unique:user',
+                "email" => 'required|email|unique:user||regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
+                'organization_type' => 'required',
+                'ministry_organization_copy' => function($attribute, $value, $fail) use ($request) {
+                    if ($request->input('organization_type') === 'ministry' && empty($value)) {
+                        $fail('Select MOH institution name');
+                    }
+                },
+                'other_organization_copy' => function($attribute, $value, $fail) use ($request) {
+                    if ($request->input('organization_type') === 'other' && empty($value)) {
+                        $fail('Select other institution name');
+                    }
+                },
                 "password" => [
                     'required',
                     Password::min(8)
@@ -378,7 +389,7 @@ class UserController extends Controller
                 "reason.max" => 'Registration Reason may not be greater than 255 characters.',
                 "password.required" => "Password field is Required",
                 "confirm_password.required" => "Confirm Password field is Required",
-                "confirm_password.same" => "Confirm Password not Match"
+                "confirm_password.same" => "Confirm Password not Match",
 
             ]
         );
