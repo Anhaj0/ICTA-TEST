@@ -492,6 +492,7 @@ We’ll review your account and notify once reviewed."
     public function forgetpassword(Request $request)
     {
 
+       // dd($request->all());
         $request->validate(
             [
                 "email" => "required|email|exists:user",
@@ -510,19 +511,24 @@ We’ll review your account and notify once reviewed."
         ]);
 
         $user = DB::table('user')->where('email', $request->email)->first();
-
-        $details = [
-            'title' => "Password Reset Request",
-            'user' => "Hello $user->first_name,",
-            'body' => "There was a request to change your password.
+       // dd($user);
+        if ($user->moh_status == 2){
+            return back()->with('error', 'You have rejected by SLDHA.');
+        }else {
+            $details = [
+                'title' => "Password Reset Request",
+                'user' => "Hello $user->first_name,",
+                'body' => "There was a request to change your password.
 If you did not make this request then please ignore this email.",
-            'body2' =>  "Otherwise, please click the below link to change your password:",
-            'token' => $token
-        ];
+                'body2' =>  "Otherwise, please click the below link to change your password:",
+                'token' => $token
+            ];
 
-        Mail::to($request->email)->send(new \App\Mail\PasswordResetRequest($details));
+            Mail::to($request->email)->send(new \App\Mail\PasswordResetRequest($details));
 
-        return back()->with('success', 'We have e-mailed your password reset link, Please check mail box');
+            return back()->with('success', 'We have e-mailed your password reset link, Please check mail box');
+        }
+
     }
 
 
