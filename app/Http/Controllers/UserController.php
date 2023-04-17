@@ -354,12 +354,6 @@ class UserController extends Controller
                         $fail('Select other institution name');
                     }
                 },
-
-        //  'ministry_organization_copy' => 'required_without:other_organization_copy',
-              //  'other_organization_copy' => 'required_without:ministry_organization_copy',
-
-        // "ministry_organization_copy" => 'required_without_all:other_organization_copy',
-               // "other_organization_copy" => 'required_without_all:ministry_organization_copy',
                 "password" => [
                     'required',
                     Password::min(8)
@@ -396,7 +390,6 @@ class UserController extends Controller
                 "password.required" => "Password field is Required",
                 "confirm_password.required" => "Confirm Password field is Required",
                 "confirm_password.same" => "Confirm Password not Match",
-               // 'required_without' => 'Please select institution name',
 
             ]
         );
