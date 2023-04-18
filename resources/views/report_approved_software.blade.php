@@ -75,7 +75,7 @@
                                         <div class="form-row pl-3 pr-3">
 
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Health Institution Type</label>
+                                                <label>Form Status</label>
                                                 <div style="display: flex; margin-top:5px;">
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
