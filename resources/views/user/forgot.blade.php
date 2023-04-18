@@ -1,31 +1,43 @@
  @include('web_layout.header')
   <body style="background-color: #9EDDFF;" class="center">
 
-   <div class="container h-custom">    
+   <div class="container h-custom">
 
     <div class="container p-5 center">
       <div class="card shadow-2-strong" style="border-radius: 1rem;">
         <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
    <h1><span class="badge ">Sri Lanka Digital Health Atlas Password Reset</span></h1>
   </div>
-    @if(Session::has('success'))
-                <div class="alert alert-success">
-                    {{ Session::get('success') }}
-                    @php
-                        Session::forget('success');
-                        header("refresh:5;url=/");
-                    @endphp
-                </div>
-        @endif
-   @if(Session::has('fail'))
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-        {{ Session::get('fail') }}
-        @php
-            Session::forget('fail');
-        @endphp
-    </div>
-    @endif
+
       <div class="card-body p-5 text-center">
+          <div class="p-2">
+              @if(Session::has('success'))
+                  <div class="alert alert-success">
+                      {{ Session::get('success') }}
+                      @php
+                          Session::forget('success');
+                          header("refresh:5;url=/");
+                      @endphp
+                  </div>
+              @endif
+              @if(Session::has('error'))
+                  <div class="alert alert-danger">
+                      {{ Session::get('error') }}
+                      @php
+                          Session::forget('error');
+                          header("refresh:5;url=/");
+                      @endphp
+                  </div>
+              @endif
+              @if(Session::has('fail'))
+                  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                      {{ Session::get('fail') }}
+                      @php
+                          Session::forget('fail');
+                      @endphp
+                  </div>
+              @endif
+          </div>
 
   <form action="{{ route('user.forgot') }}" method="POST">
    @csrf
@@ -38,16 +50,15 @@
     </div>
   </div>
 
-  
-  
+
   <div class="form-group row p-2 center">
     <div class="col-10 text-center">
-      <button type="submit" class="btn btn-info btn-block p-2">Send Password Reset Mail</button>     
+      <button type="submit" class="btn btn-info btn-block p-2">Send Password Reset Mail</button>
     </div>
   </div>
   </form>
     <div class="form-group row p-2 center">
-    <div class="col-10 text-center">  
+    <div class="col-10 text-center">
        <button type="button" onclick="window.location='{{ URL::to('/') }}'" class="btn btn-secondary btn-block p-2">Back</button>
     </div>
   </div>
@@ -64,7 +75,7 @@
 
 
   </div>
-   
+
   </body>
 
   <script>
@@ -72,8 +83,8 @@
         const map = new Map({
          // basemap: "streets-vector"
           basemap: "topo-vector"
-         
-        });   
+
+        });
 
         const view = new MapView({
           container: "viewDiv",
@@ -81,8 +92,8 @@
           zoom: 8,
           center: [80.767102,7.874093] // longitude, latitude
         });
-		
-		
+
+
 		const template = {
           // autocasts as new PopupTemplate()
           title: "{hospital_n}",
@@ -150,9 +161,9 @@
             }
           ]
         };
-		
-		
-		
+
+
+
 		const labelClass = {
           // autocasts as new LabelClass()
           symbol: {
@@ -170,7 +181,7 @@
             expression: "$feature.hospital_n"
           }
         };
-		
+
 
         const District_General_Hospital = new FeatureLayer({
           url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/2",
@@ -189,9 +200,9 @@
 		  popupTemplate: template,
 		  labelingInfo: [labelClass],
         });
-		
-		
-		
+
+
+
 
         map.add(District_General_Hospital);
         map.add(Divisional_Hospital);
@@ -208,7 +219,7 @@
       $('.bs-canvas-left').addClass('ml-0');
     return false;
   });
-  
+
   $(document).on('click', '.bs-canvas-close, .bs-canvas-overlay', function(){
     var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $('.bs-canvas');
     elm.removeClass('mr-0 ml-0');
@@ -217,5 +228,5 @@
   });
 });
     </script>
-  
+
 </html>
