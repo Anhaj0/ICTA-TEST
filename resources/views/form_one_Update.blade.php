@@ -151,6 +151,7 @@
                             placeholder="Enter Name of the Health Information System/Digital Health Solution"
                             id="system_name"
                             onkeyup="check_dataset(id)"
+                            readonly
                           />
                           @if ($errors->has('system_name'))
                           <span class="text-danger">{{ $errors->first('system_name') }}</span>
@@ -1681,6 +1682,7 @@
                       name="moh_updated"
                       placeholder="YYYY-MM-DD"
                       value="{{ old('moh_updated') }}"
+                      disabled
 
                     />
                       @endif

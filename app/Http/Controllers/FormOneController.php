@@ -445,7 +445,7 @@ class FormOneController extends Controller
                     'body' => "Your Enlistment Application form approved by Head of Institution."
                 ];
 
-               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
 
            } else if($request->status == 2){
 
@@ -455,7 +455,7 @@ class FormOneController extends Controller
                     'body' => "Your Enlistment Application form rejected by Head of Institution."
                 ];
 
-               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
 
          } else {
             $details = [
@@ -464,7 +464,7 @@ class FormOneController extends Controller
                 'body' => "Your Enlistment Application form reverted by Head of Institution.Please try again."
             ];
 
-            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+            Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
         }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();
@@ -846,8 +846,8 @@ class FormOneController extends Controller
                         Please continue next level approval process through system"
                 ];
 
-               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-               Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+               Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
 
            } else if($request->moh_status == 2){
 
@@ -857,8 +857,8 @@ class FormOneController extends Controller
                     'body' => "Your Enlistment Application form rejected by Ministry of Health."
                 ];
 
-               Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-               Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+               Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+               Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
 
            } else {
             $details = [
@@ -868,8 +868,8 @@ class FormOneController extends Controller
                         Please try again."
             ];
 
-            Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-            Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+            Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+            Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
         }
 
             return back()->with('success',"Form Submitted Successfully...!")->withInput();

@@ -479,7 +479,7 @@ class FormThreeController extends Controller
                     'body' => "Your Enlistment Application form approved by Head of Institution."
                 ];
 
-                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+                Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
             } else {
 
                 $details = [
@@ -488,7 +488,7 @@ class FormThreeController extends Controller
                     'body' => "Your Enlistment Application form rejected by Head of Institution.Please try again."
                 ];
 
-                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
+                Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
             }
 
             $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->where("system_name", "=", $request->system_name)->get();
@@ -691,8 +691,8 @@ class FormThreeController extends Controller
                     'body' => "Your Enlistment Application form approved by Ministry of Health and Published.Thank you for using Sri Lanka Digital Health Atlas."
                 ];
 
-                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+                Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
             } else {
 
                 $details = [
@@ -702,8 +702,8 @@ class FormThreeController extends Controller
                         Please try again."
                 ];
 
-                Mail::to($request->applicant_email)->send(new \App\Mail\Approvedapplication($details));
-                Mail::to($request->email_of_head)->send(new \App\Mail\Approvedapplication($details));
+                Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
             }
 
             $implemented_places = DB::table("form_three_implemented_place")->where("form_three_id", "=", $id)->where("system_name", "=", $request->system_name)->get();
