@@ -203,7 +203,7 @@
                         console.log("Added", editsResult);
 
                         $.ajax({
-                            url: "{{ route('dicontinue_form') }}", // replace with your route URL
+                            url: "{{ route('dicontinue_form') }}",
                             type: "POST",
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -217,7 +217,7 @@
                             },
                             success: function(response) {
                                 console.log(response.message);
-                                // location.reload();
+                                location.reload();
                                 // log success message to console
                                 // $('#success-message').text(response.message); // display success message in HTML element
                             },
