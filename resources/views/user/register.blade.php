@@ -216,13 +216,13 @@
                                 <select class="form-control select2b4" name="organization_type"
                                     id="organization_type">
                                     <option value="{{ 'disabled' }}" selected disabled>Select type of the
-                                        oraganization</option>
+                                        organization</option>
                                     <option value="{{ 'ministry' }}"
                                         {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>MOH Institutions
                                     </option>
                                     <option value="{{ 'other' }}"
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
-                                        Oraganizations</option>
+                                        Organizations</option>
                                 </select>
                                 @if($errors->has('organization_type'))
                                     <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
