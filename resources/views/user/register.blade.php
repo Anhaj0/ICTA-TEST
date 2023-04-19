@@ -129,6 +129,7 @@
                                                     id="institution_name" placeholder="Institution Name"
                                                     value="{{ old('institution_name') }}">
                                                 <span class="text-danger" id="inst_name"></span>
+                                                <span id="institution-error" class="text-danger"></span>
                                             </div>
                                         </div>
                                         <div class="form-row">
@@ -482,7 +483,7 @@
             $('#card2').attr('hidden', true);
         });
 
-        $('#organization_type').click(function() {
+        $('#organization_type').change(function() {
             if ($(this).val() == 'ministry') {
 
                 $('#select_org_ministry').removeAttr('hidden');
@@ -659,7 +660,7 @@
                     console.log(nameErrors);
                     console.log(typeErrors);
                     console.log(locationErrors);
-                    
+
                     document.getElementById('inst_lat').innerText = "";
                     if (latitudeErrors && latitudeErrors.length > 0) {
                         var errorLat = document.getElementById('inst_lat');
@@ -824,6 +825,20 @@
             }
         }
 
+    });
+</script>
+<script>
+    $("#institution_name").on("input", function() {
+        var institution_name_val = $(this).val();
+        var pattern = /^[A-Za-z0-9 _-]+$/;
+
+        if (!pattern.test(institution_name_val)) {
+            $(this).get(0).setCustomValidity("Invalid characters.");
+            $("#institution-error").text("Invalid characters.");
+        } else {
+            $(this).get(0).setCustomValidity("");
+            $("#institution-error").text("");
+        }
     });
 </script>
 

@@ -1724,6 +1724,7 @@
 </div>
 <!-- /.content-wrapper -->
 @include('admin_layout.footer')
+
 <script>
 
     $(document).ready(function () {
