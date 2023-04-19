@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class ApplicationStatus extends Mailable
+class Pendingapplicationthree extends Mailable
 {
     use Queueable, SerializesModels;
 
