@@ -279,7 +279,7 @@ class UserController extends Controller
       //  dd($request->all());
         $request->validate(
             [
-                "institution_name"  => 'required|unique:other_institution',
+                "institution_name"  => 'required|unique:other_institution|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
                 "latitude"          => 'required|numeric|between:5,10.00',
                 "longitude"         => 'required|numeric|between:79,82.00',
                 "location"         => 'required',
@@ -295,11 +295,11 @@ class UserController extends Controller
                 "latitude.required"         =>  "Latitude field is Required",
                 "latitude.integer"          =>  "Latitude field should be integer or float value",
                 "latitude.between"   =>  "Latitude field is specified in degrees within the range [5, 10].",
-                "longitude.required"        =>  "longitude field is Required",
-                "longitude.integer"         =>  "longitude field should be integer or float value",
-                "longitude.between"  =>  "longitude field is specified in degrees within the range [79, 82].",
-                "location.required"         => "location field is Required",
-                "location.regex"            => 'location field may only contain letters and numbers.',
+                "longitude.required"        =>  "Longitude field is Required",
+                "longitude.integer"         =>  "Longitude field should be integer or float value",
+                "longitude.between"  =>  "Longitude field is specified in degrees within the range [79, 82].",
+                "location.required"         => "Location field is Required",
+                "location.regex"            => 'Location field may only contain letters and numbers.',
                 "location.max"              => 'The location may not be greater than 255 characters.',
                 "institution_type.required"         => "Institution type field is Required",
 
