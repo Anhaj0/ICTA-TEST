@@ -335,8 +335,8 @@ class UserController extends Controller
        // dd($request->all());
         $request->validate(
             [
-                "fname" => 'required|regex:/^[\pL\s\-\0-9]+$/u|max:255',
-                "lname" => 'required|regex:/^[\pL\s\-\0-9]+$/u|max:255',
+                "fname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
+                "lname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
                 // "organization_id" => 'required|max:255',
                 "designation" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
                 "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:150',

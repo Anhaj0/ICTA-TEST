@@ -1671,7 +1671,7 @@
                                 name="moh_updated"
                                 placeholder="YYYY-MM-DD"
                                 value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
-                                readonly
+                                disabled
                             />
                         @else
                             <input
@@ -1680,6 +1680,7 @@
                                 name="moh_updated"
                                 placeholder="YYYY-MM-DD"
                                 value="{{ old('moh_updated') }}"
+                                disabled
 
                             />
                         @endif
