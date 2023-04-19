@@ -492,8 +492,12 @@ class WebController extends Controller
             ->where('institution_id', $id)
             ->where('system_name', $health_s)
             ->pluck('form_three_id');
-
-        // dd($formThreeIds[0]);
+        
+        $implemented_name = DB::table('form_three_implemented_place')
+            ->select('implemented_places')
+            ->where('institution_id', $id)
+            ->where('system_name', $health_s)
+            ->get();
 
         // form one data
         if ($one_status != null) {
@@ -509,7 +513,7 @@ class WebController extends Controller
         // form two data
 
         if ($two_status != null) {
-            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
 
             $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
 
@@ -519,13 +523,20 @@ class WebController extends Controller
         }
         // dd($formThreeIds);
         //  form_three_Data
+        $places_implemented = null;
         if (count($formThreeIds) > 0) {
-                // dd('work');
-            ;
-            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            $form_three_id = $formThreeIds[0];
+
+            $places_implemented = DB::table('form_three_implemented_place')
+            ->select('implemented_places')
+            ->where('form_three_id', $form_three_id)
+            ->where('system_name', $health_s)
+            ->get();
+
+            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
         } else {
             // dd('no id');
-            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
         }
 
         $AllFiles2 = DB::table('form_two_file_upload')
@@ -613,7 +624,6 @@ class WebController extends Controller
                 ]
             ];
         }
-
         return view('overview_new', compact(
             'allFiles2',
             'form_two_developer',
@@ -624,7 +634,9 @@ class WebController extends Controller
             'funding_source',
             'owner_category',
             'user_category',
-            'allFiles'
+            'allFiles',
+            'implemented_name',
+            'places_implemented'
         ));
     }
 
