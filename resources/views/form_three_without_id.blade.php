@@ -314,6 +314,9 @@
                                 @endfor
 
                             </select>
+                            @if ($errors->any())
+                                <span class="text-danger"> Please choose the implemented places again.</span>
+                            @endif
 
                         </div>
 
