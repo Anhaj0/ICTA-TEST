@@ -16,7 +16,7 @@ class FormThreeController extends Controller
 
     public function form_three(Request $request)
     {
-        //  dd($request->all());
+         dd($request->all());
 
         $implemented_places = $request->implemented_places_copy;
         $request->validate([
