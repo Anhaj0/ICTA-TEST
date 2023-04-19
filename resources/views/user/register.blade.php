@@ -659,8 +659,8 @@
                     console.log(nameErrors);
                     console.log(typeErrors);
                     console.log(locationErrors);
-
-
+                    
+                    document.getElementById('inst_lat').innerText = "";
                     if (latitudeErrors && latitudeErrors.length > 0) {
                         var errorLat = document.getElementById('inst_lat');
                         if (errorLat) {
@@ -668,6 +668,7 @@
                         }
                     }
 
+                    document.getElementById('inst_long').innerText = "";
                     if (longitudeErrors && longitudeErrors.length > 0) {
                         var errorLong = document.getElementById('inst_long');
                         if (errorLong) {
@@ -675,6 +676,7 @@
                         }
                     }
 
+                    document.getElementById('inst_name').innerText = "";
                     if (nameErrors && nameErrors.length > 0) {
                         var errorName = document.getElementById('inst_name');
                         if (errorName) {
@@ -682,6 +684,7 @@
                         }
                     }
 
+                    document.getElementById('inst_type').innerText = "";
                     if (typeErrors && typeErrors.length > 0) {
                         var errorType = document.getElementById('inst_type');
                         if (errorType) {
@@ -689,6 +692,7 @@
                         }
                     }
 
+                    document.getElementById('inst_location').innerText = "";
                     if (locationErrors && locationErrors.length > 0) {
                         var errorLocation = document.getElementById('inst_location');
                         if (errorLocation) {
