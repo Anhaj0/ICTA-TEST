@@ -266,7 +266,7 @@
                                 </button>
                             </div>
                             @if($errors->has('organization_type'))
-                                <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
+                                <div class="text-danger center">Organization Name field is Required</div>
                             @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
                                 <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
                             @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
@@ -295,7 +295,7 @@
                                     @endfor
                                 </select>
                                 @if($errors->has('organization_type'))
-                                    <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
+                                    <div class="text-danger center">Organization Name field is Required</div>
                                 @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
                                     <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
                                 @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
