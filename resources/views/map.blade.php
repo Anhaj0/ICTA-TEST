@@ -73,6 +73,10 @@
                                <input class="form-check-input institute" type="checkbox" id="Other" value="Other">
                                <label class="form-check-label" for="Other">Other Organizations</label>
                            </div>
+                           <div class="form-check ">
+                            <input class="form-check-input institute" type="checkbox" id="Provincial_General" value="Provincial_General">
+                            <label class="form-check-label" for="Provincial_General">Provincial General Hospital</label>
+                        </div>
 
                            <div class="h-equal">
                                <div class="form-check form-check-inline pt-3">
@@ -351,6 +355,13 @@
                outFields: ["*"],
            });
 
+           const Provincial_General_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/8",
+               popupTemplate: template,
+               labelingInfo: [labelClass,labelClassCount],
+               outFields: ["*"],
+           });
+
            const All_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
            });
@@ -368,7 +379,7 @@
            map.add(Teaching_Hospital);
            map.add(SL_Boundary);
            map.add(Other_Organization);
-
+           map.add(Provincial_General_Hospital);
 
 
 
@@ -414,11 +425,12 @@
                var Specialized = dom.byId("Specialized").checked;
                var Base = dom.byId("Base").checked;
                var Other = dom.byId("Other").checked;
+               var Provincial_General = dom.byId("Provincial_General").checked;
                // var Special = dom.byId("Special").checked;
 
 
                if (District == false && Divisional == false && PMCULayer == false && MOHLayer == false &&
-                   Teaching == false && Specialized == false && Base == false && Other == false) {
+                   Teaching == false && Specialized == false && Base == false && Other == false && Provincial_General == false) {
                    $("#empty_msg").removeClass("d-none");
                } else {
                    $("#empty_msg").addClass("d-none");
@@ -448,6 +460,7 @@
                    Teaching_Hospital.definitionExpression = (where2New);
                    Specialized_Hospital.definitionExpression = (where2New);
                    Other_Organization.definitionExpression = (where2New);
+                   Provincial_General_Hospital.definitionExpression = (where2New);
                    //////////////////////////////////////////////////////////////////////////////
 
                    if (Base) {
@@ -477,6 +490,10 @@
                    if (Specialized) {
                        map.add(Specialized_Hospital);
                        where = where + ", 'Specialized Hospital' ";
+                   }
+                   if (Provincial_General) {
+                       map.add(Provincial_General_Hospital);
+                       where = where + ", 'Provincial General Hospital' ";
                    }
                    if (Other) {
                        map.add(Other_Organization);
@@ -669,6 +686,10 @@
                        {
                            layer: Teaching_Hospital,
                            title: "Teaching Hospital"
+                       },
+                       {
+                           layer: Provincial_General_Hospital,
+                           title: "Provincial General Hospital"
                        }
 
                    ]
