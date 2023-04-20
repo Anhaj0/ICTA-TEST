@@ -418,14 +418,22 @@ class WebController extends Controller
             SELECT system_name,institution_name
             FROM form_one
             WHERE form_one.institution_id = $id AND form_one.publish_status = 1
+            AND NOT EXISTS (
+                SELECT 1 FROM form_three
+                WHERE institution_id = $id AND publish_status = 1
+                    AND system_name = form_one.system_name
+                    AND institution_name = form_one.institution_name
+            )
             UNION
             SELECT system_name, institution_name
             FROM form_two
             WHERE form_two.institution_id = $id AND form_two.publish_status = 1
-            UNION
-            SELECT system_name , institution_name
-            FROM form_three
-            WHERE form_three.institution_id = $id AND form_three.publish_status = 1
+            AND NOT EXISTS (
+                SELECT 1 FROM form_three
+                WHERE institution_id = $id AND publish_status = 1
+                    AND system_name = form_two.system_name
+                    AND institution_name = form_two.institution_name
+            )
             UNION
             SELECT system_name , implemented_places as institution_name
             FROM form_three_implemented_place
@@ -531,6 +539,7 @@ class WebController extends Controller
             ->select('implemented_places')
             ->where('form_three_id', $form_three_id)
             ->where('system_name', $health_s)
+            ->where('status', 1)
             ->get();
 
             $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
