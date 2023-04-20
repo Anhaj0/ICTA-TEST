@@ -45,7 +45,8 @@
         <div class="container p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;" id="card">
                 <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
-                    <h1><span class="badge">Sri Lanka Digital Health Atlas User Register</span></h1>
+                    <h1 class="text-center"><span class="badge ">Sri Lanka Digital Health Atlas</span></h1>
+                    <h1 class="text-center"><span class="badge">User Registration</span></h1>
                     <br>
                     <div class="card" style="max-width:650px;" id="card2" hidden>
                         <div class="card-body">
@@ -178,7 +179,7 @@
                                             </div>
                                         </div>
                                         <button id="submit_btn_other" type="submit"
-                                            class="btn btn-primary my-1">Submit</button>
+                                            class="btn btn-info my-1">Submit</button>
                                     </form>
                                 </div>
                             </div>
@@ -261,9 +262,9 @@
                                 @endif
                             </div>
                             <div class="col-2">
-                                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal"
+                                <button type="button" class="btn btn-info btn-sm" data-toggle="modal"
                                     data-target="#myModal" value="">
-                                    New
+                                    Add New
                                 </button>
                             </div>
                             @if($errors->has('organization_type'))
