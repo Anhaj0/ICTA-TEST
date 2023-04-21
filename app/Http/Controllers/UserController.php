@@ -282,7 +282,7 @@ class UserController extends Controller
                 "institution_name"  => 'required|unique:other_institution|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
                 "latitude"          => 'required|numeric|between:5,10.00',
                 "longitude"         => 'required|numeric|between:79,82.00',
-                "location"         => 'required',
+                "location"         => 'required|max:80',
                 "institution_type"  => 'required'
 
             ],
@@ -299,6 +299,7 @@ class UserController extends Controller
                 "longitude.integer"         =>  "Longitude field should be integer or float value",
                 "longitude.between"  =>  "Longitude field is specified in degrees within the range [79, 82].",
                 "location.required"         => "Location field is Required",
+                "location.required"         => "The Location may not be greater than 255 characters.",
                 "location.regex"            => 'Location field may only contain letters and numbers.',
                 "location.max"              => 'The location may not be greater than 255 characters.',
                 "institution_type.required"         => "Institution type field is Required",
@@ -335,11 +336,11 @@ class UserController extends Controller
        // dd($request->all());
         $request->validate(
             [
-                "fname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
-                "lname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:255',
+                "fname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:80',
+                "lname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:80',
                 // "organization_id" => 'required|max:255',
-                "designation" => 'required|regex:/^[\pL\s\0-9]+$/u|max:255',
-                "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:150',
+                "designation" => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
+                "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
                 "reason" =>  'required|regex:/^[\pL\s\0-9]+$/u|max:255',
                 "contact_num" => 'required|numeric|digits:10',
                 "email" => 'required|email|unique:user||regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
@@ -369,16 +370,16 @@ class UserController extends Controller
             [
                 "fname.required" => "First Name field is Required",
                 "fname.regex" => 'First Name field may only contain letters and numbers.',
-                "fname.max" => 'The First Name may not be greater than 255 characters.',
+                "fname.max" => 'The First Name may not be greater than 80 characters.',
                 "lname.required" => "Last Name field is Required",
                 "lname.regex" => 'Last Name field may only contain letters and numbers.',
-                "lname.max" => 'The Last Name may not be greater than 255 characters.',
+                "lname.max" => 'The Last Name may not be greater than 80 characters.',
                 // "organization_id.required" => "Organization field is Required",
                 "designation.required" => "Designation field is Required",
                 "designation.regex" => 'Designation field may only contain letters and numbers.',
-                "designation.max" => 'Designation may not be greater than 255 characters.',
+                "designation.max" => 'Designation may not be greater than 100 characters.',
                 "user_category.required" => "User Category field is Required",
-                "user_category.max" => 'The User Category may not be greater than 150 characters.',
+                "user_category.max" => 'The User Category may not be greater than 100 characters.',
                 "email.required" => "Email Address field is Required",
                 "email.email" => "Email Address Not Valid",
                 "reason.required" => "Registration Reason field is Required",
