@@ -94,8 +94,9 @@
                         </div>
                         <div class="form-group row p-2 center">
                             <div class="col-7 col-sm-5 col-md-5 text-left">
-                                <input type="checkbox" class="form-control-input" id="exampleCheck1">
-                                <label class="form-control-label" for="exampleCheck1">Remember me</label>
+                                <input type="checkbox" name="remember" class="form-control-input" id="remember"
+                                    {{ old('remember') ? 'checked' : '' }}>
+                                <label class="form-control-label" for="remember">Remember me</label>
                             </div>
                             <div class="col-7 col-sm-5 col-md-5 text-right">
                                 <!-- <input type="checkbox" class="form-control-input" id="exampleCheck1"> -->
