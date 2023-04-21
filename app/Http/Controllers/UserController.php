@@ -35,12 +35,18 @@ class UserController extends Controller
             ]
         );
 
+        $credentials = $request->only('email', 'password');
+        $remember = $request->has('remember');    
+
         $userData = DB::table('user')->where("email", "=", $request->email)->first();
 
         if ($userData) {
             if ($userData->moh_status == 1) {
-                $isMatch = Hash::check($request->password, $userData->password);
-                if ($isMatch) {
+                if (Auth::attempt($credentials, $remember)) {
+                //     dd('checked');
+                // }
+                // $isMatch = Hash::check($request->password, $userData->password);
+                // if ($isMatch) {
                     $request->session()->put("user_id", $userData->id);
                     $request->session()->put("email", $userData->email);
                     $request->session()->put("fname", $userData->first_name);
