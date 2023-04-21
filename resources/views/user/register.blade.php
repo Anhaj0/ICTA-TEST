@@ -2,6 +2,11 @@
 
 <style>
     /* Default styles */
+
+    #card {
+        min-width: 80%;
+    }
+
     .badge {
         display: inline-block;
         padding: 0.25em 0.4em;
@@ -16,6 +21,10 @@
     }
 
     @media (max-width: 575.98px) {
+        #card {
+            min-width: 80%;
+        }
+
         .p-2 {
             padding: 0rem !important;
         }
@@ -44,7 +53,7 @@
     <div class="container h-custom">
         <div class="container p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;" id="card">
-                <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
+                <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white; display: grid; justify-content: center;">
                     <h1 class="text-center"><span class="badge ">Sri Lanka Digital Health Atlas</span></h1>
                     <h1 class="text-center"><span class="badge">User Registration</span></h1>
                     <br>
@@ -226,7 +235,7 @@
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
                                         Organizations</option>
                                 </select>
-                                @if($errors->has('organization_type'))
+                                @if ($errors->has('organization_type'))
                                     <div class="text-danger center">{{ $errors->first('organization_type') }}</div>
                                 @endif
                             </div>
@@ -267,10 +276,11 @@
                                     Add New
                                 </button>
                             </div>
-                            @if($errors->has('organization_type'))
+                            @if ($errors->has('organization_type'))
                                 <div class="text-danger center">Organization Name field is Required</div>
                             @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
-                                <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
+                                <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}
+                                </div>
                             @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
                                 <div class="text-danger center">{{ $errors->first('other_organization_copy') }}</div>
                             @endif
@@ -296,12 +306,14 @@
                                         @endif
                                     @endfor
                                 </select>
-                                @if($errors->has('organization_type'))
+                                @if ($errors->has('organization_type'))
                                     <div class="text-danger center">Organization Name field is Required</div>
                                 @elseif(old('organization_type') === 'ministry' && $errors->has('ministry_organization_copy'))
-                                    <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}</div>
+                                    <div class="text-danger center">{{ $errors->first('ministry_organization_copy') }}
+                                    </div>
                                 @elseif(old('organization_type') === 'other' && $errors->has('other_organization_copy'))
-                                    <div class="text-danger center">{{ $errors->first('other_organization_copy') }}</div>
+                                    <div class="text-danger center">{{ $errors->first('other_organization_copy') }}
+                                    </div>
                                 @endif
 
                                 <input class="save_input" type="text" name="ministry_organization_copy"
