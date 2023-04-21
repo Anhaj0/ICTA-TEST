@@ -2,6 +2,16 @@
 
 <style>
     /* Default styles */
+    .card {
+        min-width: 60%;
+    }
+
+    .p-5 {
+        min-width: 100%;
+        padding: 1rem !important;
+
+    }
+
     .badge {
         display: inline-block;
         padding: 0.25em 0.4em;
@@ -16,7 +26,12 @@
     }
 
     @media (max-width: 575.98px) {
+        .card {
+            min-width: 60%;
+        }
+
         .p-5 {
+            min-width: 100%;
             padding: 1rem !important;
         }
 
@@ -40,8 +55,11 @@
     <div class="container h-custom">
         <div class="container p-5 center">
             <div class="card shadow-2-strong" style="border-radius: 1rem;">
-                <div class="card-header p-4 " style="border-radius: 1rem 1rem 0 0; background-color: white;">
-                    <h1><span class="badge ">Sri Lanka Digital Health Atlas User Login</span></h1>
+                <div class="card-header p-4 "
+                    style="border-radius: 1rem 1rem 0 0; background-color: white; display: grid;
+                justify-content: center; ">
+                    <h1><span class="badge ">Sri Lanka Digital Health Atlas</span></h1>
+                    <h1 class="text-center"><span class="badge">User Login</span></h1>
                 </div>
                 <div class="card-body p-5 text-center">
 
