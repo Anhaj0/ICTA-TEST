@@ -36,7 +36,7 @@ class UserController extends Controller
         );
 
         $credentials = $request->only('email', 'password');
-        $remember = $request->has('remember');    
+        $remember = $request->has('remember');
 
         $userData = DB::table('user')->where("email", "=", $request->email)->first();
 
@@ -342,8 +342,8 @@ class UserController extends Controller
        // dd($request->all());
         $request->validate(
             [
-                "fname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:80',
-                "lname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:80',
+                "fname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:50',
+                "lname" => 'required|regex:/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/|max:50',
                 // "organization_id" => 'required|max:255',
                 "designation" => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
                 "user_category" => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
@@ -376,10 +376,10 @@ class UserController extends Controller
             [
                 "fname.required" => "First Name field is Required",
                 "fname.regex" => 'First Name field may only contain letters and numbers.',
-                "fname.max" => 'The First Name may not be greater than 80 characters.',
+                "fname.max" => 'The First Name may not be greater than 50 characters.',
                 "lname.required" => "Last Name field is Required",
                 "lname.regex" => 'Last Name field may only contain letters and numbers.',
-                "lname.max" => 'The Last Name may not be greater than 80 characters.',
+                "lname.max" => 'The Last Name may not be greater than 50 characters.',
                 // "organization_id.required" => "Organization field is Required",
                 "designation.required" => "Designation field is Required",
                 "designation.regex" => 'Designation field may only contain letters and numbers.',
