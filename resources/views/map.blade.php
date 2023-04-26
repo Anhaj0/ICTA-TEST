@@ -74,9 +74,11 @@
                                <label class="form-check-label" for="Other">Other Organizations</label>
                            </div>
                            <div class="form-check ">
-                            <input class="form-check-input institute" type="checkbox" id="Provincial_General" value="Provincial_General">
-                            <label class="form-check-label" for="Provincial_General">Provincial General Hospital</label>
-                        </div>
+                               <input class="form-check-input institute" type="checkbox" id="Provincial_General"
+                                   value="Provincial_General">
+                               <label class="form-check-label" for="Provincial_General">Provincial General
+                                   Hospital</label>
+                           </div>
 
                            <div class="h-equal">
                                <div class="form-check form-check-inline pt-3">
@@ -145,13 +147,19 @@
        require(["esri/Map", "esri/views/MapView", "esri/Graphic",
            "esri/layers/FeatureLayer", "esri/tasks/QueryTask", "esri/geometry/SpatialReference",
            "esri/widgets/Legend", "esri/widgets/Search",
-           "esri/layers/GraphicsLayer", "dojo/dom", "dojo/on"
+           "esri/layers/GraphicsLayer", "dojo/dom", "esri/config", "esri/core/urlUtils", "dojo/on"
        ], (Map, MapView, Graphic, FeatureLayer, QueryTask, SpatialReference, Legend, Search, GraphicsLayer, dom,
+           esriConfig, urlUtils,
            on) => {
            const map = new Map({
                // basemap: "streets-vector"
                basemap: "topo-vector"
 
+           });
+
+           urlUtils.addProxyRule({
+               urlPrefix: "gisapps.nsdi.gov.lk/server",
+               proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
            });
 
            var measureThisAction = {
@@ -233,22 +241,6 @@
                                places: 0
                            }
                        },
-                       // {
-                       //   fieldName: "telephone",
-                       //   label: "f ",
-                       //   format: {
-                       //     digitSeparator: true,
-                       //     places: 0
-                       //   }
-                       // },
-                       // {
-                       //   fieldName: "institute",
-                       //   label: "Institute ",
-                       //   format: {
-                       //     digitSeparator: true,
-                       //     places: 0
-                       //   }
-                       // }
                    ]
                }]
            };
@@ -308,42 +300,42 @@
            const Divisional_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/1",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const Base_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/0",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const MOH = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/3",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const PMCU = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/4",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const Specialized_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/6",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const Teaching_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/5",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
@@ -351,19 +343,23 @@
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/7",
                popupTemplate: template,
                title: "Hospital All - Country Boundary",
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const Provincial_General_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital/MapServer/8",
                popupTemplate: template,
-               labelingInfo: [labelClass,labelClassCount],
+               labelingInfo: [labelClass, labelClassCount],
                outFields: ["*"],
            });
 
            const All_Hospital = new FeatureLayer({
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0",
+           });
+
+           const Implemented_Places = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/MapServer/1"
            });
 
 
@@ -410,12 +406,13 @@
            });
 
 
-
            var SearchEvt = dom.byId("search");
 
            on(SearchEvt, "click", function() {
 
                //var where = " '1' = '1' ";
+
+               //hospital categories
                var where = "'No'";
                var District = dom.byId("District").checked;
                var Divisional = dom.byId("Divisional").checked;
@@ -428,13 +425,14 @@
                var Provincial_General = dom.byId("Provincial_General").checked;
                // var Special = dom.byId("Special").checked;
 
-
                if (District == false && Divisional == false && PMCULayer == false && MOHLayer == false &&
-                   Teaching == false && Specialized == false && Base == false && Other == false && Provincial_General == false) {
+                   Teaching == false && Specialized == false && Base == false && Other == false &&
+                   Provincial_General == false) {
                    $("#empty_msg").removeClass("d-none");
                } else {
                    $("#empty_msg").addClass("d-none");
                    map.removeAll();
+                   map.add(SL_Boundary);
 
                    ///////////////////////////////////////////////////System Name Filter/////////////////
 
@@ -509,10 +507,17 @@
                        var whereNew = " hospital_c IN (" + where + ")  OR (" + whereOther + ")";
                    }
 
-                   var whereJoin = whereNew + " AND " + where2New
+                   var whereJoin = whereNew + " AND " + where2New;
 
-                   console.log(whereJoin);
-                   queryHospitalCount(whereJoin).then(displayResults);
+                   var whereJoinImplemented = where2New;
+
+                   console.log(whereJoinImplemented);
+
+                   if (where2 != "") {
+                       queryHospitalCountImplemented(whereJoinImplemented).then(displayResultsImplemented);
+                   } else {
+                       queryHospitalCount(whereJoin).then(displayResults);
+                   }
 
                }
 
@@ -527,10 +532,31 @@
                title: "Hospital Count"
            });
 
+           function queryHospitalCountImplemented(where) {
+               var query = Implemented_Places.createQuery();
+               query.where = where;
+               query.outSpatialReference = new SpatialReference(4326);
+               console.log(Implemented_Places.queryFeatures(query));
+               return (Implemented_Places.queryFeatures(query));
+           }
+
+           function displayResultsImplemented(results2) {
+
+               //    map.add(resultsLayer);
+
+               var hospitalCountImplemented = (results2.features.length);
+
+               document.getElementById("count").innerHTML = "Count - " + hospitalCountImplemented;
+               resultsLayer.removeAll();
+
+           }
+
+
            function queryHospitalCount(where) {
                var query = All_Hospital.createQuery();
                query.where = where;
                query.outSpatialReference = new SpatialReference(4326);
+               console.log(All_Hospital.queryFeatures(query));
                return (All_Hospital.queryFeatures(query));
            }
 
@@ -543,71 +569,10 @@
                document.getElementById("count").innerHTML = "Count - " + hospitalCount;
                resultsLayer.removeAll();
 
-            //    const point = { //Create a point
-            //        type: "point",
-            //        longitude: 80.776157,
-            //        latitude: 7.638300
-            //    };
-            //    const simpleMarkerSymbol = {
-            //        type: "simple-marker",
-            //        color: [226, 119, 40], // Orange
-            //        outline: {
-            //            color: [255, 255, 255], // White
-            //            width: 1
-            //        }
-            //    };
-
-            //    var red = {
-            //        type: "picture-marker", // autocasts as new PictureMarkerSymbol()
-            //        url: "location.png",
-            //        width: "140px",
-            //        height: "140px"
-            //    };
-
-            //    // count number
-            //    let textSymbol = {
-            //        type: "text", // autocasts as new TextSymbol()
-            //        color: "red",
-            //        haloColor: "white",
-            //        weight: 'bold',
-            //        haloSize: "2px",
-            //        text: hospitalCount,
-            //        xoffset: -1,
-            //        yoffset: 6,
-            //        font: { // autocasts as new Font()
-            //            size: 11,
-            //            family: "Arial",
-            //            style: "normal",
-            //            weight: 'bold'
-            //        }
-            //    };
-
-
-            //    const pointGraphic = new Graphic({
-            //        geometry: point,
-            //        symbol: red
-            //    });
-            //    resultsLayer.add(pointGraphic);
-
-            //    const textGraphic = new Graphic({
-            //        geometry: point,
-            //        symbol: textSymbol
-            //    });
-            //    resultsLayer.add(textGraphic);
-            //    //var features = results.features.map(function(graphic) {
-            //    //  graphic.symbol = simpleFillSymbol;
-            //    //graphic.popupTemplate = popupTemplate;
-            //    //  return graphic;
-
-            //    //});
-            //    // view.goTo(features);
-            //    //view.zoom = 16;
-            //    // resultsLayer.addMany(features);
-            //    //console.log(features);
            }
            var where = " '1' = '1' ";
 
-           queryHospitalCount(where).then(displayResults);;
+           queryHospitalCount(where).then(displayResults);
 
            // Get the screen point from the view's click event
 
@@ -632,7 +597,7 @@
 
                        var graphic = response.results.filter(function(result) {
                            // check if the graphic belongs to the layer of interest
-                          // console.log(result.graphic.layer.title, Other_Organization.title);
+                           // console.log(result.graphic.layer.title, Other_Organization.title);
 
                            return result.graphic.layer.title == Other_Organization.title;
                        })[0].graphic;
