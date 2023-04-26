@@ -1,4 +1,4 @@
-@include('admin_layout.header')         
+@include('admin_layout.header')
 <div class="wrapper">
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -30,7 +30,7 @@
               <!-- /.card-header -->
               <div class="card-body">
                 <table id="user_details" class="table table-bordered table-striped">
-                  <thead>                  
+                  <thead>
                   <tr>
                     <th>Name</th>
                     <th>Organization</th>
@@ -39,7 +39,7 @@
                     <th>Email</th>
                     <th>Reason</th>
                     <th>Status</th>
-                
+
                   </tr>
                   </thead>
                   <tbody>
@@ -51,12 +51,12 @@
                     <td>{{ $user->user_category }}</td>
                     <td>{{ $user->email }}</td>
                     <td>{{ $user->registration_reason }}</td>
-                    <td> 
+                    <td>
                         <?php  if(session('user_category') == 'MOH - Health Information Unit Users')   { ?>
                           <a href="{{ URL::to('/edit_users/'.$user->id) }}">@if($user->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($user->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm">Pending</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
                              <?php } ?>
                   </tr>
-                  @endforeach                 
+                  @endforeach
                   </tbody>
               <!--     <tfoot>
                   <tr>

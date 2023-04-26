@@ -556,7 +556,7 @@ class FormTwoController extends Controller
                 'institution_name' => 'required',
                 'long' => 'required',
                 'lat' => 'required',
-                // 'institution_location' => 'required',
+                 'institution_location' => 'required',
                 'system_name' => 'required',
                 'focus_area' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_category' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',

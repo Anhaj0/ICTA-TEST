@@ -500,7 +500,7 @@ class WebController extends Controller
             ->where('institution_id', $id)
             ->where('system_name', $health_s)
             ->pluck('form_three_id');
-        
+
         $implemented_name = DB::table('form_three_implemented_place')
             ->select('implemented_places')
             ->where('institution_id', $id)

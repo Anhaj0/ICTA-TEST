@@ -183,6 +183,7 @@ class FormThreeController extends Controller
                 'long' => 'required',
                 'lat' => 'required',
                 'system_name' => 'required',
+                'institution_location' => 'required',
                 'focus_area' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_category' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_challenges' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
