@@ -1085,7 +1085,7 @@ $(document).ready(function () {
 
 <body>
 
-  <script src="https://js.arcgis.com/4.15/"></script>
+  {{-- <script src="https://js.arcgis.com/4.15/"></script>
   @if (Session::has('implemented_places'))
       <script type="text/javascript">
           (function() {
@@ -1177,7 +1177,7 @@ $(document).ready(function () {
 
           })();
       </script>
-  @endif
+  @endif --}}
   </body>
 
 
