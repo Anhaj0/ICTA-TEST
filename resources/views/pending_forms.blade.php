@@ -143,45 +143,70 @@
                              <?php
                          }
                          }  else { ?>
-{{--                         @switch(true)--}}
-{{--                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1)--}}
-{{--                                 <label data-status="0" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-primary btn-sm publish">Unpublish</label>--}}
-{{--                             @break--}}
-{{--                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0)--}}
-{{--                                 <label data-status="1" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-success btn-sm publish">Publish</label>--}}
-{{--                             @break--}}
-{{--                             @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)--}}
-{{--                                 <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>--}}
-{{--                             @break--}}
-{{--                             @case($form_one_data->moh_status == 0 || $form_one_data->status == 0)--}}
-{{--                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>--}}
-{{--                             @break--}}
-{{--                             @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)--}}
-{{--                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>--}}
-{{--                             @break--}}
-{{--                             @default--}}
-{{--                                 <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>--}}
+                                                    {{--                         @switch(true) --}}
+                                                    {{--                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1) --}}
+                                                    {{--                                 <label data-status="0" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-primary btn-sm publish">Unpublish</label> --}}
+                                                    {{--                             @break --}}
+                                                    {{--                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0) --}}
+                                                    {{--                                 <label data-status="1" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-success btn-sm publish">Publish</label> --}}
+                                                    {{--                             @break --}}
+                                                    {{--                             @case($form_one_data->moh_status == 2 || $form_one_data->status == 2) --}}
+                                                    {{--                                 <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> --}}
+                                                    {{--                             @break --}}
+                                                    {{--                             @case($form_one_data->moh_status == 0 || $form_one_data->status == 0) --}}
+                                                    {{--                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> --}}
+                                                    {{--                             @break --}}
+                                                    {{--                             @case($form_one_data->moh_status == 3 || $form_one_data->status == 3) --}}
+                                                    {{--                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> --}}
+                                                    {{--                             @break --}}
+                                                    {{--                             @default --}}
+                                                    {{--                                 <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> --}}
 
-{{--                         @endswitch--}}
+                                                    {{--                         @endswitch --}}
 
-                            @if($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1) <label data-status="0" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
-                         @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0) <label data-status="1" data-value="{{ $form_one_data->id }}" class="btn btn-block btn-success btn-sm publish">Publish</label>
-                         @elseif($form_one_data->moh_status == 0 && $form_one_data->status == 1 ) <a href="{{ URL::to('/approval_request_moh/'.$form_one_data->id) }}"><label class="btn btn-block btn-warning btn-sm">Pending</label></a>
-                         @elseif($form_one_data->moh_status == 2 || $form_one_data->status == 2 ) <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
-                         @elseif($form_one_data->moh_status == 3 || $form_one_data->status == 3 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                         @elseif($form_one_data->moh_status == 0 || $form_one_data->status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                         @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
-                       <?php   } ?>
-                    </td>
+                                                    @if ($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1)
+                                                        <label data-status="0" data-value="{{ $form_one_data->id }}"
+                                                            data-insti="{{ $form_one_data->institution_id }}"
+                                                            data-instn="{{ $form_one_data->institution_name }}"
+                                                            data-instt="{{ $form_one_data->institution_type }}"
+                                                            data-system="{{ $form_one_data->system_name }}"
+                                                            class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
+                                                    @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0)
+                                                        <label data-status="1" data-value="{{ $form_one_data->id }}"
+                                                            data-insti="{{ $form_one_data->institution_id }}"
+                                                            data-instn="{{ $form_one_data->institution_name }}"
+                                                            data-instt="{{ $form_one_data->institution_type }}"
+                                                            data-system="{{ $form_one_data->system_name }}"
+                                                            class="btn btn-block btn-success btn-sm publish">Publish</label>
+                                                    @elseif($form_one_data->moh_status == 0 && $form_one_data->status == 1)
+                                                        <a
+                                                            href="{{ URL::to('/approval_request_moh/' . $form_one_data->id) }}"><label
+                                                                class="btn btn-block btn-warning btn-sm">Pending</label></a>
+                                                    @elseif($form_one_data->moh_status == 2 || $form_one_data->status == 2)
+                                                        <label
+                                                            class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
+                                                    @elseif($form_one_data->moh_status == 3 || $form_one_data->status == 3)
+                                                        <label
+                                                            class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                                                    @elseif($form_one_data->moh_status == 0 || $form_one_data->status == 0)
+                                                        <label
+                                                            class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                                                    @else
+                                                        <label
+                                                            class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
+                                                    @endif
+                                                    <?php   } ?>
+                                                </td>
 
-                      <td>
-                          <a href="{{ URL::to('/preview_form_one/'.$form_one_data->id) }}"> <label class="btn btn-secondary btn-sm">Preview</label> </a>
+                                                <td>
+                                                    <a href="{{ URL::to('/preview_form_one/' . $form_one_data->id) }}">
+                                                        <label class="btn btn-secondary btn-sm">Preview</label> </a>
 
-                      </td>
-                  </tr>
-                  @endforeach
-                  </tbody>
-              <!--     <tfoot>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                    <!--     <tfoot>
                   <tr>
                    <th>Name</th>
                     <th>Organization</th>
@@ -192,105 +217,200 @@
                     <th>Action</th>
                   </tr>
                   </tfoot> -->
-                </table>
-              </div>
-              <!-- /.card-body -->
+                                </table>
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                    </div>
+                </div>
             </div>
-            <!-- /.card -->
-          </div>
-        </div>
-      </div>
-          </section>
-        </div>
-     </div>
+        </section>
+    </div>
+</div>
 @include('admin_layout.footer')
 <!-- Bootstrap 4 -->
-<script src="{{asset('admin/plugins/datatables/jquery.dataTables.min.js')}}"></script>
+<script src="{{ asset('admin/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <!-- DataTables  & Plugins -->
-<script src="{{asset('admin/plugins/datatables/jquery.dataTables.min.js')}}" src="../../plugins/datatables/jquery.dataTables.min.js"></script>
-<script src="{{asset('admin/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-responsive/js/dataTables.responsive.min.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-responsive/js/responsive.bootstrap4.min.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-buttons/js/dataTables.buttons.min.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.bootstrap4.min.js')}}"></script>
-<script src="{{asset('admin/plugins/jszip/jszip.min.js')}}"></script>
-<script src="{{asset('admin/plugins/pdfmake/pdfmake.min.js')}}"></script>
-<script src="{{asset('admin/plugins/pdfmake/vfs_fonts.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.html5.min.js')}}"></script>
-<script src="{{asset('admin/plugins/datatables-buttons/js/buttons.print.min.js')}}"></script>
-<!-- <script src="{{asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js')}}"></script> -->
+<script src="{{ asset('admin/plugins/datatables/jquery.dataTables.min.js') }}"
+    src="../../plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="{{ asset('admin/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-buttons/js/dataTables.buttons.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.bootstrap4.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/jszip/jszip.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/pdfmake/pdfmake.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/pdfmake/vfs_fonts.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.html5.min.js') }}"></script>
+<script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.print.min.js') }}"></script>
+<!-- <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script> -->
 
 <!-- Page specific script -->
 <script>
-  $(function () {
-    $("#pending_users").DataTable({
-      "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-    }).buttons().container().appendTo('#pending_users_wrapper .col-md-6:eq(0)');
-    $('#example2').DataTable({
-      "paging": true,
-      "lengthChange": false,
-      "searching": false,
-      "ordering": true,
-      "info": true,
-      "autoWidth": false,
-      "responsive": true,
+    $(function() {
+        $("#pending_users").DataTable({
+            "responsive": true,
+            "lengthChange": false,
+            "autoWidth": false,
+            "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+        }).buttons().container().appendTo('#pending_users_wrapper .col-md-6:eq(0)');
+        $('#example2').DataTable({
+            "paging": true,
+            "lengthChange": false,
+            "searching": false,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+        });
     });
-  });
 </script>
 <script>
     $(document).ready(function() {
+        $('#form_one_continue').click(function() {
+            var form_one_id = $(this).data('form-one-id');
+            $('#myModal').modal('show');
+            $('#form_two_link').click(function() {
+                //  var form_one_id = {{ $form_one_data->id }};
+                // $(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);
+                // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
+                $(this).attr('href', url);
+            });
 
-        // Update the Publish status
-        $(document).on("click",".publish", function (){
-            var $form_one_id = $(this).data('value');
+            $('#form_three_link').click(function() {
+                // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
+                $(this).attr('href', url);
+            });
+        });
+    });
+</script>
+
+<script src="https://js.arcgis.com/4.15/"></script>
+<script type="text/javascript">
+    (function() {
+        $(document).on("click", ".publish", function() {
             var $publish_status = $(this).data('status');
-          //  alert($form_one_id);
-
+            //  alert($form_one_id);
+            var $form = '1';
+            var $form_id = $(this).data('value');
+            var $institution_id = $(this).data('insti');
+            var $institution_name = $(this).data('instn');
+            // var $institution_type = $(this).data('instt');
+            var $system_name = $(this).data('system');
+            var implementedArray = [];
+            var implementedObject = {
+                "status": $publish_status,
+                "form_type": $form,
+                "form_id": $form_id,
+                "institution_id": $institution_id,
+                "implemented_places": $institution_name,
+                // "institution_type": $institution_type,
+                "system_name": $system_name
+            };
+            var arr2 = {
+                "attributes": implementedObject
+            }
+            implementedArray.push(arr2);
+            console.log($publish_status, $form, $form_id, $institution_name,
+                $system_name);
             $.ajax({
                 url: '/update_publish_status',
                 method: 'POST',
                 data: {
-                    form_one_id: $form_one_id,
+                    form_one_id: $form_id,
                     publish_status: $publish_status,
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-                    if (response.publish) {
-
-                        location.reload();
-                    } else {
-                       // alert('Unable to update publish status');
-                    }
+                    require([
+                        "esri/Map",
+                        "esri/views/MapView",
+                        "esri/layers/FeatureLayer",
+                        "esri/Graphic",
+                        "esri/widgets/Expand",
+                        "esri/geometry/SpatialReference",
+                        "esri/geometry/Point",
+                        "dojo/dom", "esri/config", "esri/core/urlUtils",
+                        "esri/layers/GraphicsLayer",
+                        "dojo/on"
+                    ], function(
+                        Map,
+                        MapView,
+                        FeatureLayer,
+                        Graphic,
+                        Expand,
+                        SpatialReference,
+                        Point, dom, esriConfig, urlUtils,
+                        GraphicsLayer, on
+                    ) {
+                        urlUtils.addProxyRule({
+                            urlPrefix: "gisapps.nsdi.gov.lk/server",
+                            proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
+                        });
+                        console.log(implementedArray);
+                        var layer_ = new FeatureLayer({
+                            url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
+                        });
+                        const edits = {
+                            addFeatures: implementedArray
+                        };
+                        if ($publish_status == 1) {
+                            console.log(edits);
+                            applyEditsToIncidents(edits);
+                        } else if ($publish_status == 0) {
+                            queryFormOne().then(displayResults);
+                        }
+                        // console.log(form_id);
+                        function queryFormOne() {
+                            var query = layer_.createQuery();
+                            console.log("form_id = '" + $form_id +
+                                "' AND system_name = '" + $system_name +
+                                "' AND form_type = '1'");
+                            query.where = "form_id = '" + $form_id +
+                                "' AND system_name = '" + $system_name +
+                                "' AND form_type = '1'";
+                            //query.outSpatialReference = new SpatialReference(4326);
+                            console.log(query.where);
+                            return (layer_.queryFeatures(query));
+                        }
+                        function displayResults(results) {
+                            console.log("Form_Three_Data", results);
+                            var features = results.features;
+                            console.log("Features - ", features);
+                            const deletes = {
+                                deleteFeatures: features
+                            };
+                            applyEditsToIncidents(deletes);
+                        }
+                        function applyEditsToIncidents(params) {
+                            layer_.applyEdits(params).then(function(editsResult) {
+                                console.log("Added", editsResult);
+                                location.reload();
+                            })
+                                .catch(function(error) {
+                                    console.log(
+                                        "==============================================="
+                                    );
+                                    console.error(
+                                        "[ applyEdits ] FAILURE: ",
+                                        error.code,
+                                        error.name,
+                                        error.message
+                                    );
+                                    console.log("error = ", error);
+                                });
+                        }
+                    });
                 },
                 error: function(xhr, status, error) {
                     console.log(xhr.responseText);
                 }
             });
         });
-
-        $('#form_one_continue').click(function() {
-            var form_one_id = $(this).data('form-one-id');
-            $('#myModal').modal('show');
-            $('#form_two_link').click(function() {
-              //  var form_one_id = {{ $form_one_data->id }};
-               // $(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);
-               // var form_one_id = {{ $form_one_data->id }};
-                var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
-                $(this).attr('href', url);
-            });
-
-            $('#form_three_link').click(function() {
-               // var form_one_id = {{ $form_one_data->id }};
-                var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
-                $(this).attr('href', url);
-            });
-        });
-
-
-    });
-
-
+    })();
 </script>
 </body>
 </html>
