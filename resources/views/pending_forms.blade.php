@@ -1,6 +1,37 @@
 @include('admin_layout.header')
 <div class="wrapper">
   <div class="content-wrapper">
+      <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
+           aria-labelledby="exampleModalLabel">
+          <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 50%;">
+              <div class="modal-content">
+                  <div class="row">
+                      <div class="col-md-12">
+                          <button id="hide-add-new-institution" type="button" class="close"
+                                  aria-label="Close" style="font-size: 1.5em;">
+                                            <span
+                                                class="text-danger rounded d-flex justify-content-center align-items-center"
+                                                aria-hidden="true"
+                                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                          </button>
+
+
+                      </div>
+                  </div>
+
+                  <div class="modal-header align-content-center text-center">
+                      <h5 class="modal-title" id="exampleModalCenterTitle">Choose Form 2 or Form 3 which you like to continue</h5>
+                  </div>
+                  <div class="modal-body">
+                      <a href="{{ URL::to('/application_two/') }}" id="form_two_link"><button class="btn btn-primary">Form 2</button></a>
+                      <a href="{{ URL::to('/application_three_one/') }}" id="form_three_link"><button class="btn btn-primary">Form 3</button></a>
+{{--                      <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}"><button class="btn btn-primary">Form 3</button></a>--}}
+
+                  </div>
+              </div>
+          </div>
+
+      </div>
     <!-- Content Header (Page header) -->
     <section class="content-header">
     <!--   <div class="container-fluid">
@@ -92,9 +123,10 @@
                              {{--                           <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
                              {{--                           @break--}}
                              @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
-                                 <a href="{{ URL::to('/application_two/'.$form_one_data->id) }}">
+{{--                                 <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}">--}}
                                      {{--                        <a href="{{ URL::to('/application_two/') }}">--}}
-                                     <label class="btn btn-block btn-success btn-sm">Continue</label> </a>
+                                     <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>
+{{--                                 </a>--}}
                                  @break
                              @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
                                  {{--                         <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}">--}}
@@ -237,6 +269,23 @@
             });
         });
 
+        $('#form_one_continue').click(function() {
+            var form_one_id = $(this).data('form-one-id');
+            $('#myModal').modal('show');
+            $('#form_two_link').click(function() {
+              //  var form_one_id = {{ $form_one_data->id }};
+               // $(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);
+               // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
+                $(this).attr('href', url);
+            });
+
+            $('#form_three_link').click(function() {
+               // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
+                $(this).attr('href', url);
+            });
+        });
 
 
     });

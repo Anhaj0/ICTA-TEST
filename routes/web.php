@@ -130,6 +130,9 @@ Route::get('/application_two', [WebController::class, 'form_two_without_id'])->n
 
 Route::get('/application_three/{id}', [WebController::class, 'form_three_get'])->name('application_three')->middleware('isLoggedIn');
 
+// Form 1 --> Form 3
+Route::get('/application_three_one/{id}', [WebController::class, 'form_three_get_one'])->name('application_three')->middleware('isLoggedIn');
+
 Route::get('/application_three', [WebController::class, 'form_three_without_id'])->name('application_three_without_id')->middleware('isLoggedIn');
 
 Route::post('/form_two/{id}', [FormTwoController::class, "form_two"])->name('form.form_two')->middleware('isLoggedIn');
