@@ -1015,10 +1015,11 @@ $(document).ready(function () {
 
 
                     var implementedObject = {
+                        "form_type" : '3',
                         "implemented_places": implemented[i].implemented_places,
                         "institution_id": implemented[i].institution_id,
                         "status": implemented[i].status,
-                        "form_three_id": implemented[i].form_three_id,
+                        "form_id": implemented[i].form_three_id,
                         "system_name": implemented[i].system_name
                     };
 
@@ -1059,9 +1060,6 @@ $(document).ready(function () {
 
 
                     console.log('nsdi');
-                    // var features = [{
-                    //     implementedJSON
-                    // }];
 
                     var layer_ = new FeatureLayer({
                         url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
@@ -1074,13 +1072,19 @@ $(document).ready(function () {
 
 
                     queryFormThree().then(displayResults);
+                    
 
                     function queryFormThree() {
                         var query = layer_.createQuery();
-                        console.log(" form_three_id = " + implemented[0].form_three_id + " AND system_name = '" +
-                            implemented[0].system_name + "'");
-                        query.where = " form_three_id = '" + implemented[0].form_three_id +
-                            "' AND system_name = '" + implemented[0].system_name + "' ";
+
+                        console.log("form_id = '" + implemented[0].form_three_id +
+                                "' AND system_name = '" + implemented[0].system_name +
+                                "' AND form_type = '3'");
+                        // console.log(" form_three_id = " + implemented[0].form_three_id + " AND system_name = '" +
+                        //     implemented[0].system_name + "'");
+                        query.where = "form_id = '" + implemented[0].form_three_id +
+                                "' AND system_name = '" + implemented[0].system_name +
+                                "' AND form_type = '3'";
                         //query.outSpatialReference = new SpatialReference(4326);
                         console.log(query.where);
                         return (layer_.queryFeatures(query));
@@ -1090,11 +1094,6 @@ $(document).ready(function () {
 
                         console.log("form_three_Data", results);
                         var features = results.features;
-                        // var features = results.features.map(function(graphic) {
-                        //     graphic.symbol = simpleFillSymbol; //graphic.popupTemplate = popupTemplate; return graphic;
-                        // });
-                        // view.goTo(features); //view.zoom = 16; resultsLayer.addMany(features); //console.log(features);
-                        // queryDSList().then(displayDSList);;
 
                         console.log("Features - ", features);
 
@@ -1111,26 +1110,11 @@ $(document).ready(function () {
                         applyEditsToIncidents(edits);
                     }
 
-
-
-
-
-
-
-                    // layer_.applyEdits({
-                    //     deleteFeatures: query,
-                    // }).then(function(editsResult) {
-                    //     console.log("Deleted", editsResult);
-                    // }).catch(function(error) {
-                    //     console.log("Error deleting features", error);
-                    // });
-
-
-
                     function applyEditsToIncidents(params) {
 
                         layer_.applyEdits(params).then(function(editsResult) {
                                 console.log("Added", editsResult);
+                                location.reload();
                             })
                             .catch(function(error) {
                                 console.log(
