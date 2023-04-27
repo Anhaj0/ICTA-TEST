@@ -462,7 +462,7 @@ class FormOneController extends Controller
             $details = [
                 'title' => "Enlistment Application Status for SLDHA",
                 'user' => "Dear sir,",
-                'body' => "Your Enlistment Application form reverted by Head of Institution.Please try again."
+                'body' => "Your Enlistment Application form reverted by Head of Institution. Please try again."
             ];
 
             Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));

@@ -1,9 +1,40 @@
 @include('admin_layout.header')
 <div class="wrapper">
-    <div class="content-wrapper">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-            <!--   <div class="container-fluid">
+  <div class="content-wrapper">
+      <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
+           aria-labelledby="exampleModalLabel">
+          <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 50%;">
+              <div class="modal-content">
+                  <div class="row">
+                      <div class="col-md-12">
+                          <button id="hide-add-new-institution" type="button" class="close"
+                                  aria-label="Close" style="font-size: 1.5em;">
+                                            <span
+                                                class="text-danger rounded d-flex justify-content-center align-items-center"
+                                                aria-hidden="true"
+                                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                          </button>
+
+
+                      </div>
+                  </div>
+
+                  <div class="modal-header align-content-center text-center">
+                      <h5 class="modal-title" id="exampleModalCenterTitle">Choose Form 2 or Form 3 which you like to continue</h5>
+                  </div>
+                  <div class="modal-body">
+                      <a href="{{ URL::to('/application_two/') }}" id="form_two_link"><button class="btn btn-primary">Form 2</button></a>
+                      <a href="{{ URL::to('/application_three_one/') }}" id="form_three_link"><button class="btn btn-primary">Form 3</button></a>
+{{--                      <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}"><button class="btn btn-primary">Form 3</button></a>--}}
+
+                  </div>
+              </div>
+          </div>
+
+      </div>
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+    <!--   <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
             <h1>Pending Users</h1>
@@ -16,158 +47,100 @@
           </div>
         </div>
       </div> -->
-            <!-- /.container-fluid -->
+      <!-- /.container-fluid -->
 
-        </section>
-        <!-- Main content -->
-        <section class="content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">Application 01 List</h3>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <table id="pending_users" class="table table-bordered table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>Institution</th>
-                                            <th>System</th>
-                                            {{--                    <th>Focus Area</th> --}}
-                                            {{--                    <th>System Category</th> --}}
-                                            {{--                    <th>System Challenges</th> --}}
-                                            <th>Submitted Date</th>
-                                            <th>Hospital Status</th>
-                                            <th>MOH Status</th>
-                                            <th>Publish Status</th>
-                                            <th>Action</th>
-                                            <th>View</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($form_one_data as $key => $form_one_data)
-                                            <tr>
-                                                <td>{{ $form_one_data->institution_name }}</td>
-                                                <td>{{ $form_one_data->system_name }}</td>
-                                                {{--                    <td>{{ $form_one_data->focus_area }}</td> --}}
-                                                {{--                    <td>{{ $form_one_data->system_category }}</td> --}}
-                                                {{--                    <td>{{ $form_one_data->system_challenges }}</td> --}}
-                                                <td>{{ date('Y-m-d', strtotime($form_one_data->created_date)) }}</td>
-                                                <td>
-                                                    @if ($form_one_data->status == 1)
-                                                        <label
-                                                            class="unclickable btn btn-block btn-success btn-sm">Approved</label>
-                                                    @elseif($form_one_data->status == 0)
-                                                        <label
-                                                            class="unclickable btn btn-block btn-warning btn-sm">Pending</label>
-                                                    @elseif($form_one_data->status == 3)
-                                                        <label
-                                                            class="unclickable btn btn-block btn-primary btn-sm">Reverted</label>
-                                                    @else
-                                                        <label
-                                                            class="unclickable btn btn-block btn-danger btn-sm">Rejected</label>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1 )   {   ?>
-                                                    <a>
-                                                        @if ($form_one_data->moh_status == 1)
-                                                            <label
-                                                                class="btn btn-block btn-success btn-sm">Approved</label>
-                                                        @elseif($form_one_data->moh_status == 0)
-                                                            <label
-                                                                class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                                        @elseif($form_one_data->moh_status == 3)
-                                                            <label
-                                                                class="btn btn-block btn-primary btn-sm">Reverted</label>
-                                                        @else
-                                                            <label
-                                                                class="btn btn-block btn-danger btn-sm">Rejected</label>
-                                                        @endif
-                                                    </a>
-                                                    <?php   }  else { ?>
-                                                    @if ($form_one_data->moh_status == 1)
-                                                        <label
-                                                            class="btn btn-block btn-success btn-sm unclickable">Approved</label>
-                                                    @elseif($form_one_data->moh_status == 0)
-                                                        <label
-                                                            class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                                    @elseif($form_one_data->moh_status == 3)
-                                                        <label
-                                                            class="btn btn-block btn-primary btn-sm unclickable">Reverted</label>
-                                                    @else
-                                                        <label
-                                                            class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
-                                                    @endif
-                                                    <?php   } ?>
-                                                </td>
-                                                <td>
-                                                    <?php if(session('user_category') != 'MOH - Health Information Unit Users')   {
+    </section>
+   <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Application 01 List</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="pending_users" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Institution</th>
+                    <th>System</th>
+{{--                    <th>Focus Area</th>--}}
+{{--                    <th>System Category</th>--}}
+{{--                    <th>System Challenges</th>--}}
+                    <th>Submitted Date</th>
+                    <th>Hospital Status</th>
+                    <th>MOH Status</th>
+                    <th>Publish Status</th>
+                    <th>Action</th>
+                    <th>View</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                      @foreach ($form_one_data as $key => $form_one_data)
+
+                  <tr>
+                    <td>{{ $form_one_data->institution_name }}</td>
+                    <td>{{ $form_one_data->system_name }}</td>
+{{--                    <td>{{ $form_one_data->focus_area }}</td>--}}
+{{--                    <td>{{ $form_one_data->system_category }}</td>--}}
+{{--                    <td>{{ $form_one_data->system_challenges }}</td>--}}
+                    <td>{{ date('Y-m-d', strtotime($form_one_data->created_date )) }}</td>
+                    <td> @if($form_one_data->status == 1 )<label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label>@elseif($form_one_data->status == 3 ) <label class="unclickable btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
+                    <td>
+                       <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1 )   {   ?>
+                        <a>@if($form_one_data->moh_status == 1 )<label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
+                          <?php   }  else { ?>
+                            @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>@elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm unclickable">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                       <?php   } ?>
+                    </td>
+                      <td>
+                          <?php if(session('user_category') != 'MOH - Health Information Unit Users')   {
                              ?>
-                                                    @if ($form_one_data->publish_status == 0)
-                                                        <label
-                                                            class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                                    @else
-                                                        <label
-                                                            class="btn btn-block btn-success btn-sm unclickable">Published</label>
-                                                    @endif
-                                                    <?php
+                                @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                                @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                              <?php
                           }else {
                               ?>
-                                                    @if ($form_one_data->publish_status == 0)
-                                                        <label
-                                                            class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                                    @else
-                                                        <label
-                                                            class="btn btn-block btn-success btn-sm unclickable">Published</label>
-                                                    @endif
-                                                    <?php
+                               @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                          @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                              <?php
                           } ?>
-                                                </td>
-                                                <td>
-                                                    <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   {
+                      </td>
+                     <td>
+                       <?php  if(session('user_category') != 'MOH - Health Information Unit Users')   {
                               if(session('user_category') == 'Data Approver'){
                              ?>
-                                                    <a
-                                                        href="{{ URL::to('/approval_request_login/' . $form_one_data->id) }}">
-                                                        <label class="btn btn-block btn-warning btn-sm">Pending</label>
-                                                    </a>
-                                                    <?php
+                         <a href="{{ URL::to('/approval_request_login/'.$form_one_data->id) }}">
+                             <label class="btn btn-block btn-warning btn-sm">Pending</label> </a>
+                             <?php
 
                               }else {
                              ?>
-                                                    @switch(true)
-                                                        {{--                           @case($formTwoCheck) --}}
-                                                        {{--                           <label class="btn btn-block btn-success btn-sm unclickable">Completed</label> --}}
-                                                        {{--                           @break --}}
-                                                        @case($form_one_data->moh_status == 1 && $form_one_data->status == 1)
-                                                            <a href="{{ URL::to('/application_two/' . $form_one_data->id) }}">
-                                                                {{--                        <a href="{{ URL::to('/application_two/') }}"> --}}
-                                                                <label class="btn btn-block btn-success btn-sm">Continue</label>
-                                                            </a>
-                                                        @break
-
-                                                        @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
-                                                            {{--                         <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}"> --}}
-                                                            {{--                         <label class="btn btn-block btn-danger btn-sm">Edit</label>  </a> --}}
-                                                            <label
-                                                                class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
-                                                        @break
-
-                                                        @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
-                                                            <a
-                                                                href="{{ URL::to('/form_one_edit_page/' . $form_one_data->id) }}">
-                                                                <label class="btn btn-block btn-primary btn-sm">Edit</label>
-                                                            </a>
-                                                        @break
-
-                                                        @default
-                                                            <label
-                                                                class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                                    @endswitch
-                                                    <?php
+                         @switch(true)
+                             {{--                           @case($formTwoCheck)--}}
+                             {{--                           <label class="btn btn-block btn-success btn-sm unclickable">Completed</label>--}}
+                             {{--                           @break--}}
+                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
+{{--                                 <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}">--}}
+                                     {{--                        <a href="{{ URL::to('/application_two/') }}">--}}
+                                     <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>
+{{--                                 </a>--}}
+                                 @break
+                             @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
+                                 {{--                         <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}">--}}
+                                 {{--                         <label class="btn btn-block btn-danger btn-sm">Edit</label>  </a>--}}
+                                 <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
+                                 @break
+                             @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
+                                 <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}">
+                                     <label class="btn btn-block btn-primary btn-sm">Edit</label>  </a>
+                                 @break
+                             @default
+                                 <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                         @endswitch
+                             <?php
                          }
                          }  else { ?>
                                                     {{--                         @switch(true) --}}
@@ -294,39 +267,25 @@
     });
 </script>
 <script>
-    // $(document).ready(function() {
+    $(document).ready(function() {
+        $('#form_one_continue').click(function() {
+            var form_one_id = $(this).data('form-one-id');
+            $('#myModal').modal('show');
+            $('#form_two_link').click(function() {
+                //  var form_one_id = {{ $form_one_data->id }};
+                // $(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);
+                // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
+                $(this).attr('href', url);
+            });
 
-    //     // Update the Publish status
-    //     $(document).on("click", ".publish", function() {
-    //         var $form_one_id = $(this).data('value');
-    //         var $publish_status = $(this).data('status');
-    //         //  alert($form_one_id);
-
-    //         $.ajax({
-    //             url: '/update_publish_status',
-    //             method: 'POST',
-    //             data: {
-    //                 form_one_id: $form_one_id,
-    //                 publish_status: $publish_status,
-    //                 _token: '{{ csrf_token() }}'
-    //             },
-    //             success: function(response) {
-    //                 if (response.publish) {
-
-    //                     location.reload();
-    //                 } else {
-    //                     // alert('Unable to update publish status');
-    //                 }
-    //             },
-    //             error: function(xhr, status, error) {
-    //                 console.log(xhr.responseText);
-    //             }
-    //         });
-    //     });
-
-
-
-    // });
+            $('#form_three_link').click(function() {
+                // var form_one_id = {{ $form_one_data->id }};
+                var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
+                $(this).attr('href', url);
+            });
+        });
+    });
 </script>
 
 <script src="https://js.arcgis.com/4.15/"></script>
@@ -335,16 +294,13 @@
         $(document).on("click", ".publish", function() {
             var $publish_status = $(this).data('status');
             //  alert($form_one_id);
-
             var $form = '1';
             var $form_id = $(this).data('value');
             var $institution_id = $(this).data('insti');
             var $institution_name = $(this).data('instn');
             // var $institution_type = $(this).data('instt');
             var $system_name = $(this).data('system');
-
             var implementedArray = [];
-
             var implementedObject = {
                 "status": $publish_status,
                 "form_type": $form,
@@ -354,17 +310,12 @@
                 // "institution_type": $institution_type,
                 "system_name": $system_name
             };
-
             var arr2 = {
                 "attributes": implementedObject
             }
-
             implementedArray.push(arr2);
-
             console.log($publish_status, $form, $form_id, $institution_name,
                 $system_name);
-
-
             $.ajax({
                 url: '/update_publish_status',
                 method: 'POST',
@@ -374,7 +325,6 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-
                     require([
                         "esri/Map",
                         "esri/views/MapView",
@@ -396,36 +346,24 @@
                         Point, dom, esriConfig, urlUtils,
                         GraphicsLayer, on
                     ) {
-
-
                         urlUtils.addProxyRule({
                             urlPrefix: "gisapps.nsdi.gov.lk/server",
                             proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
                         });
-
-
                         console.log(implementedArray);
-
                         var layer_ = new FeatureLayer({
                             url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
                         });
-
                         const edits = {
                             addFeatures: implementedArray
                         };
-
                         if ($publish_status == 1) {
-
                             console.log(edits);
                             applyEditsToIncidents(edits);
-
                         } else if ($publish_status == 0) {
-
                             queryFormOne().then(displayResults);
                         }
-
                         // console.log(form_id);
-
                         function queryFormOne() {
                             var query = layer_.createQuery();
                             console.log("form_id = '" + $form_id +
@@ -434,32 +372,24 @@
                             query.where = "form_id = '" + $form_id +
                                 "' AND system_name = '" + $system_name +
                                 "' AND form_type = '1'";
-
                             //query.outSpatialReference = new SpatialReference(4326);
                             console.log(query.where);
                             return (layer_.queryFeatures(query));
                         }
-
                         function displayResults(results) {
-
                             console.log("Form_Three_Data", results);
                             var features = results.features;
-
                             console.log("Features - ", features);
-
                             const deletes = {
                                 deleteFeatures: features
                             };
-
                             applyEditsToIncidents(deletes);
                         }
-
                         function applyEditsToIncidents(params) {
-
                             layer_.applyEdits(params).then(function(editsResult) {
-                                    console.log("Added", editsResult);
-                                    location.reload();
-                                })
+                                console.log("Added", editsResult);
+                                location.reload();
+                            })
                                 .catch(function(error) {
                                     console.log(
                                         "==============================================="
@@ -473,7 +403,6 @@
                                     console.log("error = ", error);
                                 });
                         }
-
                     });
                 },
                 error: function(xhr, status, error) {
@@ -481,11 +410,7 @@
                 }
             });
         });
-
     })();
 </script>
-
-
 </body>
-
 </html>
