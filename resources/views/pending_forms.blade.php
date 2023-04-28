@@ -125,6 +125,7 @@
 {{--                                 <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}">--}}
                                      {{--                        <a href="{{ URL::to('/application_two/') }}">--}}
                                      <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>
+{{--                                     <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>--}}
 {{--                                 </a>--}}
                                  @break
                              @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
@@ -272,8 +273,10 @@
             $('#myModal').modal('hide');
         });
 
-        $('#form_one_continue').click(function() {
+        // $('#form_one_continue').click(function() {
+        $(document).on('click', '#form_one_continue', function(){
             var form_one_id = $(this).data('form-one-id');
+           // alert(form_one_id);
             $('#myModal').modal('show');
             $('#form_two_link').click(function() {
                 //  var form_one_id = {{ $form_one_data->id }};
