@@ -3,7 +3,7 @@
   <div class="content-wrapper">
       <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
            aria-labelledby="exampleModalLabel">
-          <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 50%;">
+          <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 40%;">
               <div class="modal-content">
                   <div class="row">
                       <div class="col-md-12">
@@ -19,13 +19,12 @@
                       </div>
                   </div>
 
-                  <div class="modal-header align-content-center text-center">
+                  <div class="modal-header align-items-center">
                       <h5 class="modal-title" id="exampleModalCenterTitle">Choose Form 2 or Form 3 which you like to continue</h5>
                   </div>
-                  <div class="modal-body">
-                      <a href="{{ URL::to('/application_two/') }}" id="form_two_link"><button class="btn btn-primary">Form 2</button></a>
-                      <a href="{{ URL::to('/application_three_one/') }}" id="form_three_link"><button class="btn btn-primary">Form 3</button></a>
-{{--                      <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}"><button class="btn btn-primary">Form 3</button></a>--}}
+                  <div class="modal-body" style="padding-left: 30%">
+                      <a style="margin: 10px" href="{{ URL::to('/application_two/') }}" id="form_two_link"><button class="btn btn-primary">Form 2</button></a>
+                      <a style="margin: 10px" href="{{ URL::to('/application_three_one/') }}" id="form_three_link"><button class="btn btn-primary">Form 3</button></a>
 
                   </div>
               </div>
@@ -126,6 +125,7 @@
 {{--                                 <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}">--}}
                                      {{--                        <a href="{{ URL::to('/application_two/') }}">--}}
                                      <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>
+{{--                                     <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>--}}
 {{--                                 </a>--}}
                                  @break
                              @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
@@ -268,8 +268,15 @@
 </script>
 <script>
     $(document).ready(function() {
-        $('#form_one_continue').click(function() {
+
+        $('#hide-add-new-institution').click(function() {
+            $('#myModal').modal('hide');
+        });
+
+        // $('#form_one_continue').click(function() {
+        $(document).on('click', '#form_one_continue', function(){
             var form_one_id = $(this).data('form-one-id');
+           // alert(form_one_id);
             $('#myModal').modal('show');
             $('#form_two_link').click(function() {
                 //  var form_one_id = {{ $form_one_data->id }};
