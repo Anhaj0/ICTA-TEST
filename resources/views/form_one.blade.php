@@ -517,7 +517,7 @@
                             <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx
                                 files only, 5MB max file size)</label>
                             <!--  <input type="file" value="{{ old('rationale_of_proposed_solution_file') }}" name="rationale_of_proposed_solution_file" class="form-control"/> -->
-
+                        </div>
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
@@ -525,7 +525,6 @@
                         @if ($errors->any())
                             <span class="text-danger"> Please add the file again.</span>
                         @endif
-                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
