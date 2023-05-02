@@ -53,7 +53,8 @@
                         <h5 class="modal-title" id="exampleModalCenterTitle">Add New Health System</h5>
                     </div>
                     <div class="modal-body">
-                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">
+{{--                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">--}}
+                        <form class="addNewHealthSystem">
                             @csrf
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
@@ -66,7 +67,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
+                                <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
                             </div>
                         </form>
                     </div>
@@ -199,7 +200,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                <button type="button" class="btn btn-primary ml-3" data-toggle="modal"
+                                <button type="button" class="btn btn-info ml-3" data-toggle="modal"
                                     data-target="#myModal" value="">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
@@ -521,8 +522,7 @@
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
-                        @endif
-                        @if ($errors->any())
+                        @elseif ($errors->any())
                             <span class="text-danger"> Please add the file again.</span>
                         @endif
                     </div>
@@ -1478,4 +1478,56 @@
       }
   });
     });
+
+    $('#add_system_name').click(function (event){
+        event.preventDefault();
+        var system_name = $('#health_system_name').val();
+        var short_code = $('#health_system_short_name').val();
+        // alert(system_name);
+        $.ajax({
+            url: '/addNewHealthSystem',
+            type: 'post',
+            data: {system_name: system_name, short_code: short_code},
+            success: function (response){
+                // alert("keee");
+                $('#myModal').modal('hide');
+                $.ajax({
+                            url: '/system_name',
+                            type: 'GET',
+                            dataType: 'json',
+                            success: function (data){
+                             //  alert(data);
+                                var dropdown = $('#system_name');
+                                dropdown.empty();
+                                $.each(data, function (index, value){
+                                    dropdown.append($('<option/>', {
+                                        value : value.short_code,
+                                        text : value.system_name + ' / ' + value.short_code
+
+                                    }));
+                                });
+                          //      $('#system_name').val('');
+                            },
+                            error: function(xhr, textStatus, errorThrown) {
+                                console.log("Error updating data: " + errorThrown);
+                            }
+                        });
+            }
+        });
+    });
+
+    // $('#system_name').click({
+    //     $.ajax({
+    //         // url: '/system_name',
+    //         // type: 'GET',
+    //         // dataType: 'json',
+    //         // success: function (data){
+    //         //    alert(data);
+    //         // },
+    //         // error: function(xhr, textStatus, errorThrown) {
+    //         //     console.log("Error updating data: " + errorThrown);
+    //         // }
+    //     });
+    // });
+
 </script>

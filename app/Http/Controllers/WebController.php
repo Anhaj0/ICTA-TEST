@@ -4095,13 +4095,15 @@ class WebController extends Controller
 
         $data = array();
 
-        $data['system_name'] = $request->health_system_name;
-        $data['short_code'] = $request->health_system_short_name;
+//        $data['system_name'] = $request->health_system_name;
+        $data['system_name'] = $request->input('system_name');
+//        $data['short_code'] = $request->health_system_short_name;
+        $data['short_code'] = $request->input('short_code');
         $data['status'] = '1';
 
         DB::table('health_system')->insert($data);
 
-        return redirect()->back();
+      //  return redirect()->back();
     }
 
 
@@ -4151,5 +4153,12 @@ class WebController extends Controller
 
 
         return response(['message' => 'Implemented place updated successfully'], 200);
+    }
+
+    public function get_system_name(){
+        $data = DB::select('select * from health_system where status= 1');
+
+    return response()->json($data);
+
     }
 }

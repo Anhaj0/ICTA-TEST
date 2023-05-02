@@ -93,7 +93,7 @@ $(function () {
             $('#span_'+id).text("This field only may contain characters");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();
@@ -120,7 +120,7 @@ $(function () {
             $('#span_'+id).text("Invalid email address");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();
@@ -146,7 +146,7 @@ $(function () {
             $('#span_'+id).text("Invalid website address");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();
@@ -172,7 +172,7 @@ $(function () {
             $('#span_'+id).text("Can not contain '<' and '>' in your text");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();
@@ -198,7 +198,7 @@ $(function () {
             $('#span_'+id).text(" You can use '.' and ',' only");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();
@@ -223,7 +223,7 @@ $(function () {
             $('#span_'+id).text("This field only may contain numbers");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
-            $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
+            $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
 
         }else{
             $('#span_'+id).hide();

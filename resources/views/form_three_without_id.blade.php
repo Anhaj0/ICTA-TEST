@@ -79,7 +79,7 @@
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
-                            <label>Health Institution Name * (The institution you chose when user registering)</label>
+                            <label>Health Institution Name (The institution you chose when user registering) *</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                 name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
@@ -126,7 +126,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label>
+                            <label>Health Institution Location (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
                                 placeholder="Enter Longitude" name="long" />
                             @if ($errors->has('long'))
@@ -135,7 +135,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label>
+                            <label>Health Institution Location (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
                                 value="{{ old('lat') }}" placeholder="Enter Latitude" />
                             @if ($errors->has('lat'))
@@ -172,7 +172,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Health Information System/Digital
-                                Health Solution</label>
+                                Health Solution *</label>
                             <div style="display: flex">
                                 <select class="form-control select2bs4" id="system_name" style="width: 70%;"
                                     name="system_name">
@@ -561,7 +561,7 @@
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
                             <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
-                                {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                                {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
