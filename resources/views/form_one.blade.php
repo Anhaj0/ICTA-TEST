@@ -521,8 +521,7 @@
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
-                        @endif
-                        @if ($errors->any())
+                        @elseif ($errors->any())
                             <span class="text-danger"> Please add the file again.</span>
                         @endif
                     </div>
