@@ -95,7 +95,7 @@
                 @csrf
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
-                        <input name="form_one_id" id="form_one_id" hidden>
+                        <input name="form_one_id" id="form_one_id" value="{{ old('form_one_id') }}" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
