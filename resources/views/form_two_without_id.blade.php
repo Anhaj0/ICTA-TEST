@@ -590,21 +590,8 @@
 
                     <div class="form-row pl-3 pr-3 mb-3">
                         <label class="form-lable col-md-12"><u>Copyright Details</u></label>
-                        <label class="form-lable col-md-12">Licensing Type * (Please attach the licensing
-                            document)</label>
-                        <div class="custom-file col-md-6 ml-1">
+                        <label class="form-lable col-md-12">Licensing Type *</label>
 
-                            <input type="file" class="custom-file-input" name="licensing_type_file"
-                                   id="licensing_type_file">
-                            <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
-                                Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
-                        </div>
-                        @if ($errors->has('licensing_type_file'))
-                            <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
-                        @endif
-                        @if ($errors->any())
-                            <span class="text-danger"> Please add the file again.</span>
-                        @endif
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -679,6 +666,24 @@
                     <div class="form-row pl-3 pr-3">
                         @if ($errors->has('licensing_type'))
                             <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
+                        @endif
+                    </div>
+
+                    <div id="hide_licencing_type_file" class="form-row pl-3 pr-3 mb-3">
+                        <label class="form-lable col-md-12">Please attach the licensing
+                            document</label>
+                        <div class="custom-file col-md-6 ml-1">
+
+                            <input type="file" class="custom-file-input" name="licensing_type_file"
+                                   id="licensing_type_file">
+                            <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
+                                Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                        </div>
+                        @if ($errors->has('licensing_type_file'))
+                            <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
+                        @endif
+                        @if ($errors->any())
+                            <span class="text-danger"> Please add the file again.</span>
                         @endif
                     </div>
 
@@ -1652,11 +1657,13 @@
         $("input[name=licensing_type]").change(function() {
 
             if ($("#no").is(':checked')) {
-                $("#licensing_type_file").hide();
-                $("#licensing_type_file_label").hide();
+                $('#hide_licencing_type_file').hide();
+               // $("#licensing_type_file").hide();
+               // $("#licensing_type_file_label").hide();
             } else {
-                $("#licensing_type_file").show();
-                $("#licensing_type_file_label").show();
+                $('#hide_licencing_type_file').show();
+              //  $("#licensing_type_file").show();
+               // $("#licensing_type_file_label").show();
             }
         });
 
