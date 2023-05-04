@@ -210,7 +210,7 @@ class FormThreeController extends Controller
                 'applicant_email' => 'required|email',
                 'applicant_designation' => 'required',
                 'email_of_head' => 'required|email|different:applicant_email',
-                'date' => 'date_format:YYYY-MM-DD|required',
+                'date' => 'date_format:y-m-d|required',
                 //            'signed'=>'required',
                 'outcome' => 'mimes:docx,pdf|max:5120',
                 'implemented_details' => 'mimes:docx,pdf|max:5120'
@@ -691,7 +691,7 @@ class FormThreeController extends Controller
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published.Thank you for using Sri Lanka Digital Health Atlas."
+                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published. Thank you for using Sri Lanka Digital Health Atlas."
                 ];
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));

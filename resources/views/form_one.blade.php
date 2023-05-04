@@ -524,8 +524,14 @@
                                 name="rationale_of_proposed_solution_file" id="rationale_of_proposed_solution_file">
                             <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx
                                 files only, 5MB max file size)</label>
+{{--                            <label class="custom-file-label" for="rationale_of_proposed_solution_file"--}}
+{{--                                   data-default-text="Choose proposed solution (.PDF or .docx files only, 5MB max file size)">--}}
+{{--                                Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>--}}
+
                             <!--  <input type="file" value="{{ old('rationale_of_proposed_solution_file') }}" name="rationale_of_proposed_solution_file" class="form-control"/> -->
                         </div>
+{{--                        <div style="padding-left: 10px"><button class="btn btn-danger">aaa</button></div>--}}
+                        <div style="padding-left: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
@@ -1377,7 +1383,17 @@
 
 
     $(document).ready(function() {
-      //  $('#system_name').prop('disabled', true);
+        $('#clear_proposed_solution_file').click(function (){
+            $('#rationale_of_proposed_solution_file').val('');
+        });
+
+        // $(document).on('click', '#clear_proposed_solution_file', function () {
+        //     $('#rationale_of_proposed_solution_file').val('');
+        //     $('#rationale_of_proposed_solution_file').prev('.custom-file-label').html('Choose proposed solution (.PDF or .docx files only, 5MB max file size)');
+        // });
+
+
+        //  $('#system_name').prop('disabled', true);
       $('#is_institution_empty').prop('hidden', true);
 
         $.ajaxSetup({
@@ -1516,7 +1532,7 @@
 
                                     }));
                                 });
-                          //      $('#system_name').val('');
+                                $('#system_name').val('');
                             },
                             error: function(xhr, textStatus, errorThrown) {
                                 console.log("Error updating data: " + errorThrown);

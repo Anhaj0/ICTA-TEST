@@ -53,7 +53,7 @@
                         <h5 class="modal-title" id="exampleModalCenterTitle">Add New Health System</h5>
                     </div>
                     <div class="modal-body">
-                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">
+                        <form class="addNewHealthSystem">
                             @csrf
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
+                                <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
                             </div>
                         </form>
                     </div>
@@ -1893,6 +1893,43 @@
             row += '<td>'+value.member_email+'</td>';
             row += '</tr>';
             $('#developer_tbl tbody').append(row);
+        });
+    });
+
+    $('#add_system_name').click(function (event){
+        event.preventDefault();
+        var system_name = $('#health_system_name').val();
+        var short_code = $('#health_system_short_name').val();
+        // alert(system_name);
+        $.ajax({
+            url: '/addNewHealthSystem',
+            type: 'post',
+            data: {system_name: system_name, short_code: short_code},
+            success: function (response){
+                // alert("keee");
+                $('#myModal').modal('hide');
+                $.ajax({
+                    url: '/system_name',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (data){
+                        //  alert(data);
+                        var dropdown = $('#system_name');
+                        dropdown.empty();
+                        $.each(data, function (index, value){
+                            dropdown.append($('<option/>', {
+                                value : value.short_code,
+                                text : value.system_name + ' / ' + value.short_code
+
+                            }));
+                        });
+                              $('#system_name').val('');
+                    },
+                    error: function(xhr, textStatus, errorThrown) {
+                        console.log("Error updating data: " + errorThrown);
+                    }
+                });
+            }
         });
     });
 </script>
