@@ -731,25 +731,29 @@ class WebController extends Controller
 
         if ($user_category == 'MOH - Health Information Unit Users') {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->get();
+            $form_one_data = DB::table('form_two')->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->get();
         } else {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'form_two.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-                ->where('form_one.institution_id', $institution_id)
-                ->get();
+            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'form_two.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//                ->where('form_one.institution_id', $institution_id)
+//                ->get();
         }
 
         //        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
-        if ($form_one_data->isEmpty()) {
-            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
-        }
+//        if ($form_one_data->isEmpty()) {
+//            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
+//        }
 
 
         $formThreeCheck = DB::table('form_three')->where('user_id', '=', $id)->first();
