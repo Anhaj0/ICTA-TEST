@@ -169,10 +169,11 @@
 
             function queryFormThree() {
                 var query = layer_.createQuery();
-                console.log(" form_three_id = '" + form_three_id +
-                    "' AND institution_id = '" + institution_id + "'");
-                query.where = " form_three_id = '" + form_three_id +
-                    "' AND institution_id = '" + institution_id + "'";
+                console.log(" form_id = '" + form_three_id +
+                    "' AND institution_id = '" + institution_id + "' AND form_type = '3'");
+                query.where = " form_id = '" + form_three_id +
+                    "' AND institution_id = '" + institution_id + "' AND form_type = '3'";
+
                 //query.outSpatialReference = new SpatialReference(4326);
                 console.log(query.where);
                 return (layer_.queryFeatures(query));

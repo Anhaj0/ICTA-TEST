@@ -362,6 +362,10 @@
                url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/MapServer/1"
            });
 
+           const Implemented_Places_and_ALL_Hospital = new FeatureLayer({
+               url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/2"
+           });
+
 
 
 
@@ -441,6 +445,7 @@
                    var checkedValues = $('input[name="systems[]"]:checked').map(function() {
                        return $(this).val();
                    }).get();
+
                    var where2 = checkedValues.map(value => `'${value}'`).join(', ');
 
                    if (where2 == "") {
@@ -448,6 +453,8 @@
 
                    } else {
                        var where2New = " system_name IN (" + where2 + ") ";
+
+                       var where2NewImplemented = " form_system_name IN (" + where2 + ") ";
                    }
 
                    Base_Hospital.definitionExpression = (where2New);
@@ -502,14 +509,14 @@
 
                    if (where == "'No'") {
                        whereNew = whereOther;
-
                    } else {
                        var whereNew = " hospital_c IN (" + where + ")  OR (" + whereOther + ")";
                    }
-
+                   // filter systems and hospital categories by main table
                    var whereJoin = whereNew + " AND " + where2New;
 
-                   var whereJoinImplemented = where2New;
+                   // filter systems by main table
+                   var whereJoinImplemented = whereNew + " AND " + where2NewImplemented;
 
                    console.log(whereJoinImplemented);
 
@@ -533,16 +540,16 @@
            });
 
            function queryHospitalCountImplemented(where) {
-               var query = Implemented_Places.createQuery();
+               var query = Implemented_Places_and_ALL_Hospital.createQuery();
                query.where = where;
                query.outSpatialReference = new SpatialReference(4326);
-               console.log(Implemented_Places.queryFeatures(query));
-               return (Implemented_Places.queryFeatures(query));
+               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
            }
 
            function displayResultsImplemented(results2) {
 
-               //    map.add(resultsLayer);
+               map.add(resultsLayer);
 
                var hospitalCountImplemented = (results2.features.length);
 
