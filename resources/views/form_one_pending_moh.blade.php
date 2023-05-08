@@ -1102,6 +1102,9 @@
                             class="form-control"
                             value="{{ $form_one_data->development_cost}}"
                             name="development_cost"
+                            id="development_cost"
+                            pattern="[0-9.,]+"
+                            data-type="number"
                             placeholder="Enter Approximate cost of development"
 
                           />

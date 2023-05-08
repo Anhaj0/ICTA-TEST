@@ -65,13 +65,13 @@
                                 <input type="hidden" id="form_id" value="{{ $form_one_data->id }}" readonly />
                                 <input type="hidden" id="institution_id" name="institution_id"
                                        value="{{ $form_one_data->institution_id }}" readonly />
-                                <label>Health Institution Name</label>
+                                <label>Health Institution Name *</label>
                                 <input type="text" class="form-control" id="institution_name" name="institution_name"
                                        value="{{ $form_one_data->institution_name }}" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
-                                <label>Health Institution Type</label>
+                                <label>Health Institution Type *</label>
                                 <input type="text" class="form-control" name="institution_type"
                                        value="{{ $form_one_data->institution_type }}" readonly />
                             </div>
@@ -80,19 +80,19 @@
                         <div class="form-row pl-3 pr-3">
 
                             <div class="form-group col-md-3 pr-3">
-                                <label>Health Institution Location (Longitude)</label>
+                                <label>Health Institution Location (Longitude) *</label>
                                 <input type="text" class="form-control" id="x_coordina"
                                        value="{{ $form_one_data->Longitude }}" name="long" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
-                                <label>Health Institution Location (Latitude)</label>
+                                <label>Health Institution Location (Latitude) *</label>
                                 <input type="text" class="form-control" id="y_coordina"
                                        value="{{ $form_one_data->Latitude }}" name="lat" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
-                                <label>Health Institution Location (Address)</label>
+                                <label>Health Institution Location (Address) *</label>
 
                                 <input type="text" class="form-control" name="institution_location"
                                        value="{{ $form_one_data->institution_location }}" readonly />
@@ -102,7 +102,7 @@
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-6 pr-3">
                                 <label>Name of the Health Information System/Digital
-                                    Health Solution</label>
+                                    Health Solution *</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->system_name }}"
                                        name="system_name" readonly />
                             </div>
@@ -523,7 +523,7 @@
                             <div class="form-group col-md-12 pr-3">
                                 <input type="radio" id="user_agree" value="agree" name="user_agree">
                                 <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
-                                    {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                                    {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                                 @if ($errors->has('user_agree'))
                                     <span class="text-danger">You need to accept the agreement</span>
@@ -620,9 +620,9 @@
                                 <button type="submit" id="submitbtn" class="btn btn-primary">
                                     Submit
                                 </button>
-                                <div class="row pl-2 pr-3">
-                                    <span id="span_submit_btn" class="text-danger"></span>
-                                </div>
+{{--                                <div class="row pl-2 pr-3">--}}
+{{--                                    <span id="span_submit_btn" class="text-danger"></span>--}}
+{{--                                </div>--}}
                             @endif
 
                         </div>

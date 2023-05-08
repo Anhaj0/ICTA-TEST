@@ -43,6 +43,13 @@
             </div>
         @endif
 
+            @if ($errors->any())
+{{--                <span class="text-danger"> Please add the file again.</span>--}}
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
 
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
@@ -53,7 +60,8 @@
                         <h5 class="modal-title" id="exampleModalCenterTitle">Add New Health System</h5>
                     </div>
                     <div class="modal-body">
-                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">
+{{--                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">--}}
+                        <form class="addNewHealthSystem">
                             @csrf
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
@@ -66,7 +74,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
+                                <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
                             </div>
                         </form>
                     </div>
@@ -93,7 +101,7 @@
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
-                            <label>Health Institution Name * (The institution you chose when user registering)</label>
+                            <label>Health Institution Name (The institution you chose when user registering) *</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                 name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
@@ -140,7 +148,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label>
+                            <label>Health Institution Location (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
                                 placeholder="Enter Longitude" name="long" />
                             @if ($errors->has('long'))
@@ -149,7 +157,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label>
+                            <label>Health Institution Location (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
                                 value="{{ old('lat') }}" placeholder="Enter Latitude" />
                             @if ($errors->has('lat'))
@@ -185,7 +193,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Health Information System/Digital
-                                Health Solution</label>
+                                Health Solution *</label>
                             <div style="display: flex">
                                 <select class="form-control select2bs4" id="system_name" style="width: 70%;"
                                     name="system_name">
@@ -199,7 +207,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                <button type="button" class="btn btn-primary ml-3" data-toggle="modal"
+                                <button type="button" class="btn btn-info ml-3" data-toggle="modal"
                                     data-target="#myModal" value="">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
@@ -516,16 +524,20 @@
                                 name="rationale_of_proposed_solution_file" id="rationale_of_proposed_solution_file">
                             <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx
                                 files only, 5MB max file size)</label>
-                            <!--  <input type="file" value="{{ old('rationale_of_proposed_solution_file') }}" name="rationale_of_proposed_solution_file" class="form-control"/> -->
+{{--                            <label class="custom-file-label" for="rationale_of_proposed_solution_file"--}}
+{{--                                   data-default-text="Choose proposed solution (.PDF or .docx files only, 5MB max file size)">--}}
+{{--                                Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>--}}
 
+                            <!--  <input type="file" value="{{ old('rationale_of_proposed_solution_file') }}" name="rationale_of_proposed_solution_file" class="form-control"/> -->
+                        </div>
+{{--                        <div style="padding-left: 10px"><button class="btn btn-danger">aaa</button></div>--}}
+                        <div style="padding-left: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
+                        @elseif ($errors->any())
+{{--                            <span class="text-danger"> Please add the file again.</span>--}}
                         @endif
-                        @if ($errors->any())
-                            <span class="text-danger"> Please add the file again.</span>
-                        @endif
-                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -583,21 +595,7 @@
 
                     <div class="form-row pl-3 pr-3 mb-3">
                         <label class="form-lable col-md-12"><u>Copyright Details</u></label>
-                        <label class="form-lable col-md-12">Licensing Type * (Please attach the licensing
-                            document)</label>
-                        <div class="custom-file col-md-6 ml-1">
-
-                            <input type="file" class="custom-file-input" name="licensing_type_file"
-                                id="licensing_type_file">
-                            <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
-                                Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
-                        </div>
-                        @if ($errors->has('licensing_type_file'))
-                            <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
-                        @endif
-                        @if ($errors->any())
-                            <span class="text-danger"> Please add the file again.</span>
-                        @endif
+                        <label class="form-lable col-md-12">Licensing Type *</label>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -672,6 +670,23 @@
                     <div class="form-row pl-3 pr-3">
                         @if ($errors->has('licensing_type'))
                             <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
+                        @endif
+                    </div>
+                    <div id="hide_licencing_type_file" class="form-row pl-3 pr-3 mb-3">
+                        <label class="form-lable col-md-12">Please attach the licensing
+                            document</label>
+                        <div class="custom-file col-md-6 ml-1">
+
+                            <input type="file" class="custom-file-input" name="licensing_type_file"
+                                   id="licensing_type_file">
+                            <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
+                                Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                        </div>
+                        @if ($errors->has('licensing_type_file'))
+                            <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
+                        @endif
+                        @if ($errors->any())
+{{--                            <span class="text-danger"> Please add the file again.</span>--}}
                         @endif
                     </div>
 
@@ -1332,11 +1347,11 @@
         $("input[name=licensing_type]").change(function() {
             // if($("#licensing_type").val('No Licensing')){
             if ($("#no").is(':checked')) {
-                $("#licensing_type_file").hide();
-                $("#licensing_type_file_label").hide();
+                $("#hide_licencing_type_file").hide();
+                $("#hide_licencing_type_file").hide();
             } else {
-                $("#licensing_type_file").show();
-                $("#licensing_type_file_label").show();
+                $("#hide_licencing_type_file").show();
+                $("#hide_licencing_type_file").show();
             }
             // }
         });
@@ -1368,7 +1383,17 @@
 
 
     $(document).ready(function() {
-      //  $('#system_name').prop('disabled', true);
+        $('#clear_proposed_solution_file').click(function (){
+            $('#rationale_of_proposed_solution_file').val('');
+        });
+
+        // $(document).on('click', '#clear_proposed_solution_file', function () {
+        //     $('#rationale_of_proposed_solution_file').val('');
+        //     $('#rationale_of_proposed_solution_file').prev('.custom-file-label').html('Choose proposed solution (.PDF or .docx files only, 5MB max file size)');
+        // });
+
+
+        //  $('#system_name').prop('disabled', true);
       $('#is_institution_empty').prop('hidden', true);
 
         $.ajaxSetup({
@@ -1479,4 +1504,56 @@
       }
   });
     });
+
+    $('#add_system_name').click(function (event){
+        event.preventDefault();
+        var system_name = $('#health_system_name').val();
+        var short_code = $('#health_system_short_name').val();
+        // alert(system_name);
+        $.ajax({
+            url: '/addNewHealthSystem',
+            type: 'post',
+            data: {system_name: system_name, short_code: short_code},
+            success: function (response){
+                // alert("keee");
+                $('#myModal').modal('hide');
+                $.ajax({
+                            url: '/system_name',
+                            type: 'GET',
+                            dataType: 'json',
+                            success: function (data){
+                             //  alert(data);
+                                var dropdown = $('#system_name');
+                                dropdown.empty();
+                                $.each(data, function (index, value){
+                                    dropdown.append($('<option/>', {
+                                        value : value.short_code,
+                                        text : value.system_name + ' / ' + value.short_code
+
+                                    }));
+                                });
+                                $('#system_name').val('');
+                            },
+                            error: function(xhr, textStatus, errorThrown) {
+                                console.log("Error updating data: " + errorThrown);
+                            }
+                        });
+            }
+        });
+    });
+
+    // $('#system_name').click({
+    //     $.ajax({
+    //         // url: '/system_name',
+    //         // type: 'GET',
+    //         // dataType: 'json',
+    //         // success: function (data){
+    //         //    alert(data);
+    //         // },
+    //         // error: function(xhr, textStatus, errorThrown) {
+    //         //     console.log("Error updating data: " + errorThrown);
+    //         // }
+    //     });
+    // });
+
 </script>

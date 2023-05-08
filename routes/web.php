@@ -210,3 +210,6 @@ Route::get('/preview_form_two/{id}', [WebController::class, 'preview_form_two'])
 
 // Preview the Form_three
 Route::get('/preview_form_three/{id}', [WebController::class, 'preview_form_three'])->name('preview_form_three')->middleware('isLoggedIn');
+
+// Get system name from database
+Route::get('/system_name', [WebController::class, 'get_system_name']);

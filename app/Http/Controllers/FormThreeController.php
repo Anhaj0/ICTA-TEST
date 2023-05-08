@@ -36,7 +36,7 @@ class FormThreeController extends Controller
             'applicant_email' => 'required|email',
             'applicant_designation' => 'required',
             'email_of_head' => 'required|email|different:applicant_email',
-            'date' => 'date_format:Y-m-d|required',
+            'date' => 'date_format:YYYY-MM-DD|required',
             'user_agree' => 'required',
             //'signed'=>'required',
             'outcome' => 'mimes:docx,pdf|max:5120',
@@ -178,6 +178,7 @@ class FormThreeController extends Controller
         $implemented_places = $request->implemented_places_copy;
         $request->validate(
             [
+                'HIN' => 'required',
                 'institution_type' => 'required',
                 'institution_name' => 'required',
                 'long' => 'required',
@@ -209,7 +210,7 @@ class FormThreeController extends Controller
                 'applicant_email' => 'required|email',
                 'applicant_designation' => 'required',
                 'email_of_head' => 'required|email|different:applicant_email',
-                'date' => 'date_format:Y-m-d|required',
+               // 'date' => 'date_format:y-m-d|required',
                 //            'signed'=>'required',
                 'outcome' => 'mimes:docx,pdf|max:5120',
                 'implemented_details' => 'mimes:docx,pdf|max:5120'
@@ -217,7 +218,8 @@ class FormThreeController extends Controller
             [
                 'long.required' => 'The Longitude field is Required',
                 'lat.required' => 'The Latitude field is Required',
-                'system_name.required' => 'Health Information System field is required'
+                'system_name.required' => 'Health Information System field is required',
+                'HIN.required' => 'The Institution name field is Required'
             ]
         );
         //        $status = DB::table('form_three')->updateOrInsert(
@@ -689,7 +691,7 @@ class FormThreeController extends Controller
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published.Thank you for using Sri Lanka Digital Health Atlas."
+                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published. Thank you for using Sri Lanka Digital Health Atlas."
                 ];
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));

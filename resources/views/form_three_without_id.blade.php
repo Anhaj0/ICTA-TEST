@@ -38,7 +38,7 @@
                         <h5 class="modal-title" id="exampleModalCenterTitle">Add New Health System</h5>
                     </div>
                     <div class="modal-body">
-                        <form class="addNewHealthSystem" method="POST" action="{{ url('/addNewHealthSystem') }}">
+                        <form class="addNewHealthSystem">
                             @csrf
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
@@ -51,7 +51,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
+                                <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
                             </div>
                         </form>
                     </div>
@@ -75,11 +75,11 @@
                 @csrf
                 <div class="card-body">
                     <div class="form-row pl-3 pr-3">
-                        <input name="form_two_id" id="form_two_id" hidden>
+                        <input name="form_two_id" id="form_two_id" value="{{ old('form_two_id') }}" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
-                            <label>Health Institution Name * (The institution you chose when user registering)</label>
+                            <label>Health Institution Name (The institution you chose when user registering) *</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                 name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
@@ -126,7 +126,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label>
+                            <label>Health Institution Location (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
                                 placeholder="Enter Longitude" name="long" />
                             @if ($errors->has('long'))
@@ -135,7 +135,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label>
+                            <label>Health Institution Location (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
                                 value="{{ old('lat') }}" placeholder="Enter Latitude" />
                             @if ($errors->has('lat'))
@@ -172,7 +172,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Health Information System/Digital
-                                Health Solution</label>
+                                Health Solution *</label>
                             <div style="display: flex">
                                 <select class="form-control select2bs4" id="system_name" style="width: 70%;"
                                     name="system_name">
@@ -530,52 +530,6 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>Signatures of the developer and the applicant</label>
-                            <ul class="list-group">
-                                <li class="list-group-item">
-                                    I/we/The company hereby attest that all details provided above are true to
-                                    my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves the right, in its sole discretion,
-                                    to decide on
-                                    applications for enlisting and/ or verification of electronic health information
-                                    systems and the
-                                    Ministry of Health shall not be liable for any loss whatsoever to me/us/the company
-                                    by reason of
-                                    any such decision made.
-                                    <br /><br />
-                                    Similarly, if my/our/company’s conduct violates any policies, regulations or
-                                    procedures of the
-                                    Ministry of Health, I/we/the company understand that enlisting status and/ or the
-                                    verification status
-                                    of the concerned health information system may be withdrawn, at the sole discretion
-                                    of the
-                                    Ministry.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
-                                {{ session('user_category') }} ) of {{ session('institute') }}</label>
-
-                            @if ($errors->has('user_agree'))
-                                <span class="text-danger">You need to accept the agreement</span>
-                            @endif
-                            <!-- Need To Add Digital Signature -->
-
-                        </div>
-                    </div>
-                    <div class="form-row pl-3 pr-3">
-                        @if ($errors->has('signed'))
-                            <span class="text-danger">{{ $errors->first('signed') }}</span>
-                        @endif
-                    </div>
-                    <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Applicant *</label>
                             <input type="text" class="form-control" name="applicant_name"
@@ -648,6 +602,52 @@
                                 <span class="text-danger">{{ $errors->first('date') }}</span>
                             @endif
                         </div>
+                    </div>
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>Signatures of the developer and the applicant</label>
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    I/we/The company hereby attest that all details provided above are true to
+                                    my/our/company’s
+                                    knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion,
+                                    to decide on
+                                    applications for enlisting and/ or verification of electronic health information
+                                    systems and the
+                                    Ministry of Health shall not be liable for any loss whatsoever to me/us/the company
+                                    by reason of
+                                    any such decision made.
+                                    <br /><br />
+                                    Similarly, if my/our/company’s conduct violates any policies, regulations or
+                                    procedures of the
+                                    Ministry of Health, I/we/the company understand that enlisting status and/ or the
+                                    verification status
+                                    of the concerned health information system may be withdrawn, at the sole discretion
+                                    of the
+                                    Ministry.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <input type="radio" id="user_agree" value="agree" name="user_agree">
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                                {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+
+                            @if ($errors->has('user_agree'))
+                                <span class="text-danger">You need to accept the agreement</span>
+                            @endif
+                            <!-- Need To Add Digital Signature -->
+
+                        </div>
+                    </div>
+                    <div class="form-row pl-3 pr-3">
+                        @if ($errors->has('signed'))
+                            <span class="text-danger">{{ $errors->first('signed') }}</span>
+                        @endif
                     </div>
 
                     <div class="card-footer">
@@ -881,6 +881,44 @@
             }
         });
 
+    });
+
+
+    $('#add_system_name').click(function (event){
+        event.preventDefault();
+        var system_name = $('#health_system_name').val();
+        var short_code = $('#health_system_short_name').val();
+        // alert(system_name);
+        $.ajax({
+            url: '/addNewHealthSystem',
+            type: 'post',
+            data: {system_name: system_name, short_code: short_code},
+            success: function (response){
+                // alert("keee");
+                $('#myModal').modal('hide');
+                $.ajax({
+                    url: '/system_name',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (data){
+                        //  alert(data);
+                        var dropdown = $('#system_name');
+                        dropdown.empty();
+                        $.each(data, function (index, value){
+                            dropdown.append($('<option/>', {
+                                value : value.short_code,
+                                text : value.system_name + ' / ' + value.short_code
+
+                            }));
+                        });
+                        $('#system_name').val('');
+                    },
+                    error: function(xhr, textStatus, errorThrown) {
+                        console.log("Error updating data: " + errorThrown);
+                    }
+                });
+            }
+        });
     });
 </script>
 
