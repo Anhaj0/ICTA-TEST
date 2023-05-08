@@ -861,13 +861,22 @@ class FormTwoController extends Controller
 
         $id = $id;
 
-        $form_one_data =  DB::table('form_one')
-            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+        $form_one_data =  DB::table('form_two')
+            ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
+            ->leftjoin('form_two_deliverables', 'form_two_deliverables.form_two_id', '=', 'form_two.id')
             ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
             ->where('form_two.id', $id)
             ->orderBy('form_two_comment.id', 'desc')
-            ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment', 'form_two.*')->first();
+            ->select('form_two.*', 'form_two_file_upload.file_path', 'form_two_file_upload.file_name', 'form_two_deliverables.field_value', 'form_two_comment.comment')->first();
+
+
+//        $form_one_data =  DB::table('form_one')
+//            ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
+//            ->leftjoin('form_two_comment', 'form_two_comment.form_two_id', '=', 'form_two.id')
+//            ->where('form_two.id', $id)
+//            ->orderBy('form_two_comment.id', 'desc')
+//            ->select('form_one.*', 'form_one_file_upload.file_path', 'form_one_file_upload.file_name', 'form_two_comment.comment', 'form_two.*')->first();
       //  dd($form_one_data);
 
         $form_two_developer = DB::table('developer_team')
@@ -1148,7 +1157,7 @@ class FormTwoController extends Controller
           //  dd($allFiles2);
         }
 
-        // dd($form_one_data);
+       //  dd($form_one_data);
 
         // DB::table('form_one')->where('id', $id)->get();
         return view('form_two_pending_moh', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
