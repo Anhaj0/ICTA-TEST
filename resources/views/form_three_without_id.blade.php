@@ -186,7 +186,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                <button type="button" class="btn btn-primary ml-3" data-toggle="modal"
+                                <button type="button" class="btn btn-info ml-3" data-toggle="modal"
                                     data-target="#myModal" value="">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))

@@ -206,7 +206,7 @@
                                     @endforeach
                                 </select>
                                 <button type="button" data-toggle="modal" data-target="#myModal" value=""
-                                        class="btn btn-primary ml-3">Add New</button>
+                                        class="btn btn-info ml-3">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
                                 <span class="text-danger">{{ $errors->first('system_name') }}</span>
