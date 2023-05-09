@@ -49,6 +49,15 @@
              aria-labelledby="exampleModalLabel">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
+                    <div>
+                        <button id="hide-add-new-system" type="button" class="close"
+                                aria-label="Close" style="font-size: 1.5em;">
+                                            <span
+                                                class="text-danger rounded d-flex justify-content-center align-items-center"
+                                                aria-hidden="true"
+                                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                        </button>
+                    </div>
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalCenterTitle">Add New Health System</h5>
                     </div>
@@ -59,10 +68,12 @@
                                 <div class="col-md-6 mb-3">
                                     <input type="text" name="health_system_name" class="form-control" id="health_system_name"
                                            placeholder="System Name" required>
+                                    <span id="system-error" class="text-danger"></span>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <input type="text" name="health_system_short_name" class="form-control" id="health_system_short_name"
                                            placeholder="Short Name" required>
+                                    <span id="system-error2" class="text-danger"></span>
                                 </div>
                             </div>
                             <div class="text-center">
@@ -206,7 +217,7 @@
                                     @endforeach
                                 </select>
                                 <button type="button" data-toggle="modal" data-target="#myModal" value=""
-                                        class="btn btn-primary ml-3">Add New</button>
+                                        class="btn btn-info ml-3">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
                                 <span class="text-danger">{{ $errors->first('system_name') }}</span>
@@ -1680,6 +1691,10 @@
             autoclose: true
         });
 
+        $('#hide-add-new-system').click(function() {
+            $('#myModal').modal('hide');
+        });
+
     });
 
 
@@ -1940,3 +1955,40 @@
         });
     });
 </script>
+
+<script>
+    $("#health_system_name").on("input", function() {
+        var health_system_name_val = $(this).val();
+        var pattern = /^[A-Za-z0-9 _-]+$/;
+
+        if (!pattern.test(health_system_name_val)) {
+            $(this).get(0).setCustomValidity("Invalid characters.");
+            $("#system-error").text("Invalid characters.");
+
+            $('#add_system_name').prop('disabled', true);
+        } else {
+            $(this).get(0).setCustomValidity("");
+            $("#system-error").text("");
+
+            $('#add_system_name').prop('disabled', false);
+        }
+    });
+
+    $("#health_system_short_name").on("input", function() {
+        var health_system_short_name_val = $(this).val();
+        var pattern = /^[A-Za-z0-9 _-]+$/;
+
+        if (!pattern.test(health_system_short_name_val)) {
+            $(this).get(0).setCustomValidity("Invalid characters.");
+            $("#system-error2").text("Invalid characters.");
+
+            $('#add_system_name').prop('disabled', true);
+        } else {
+            $(this).get(0).setCustomValidity("");
+            $("#system-error2").text("");
+
+            $('#add_system_name').prop('disabled', false);
+        }
+    });
+</script>
+
