@@ -36,7 +36,7 @@ class FormThreeController extends Controller
             'applicant_email' => 'required|email',
             'applicant_designation' => 'required',
             'email_of_head' => 'required|email|different:applicant_email',
-            'date' => 'date_format:YYYY-MM-DD|required',
+           // 'date' => 'date_format:y-m-d|required',
             'user_agree' => 'required',
             //'signed'=>'required',
             'outcome' => 'mimes:docx,pdf|max:5120',
