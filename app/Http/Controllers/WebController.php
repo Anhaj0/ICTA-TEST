@@ -536,11 +536,11 @@ class WebController extends Controller
             $form_three_id = $formThreeIds[0];
 
             $places_implemented = DB::table('form_three_implemented_place')
-            ->select('implemented_places')
-            ->where('form_three_id', $form_three_id)
-            ->where('system_name', $health_s)
-            ->where('status', 1)
-            ->get();
+                ->select('implemented_places')
+                ->where('form_three_id', $form_three_id)
+                ->where('system_name', $health_s)
+                ->where('status', 1)
+                ->get();
 
             $formThreeData = DB::table('form_three')->select('clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
         } else {
@@ -733,27 +733,27 @@ class WebController extends Controller
 
             $form_one_data = DB::table('form_two')->get();
 
-//            $form_one_data = DB::table('form_one')
-//                ->select('form_one.*', 'form_two.*', 'user.user_category')
-//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//                ->get();
+            //            $form_one_data = DB::table('form_one')
+            //                ->select('form_one.*', 'form_two.*', 'user.user_category')
+            //                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+            //                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+            //                ->get();
         } else {
 
             $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
 
-//            $form_one_data = DB::table('form_one')
-//                ->select('form_one.*', 'form_two.*', 'user.user_category')
-//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-//                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-//                ->where('form_one.institution_id', $institution_id)
-//                ->get();
+            //            $form_one_data = DB::table('form_one')
+            //                ->select('form_one.*', 'form_two.*', 'user.user_category')
+            //                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+            //                ->join('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+            //                ->where('form_one.institution_id', $institution_id)
+            //                ->get();
         }
 
         //        If form 2 adding without form 1 form_one_data is null. So need to use another if statement
-//        if ($form_one_data->isEmpty()) {
-//            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
-//        }
+        //        if ($form_one_data->isEmpty()) {
+        //            $form_one_data = DB::table('form_two')->where('institution_id', $institution_id)->get();
+        //        }
 
 
         $formThreeCheck = DB::table('form_three')->where('user_id', '=', $id)->first();
@@ -1933,7 +1933,7 @@ class WebController extends Controller
     {
 
         $form_one_datas =  DB::table('form_two')->where('form_two.id', $id)->get();
-      //  dd($form_one_datas);
+        //  dd($form_one_datas);
 
         // dd($form_one_datas);
         // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
@@ -2163,7 +2163,7 @@ class WebController extends Controller
     {
 
         $form_one_datas =  DB::table('form_one')->where('form_one.id', $id)->get();
-      //  dd($form_one_datas);
+        //  dd($form_one_datas);
 
         // dd($form_one_datas);
         // ->leftjoin('form_two_file_upload', 'form_two_file_upload.form_two_id', '=', 'form_two.id')
@@ -4098,9 +4098,9 @@ class WebController extends Controller
     {
         $data = array();
 
-//        $data['system_name'] = $request->health_system_name;
+        //        $data['system_name'] = $request->health_system_name;
         $data['system_name'] = $request->input('system_name');
-//        $data['short_code'] = $request->health_system_short_name;
+        //        $data['short_code'] = $request->health_system_short_name;
         $data['short_code'] = $request->input('short_code');
         $data['status'] = '1';
 
@@ -4114,7 +4114,7 @@ class WebController extends Controller
 
         DB::table('health_system')->insert($data);
 
-      //  return redirect()->back();
+        //  return redirect()->back();
     }
 
 
@@ -4123,15 +4123,43 @@ class WebController extends Controller
 
         $id = session('user_id');
 
-        $formThreeImplementedPlaces = DB::table('form_three_implemented_place')->whereIn('status', [1, 2])->get();
 
-        return view('decommission', compact('formThreeImplementedPlaces'));
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/2/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Csystem_name%2Cstatus%2Cimplemented_places%2Cform_type%2Cform_id%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_TIMEOUT => 30000,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                // Set Here Your Requesred Headers
+                'Content-Type: application/json',
+            ),
+        ));
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+
+            $implemented_places = json_decode($response, true);
+
+            $implemented_places = $implemented_places["features"];
+        }
+
+        // $formThreeImplementedPlaces = DB::table('form_three_implemented_place')->whereIn('status', [1, 2])->get();
+
+        return view('decommission', compact('implemented_places'));
     }
 
     public function dicontinue_form(Request $request)
     {
-
-        $form_three_id = $request->input('form_three_id');
+        $form_type = $request->input('form_type');
+        $form_id = $request->input('form_id');
         $institution_id = $request->input('institution_id');
         $system_name = $request->input('system_name');
         $implemented_places = $request->input('implemented_places');
@@ -4149,7 +4177,8 @@ class WebController extends Controller
         // dd($user_name);
 
         $id = DB::table('discontinues_implemented_place')->insertGetId([
-            'form_three_id' => $form_three_id,
+            'form_type' => $form_type,
+            'form_id' => $form_id,
             'institution_id' => $institution_id,
             'system_name' => $system_name,
             'institution' => $implemented_places,
@@ -4157,19 +4186,21 @@ class WebController extends Controller
 
         ]);
 
-        DB::table('form_three_implemented_place')
-            ->where('form_three_id', $form_three_id)
+        if($form_type == 3) {
+            DB::table('form_three_implemented_place')
+            ->where('form_three_id', $form_id)
             ->where('institution_id', $institution_id)
             ->update(['status' => $status]);
 
+        }
 
         return response(['message' => 'Implemented place updated successfully'], 200);
     }
 
-    public function get_system_name(){
+    public function get_system_name()
+    {
         $data = DB::select('select * from health_system where status= 1');
 
-    return response()->json($data);
-
+        return response()->json($data);
     }
 }
