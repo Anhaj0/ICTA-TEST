@@ -4096,7 +4096,6 @@ class WebController extends Controller
 
     public function addNew_health_system(Request $request)
     {
-
         $data = array();
 
         //        $data['system_name'] = $request->health_system_name;
@@ -4104,6 +4103,14 @@ class WebController extends Controller
         //        $data['short_code'] = $request->health_system_short_name;
         $data['short_code'] = $request->input('short_code');
         $data['status'] = '1';
+
+        $request->validate(
+            [
+                'system_name' => 'required|unique:health_system,system_name',
+                'short_code' => 'required|unique:health_system,short_code'
+
+            ]
+        );
 
         DB::table('health_system')->insert($data);
 
