@@ -510,13 +510,14 @@
                    if (where == "'No'") {
                        whereNew = whereOther;
                    } else {
-                       var whereNew = " hospital_c IN (" + where + ")  OR (" + whereOther + ")";
+                       var whereNew = "( hospital_c IN (" + where + ")  OR (" + whereOther + "))";
                    }
                    // filter systems and hospital categories by main table
                    var whereJoin = whereNew + " AND " + where2New;
 
-                   // filter systems by main table
-                   var whereJoinImplemented = whereNew + " AND " + where2NewImplemented;
+                   // filter systems by table view
+                   var whereJoinImplemented = whereNew + " AND " + where2NewImplemented +
+                       " AND status = '1'";
 
                    console.log(whereJoinImplemented);
 
@@ -539,6 +540,15 @@
                title: "Hospital Count"
            });
 
+           const simpleMarkerSymbol = {
+               type: "simple-marker",
+               color: [255, 0, 0, 0.9], // Orange
+               outline: {
+                   color: [210, 105, 30, 2], // White
+                   width: 1
+               }
+           };
+
            function queryHospitalCountImplemented(where) {
                var query = Implemented_Places_and_ALL_Hospital.createQuery();
                query.where = where;
@@ -549,12 +559,25 @@
 
            function displayResultsImplemented(results2) {
 
+               map.removeAll();
+               map.add(SL_Boundary);
                map.add(resultsLayer);
 
                var hospitalCountImplemented = (results2.features.length);
 
                document.getElementById("count").innerHTML = "Count - " + hospitalCountImplemented;
                resultsLayer.removeAll();
+
+               var features = results2.features.map(function(graphic) {
+                   graphic.symbol = simpleMarkerSymbol;
+                   graphic.popupTemplate = template;
+                   return graphic;
+
+               });
+               view.goTo(features);
+               //view.zoom = 16;
+               resultsLayer.addMany(features);
+               //console.log(features);		
 
            }
 
@@ -599,16 +622,16 @@
 
                    console.log(response.results);
 
-                   if (response.results.length == 2) {
+                   if (response.results.length == 1) {
 
 
-                       var graphic = response.results.filter(function(result) {
-                           // check if the graphic belongs to the layer of interest
-                           // console.log(result.graphic.layer.title, Other_Organization.title);
+                    //    var graphic = response.results.filter(function(result) {
+                    //        // check if the graphic belongs to the layer of interest
+                    //        // console.log(result.graphic.layer.title, Other_Organization.title);
 
-                           return result.graphic.layer.title == Other_Organization.title;
-                       })[0].graphic;
-                       // do something with the result graphic
+                    //        return result.graphic.layer.title == Other_Organization.title;
+                    //    })[0].graphic;
+                    //    // do something with the result graphic
 
 
 
