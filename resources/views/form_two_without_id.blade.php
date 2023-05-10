@@ -114,8 +114,7 @@
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                     name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
-$i = 0; $i < count($allInstitutions); $i++
-                                @for ()
+                                @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
