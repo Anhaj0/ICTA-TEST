@@ -800,7 +800,7 @@
                                           type="text"
                                           class="form-control"
                                           id="name"
-                                          name="developerr"
+                                          name="developer"
                                           placeholder="Enter Developer Name"
                                         />
                                       </div>
