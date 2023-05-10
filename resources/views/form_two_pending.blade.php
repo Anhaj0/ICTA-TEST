@@ -793,14 +793,14 @@
                         <label class="form-lable col-md-12"><u>Other Team Members</u></label>
 
                         <div class="card col-md-8 pl-3 pr-3 mt-2 mb-2">
-                            <!--  <div class="card-header" style="">
+                              <div class="card-header" style="">
                                 <div class="form-row pl-3 pr-3 mt-3">
                                     <div class="form-group col-md-5 pr-3" >
                                         <input
                                           type="text"
                                           class="form-control"
                                           id="name"
-                                          name="developer"
+                                          name="developerr"
                                           placeholder="Enter Developer Name"
                                         />
                                       </div>
@@ -820,7 +820,7 @@
 
                                         </div>
                                 </div>
-                            </div>  -->
+                            </div>
 
                             <div class="card-header " id="cardBody">
                                 <div class="table-responsive">
@@ -828,7 +828,7 @@
                                     <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
                                         <thead class="bg-primary">
                                         <tr>
-                                            <!-- <th>Select</th>                                          -->
+                                            <th>Select</th>
                                             <th>Developer Name</th>
                                             <th>Developer Email</th>
                                         </tr>
@@ -836,7 +836,7 @@
                                         <tbody >
                                         @foreach($form_two_developer as $dev)
                                             <tr>
-                                                <!-- <td><input type='checkbox' id='devChecked' name='select'></td>                                             -->
+                                                <td><input type='checkbox' id='devChecked' name='select'></td>
                                                 <td>{{ $dev->member_name }}</td>
                                                 <td>{{ $dev->member_email }}</td>
                                             </tr>
@@ -845,9 +845,9 @@
                                     </table>
                                 </div>
 
-                                <!--  <div class="form-row pl-2 pr-3 mt-3">
+                                <div class="form-row pl-2 pr-3 mt-3">
                                      <input type="button" id="delete" class="btn btn-danger" value="Remove Developer From Team"/>
-                                 </div> -->
+                                </div>
 
                             </div>
 
@@ -1605,6 +1605,7 @@
                         } } ?>
 
                     </div>
+                    <input hidden name="developer" id="developoers" value="{{ old('developer') }}">
                     <div class="card-footer">
                         <?php if($form_one_data->status == Null) { ?>
                         <button type="submit" class="btn btn-primary">
@@ -1670,20 +1671,22 @@
                 $("#cardBody").show();
                 Array.push({name , email});
                 console.log(Array)
-                var ligne = "<tr class='table-secondary'><td><input type='checkbox' id='devChecked' name='select'></td><td>" + name + "</td><td>" + email + "</td></tr>";
+                var ligne = "<tr><td><input type='checkbox' id='devChecked' name='select'></td><td>" + name + "</td><td>" + email + "</td></tr>";
                 $("table.test").append(ligne);
                 $("#name").val('');
                 $("#email").val('');
             }
+            load_table();
         });
 
 
         $("#delete").click(function() {
-            $("table.test").find('input[name="select"]').each(function() {
+            $("#developer_tbl").find('input[name="select"]').each(function() {
                 if ($(this).is(":checked")) {
-                    $(this).parents("table.test tr").remove();
+                    $(this).parents("#developer_tbl tr").remove();
                 }
             });
+            load_table();
         });
 
         var sig = $('#sig').signature({syncField: '#signature', syncFormat: 'PNG'});
@@ -1692,6 +1695,25 @@
             sig.signature('clear');
             $("#signature").val('');
         });
+
+        function load_table(){
+            var data = [];
+            var i = 0;
+
+            $('#developer_tbl tbody tr').each(function(index, tr){
+                var tds = $(tr).find('td');
+                if (tds.length > 1) {
+                    data[i++] = {
+                        member_name: tds[1].textContent,
+                        member_email: tds[2].textContent
+                    }
+                }
+            });
+            console.log(data);
+            const myJSON = JSON.stringify(data);
+            $('#developoers').val(myJSON);
+
+        };
 
 // $("#developer").submit(function(e) {
 
@@ -1723,7 +1745,36 @@
 //  });
     });
 
+    $(document).ready(function() {
+        // Retrieve the data from the hidden input field
+        var dataString = $('#developoers').val();
+        var data = JSON.parse(dataString);
 
+        // Loop through the data and populate the table
+        $.each(data, function(index, value){
+            var row = '<tr>';
+            row += '<td><input type="checkbox" name="select" value="'+index+'"></td>';
+            row += '<td>'+value.member_name+'</td>';
+            row += '<td>'+value.member_email+'</td>';
+            row += '</tr>';
+
+            // Check if the row is unique before adding it to the table
+            var isDuplicate = false;
+            $('#developer_tbl tbody tr').each(function(){
+                if ($(this).find('td:nth-child(2)').text() === value.member_name &&
+                    $(this).find('td:nth-child(3)').text() === value.member_email) {
+                    isDuplicate = true;
+                    return false; // break out of the loop
+                }
+            });
+
+            if (!isDuplicate) {
+                $('#developer_tbl tbody').append(row);
+            }
+            //  $('#developer_tbl tbody').append(row);
+        });
+
+    });
 </script>
 
 

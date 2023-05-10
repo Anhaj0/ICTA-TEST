@@ -78,6 +78,7 @@
                   </thead>
                   <tbody>
                       @foreach ($form_one_data as $key => $form_one_data)
+                              <?php dd($form_one_data) ?>
 
                   <tr>
                     <td>{{ $form_one_data->institution_name }}</td>
@@ -86,24 +87,70 @@
 {{--                    <td>{{ $form_one_data->system_category }}</td>--}}
 {{--                    <td>{{ $form_one_data->system_challenges }}</td>--}}
                     <td>{{ date('Y-m-d', strtotime($form_one_data->created_date )) }}</td>
-                    <td> @if($form_one_data->status == 1 )<label class="unclickable btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->status == 0 ) <label class="unclickable btn btn-block btn-warning btn-sm">Pending</label>@elseif($form_one_data->status == 3 ) <label class="unclickable btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="unclickable btn btn-block btn-danger btn-sm">Rejected</label> @endif </td>
+                    <td>
+                        @if($form_one_data->status == 1 )
+                            <label
+                                class="unclickable btn btn-block btn-success btn-sm">Approved</label>
+                        @elseif($form_one_data->status == 0 )
+                            <label
+                                class="unclickable btn btn-block btn-warning btn-sm">Pending</label>
+                        @elseif($form_one_data->status == 3 )
+                            <label
+                                class="unclickable btn btn-block btn-primary btn-sm">Reverted</label>
+                        @else
+                            <label
+                                class="unclickable btn btn-block btn-danger btn-sm">Rejected</label>
+                        @endif </td>
                     <td>
                        <?php  if(session('user_category') == 'MOH - Health Information Unit Users' && $form_one_data->status == 1 )   {   ?>
-                        <a>@if($form_one_data->moh_status == 1 )<label class="btn btn-block btn-success btn-sm">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label> @elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm">Rejected</label> @endif </a>
+                        <a>
+                            @if($form_one_data->moh_status == 1 )
+                                <label
+                                    class="btn btn-block btn-success btn-sm">Approved</label>
+                            @elseif($form_one_data->moh_status == 0 )
+                                <label
+                                    class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                            @elseif($form_one_data->moh_status == 3 )
+                                <label
+                                    class="btn btn-block btn-primary btn-sm">Reverted</label>
+                            @else
+                                <label
+                                    class="btn btn-block btn-danger btn-sm">Rejected</label>
+                            @endif
+                        </a>
                           <?php   }  else { ?>
-                            @if($form_one_data->moh_status == 1 ) <label class="btn btn-block btn-success btn-sm unclickable">Approved</label> @elseif($form_one_data->moh_status == 0 ) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>@elseif($form_one_data->moh_status == 3 ) <label class="btn btn-block btn-primary btn-sm unclickable">Reverted</label> @else <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
+                            @if($form_one_data->moh_status == 1 )
+                            <label
+                                class="btn btn-block btn-success btn-sm unclickable">Approved</label>
+                            @elseif($form_one_data->moh_status == 0 )
+                            <label
+                                class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                        @elseif($form_one_data->moh_status == 3 )
+                            <label
+                                class="btn btn-block btn-primary btn-sm unclickable">Reverted</label>
+                        @else
+                            <label
+                                class="btn btn-block btn-danger btn-sm unclickable">Rejected</label> @endif
                        <?php   } ?>
                     </td>
                       <td>
                           <?php if(session('user_category') != 'MOH - Health Information Unit Users')   {
                              ?>
-                                @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                                @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                                @if($form_one_data->publish_status == 0)
+                              <label
+                                  class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                                @else
+                              <label
+                                  class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
                               <?php
                           }else {
                               ?>
-                               @if($form_one_data->publish_status == 0) <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
-                          @else <label class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
+                               @if($form_one_data->publish_status == 0)
+                              <label
+                                  class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
+                          @else
+                              <label
+                                  class="btn btn-block btn-success btn-sm unclickable">Published</label> @endif
                               <?php
                           } ?>
                       </td>
@@ -279,15 +326,15 @@
            // alert(form_one_id);
             $('#myModal').modal('show');
             $('#form_two_link').click(function() {
-                //  var form_one_id = {{ $form_one_data->id }};
-                // $(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);
-                // var form_one_id = {{ $form_one_data->id }};
+                 {{-- var form_one_id = {{ $form_one_data->id }};--}}
+                 {{--$(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);--}}
+                 {{--var form_one_id = {{ $form_one_data->id }};--}}
                 var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
                 $(this).attr('href', url);
             });
 
             $('#form_three_link').click(function() {
-                // var form_one_id = {{ $form_one_data->id }};
+                 {{--var form_one_id = {{ $form_one_data->id }};--}}
                 var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
                 $(this).attr('href', url);
             });

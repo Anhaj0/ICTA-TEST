@@ -702,22 +702,27 @@ class WebController extends Controller
 
         if ($user_category == 'MOH - Health Information Unit Users') {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->get();
+            $form_one_data = DB::table('form_one')->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->get();
         } else {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->where('form_one.institution_id', $institution_id)
-                ->get();
+            $form_one_data = DB::table('form_one')->where('institution_id', $institution_id)->get();
+         //   dd($form_one_data);
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->where('form_one.institution_id', $institution_id)
+//                ->get();
         }
 
-        $formTwoCheck = DB::table('form_two')->where('user_id', '=', $id)->first();
+      //  $formTwoCheck = DB::table('form_two')->where('user_id', '=', $id)->first();
 
-        return view('pending_forms', compact('form_one_data', 'formTwoCheck'));
+        return view('pending_forms', compact('form_one_data'));
     }
 
     public function load_submitted_forms_two()
