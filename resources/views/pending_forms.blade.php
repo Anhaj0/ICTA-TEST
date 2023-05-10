@@ -78,7 +78,6 @@
                   </thead>
                   <tbody>
                       @foreach ($form_one_data as $key => $form_one_data)
-                              <?php dd($form_one_data) ?>
 
                   <tr>
                     <td>{{ $form_one_data->institution_name }}</td>
