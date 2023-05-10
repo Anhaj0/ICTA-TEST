@@ -226,7 +226,7 @@
                                     class="nav-link {{ request()->is('decommission*') ? 'active' : '' }}">
                                     <i class="nav-icon fas  fa-copy"></i>
                                     <p>
-                                        Decommission List
+                                        Implemented List
                                         {{-- <i class="right fas fa-angle-left"></i> --}}
                                     </p>
                                 </a>

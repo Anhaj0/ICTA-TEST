@@ -273,6 +273,7 @@ class FormTwoController extends Controller
     {
 
        //  dd($request->all());
+        $devArray = json_decode($request->developer);
 
         $request->validate([
             //new
@@ -472,6 +473,20 @@ class FormTwoController extends Controller
                 }
             }
 
+            if ($devArray != null) {
+                $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
+                foreach ($devArray as $dev) {
+                    if (!$dev == null) {
+                        // dd($dev->name);
+                        DB::table('developer_team')->insert([
+                            'member_name' => $dev->member_name,
+                            'form_two_id' => $id,
+                            'member_email' => $dev->member_email
+                        ]);
+                    }
+                }
+            }
+
             //Deleting and updating to user_category table
             $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
             $Ucdeleteresult = DB::table('form_two_user_category')->whereIn('form_two_id', [$request->form_id])->delete();
@@ -547,7 +562,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
-        //  dd($request->all());
+          dd($request->all());
 
         $request->validate(
             [
@@ -1166,6 +1181,7 @@ class FormTwoController extends Controller
     public function form_two_approval_moh(Request $request)
     {
         // dd($request->all());
+        $devArray = json_decode($request->developer);
 
         $request->validate([
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
@@ -1350,6 +1366,20 @@ class FormTwoController extends Controller
                 }
             }
 
+            if ($devArray != null) {
+                $devdeleteresult = DB::table('developer_team')->whereIn('form_two_id', [$id])->delete();
+                foreach ($devArray as $dev) {
+                    if (!$dev == null) {
+                        // dd($dev->name);
+                        DB::table('developer_team')->insert([
+                            'member_name' => $dev->member_name,
+                            'form_two_id' => $id,
+                            'member_email' => $dev->member_email
+                        ]);
+                    }
+                }
+            }
+
             //Deleting and updating to user_category table
             $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04, $request->user_category_05];
             $Ucdeleteresult = DB::table('form_two_user_category')->whereIn('form_two_id', [$request->form_id])->delete();
@@ -1422,6 +1452,7 @@ class FormTwoController extends Controller
      //   dd($request->all());
 
         $devArray = json_decode($request->developer);
+        dd($devArray);
         $id = $request->form_id;
         $request->validate([
             'applicant_signature' => '',
