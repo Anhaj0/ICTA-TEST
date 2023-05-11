@@ -83,6 +83,9 @@
                                         id="health_system_short_name" placeholder="Short Name" required>
                                     <span id="system-error2" class="text-danger"></span>
                                 </div>
+                                <div>
+                                    <span id="duplicate_system_name" class="text-danger" style="display: none">This System name is already registered</span>
+                                </div>
                             </div>
                             <div class="text-center">
                                 <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
@@ -1553,6 +1556,11 @@
                                 console.log("Error updating data: " + errorThrown);
                             }
                         });
+            },
+            error: function(xhr, textStatus, errorThrown) {
+                console.log("Error updating data: " + errorThrown);
+               // alert("errorrr");
+                $('#duplicate_system_name').show();
             }
         });
     });
@@ -1575,6 +1583,8 @@
 
 <script>
     $("#health_system_name").on("input", function() {
+
+        $('#duplicate_system_name').hide();
         var health_system_name_val = $(this).val();
         var pattern = /^[A-Za-z0-9 _-]+$/;
 
@@ -1592,6 +1602,7 @@
     });
 
     $("#health_system_short_name").on("input", function() {
+        $('#duplicate_system_name').hide();
         var health_system_short_name_val = $(this).val();
         var pattern = /^[A-Za-z0-9 _-]+$/;
 

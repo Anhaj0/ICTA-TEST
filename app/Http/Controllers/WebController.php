@@ -702,22 +702,27 @@ class WebController extends Controller
 
         if ($user_category == 'MOH - Health Information Unit Users') {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->get();
+            $form_one_data = DB::table('form_one')->get();
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->get();
         } else {
 
-            $form_one_data = DB::table('form_one')
-                ->select('form_one.*', 'user.user_category')
-                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
-                ->where('form_one.institution_id', $institution_id)
-                ->get();
+            $form_one_data = DB::table('form_one')->where('institution_id', $institution_id)->get();
+         //   dd($form_one_data);
+
+//            $form_one_data = DB::table('form_one')
+//                ->select('form_one.*', 'user.user_category')
+//                ->leftjoin('user', 'user.id', '=', 'form_one.user_id')
+//                ->where('form_one.institution_id', $institution_id)
+//                ->get();
         }
 
-        $formTwoCheck = DB::table('form_two')->where('user_id', '=', $id)->first();
+      //  $formTwoCheck = DB::table('form_two')->where('user_id', '=', $id)->first();
 
-        return view('pending_forms', compact('form_one_data', 'formTwoCheck'));
+        return view('pending_forms', compact('form_one_data'));
     }
 
     public function load_submitted_forms_two()
@@ -4098,9 +4103,8 @@ class WebController extends Controller
     {
         $data = array();
 
-        //        $data['system_name'] = $request->health_system_name;
         $data['system_name'] = $request->input('system_name');
-        //        $data['short_code'] = $request->health_system_short_name;
+
         $data['short_code'] = $request->input('short_code');
         $data['status'] = '1';
 
@@ -4112,9 +4116,16 @@ class WebController extends Controller
             ]
         );
 
-        DB::table('health_system')->insert($data);
+    //    DB::table('health_system')->insert($data);
+        $result = DB::table('health_system')->insert($data);
 
-        //  return redirect()->back();
+        if ($result)
+        {
+            return response()->json(['message' => 'System Name added successfully']);
+        }else {
+            return response()->json(['message' => 'Not added']);
+        }
+
     }
 
 

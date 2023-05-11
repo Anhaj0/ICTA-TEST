@@ -1476,7 +1476,7 @@
                           <label
                             >Comments Of Head</label
                           >
-                          <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
+                          <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments" readonly>{{$form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
                              <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                           @endif
@@ -1496,6 +1496,7 @@
                             name="name_of_head"
                             value="{{ $form_one_data->name_of_head }}"
                             placeholder="Enter Name"
+                            readonly
 
                           />
                           @if ($errors->has('name_of_head'))
@@ -1513,6 +1514,7 @@
                             name="designation_of_head"
                             value="{{ $form_one_data->designation_of_head }}"
                             placeholder="Enter Designation"
+                            readonly
 
                           />
                           @if ($errors->has('designation_of_head'))
@@ -1532,6 +1534,7 @@
                             name="approve_revert_date"
                             value="{{$form_one_data->approve_revert_date }}"
                             placeholder="YYYY-MM-DD"
+                            readonly
 
                           />
                           @if ($errors->has('approve_revert_date'))
@@ -1569,6 +1572,7 @@
                               class="form-control dates"
                               name="moh_updated"
                               value="{{date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
+                              readonly
 
                             />
                             @if ($errors->has('moh_updated'))
@@ -1587,6 +1591,7 @@
                             name="moh_updated"
                             placeholder="YYYY-MM-DD"
                             value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
+                            readonly
 
                           />
                             @else
@@ -1596,6 +1601,7 @@
                             name="moh_updated"
                             placeholder="YYYY-MM-DD"
                             value="{{ old('moh_updated') }}"
+                            readonly
 
                           />
                             @endif

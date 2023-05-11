@@ -75,6 +75,9 @@
                                            placeholder="Short Name" required>
                                     <span id="system-error2" class="text-danger"></span>
                                 </div>
+                                <div>
+                                    <span id="duplicate_system_name" class="text-danger" style="display: none">This System name is already registered</span>
+                                </div>
                             </div>
                             <div class="text-center">
                                 <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
@@ -114,8 +117,7 @@
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                     name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
-$i = 0; $i < count($allInstitutions); $i++
-                                @for ()
+                                @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
@@ -1951,6 +1953,11 @@ $i = 0; $i < count($allInstitutions); $i++
                         console.log("Error updating data: " + errorThrown);
                     }
                 });
+            },
+            error: function(xhr, textStatus, errorThrown) {
+                console.log("Error updating data: " + errorThrown);
+                // alert("errorrr");
+                $('#duplicate_system_name').show();
             }
         });
     });
@@ -1958,6 +1965,7 @@ $i = 0; $i < count($allInstitutions); $i++
 
 <script>
     $("#health_system_name").on("input", function() {
+        $('#duplicate_system_name').hide();
         var health_system_name_val = $(this).val();
         var pattern = /^[A-Za-z0-9 _-]+$/;
 
@@ -1975,6 +1983,7 @@ $i = 0; $i < count($allInstitutions); $i++
     });
 
     $("#health_system_short_name").on("input", function() {
+        $('#duplicate_system_name').hide();
         var health_system_short_name_val = $(this).val();
         var pattern = /^[A-Za-z0-9 _-]+$/;
 
