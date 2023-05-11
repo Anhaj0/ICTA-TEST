@@ -118,7 +118,9 @@ class WebController extends Controller
             $user = 0;
         }
 
-        $systems = DB::select('select * from health_system where status= 1');
+        // $systems = DB::select('select * from health_system where status= 1');
+        $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
+
 
         // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
 
@@ -364,12 +366,9 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
-        $systems = DB::select('select * from health_system where status= 1');
-        // $allInstitution =curl_exec($curl)->distinct();
-        // dd($allInstitution);
+        $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
-        // return view('form_two', compact('allInstitutions'));
-        //  dd($allInstitutions);
+
         return view('form_two_without_id', compact('allInstitutions', 'systems'));
     }
 
@@ -2424,7 +2423,8 @@ class WebController extends Controller
 
             $allInstitutions = $institutions_list["features"];
         }
-        $systems = DB::select('select * from health_system where status= 1');
+        $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
+
 
         return view('form_three_without_id', compact('allInstitutions', 'systems'));
         // return view('form_three_without_id');
