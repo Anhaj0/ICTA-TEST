@@ -779,6 +779,7 @@
                                           name="email"
                                           placeholder="Enter Developer Email"
                                         />
+                                          <span id="emailError" class="text-danger" style="display: none;">Invalid email format.</span>
                                       </div>
 
                                       <div class="form-group col-md-2 pr-3">
@@ -1767,6 +1768,23 @@ $(document).ready(function() {
 
 </script>
 
+<script>
+    $(document).ready(function() {
+        $('#email').keyup(function() {
+            var email = $(this).val();
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var isValid = emailRegex.test(email);
+
+            if (isValid) {
+                $('#emailError').hide();
+                $('#add').prop('disabled', false);
+            } else {
+                $('#emailError').show();
+                $('#add').prop('disabled', true);
+            }
+        });
+    });
+</script>
 
 
 
