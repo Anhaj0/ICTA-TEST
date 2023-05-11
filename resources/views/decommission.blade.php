@@ -26,51 +26,29 @@
                                 <table id="user_details" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th>Form Type</th>
-                                            <th>Form Id</th>
-                                            <th>Institution Id</th>
+                                            <th>Enlishment Form</th>
                                             <th>Institution</th>
                                             <th>System Name</th>
-                                            <th>Implemented Place</th>
+                                            <th>Implemented Status</th>
                                             <th>Disconinue</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {{-- @foreach ($formThreeImplementedPlaces as $key => $formThreeImplementedPlace)
-                                            <tr>
-                                                <td>{{ $formThreeImplementedPlace->form_three_id }}</td>
-                                                <td>{{ $formThreeImplementedPlace->institution_id }}</td>
-                                                <td>{{ $formThreeImplementedPlace->system_name }}</td>
-                                                <td>{{ $formThreeImplementedPlace->implemented_places }}</td>
-                                                @if ($formThreeImplementedPlace->status == 1)
-                                                    <td> implemented </td>
-                                                    <td><button type="button" id="discontinue_row"
-                                                            class="btn btn-submit btn-danger btn-sm">Discontinue</button>
-                                                    </td>
-                                                @elseif($formThreeImplementedPlace->status == 2)
-                                                    <td> <b> Discontinued </b></td>
-                                                    <td><button type="button" id="discontinue_row"
-                                                            class="btn btn-submit btn-danger btn-sm"
-                                                            disabled>Discontinued</button>
-                                                    </td>
-                                                @endif
-                                                <input type="hidden" name="form_three_id"
-                                                    value="{{ $formThreeImplementedPlace->form_three_id }}">
-                                                <input type="hidden" name="institution_id"
-                                                    value="{{ $formThreeImplementedPlace->institution_id }}">
-                                                <input type="hidden" name="system_name"
-                                                    value="{{ $formThreeImplementedPlace->system_name }}">
-                                                <input type="hidden" name="implemented_places"
-                                                    value="{{ $formThreeImplementedPlace->implemented_places }}">
-                                            </tr>
-                                        @endforeach --}}
                                         @for ($i = 0; $i < count($implemented_places); $i++)
                                             <tr>
-                                                <td>{{ $implemented_places[$i]['attributes']['form_type'] }}</td>
-                                                <td>{{ $implemented_places[$i]['attributes']['form_id'] }}</td>
-                                                <td>{{ $implemented_places[$i]['attributes']['hospital_i']  }}</td>
-                                                <td>{{ $implemented_places[$i]['attributes']['system_name'] }}</td>
-                                                <td>{{ $implemented_places[$i]['attributes']['implemented_places'] }}</td>
+                                                <td>
+                                                    {{ $implemented_places[$i]['attributes']['form_type'] == '1'
+                                                        ? 'Enlishment form one'
+                                                        : ($implemented_places[$i]['attributes']['form_type'] == '2'
+                                                            ? 'Enlishment form two'
+                                                            : ($implemented_places[$i]['attributes']['form_type'] == '3'
+                                                                ? 'Enlishment form three'
+                                                                : null)) }}
+                                                </td>
+
+                                                <td>{{ $implemented_places[$i]['attributes']['implemented_places'] }}
+                                                </td>
+                                                <td>{{ $implemented_places[$i]['attributes']['form_system_name'] }}</td>
                                                 @if ($implemented_places[$i]['attributes']['status'] == 1)
                                                     <td> implemented </td>
                                                     <td><button type="button" id="discontinue_row"
@@ -82,18 +60,25 @@
                                                             class="btn btn-submit btn-danger btn-sm"
                                                             disabled>Discontinued</button>
                                                     </td>
+                                                @else
+                                                    <td> <b> hi </b></td>
+                                                    <td><button type="button" id="discontinue_row"
+                                                            class="btn btn-submit btn-danger btn-sm"
+                                                            disabled>hi</button>
+                                                    </td>
                                                 @endif
-                                                <input type="hidden" name="form_type"
-                                                    value={{ $implemented_places[$i]['attributes']['form_type'] }}>
-                                                <input type="hidden" name="form_id"
-                                                    value={{ $implemented_places[$i]['attributes']['form_id'] }}>
-                                                <input type="hidden" name="institution_id"
-                                                    value={{ $implemented_places[$i]['attributes']['hospital_i'] }}>
-                                                <input type="hidden" name="system_name"
-                                                    value={{ $implemented_places[$i]['attributes']['system_name'] }}>
-                                                <input type="hidden" name="implemented_places"
-                                                    value={{ $implemented_places[$i]['attributes']['implemented_places'] }}>
+
                                             </tr>
+                                            <input type="hidden" name="form_type"
+                                                value={{ $implemented_places[$i]['attributes']['form_type'] }}>
+                                            <input type="hidden" name="form_id"
+                                                value={{ $implemented_places[$i]['attributes']['form_id'] }}>
+                                            <input type="hidden" name="institution_id"
+                                                value={{ $implemented_places[$i]['attributes']['hospital_i'] }}>
+                                            <input type="hidden" name="system_name"
+                                                value={{ $implemented_places[$i]['attributes']['form_system_name'] }}>
+                                            <input type="hidden" name="implemented_places"
+                                                value={{ $implemented_places[$i]['attributes']['implemented_places'] }}>
                                         @endfor
                                     </tbody>
                                 </table>
@@ -203,9 +188,11 @@
             function queryFormThree() {
                 var query = layer_.createQuery();
                 console.log(" form_id = '" + form_id +
-                    "' AND institution_id = '" + institution_id + "' AND form_type = '" + form_type + "'");
+                    "' AND institution_id = '" + institution_id + "' AND form_type = '" +
+                    form_type + "'");
                 query.where = " form_id = '" + form_id +
-                    "' AND institution_id = '" + institution_id + "' AND form_type = '" + form_type + "'";
+                    "' AND institution_id = '" + institution_id + "' AND form_type = '" + form_type +
+                    "'";
 
                 //query.outSpatialReference = new SpatialReference(4326);
                 console.log(query.where);

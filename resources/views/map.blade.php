@@ -525,6 +525,7 @@
                        queryHospitalCountImplemented(whereJoinImplemented).then(displayResultsImplemented);
                    } else {
                        queryHospitalCount(whereJoin).then(displayResults);
+
                    }
 
                }
@@ -549,13 +550,42 @@
                }
            };
 
+
+
+           //    function queryHospitalCountImplemented(where) {
+           //        var query = Implemented_Places_and_ALL_Hospital.createQuery();
+           //        query.where = where;
+           //        query.outSpatialReference = new SpatialReference(4326);
+
+           //        console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           //        return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           //    }
+
            function queryHospitalCountImplemented(where) {
                var query = Implemented_Places_and_ALL_Hospital.createQuery();
                query.where = where;
                query.outSpatialReference = new SpatialReference(4326);
-               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+
+               return Implemented_Places_and_ALL_Hospital.queryFeatures(query)
+                   .then(function(result) {
+                       // Extract the hospital_i values from the result
+                       var hospitalIds = result.features.reduce(function(uniqueIds, feature) {
+                           var hospitalId = feature.attributes.hospital_i;
+                           if (!uniqueIds.includes(hospitalId)) {
+                               uniqueIds.push(hospitalId);
+                           }
+                           return uniqueIds;
+                       }, []);
+
+                       console.log(uniqueIds);
+
+                       // Perform the grouped query using hospital_i values
+                       query.where = where + " AND hospital_i IN (" + queryFeatures(query) + ")";
+                       console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query))
+                       return Implemented_Places_and_ALL_Hospital.queryFeatures(query);
+                   });
            }
+
 
            function displayResultsImplemented(results2) {
 
@@ -568,16 +598,69 @@
                document.getElementById("count").innerHTML = "Count - " + hospitalCountImplemented;
                resultsLayer.removeAll();
 
-               var features = results2.features.map(function(graphic) {
-                   graphic.symbol = simpleMarkerSymbol;
-                   graphic.popupTemplate = template;
-                   return graphic;
 
+
+
+               //    const features2 = results3.features.map(function(graphic) {
+               //        graphic.symbol = textSymbol;
+               //        graphic.popupTemplate = template;
+               //        return graphic;
+
+               //    });
+
+               //    resultsLayer.addMany(features2);
+
+
+               //    const features = results2.features.map(function(graphic) {
+               //        graphic.symbol = simpleMarkerSymbol;
+               //        graphic.popupTemplate = template;
+               //        return graphic;
+
+               //    });
+
+               //    view.goTo(features);
+               //    //view.zoom = 16;
+               //    resultsLayer.addMany(features);
+
+
+               //    console.log(features);
+
+
+
+
+
+
+               results2.features.forEach(function(feature) {
+                   // Create multiple graphics with different symbols for the same feature
+                   var graphic1 = new Graphic({
+                       geometry: feature.geometry,
+                       popupTemplate: template,
+                       symbol: simpleMarkerSymbol
+                   });
+
+                   let textSymbol = {
+                       type: "text", // autocasts as new TextSymbol()
+                       text: feature.attributes.hospital_n,
+                       color: "black",
+                       font: {
+                           // autocast as new Font()
+                           family: "Merriweather",
+                           size: 11
+                       }
+                   };
+
+                   var graphic2 = new Graphic({
+                       geometry: feature.geometry,
+                       popupTemplate: template,
+                       symbol: textSymbol,
+                       dx: 0,
+                       dy: -10
+                   });
+
+                   resultsLayer.addMany([graphic1, graphic2]); // Add the graphics to the graphics layer
                });
-               view.goTo(features);
-               //view.zoom = 16;
-               resultsLayer.addMany(features);
-               //console.log(features);		
+
+               view.goTo(results2.features);
 
            }
 
@@ -610,6 +693,7 @@
 
                console.log('hi');
            });
+
            view.on("click", function(event) {
                var screenPoint = {
                    x: event.x,
@@ -622,16 +706,16 @@
 
                    console.log(response.results);
 
-                   if (response.results.length == 1) {
+                   if (response.results.length == 2) {
 
 
-                    //    var graphic = response.results.filter(function(result) {
-                    //        // check if the graphic belongs to the layer of interest
-                    //        // console.log(result.graphic.layer.title, Other_Organization.title);
+                          var graphic = response.results.filter(function(result) {
+                              // check if the graphic belongs to the layer of interest
+                              // console.log(result.graphic.layer.title, Other_Organization.title);
 
-                    //        return result.graphic.layer.title == Other_Organization.title;
-                    //    })[0].graphic;
-                    //    // do something with the result graphic
+                              return result.graphic.layer.title == Other_Organization.title;
+                          })[0].graphic;
+                          // do something with the result graphic
 
 
 
