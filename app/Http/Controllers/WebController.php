@@ -4103,9 +4103,8 @@ class WebController extends Controller
     {
         $data = array();
 
-        //        $data['system_name'] = $request->health_system_name;
         $data['system_name'] = $request->input('system_name');
-        //        $data['short_code'] = $request->health_system_short_name;
+
         $data['short_code'] = $request->input('short_code');
         $data['status'] = '1';
 
@@ -4117,9 +4116,16 @@ class WebController extends Controller
             ]
         );
 
-        DB::table('health_system')->insert($data);
+    //    DB::table('health_system')->insert($data);
+        $result = DB::table('health_system')->insert($data);
 
-        //  return redirect()->back();
+        if ($result)
+        {
+            return response()->json(['message' => 'System Name added successfully']);
+        }else {
+            return response()->json(['message' => 'Not added']);
+        }
+
     }
 
 

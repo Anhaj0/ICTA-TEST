@@ -562,7 +562,7 @@ class FormTwoController extends Controller
     public function form_two_without_id(Request $request)
     {
         $devArray = json_decode($request->developer);
-          dd($request->all());
+        //  dd($request->all());
 
         $request->validate(
             [
@@ -1452,7 +1452,7 @@ class FormTwoController extends Controller
      //   dd($request->all());
 
         $devArray = json_decode($request->developer);
-        dd($devArray);
+      //  dd($devArray);
         $id = $request->form_id;
         $request->validate([
             'applicant_signature' => '',
