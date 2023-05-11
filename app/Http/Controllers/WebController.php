@@ -4138,7 +4138,7 @@ class WebController extends Controller
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/2/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Csystem_name%2Cstatus%2Cimplemented_places%2Cform_type%2Cform_id%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
+            CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/2/query?where=status+IN+%28%271%27%2C%272%27%29&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Cform_system_name%2Cstatus%2Cimplemented_places%2Cform_type%2Cform_id%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC", // your preferred link
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_TIMEOUT => 30000,
@@ -4160,6 +4160,8 @@ class WebController extends Controller
             $implemented_places = json_decode($response, true);
 
             $implemented_places = $implemented_places["features"];
+
+// dd($implemented_places);
         }
 
         // $formThreeImplementedPlaces = DB::table('form_three_implemented_place')->whereIn('status', [1, 2])->get();
