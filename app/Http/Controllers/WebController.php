@@ -4212,7 +4212,8 @@ class WebController extends Controller
 
     public function get_system_name()
     {
-        $data = DB::select('select * from health_system where status= 1');
+//        $data = DB::select('select * from health_system where status= 1');
+        $data = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
         return response()->json($data);
     }

@@ -67,12 +67,12 @@
                             <div class="form-row">
                                 <div class="col-md-6 mb-3">
                                     <input type="text" name="health_system_name" class="form-control" id="health_system_name"
-                                           placeholder="System Name" required>
+                                           placeholder="System Name" maxlength="50" required>
                                     <span id="system-error" class="text-danger"></span>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <input type="text" name="health_system_short_name" class="form-control" id="health_system_short_name"
-                                           placeholder="Short Name" required>
+                                           placeholder="Short Name" maxlength="10" required>
                                     <span id="system-error2" class="text-danger"></span>
                                 </div>
                                 <div>
