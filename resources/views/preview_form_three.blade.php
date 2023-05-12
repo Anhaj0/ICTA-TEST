@@ -859,7 +859,7 @@
                             <?php if($form_one_data->status == 1) { ?>
                         <h3><span class="badge badge-success">Approved</span></h3>
 {{--                    </div>--}}
-                    <?php      } else if($form_one_data->moh_status == 2){ ?>
+                    <?php      } else if($form_one_data->status == 2){ ?>
                     <h3><span class="badge badge-danger">Rejected</span></h3>
 
                     <?php } else {
@@ -867,61 +867,62 @@
 
                                                                                     } } ?>
                 </div>
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label>MOH Status Update Date</label>
-                            @if ($form_one_data->moh_updated)
-                                <input
-                                    type="text"
-                                    class="form-control dates"
-                                    name="moh_updated"
-                                    placeholder="YYYY-MM-DD"
-                                    value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
-
-                                />
-                            @else
-                                <input
-                                    type="text"
-                                    class="form-control dates"
-                                    name="moh_updated"
-                                    placeholder="YYYY-MM-DD"
-                                    value="{{ old('moh_updated') }}"
-
-                                />
-                            @endif
-                            @if ($errors->has('moh_updated'))
-                                <span class="text-danger">{{ $errors->first('moh_updated') }}</span>
-                            @endif
-                        </div>
-                        <?php if($form_one_data->moh_status == Null) { ?>
-                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                            <label for="exampleSelectBorder" >MOH Status</label>
-                            <h3><span class="badge badge-warning">Pending</span></h3>
-                            <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
-                             <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
-                                <option class="text-muted" selected disabled>Approve or Reject</option>
-                               <option class="text-success h4" value="1">Approve</option>
-                               <option class="text-danger h4" value="2">Reject</option>
-                             </select> -->
-                        </div>
-                        <?php }  else { ?>
-                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
-                            <label for="exampleSelectBorder" >MOH Status</label>
-                                <?php if($form_one_data->moh_status == 1) { ?>
-                            <h3><span class="badge badge-success">Approved</span></h3>
-                            <?php      } else if($form_one_data->moh_status == 2){ ?>
-                            <h3><span class="badge badge-danger">Rejected</span></h3>
-
-
-                            <?php }else {
-                                ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
-                                                                                            } } ?>
-                        </div>
-
-
-                    </div>
 
      </div>
+                <div class="form-row pl-3 pr-3">
+                    <div class="form-group col-md-6 pr-3">
+                        <label>MOH Status Update Date</label>
+                        @if ($form_one_data->moh_updated)
+                            <input
+                                type="text"
+                                class="form-control dates"
+                                name="moh_updated"
+                                placeholder="YYYY-MM-DD"
+                                value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
+
+                            />
+                        @else
+                            <input
+                                type="text"
+                                class="form-control dates"
+                                name="moh_updated"
+                                placeholder="YYYY-MM-DD"
+                                value="{{ old('moh_updated') }}"
+
+                            />
+                        @endif
+                        @if ($errors->has('moh_updated'))
+                            <span class="text-danger">{{ $errors->first('moh_updated') }}</span>
+                        @endif
+                    </div>
+
+                    <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
+                        <?php if($form_one_data->moh_status == Null) { ?>
+                        <label for="exampleSelectBorder" >MOH Status</label>
+                        <h3><span class="badge badge-warning">Pending</span></h3>
+                        <!--  <label for="exampleSelectBorder" class="h5" >Approve or Reject</label>
+                         <select class="custom-select h4 form-control" name="moh_status" id="exampleSelectBorder">
+                            <option class="text-muted" selected disabled>Approve or Reject</option>
+                           <option class="text-success h4" value="1">Approve</option>
+                           <option class="text-danger h4" value="2">Reject</option>
+                         </select> -->
+                        {{--                        </div>--}}
+                        <?php }  else { ?>
+                        {{--                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">--}}
+                        <label for="exampleSelectBorder" >MOH Status</label>
+                            <?php if($form_one_data->moh_status == 1) { ?>
+                        <h3><span class="badge badge-success">Approved</span></h3>
+                        <?php      } else if($form_one_data->moh_status == 2){ ?>
+                        <h3><span class="badge badge-danger">Rejected</span></h3>
+
+
+                        <?php }else {
+                            ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
+                                                                                        } } ?>
+                    </div>
+
+
+                </div>
 
 
             </form>
