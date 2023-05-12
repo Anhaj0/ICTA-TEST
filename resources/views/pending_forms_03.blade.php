@@ -145,9 +145,9 @@
                                                         {{--                                 @break --}}
                                                         {{--                                 @break --}}
                                                         @case($form_one_data->moh_status == 1 && $form_one_data->status == 1)
-                                                            <a href="#">
-                                                                <label class="btn btn-block btn-success btn-sm">Continue</label>
-                                                            </a>
+{{--                                                            <a href="#">--}}
+                                                                <label class="btn btn-block btn-success btn-sm">Approved</label>
+{{--                                                            </a>--}}
                                                         @break
 
                                                         @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
