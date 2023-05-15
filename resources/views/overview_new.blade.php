@@ -232,7 +232,18 @@
                                             <h5 class="pt-3 pb-3">
                                                 <span>{{ $formOneData == null ? '' : $formOneData->rationale_of_proposed_solution }}</span>
                                             </h5>
+                                            @if ($allFilesOne['files']['proposedSolutionFile'])
+                                                <div class="form-row pl-3 pr-3 mb-3">
+                                                    <div class="input-group col-md-5 pr-3">
+                                                        <a href="{{ url('/FileDownload' . '/' . $allFilesOne['files']['proposedSolutionFile'] . '/' . $allFilesOne['files']['proposedSolutionFilePath']) }}"
+                                                            class="btn btn-primary" value="Download"><i
+                                                                class="bi bi-file-earmark-arrow-down-fill"
+                                                                style=""></i> &nbsp;Download Document </a>
+                                                    </div>
+                                                </div>
+                                            @endif
                                         </div>
+
                                     </div>
                                     <div class="row">
                                         <h4 class="font-weight-bold">14.&nbsp;&nbsp;&nbsp;&nbsp;</h4>
@@ -291,6 +302,17 @@
                                             <h5 class="pt-3 pb-3">
                                                 <span>{{ $formOneData == null ? '' : $formOneData->licensing_type }}</span>
                                             </h5>
+
+                                            @if ($allFilesOne['files']['licenFile'])
+                                                <div class="form-row pl-3 pr-3 mb-3">
+                                                    <div class="input-group col-md-5 pr-3">
+                                                        <a href="{{ url('/FileDownload' . '/' . $allFilesOne['files']['licenFile'] . '/' . $allFilesOne['files']['licenFilePath']) }}"
+                                                            class="btn btn-primary" value="Download"><i
+                                                                class="bi bi-file-earmark-arrow-down-fill"
+                                                                style=""></i> &nbsp;Download Document </a>
+                                                    </div>
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="row pl-5">

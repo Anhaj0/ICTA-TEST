@@ -396,11 +396,25 @@
                    outFields: ["*"],
                    name: "Hospital",
                    placeholder: "Karapitiya",
-                   popupTemplate: {
-                       title: "{hospital_n }",
-                       content: "Name in Tamil - {hospital_n }<br>Sinhala Name- {hospital_n }"
-                   },
+                   popupTemplate: template,
                    zoomScale: 5000,
+
+                //    view.popup.on("trigger-action", function(event) {
+                //        // Execute the measureThis() function if the measure-this action is clicked
+                //        if (event.action.id === "measure-this") {
+
+                //            // var lati = event.target.location.latitude;
+                //            //var langi = event.target.location.longitude;
+                //            const institute_id = view.popup.selectedFeature.attributes
+                //                .hospital_i;
+                //            var url = "{{ route('map.overview', 'd=id') }}";
+                //            url = url.replace('id', institute_id);
+                //            window.open(url);
+
+                //        }
+
+                //    });
+                //    zoomScale: 5000,
                }]
            });
 
@@ -709,13 +723,13 @@
                    if (response.results.length == 2) {
 
 
-                          var graphic = response.results.filter(function(result) {
-                              // check if the graphic belongs to the layer of interest
-                              // console.log(result.graphic.layer.title, Other_Organization.title);
+                       var graphic = response.results.filter(function(result) {
+                           // check if the graphic belongs to the layer of interest
+                           // console.log(result.graphic.layer.title, Other_Organization.title);
 
-                              return result.graphic.layer.title == Other_Organization.title;
-                          })[0].graphic;
-                          // do something with the result graphic
+                           return result.graphic.layer.title == Other_Organization.title;
+                       })[0].graphic;
+                       // do something with the result graphic
 
 
 
