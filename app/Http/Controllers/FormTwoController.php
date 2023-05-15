@@ -846,6 +846,36 @@ class FormTwoController extends Controller
 
                     ]);
                 }
+
+                if ($request->hasFile('rationale_of_proposed_solution_file')) {
+                    $file1 = $request->file('rationale_of_proposed_solution_file');
+                    $path1 = "uploads/proposed_solution/";
+                    $uploaded1 = $file1->move(public_path($path1),'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file1->getClientOriginalExtension(),
+                        "file_path" => $path1,
+                        "file_name" => 'proposed_solution_'.$id.'.'.$file1->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+                    ]);
+                }
+
+                if ($request->hasFile('licensing_type_file')) {
+                    $file2 = $request->file('licensing_type_file');
+                    $path2 = "uploads/licensing_type/";
+                    $uploaded2 = $file2->move(public_path($path2),'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension());
+
+                    DB::table('form_two_file_upload')->insert([
+                        "form_two_id"=> $id,
+                        "file_type" => $file2->getClientOriginalExtension(),
+                        "file_path" => $path2,
+                        "file_name" => 'licensing_type_'.$id.'.'.$file2->getClientOriginalExtension(),
+                        "upload_time"=> now(),
+
+
+                    ]);
+                }
             }
 
             $token = Crypt::encryptString($id);
