@@ -1856,7 +1856,7 @@
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
+               // alert('Error checking Institution ID.'+ errorThrown);
             }
         });
 
@@ -1896,7 +1896,7 @@
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                alert('Error checking Institution ID.'+ errorThrown);
+             //   alert('Error checking Institution ID.'+ errorThrown);
             }
         });
 

@@ -3638,6 +3638,7 @@ class WebController extends Controller
                 ]
             ];
         }
+     //   dd($allFiles);
 
         // DB::table('form_one')->where('id', $id)->get();
         return view('preview_form_one', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
@@ -3834,10 +3835,13 @@ class WebController extends Controller
 
 
         //Get Files
-        $AllFiles = DB::table('form_one_file_upload')
-            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
-            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
-            ->where('form_two.id', $id)->get();
+//        $AllFiles = DB::table('form_one_file_upload')
+//            ->leftjoin('form_one', 'form_one.id', '=', 'form_one_file_upload.form_one_id')
+//            ->leftjoin('form_two', 'form_two.form_one_id', '=', 'form_one.id')
+//            ->where('form_two.id', $id)->get();
+        $AllFiles = DB::table('form_two_file_upload')->where('form_two_id', $id)->get();
+
+      //  dd($AllFiles);
 
 
         if (!($AllFiles == Null)) {
