@@ -167,6 +167,16 @@
                                             <h5 class="pt-3 pb-3">
                                                 <span>{{ $formOneData == null ? '' : $formOneData->primary_purpose }}</span>
                                             </h5>
+                                            @if ($allFilesOne['files']['proposedSolutionFile'])
+                                                <div class="form-row pl-3 pr-3 mb-3">
+                                                    <div class="input-group col-md-5 pr-3">
+                                                        <a href="{{ url('/FileDownload' . '/' . $allFilesOne['files']['proposedSolutionFile'] . '/' . $allFilesOne['files']['proposedSolutionFilePath']) }}"
+                                                            class="btn btn-primary" value="Download"><i
+                                                                class="bi bi-file-earmark-arrow-down-fill"
+                                                                style=""></i> &nbsp;Download Document </a>
+                                                    </div>
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="row">
@@ -330,11 +340,13 @@
                                         <div class="form-group">
                                             <label class="h5 font-weight-bold">Owners category:</label>
                                             <!-- <h5 class="pt-3 pb-3"><span>{{ $formOneData == null ? '' : $formOneData->owners_category }}</span></h5> -->
-                                            @foreach ($owner_category as $owner_cat)
-                                                <h5 class="pt-3 pb-3">
-                                                    <span>{{ $owner_cat == null ? '' : $owner_cat->field_value }}</span>
-                                                </h5>
-                                            @endforeach
+                                            @if ($owner_category != null)
+                                                @foreach ($owner_category as $owner_cat)
+                                                    <h5 class="pt-3 pb-3">
+                                                        <span>{{ $owner_cat == null ? '' : $owner_cat->field_value }}</span>
+                                                    </h5>
+                                                @endforeach
+                                            @endif
                                         </div>
                                     </div>
 
@@ -344,11 +356,13 @@
                                             <label class="h4 font-weight-bold">Front end user category of the proposing
                                                 system:</label>
                                             <!-- <h5 class="pt-3 pb-3"><span>{{ $formOneData == null ? '' : $formOneData->user_category }}</span></h5> -->
-                                            @foreach ($user_category as $user_cat)
-                                                <h5 class="pt-3 pb-3">
-                                                    <span>{{ $user_cat == null ? '' : $user_cat->field_value }}</span>
-                                                </h5>
-                                            @endforeach
+                                            @if ($user_category != null)
+                                                @foreach ($user_category as $user_cat)
+                                                    <h5 class="pt-3 pb-3">
+                                                        <span>{{ $user_cat == null ? '' : $user_cat->field_value }}</span>
+                                                    </h5>
+                                                @endforeach
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="row">
@@ -429,11 +443,13 @@
                                         <h5 class="font-weight-bold">22.1&nbsp;&nbsp;&nbsp;&nbsp;</h5>
                                         <div class="form-group">
                                             <label class="h5 font-weight-bold">Funding source:</label>
-                                            @foreach ($funding_source as $source)
-                                                <h5 class="pt-3 pb-3">
-                                                    <span>{{ $source == null ? '' : $source->field_value }}</span>
-                                                </h5>
-                                            @endforeach
+                                            @if ($funding_source != null)
+                                                @foreach ($funding_source as $source)
+                                                    <h5 class="pt-3 pb-3">
+                                                        <span>{{ $source == null ? '' : $source->field_value }}</span>
+                                                    </h5>
+                                                @endforeach
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="row pl-5">
