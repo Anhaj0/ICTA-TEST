@@ -252,6 +252,7 @@
                                     <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx
                                         files only, 5MB max file size)</label>
                                 </div>
+                                <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
                                 @if ($errors->has('outcome'))
                                     <span class="text-danger">{{ $errors->first('outcome') }}</span>
                                 @endif
@@ -296,6 +297,7 @@
                                         or .docx files only, 5MB max file size)</label>
 
                                 </div>
+                                <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
                                 @if ($errors->has('implemented_details'))
                                     <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
                                 @endif
@@ -683,6 +685,21 @@
             e.preventDefault();
             sig.signature('clear');
             $("#signature").val('');
+        });
+
+
+        $('#clear_outcome_file').click(function (){
+            $('#outcome').val('');
+
+            $('#outcome').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+        });
+
+        $('#clear_implemented_details_file').click(function (){
+            $('#implemented_details').val('');
+
+            $('#implemented_details').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
         });
 
     });

@@ -536,7 +536,7 @@
                         <div class="custom-file col-md-6 ml-1">
                             <input type="file" class="custom-file-input"
                                 name="rationale_of_proposed_solution_file" id="rationale_of_proposed_solution_file">
-                            <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx
+                            <label id="rational_file_label" class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx
                                 files only, 5MB max file size)</label>
 {{--                            <label class="custom-file-label" for="rationale_of_proposed_solution_file"--}}
 {{--                                   data-default-text="Choose proposed solution (.PDF or .docx files only, 5MB max file size)">--}}
@@ -696,6 +696,7 @@
                             <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
                                 Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
                         </div>
+                        <div style="padding-left: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('licensing_type_file'))
                             <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
                         @endif
@@ -1403,6 +1404,15 @@
     $(document).ready(function() {
         $('#clear_proposed_solution_file').click(function (){
             $('#rationale_of_proposed_solution_file').val('');
+
+            $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        });
+
+        $('#clear_licensing_type_file').click(function (){
+            $('#licensing_type_file').val('');
+
+            $('#licensing_type_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
         });
 
         // $(document).on('click', '#clear_proposed_solution_file', function () {
