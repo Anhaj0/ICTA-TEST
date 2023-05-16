@@ -419,7 +419,8 @@
                                         <div class="form-group">
                                             <label class="h5 font-weight-bold">Nature of the development:</label>
                                             <h5 class="pt-3 pb-3">
-                                                <span>{{ $formOneData == null ? '' : $formOneData->development_nature }}</span>
+
+                                                <span>{{ str_replace('_', ' ', $formOneData->development_nature) }}</span>
                                             </h5>
                                         </div>
                                     </div>
