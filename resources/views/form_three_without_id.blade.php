@@ -35,12 +35,11 @@
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div>
-                        <button id="hide-add-new-system" type="button" class="close"
-                                aria-label="Close" style="font-size: 1.5em;">
-                                            <span
-                                                class="text-danger rounded d-flex justify-content-center align-items-center"
-                                                aria-hidden="true"
-                                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
+                        <button id="hide-add-new-system" type="button" class="close" aria-label="Close"
+                            style="font-size: 1.5em;">
+                            <span class="text-danger rounded d-flex justify-content-center align-items-center"
+                                aria-hidden="true"
+                                style="width: 1.0em; height: 1.0em; border: 2px solid red;">&times;</span>
                         </button>
                     </div>
                     <div class="modal-header">
@@ -62,11 +61,13 @@
                                 </div>
 
                                 <div>
-                                    <span id="duplicate_system_name" class="text-danger" style="display: none">This System name is already registered</span>
+                                    <span id="duplicate_system_name" class="text-danger" style="display: none">This
+                                        System name is already registered</span>
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button id="add_system_name" type="submit" class="btn btn-primary my-1" style="width: 150px">Submit</button>
+                                <button id="add_system_name" type="submit" class="btn btn-primary my-1"
+                                    style="width: 150px">Submit</button>
                             </div>
                         </form>
                     </div>
@@ -330,6 +331,23 @@
 
                             </select>
                             @if ($errors->any())
+                                <script>
+                                    var id = $('#Institute_id').val();
+                                    var name = $('option:selected', '#Institute_id').data("name");
+
+                                    console.log(id,name)
+
+                                    $('#implemented_place option:selected').remove();
+                                    $('#implemented_place').append($('<option>', {
+                                        value: id + ',' + name,
+                                        text: name,
+                                        selected: true
+                                    }));
+
+                                    var iplaces = $("#implemented_place").val();
+                                    $("#implemented_places_copy").val(iplaces);
+                                    console.log(iplaces);
+                                </script>
                                 <span class="text-danger"> Please choose the implemented places again.</span>
                             @endif
 
@@ -904,7 +922,7 @@
     });
 
 
-    $('#add_system_name').click(function (event){
+    $('#add_system_name').click(function(event) {
         event.preventDefault();
         var system_name = $('#health_system_name').val();
         var short_code = $('#health_system_short_name').val();
@@ -912,22 +930,26 @@
         $.ajax({
             url: '/addNewHealthSystem',
             type: 'post',
-            data: {system_name: system_name, short_code: short_code},
-            success: function (response){
+            data: {
+                system_name: system_name,
+                short_code: short_code
+            },
+            success: function(response) {
                 // alert("keee");
                 $('#myModal').modal('hide');
                 $.ajax({
                     url: '/system_name',
                     type: 'GET',
                     dataType: 'json',
-                    success: function (data){
+                    success: function(data) {
                         //  alert(data);
                         var dropdown = $('#system_name');
                         dropdown.empty();
-                        $.each(data, function (index, value){
+                        $.each(data, function(index, value) {
                             dropdown.append($('<option/>', {
-                                value : value.short_code,
-                                text : value.system_name + ' / ' + value.short_code
+                                value: value.short_code,
+                                text: value.system_name + ' / ' +
+                                    value.short_code
 
                             }));
                         });
@@ -986,7 +1008,7 @@
 </script>
 
 <body>
-{{-- <script src="https://js.arcgis.com/4.15/"></script>
+    {{-- <script src="https://js.arcgis.com/4.15/"></script>
     @if (Session::has('implemented_places'))
         <script type="text/javascript">
             (function() {
