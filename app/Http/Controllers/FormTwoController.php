@@ -1451,7 +1451,7 @@ class FormTwoController extends Controller
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published.
+                    'body' => "Your Enlistment Application form approved by Ministry of Health.
                         Please continue next level approval process through system"
                 ];
 
@@ -1937,10 +1937,35 @@ class FormTwoController extends Controller
     {
         $form_two_id = $request->input('form_two_id');
         $status = $request->input('publish_status');
+        $applicant_email = $request->input('applicant_email');
+        $head_of_email = $request->input('head_of_email');
 
         $updatePublish = DB::table('form_two')->where('id', $form_two_id)->update(['publish_status' => $status]);
 
         if ($updatePublish){
+
+            if ($status == 1) {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form Published by Ministry of Health.
+                        You can check in the SLDHA system."
+                ];
+
+                Mail::to($applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($head_of_email)->send(new \App\Mail\ApplicationStatus($details));
+            }else if($status == 0) {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form Unpublished by Ministry of Health.
+                        If you have any problem please contact Ministry of Health."
+                ];
+
+                Mail::to($applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($head_of_email)->send(new \App\Mail\ApplicationStatus($details));
+            }
+
             return response()->json(['publish' => true]);
         }
     }

@@ -539,6 +539,7 @@
                                 files only, 5MB max file size)</label>
                             <!--  <input type="file" value="{{ old('rationale_of_proposed_solution_file') }}" name="rationale_of_proposed_solution_file" class="form-control"/> -->
                         </div>
+                        <div style="padding-left: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('rationale_of_proposed_solution_file'))
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
@@ -692,6 +693,7 @@
                             <label class="custom-file-label" for="customFile" id="licensing_type_file_label">Choose
                                 Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
                         </div>
+                        <div style="padding-left: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('licensing_type_file'))
                             <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
                         @endif
@@ -1325,6 +1327,7 @@
                                 <label class="custom-file-label" for="customFile">Choose Software Architecture (.PDF
                                     or .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_software_architecture_file" class="btn btn-danger">Clear</label></div>
 
                             @if ($errors->has('software_architecture_file'))
                                 <span class="text-danger">{{ $errors->first('software_architecture_file') }}</span>
@@ -1335,10 +1338,11 @@
                             <label>Database structure: (Please attach the document)</label>
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" name="database_structure_file"
-                                       id="customFile">
+                                       id="database_structure">
                                 <label class="custom-file-label" for="customFile">Choose Database Structure (.PDF or
                                     .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_database_structure_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('database_structure_file'))
                                 <span class="text-danger">{{ $errors->first('database_structure_file') }}</span>
                             @endif
@@ -1351,10 +1355,11 @@
                                 document)</label>
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" name="techAndinteratibility_file"
-                                       id="techAndinteratibility_filesoftware_architecture"customFile">
+                                       id="techAndinteratibility_filesoftware_architecture">
                                 <label class="custom-file-label" for="customFile">Choose Technical and the
                                     interoperability standards (.PDF or .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_techAndinteratibility_file" class="btn btn-danger">Clear</label></div>
 
                             @if ($errors->has('techAndinteratibility_file'))
                                 <span class="text-danger">{{ $errors->first('techAndinteratibility_file') }}</span>
@@ -1365,10 +1370,11 @@
                             <label>System Security Certificates: (Please attach the document)</label>
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" name="security_certificates_file"
-                                       id="customFile">
+                                       id="security_certificates_file">
                                 <label class="custom-file-label" for="customFile">Choose Security Certificates (.PDF
                                     or .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_security_certificates_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('security_certificates_file'))
                                 <span class="text-danger">{{ $errors->first('security_certificates_file') }}</span>
                             @endif
@@ -1695,6 +1701,48 @@
 
         $('#hide-add-new-system').click(function() {
             $('#myModal').modal('hide');
+        });
+
+
+        $('#clear_proposed_solution_file').click(function (){
+            $('#rationale_of_proposed_solution_file').val('');
+
+            $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        });
+
+        $('#clear_licensing_type_file').click(function (){
+            $('#licensing_type_file').val('');
+
+            $('#licensing_type_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+        });
+
+        $('#clear_software_architecture_file').click(function (){
+            $('#software_architecture').val('');
+
+            $('#software_architecture').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+        });
+
+        $('#clear_database_structure_file').click(function (){
+            $('#database_structure').val('');
+
+            $('#database_structure').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+        });
+
+        $('#clear_techAndinteratibility_file').click(function (){
+            $('#techAndinteratibility_filesoftware_architecture').val('');
+
+            $('#techAndinteratibility_filesoftware_architecture').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+        });
+
+        $('#clear_security_certificates_file').click(function (){
+            $('#security_certificates_file').val('');
+
+            $('#security_certificates_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
         });
 
     });
