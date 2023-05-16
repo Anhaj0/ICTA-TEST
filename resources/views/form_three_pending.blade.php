@@ -200,25 +200,21 @@
                             <label>Place/s implemented</label>
                             <?php json_encode($allInstitutions); ?>
 
-                            <select onchange="places(this)" data-placeholder="Search and Select"
-                                name="implemented_place" id="implemented_place" class="form-control select2bs4"
-                                multiple>
+                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
 
                                 <option disabled>Select health institution Name</option>
-                                @for ($i = 0; $i < count($implemented_places); $i++)
+                                @for($i=0; $i < count($implemented_places); $i++)
                                     <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>{{ $implemented_places[$i]->implemented_places }}</option>
-{{--                                    <option--}}
-{{--                                        {{ old('HIN') == $implemented_places[$i]->implemented_places ? 'selected' : '' }}--}}
-
-{{--                                        value="{{ $implemented_places[$i]->implemented_places }}"--}}
-
-{{--                                    ></option>--}}
                                 @endfor
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+
+
+
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
@@ -742,158 +738,3 @@
     });
 </script>
 
-
-
-
-<body>
-
-    {{-- <script src="https://js.arcgis.com/4.15/"></script>
-    @if (Session::has('implemented_places'))
-        <script type="text/javascript">
-            (function() {
-                var implemented = {!! json_encode(session('implemented_places')) !!};
-
-                console.log(implemented);
-
-                var implementedArray = []; // Initialize an empty array to hold the JSON objects
-
-                for (var i = 0; i < implemented.length; i++) {
-
-
-                    var implementedObject = {
-                        "implemented_places": implemented[i].implemented_places,
-                        "institution_id": implemented[i].institution_id,
-                        "status": implemented[i].status,
-                        "form_three_id": implemented[i].form_three_id,
-                        "system_name": implemented[i].system_name
-                    };
-
-                    var arr2 = {
-                        "attributes": implementedObject
-                    }
-
-                    implementedArray.push(arr2);
-                }
-
-                require([
-                    "esri/Map",
-                    "esri/views/MapView",
-                    "esri/layers/FeatureLayer",
-                    "esri/Graphic",
-                    "esri/widgets/Expand",
-                    "esri/geometry/SpatialReference",
-                    "esri/geometry/Point",
-                    "dojo/dom", "esri/config", "esri/core/urlUtils",
-                    "esri/layers/GraphicsLayer",
-                    "dojo/on"
-                ], function(
-                    Map,
-                    MapView,
-                    FeatureLayer,
-                    Graphic,
-                    Expand,
-                    SpatialReference,
-                    Point, dom, esriConfig, urlUtils,
-                    GraphicsLayer, on
-                ) {
-
-
-                    urlUtils.addProxyRule({
-                        urlPrefix: "gisapps.nsdi.gov.lk/server",
-                        proxyUrl: "https://gisapps.nsdi.gov.lk/Dotnet/proxy.ashx"
-                    });
-
-
-                    console.log('nsdi');
-                    // var features = [{
-                    //     implementedJSON
-                    // }];
-
-                    var layer_ = new FeatureLayer({
-                        url: "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_Edit/FeatureServer/1"
-                    });
-
-                    const edits = {
-                        addFeatures: implementedArray
-                    };
-
-
-
-                    queryFormThree().then(displayResults);
-
-                    function queryFormThree() {
-                        var query = layer_.createQuery();
-                        console.log(" form_three_id = " + implemented[0].form_three_id + " AND system_name = '" +
-                            implemented[0].system_name + "'");
-                        query.where = " form_three_id = '" + implemented[0].form_three_id +
-                            "' AND system_name = '" + implemented[0].system_name + "' ";
-                        //query.outSpatialReference = new SpatialReference(4326);
-                        console.log(query.where);
-                        return (layer_.queryFeatures(query));
-                    }
-
-                    function displayResults(results) {
-
-                        console.log("form_three_Data", results);
-                        var features = results.features;
-                        // var features = results.features.map(function(graphic) {
-                        //     graphic.symbol = simpleFillSymbol; //graphic.popupTemplate = popupTemplate; return graphic;
-                        // });
-                        // view.goTo(features); //view.zoom = 16; resultsLayer.addMany(features); //console.log(features);
-                        // queryDSList().then(displayDSList);;
-
-                        console.log("Features - ", features);
-
-                        const deletes = {
-                            deleteFeatures: features
-                        };
-
-                        applyEditsToIncidents(deletes);
-
-                        const edits = {
-                            addFeatures: implementedArray
-                        };
-                        console.log(edits);
-                        applyEditsToIncidents(edits);
-                    }
-
-
-
-
-
-
-
-                    // layer_.applyEdits({
-                    //     deleteFeatures: query,
-                    // }).then(function(editsResult) {
-                    //     console.log("Deleted", editsResult);
-                    // }).catch(function(error) {
-                    //     console.log("Error deleting features", error);
-                    // });
-
-
-
-                    function applyEditsToIncidents(params) {
-
-                        layer_.applyEdits(params).then(function(editsResult) {
-                                console.log("Added", editsResult);
-                            })
-                            .catch(function(error) {
-                                console.log(
-                                    "==============================================="
-                                );
-                                console.error(
-                                    "[ applyEdits ] FAILURE: ",
-                                    error.code,
-                                    error.name,
-                                    error.message
-                                );
-                                console.log("error = ", error);
-                            });
-                    }
-                });
-
-            })();
-        </script>
-    @endif --}}
-</body>

@@ -100,6 +100,7 @@ class FormThreeController extends Controller
 
                 for ($i = 0; $i < count($places); $i += 2) {
                     $institution_id = $places[$i];
+
                     $institution_name = $places[$i + 1];
 
                     DB::table('form_three_implemented_place')->insert([
