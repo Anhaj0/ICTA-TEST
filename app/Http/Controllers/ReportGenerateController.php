@@ -152,7 +152,7 @@ class ReportGenerateController extends Controller
         );
         $form = $request->input('form_name');
         $system_name = $request->input('system_name');
-        $form_status = $request->input('form_status');
+        $form_status = $request->input('moh_status');
 
         switch ($form_status) {
             case 'Approved':
@@ -182,7 +182,7 @@ class ReportGenerateController extends Controller
         }
 
         if ($form_status != 'all') {
-            $query->where('form_status', $form_status);
+            $query->where('moh_status', $form_status);
         }
 
         $data = $query->get();
@@ -191,7 +191,7 @@ class ReportGenerateController extends Controller
             //if there no any data
             return redirect()->back()->with('message', 'No results found.');
         } else {
-            //if there any data 
+            //if there any data
             if ($form == 'form_one') {
                 $this->frmOne($data);
             } elseif ($form == 'form_two') {
@@ -612,7 +612,7 @@ class ReportGenerateController extends Controller
             }
         }
 
-        //developer details headers and data put into the array 
+        //developer details headers and data put into the array
         $developer_headers = array(
             'ID',
             'Name of the Developer',
@@ -633,7 +633,7 @@ class ReportGenerateController extends Controller
             );
         }
 
-        //technical details headers and data put into the array 
+        //technical details headers and data put into the array
         $technical_headers = array(
             'ID',
             'Software architecture document',
@@ -730,7 +730,7 @@ class ReportGenerateController extends Controller
             }
             $pdf->Ln();
 
-            // technical details 
+            // technical details
 
             $pdf->SetFont('Arial', 'U', 14);
             $pdf->Cell(50, $colHeight, 'Technical Details', 0, 1, 1);
