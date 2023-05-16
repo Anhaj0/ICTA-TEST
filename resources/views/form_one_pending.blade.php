@@ -498,9 +498,10 @@
                     <div class="form-row form-row pl-3 pr-3">
                         <div class="form-group col-md-5 pr-3">
                             <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" >
+                                <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" id="rationale_of_proposed_solution_file">
                                 <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('rationale_of_proposed_solution_file_new'))
                                 <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
                             @endif
@@ -673,9 +674,10 @@
                     <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
                         <div class="form-group col-md-5 pr-3">
                             <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="licensing_type_file_new" >
+                                <input type="file" class="custom-file-input" name="licensing_type_file_new" id="licensing_type_file">
                                 <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
                             </div>
+                            <div style="padding-top: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('licensing_type_file_new'))
                                 <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
                             @endif
@@ -1608,6 +1610,20 @@
         $(".dates").datepicker({
             format: 'yyyy-mm-dd',
             autoclose:true
+        });
+
+
+        $('#clear_proposed_solution_file').click(function (){
+            $('#rationale_of_proposed_solution_file').val('');
+
+            $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        });
+
+        $('#clear_licensing_type_file').click(function (){
+            $('#licensing_type_file').val('');
+
+            $('#licensing_type_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
         });
     });
 

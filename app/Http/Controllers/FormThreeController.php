@@ -691,7 +691,7 @@ class FormThreeController extends Controller
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form approved by Ministry of Health and Published. Thank you for using Sri Lanka Digital Health Atlas."
+                    'body' => "Your Enlistment Application form approved by Ministry of Health. Thank you for using Sri Lanka Digital Health Atlas."
                 ];
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
@@ -978,6 +978,8 @@ class FormThreeController extends Controller
     {
         $form_three_id = $request->input('form_three_id');
         $status = $request->input('publish_status');
+        $applicant_email = $request->input('applicant_email');
+        $head_of_email = $request->input('head_of_email');
 
         $updatePublish = DB::table('form_three')
             ->where('id', $form_three_id)
@@ -988,6 +990,29 @@ class FormThreeController extends Controller
             ->update(['status' => $status]);
 
         if ($updatePublish && $updatePublishImplemented) {
+
+            if ($status == 1) {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form Published by Ministry of Health.
+                        You can check in the SLDHA system."
+                ];
+
+                Mail::to($applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($head_of_email)->send(new \App\Mail\ApplicationStatus($details));
+            }else if($status == 0) {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form Unpublished by Ministry of Health.
+                        If you have any problem please contact Ministry of Health."
+                ];
+
+                Mail::to($applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($head_of_email)->send(new \App\Mail\ApplicationStatus($details));
+            }
+
             return response()->json(['publish' => true]);
         }
     }

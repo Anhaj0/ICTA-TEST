@@ -176,10 +176,14 @@
                                                     @if ($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1)
                                                         <label data-status="0" data-value="{{ $form_one_data->id }}"
                                                             data-system="{{ $form_one_data->system_name }}"
+                                                               data-applicantemail="{{ $form_one_data->applicant_email }}"
+                                                               data-headofemail="{{ $form_one_data->email_of_head }}"
                                                             class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
                                                     @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0)
                                                         <label data-status="1" data-value="{{ $form_one_data->id }}"
                                                             data-system="{{ $form_one_data->system_name }}"
+                                                               data-applicantemail="{{ $form_one_data->applicant_email }}"
+                                                               data-headofemail="{{ $form_one_data->email_of_head }}"
                                                             class="btn btn-block btn-success btn-sm publish">Publish</label>
                                                     @elseif($form_one_data->moh_status == 0 && $form_one_data->status == 1)
                                                         <a
@@ -298,6 +302,8 @@
             var $form_three_id = $(this).data('value');
             var $publish_status = $(this).data('status');
             var $system_name = $(this).data('system');
+            var $applicantemail = $(this).data('applicantemail');
+            var $headofemail = $(this).data('headofemail');
             //  alert($form_three_id);
 
             $.ajax({
@@ -308,7 +314,9 @@
                 },
                 data: {
                     form_three_id: $form_three_id,
-                    publish_status: $publish_status
+                    publish_status: $publish_status,
+                    applicant_email: $applicantemail,
+                    head_of_email: $headofemail,
                 },
                 success: function(response) {
 

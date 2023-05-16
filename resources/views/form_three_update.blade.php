@@ -348,9 +348,10 @@
                        <div class="form-row pl-3 pr-3" id="outcome_file_new">
                         <div class="form-group col-md-5 pr-3">
                             <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="outcome_file_new" >
+                                <input type="file" class="custom-file-input" name="outcome_file_new" id="outcome">
                                 <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx files only, 5MB max file size)</label>
                               </div>
+                            <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('outcome_file_new'))
                                <span class="text-danger">{{ $errors->first('outcome_file_new') }}</span>
                             @endif
@@ -398,9 +399,10 @@
                     <div class="form-row pl-3 pr-3" id="implemented_details_file_new">
                         <div class="form-group col-md-5 pr-3">
                             <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="implemented_details_file_new" >
+                                <input type="file" class="custom-file-input" name="implemented_details_file_new" id="implemented_details">
                                 <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF or .docx files only, 5MB max file size)</label>
                               </div>
+                            <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('implemented_details_file_new'))
                                <span class="text-danger">{{ $errors->first('implemented_details_file_new') }}</span>
                             @endif
@@ -1019,7 +1021,21 @@ $(document).ready(function () {
             $('#span_submit_btn').text("There are any errors in some text filed.Please check form again..");
 
     }
-})
+});
+
+    $('#clear_outcome_file').click(function (){
+        $('#outcome').val('');
+
+        $('#outcome').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+    });
+
+    $('#clear_implemented_details_file').click(function (){
+        $('#implemented_details').val('');
+
+        $('#implemented_details').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+
+    });
 
 
  });
