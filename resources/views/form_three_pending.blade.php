@@ -200,21 +200,21 @@
                             <label>Place/s implemented</label>
                             <?php json_encode($allInstitutions); ?>
 
-                            <select onchange="places(this)" data-placeholder="Search and Select" name="implemented_place" id="implemented_place" class="form-control select2bs4" multiple>
+                            <select onchange="places(this)" data-placeholder="Search and Select"
+                                name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                multiple>
 
                                 <option disabled>Select health institution Name</option>
-                                @for($i=0; $i < count($implemented_places); $i++)
-                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>{{ $implemented_places[$i]->implemented_places }}</option>
+                                @for ($i = 0; $i < count($implemented_places); $i++)
+                                    <option
+                                        value="{{ $implemented_places[$i]->institution_id }},{{ $implemented_places[$i]->implemented_places }}"
+                                        selected>{{ $implemented_places[$i]->implemented_places }}</option>
                                 @endfor
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
-
+                                        {{-- {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }} --}}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
-
-
-
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
                                         data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
@@ -238,7 +238,10 @@
                             function places(place) {
                                 var iplaces = $("#implemented_place").val();
                                 $("#implemented_places_copy").val(iplaces);
-                                console.log(iplaces);
+                                var uniqueIplaces = [...new Set(iplaces)]; // Remove duplicates using Set
+                                $("#implemented_places_copy").val(uniqueIplaces);
+                                console.log(uniqueIplaces);
+                                // console.log(iplaces);
                             }
                         </script>
 
@@ -254,7 +257,8 @@
                                 <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx files
                                     only, 5MB max file size)</label>
                             </div>
-                            <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
+                            <div style="padding-top: 10px"><label id="clear_outcome_file"
+                                    class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('outcome'))
                                 <span class="text-danger">{{ $errors->first('outcome') }}</span>
                             @endif
@@ -307,7 +311,8 @@
                                     .docx files only, 5MB max file size)</label>
 
                             </div>
-                            <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
+                            <div style="padding-top: 10px"><label id="clear_implemented_details_file"
+                                    class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('implemented_details'))
                                 <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
                             @endif
@@ -566,7 +571,7 @@
                                 <br>
                             @else
                                 <?php
-
+                                
                                 ?>
                                 <label>
                                     <input style="margin-top: 25%;" type="radio" id="signature"
@@ -721,20 +726,21 @@
             $("#signature").val('');
         });
 
-        $('#clear_outcome_file').click(function (){
+        $('#clear_outcome_file').click(function() {
             $('#outcome').val('');
 
-            $('#outcome').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#outcome').next('.custom-file-label').html(
+                'Choose Licensing Type (.PDF or .docx files only, 5MB max file size)');
 
         });
 
-        $('#clear_implemented_details_file').click(function (){
+        $('#clear_implemented_details_file').click(function() {
             $('#implemented_details').val('');
 
-            $('#implemented_details').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#implemented_details').next('.custom-file-label').html(
+                'Choose Licensing Type (.PDF or .docx files only, 5MB max file size)');
 
         });
 
     });
 </script>
-
