@@ -15,7 +15,6 @@ class ReportGenerateController extends Controller
     public function report_hospital_submit(Request $request)
     {
 
-
         $HIN = $request->input('HIN');
         $institutionType = $request->input('institution_type');
         $systemName = $request->input('system_name');
@@ -59,7 +58,8 @@ class ReportGenerateController extends Controller
                     'version',
                     'release_year',
                     'no_of_workers',
-                    'no_of_facilities'
+                    'no_of_facilities',
+                    'moh_status'
                 )
                     ->from('form_one')
                     ->unionAll(DB::table('form_two')->select(
@@ -75,7 +75,8 @@ class ReportGenerateController extends Controller
                         'version',
                         'release_year',
                         'no_of_workers',
-                        'no_of_facilities'
+                        'no_of_facilities',
+                        'moh_status'
                     ))
                     ->unionAll(DB::table('form_three')->select(
                         'institution_name',
@@ -90,7 +91,8 @@ class ReportGenerateController extends Controller
                         'version',
                         'release_year',
                         'no_of_workers',
-                        'no_of_facilities'
+                        'no_of_facilities',
+                        'moh_status'
                     ));
             } else {
                 $subquery->select(
@@ -106,7 +108,8 @@ class ReportGenerateController extends Controller
                     'version',
                     'release_year',
                     'no_of_workers',
-                    'no_of_facilities'
+                    'no_of_facilities',
+                    'moh_status'
                 )
                     ->from($form);
             }
