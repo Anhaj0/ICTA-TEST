@@ -751,14 +751,14 @@
         $('#clear_outcome_file').click(function (){
             $('#outcome').val('');
 
-            $('#outcome').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#outcome').next('.custom-file-label').html('Choose Outcome (.PDF or .docx files only, 5MB max file size)' );
 
         });
 
         $('#clear_implemented_details_file').click(function (){
             $('#implemented_details').val('');
 
-            $('#implemented_details').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#implemented_details').next('.custom-file-label').html('Choose Implemented Details (.PDF or .docx files only, 5MB max file size)' );
 
         });
 

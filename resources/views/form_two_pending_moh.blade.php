@@ -1679,7 +1679,7 @@ $(document).ready(function () {
     $('#clear_proposed_solution_file').click(function (){
         $('#rationale_of_proposed_solution_file').val('');
 
-        $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Proposed Solution (.PDF or .docx files only, 5MB max file size)' );
     });
 
     $('#clear_licensing_type_file').click(function (){
@@ -1692,28 +1692,28 @@ $(document).ready(function () {
     $('#clear_software_architecture_file').click(function (){
         $('#software_architecture').val('');
 
-        $('#software_architecture').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        $('#software_architecture').next('.custom-file-label').html('Choose Software Architecture (.PDF or .docx files only, 5MB max file size)' );
 
     });
 
     $('#clear_database_structure_file').click(function (){
         $('#database_structure').val('');
 
-        $('#database_structure').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        $('#database_structure').next('.custom-file-label').html('Choose Database Structure (.PDF or .docx files only, 5MB max file size)' );
 
     });
 
     $('#clear_techAndinteratibility_file').click(function (){
         $('#techAndinteratibility_filesoftware_architecture').val('');
 
-        $('#techAndinteratibility_filesoftware_architecture').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        $('#techAndinteratibility_filesoftware_architecture').next('.custom-file-label').html('Choose Technical and the interoperability standards (.PDF or .docx files only, 5MB max file size)' );
 
     });
 
     $('#clear_security_certificates_file').click(function (){
         $('#security_certificates_file').val('');
 
-        $('#security_certificates_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+        $('#security_certificates_file').next('.custom-file-label').html('Choose Security Certificates (.PDF or .docx files only, 5MB max file size)' );
 
     });
 

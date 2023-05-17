@@ -45,6 +45,13 @@
             </div>
         @endif
 
+            <div id="duplication_alert" style="display: none;" class="alert alert-success container">
+                <label class="text-center">You already submitted this form.</label>
+                @php
+                    header('refresh:3;url=/load_applications_three');
+                @endphp
+            </div>
+
         <!-- general form elements -->
         <div class="card card-primary">
             <div class="card-header">
@@ -103,7 +110,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Name of the Health Information System/Digital
                                     Health Solution *</label>
-                                <input type="text" class="form-control" value="{{ $form_one_data->system_name }}"
+                                <input id="system_name" type="text" class="form-control" value="{{ $form_one_data->system_name }}"
                                        name="system_name" readonly />
                             </div>
 
@@ -618,16 +625,25 @@
                         </div>
 
                         <div class="card-footer">
-                            @if ($formThreeCheck)
-                                <h3><span class="badge badge-success">You already filled</span></h3>
-                            @else
-                                <button type="submit" id="submitbtn" class="btn btn-primary">
-                                    Submit
-                                </button>
+
+                            <button type="submit" id="submitbtn" class="btn btn-primary">
+                                Submit
+                            </button>
+                            <div class="row pl-2 pr-3">
+                                <span id="span_submit_btn" class="text-danger"></span>
+                            </div>
+                            <h3 id="hidesubmitbtn"><span class="badge badge-success">You already submitted this form</span></h3>
+
+{{--                            @if ($formThreeCheck)--}}
+{{--                                <h3><span class="badge badge-success">You already filled</span></h3>--}}
+{{--                            @else--}}
+{{--                                <button type="submit" id="submitbtn" class="btn btn-primary">--}}
+{{--                                    Submit--}}
+{{--                                </button>--}}
 {{--                                <div class="row pl-2 pr-3">--}}
 {{--                                    <span id="span_submit_btn" class="text-danger"></span>--}}
 {{--                                </div>--}}
-                            @endif
+{{--                            @endif--}}
 
                         </div>
                 </form>
@@ -691,14 +707,14 @@
         $('#clear_outcome_file').click(function (){
             $('#outcome').val('');
 
-            $('#outcome').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#outcome').next('.custom-file-label').html('Choose Outcome (.PDF or .docx files only, 5MB max file size)' );
 
         });
 
         $('#clear_implemented_details_file').click(function (){
             $('#implemented_details').val('');
 
-            $('#implemented_details').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#implemented_details').next('.custom-file-label').html('Choose Implemented Details (.PDF or .docx files only, 5MB max file size)' );
 
         });
 
@@ -778,6 +794,8 @@
 
     $(document).ready(function() {
         var formTwoId = $('#form_id').val();
+        var institutionId = $('#institution_id').val();
+        var systemName = $('#system_name').val();
         // alert(formThreeId);
 
         $.ajax({
@@ -820,6 +838,27 @@
         });
 
         //  $('#applicant_name').val('Abc');
+
+        $.ajax({
+            url: '/check_institution_form_three',
+            type: 'GET',
+            data: {
+                institutionId: institutionId,
+                systemName: systemName
+            },
+            success: function(response) {
+                if (response.exists) {
+                    $('#hidesubmitbtn').hide();
+                } else {
+                    $('#submitbtn').hide();
+                    $('#hidesubmitbtn').show();
+                    $('#duplication_alert').show();
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                alert('Error checking Institution ID.' + errorThrown);
+            }
+        });
     });
 </script>
 
