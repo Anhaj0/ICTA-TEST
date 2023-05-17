@@ -1405,7 +1405,7 @@
         $('#clear_proposed_solution_file').click(function (){
             $('#rationale_of_proposed_solution_file').val('');
 
-            $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose Licensing Type (.PDF or .docx files only, 5MB max file size)' );
+            $('#rationale_of_proposed_solution_file').next('.custom-file-label').html('Choose proposed solution (.PDF or .docx files only, 5MB max file size)' );
         });
 
         $('#clear_licensing_type_file').click(function (){
@@ -1415,10 +1415,6 @@
 
         });
 
-        // $(document).on('click', '#clear_proposed_solution_file', function () {
-        //     $('#rationale_of_proposed_solution_file').val('');
-        //     $('#rationale_of_proposed_solution_file').prev('.custom-file-label').html('Choose proposed solution (.PDF or .docx files only, 5MB max file size)');
-        // });
 
 
         //  $('#system_name').prop('disabled', true);
