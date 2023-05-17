@@ -44,6 +44,13 @@
 </div>
 @endif
 
+            <div id="duplication_alert" style="display: none;" class="alert alert-success container">
+                <label class="text-center">You already submitted this form.</label>
+                @php
+                    header('refresh:3;url=/load_applications_two');
+                @endphp
+            </div>
+
 
             <!-- general form elements -->
                 <div class="card card-primary">
@@ -53,6 +60,7 @@
                       Systems Form 02
                     </h3>
                   </div>
+
                   <!-- /.card-header -->
                   <!-- form start -->
 
@@ -66,7 +74,7 @@
 
                           <label
                             >Health Institution Name</label>
-                          <input type="text" class="form-control" name="institution_name" value="{{ $form_one_data->institution_name }}" readonly />
+                          <input type="text" class="form-control" name="institution_name" id="institution_name" value="{{ $form_one_data->institution_name }}" readonly />
                           <input type="hidden"  id="form1_id" value="{{ $form_one_data->id }}" readonly />
                           <input type="hidden" name="institution_id" id="institution_id" value="{{ $form_one_data->institution_id }}" readonly />
                         </div>
@@ -1481,6 +1489,7 @@
   <script>
 
 $(document).ready(function () {
+
      $("input[name=licensing_type]").change(function(){
 
         if($("#licensing_type").is(':checked')){
@@ -1620,6 +1629,8 @@ function load_table(){
  $(document).ready(function () {
     // $('#hidesubmitbtn').hide();
      var formOneId = $('#form1_id').val();
+     var institutionId = $('#institution_id').val();
+     var systemName = $('#system_name').val();
 
     // alert(formOneId);
 
@@ -1638,6 +1649,26 @@ function load_table(){
          },
          error: function(jqXHR, textStatus, errorThrown) {
              alert('Error checking Institution ID.'+ errorThrown);
+         }
+     });
+
+
+     // Send an AJAX request to check if the institutionId exists in the Institution table
+     $.ajax({
+         url: '/check_institution_form_two',
+         type: 'GET',
+         data: {institutionId: institutionId, systemName: systemName},
+         success: function(response) {
+             if (response.exists) {
+                 $('#hidesubmitbtn').hide();
+             }else {
+                 $('#submitbtn').hide();
+                 $('#hidesubmitbtn').show();
+                 $('#duplication_alert').show();
+             }
+         },
+         error: function(jqXHR, textStatus, errorThrown) {
+             // alert('Error checking Institution ID.'+ errorThrown);
          }
      });
 

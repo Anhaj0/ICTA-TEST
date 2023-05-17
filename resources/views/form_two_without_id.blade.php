@@ -1928,7 +1928,7 @@
         // });
 
         $.ajax({
-            url: '/check_form_one_id',
+            url: '/check_form_one',
             type: 'GET',
             data: {institutionId: institutionId, systemName: systemName},
             success: function(response) {

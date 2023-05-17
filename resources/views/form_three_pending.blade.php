@@ -109,7 +109,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->focus_area }}"
+                            <input type="text" class="form-control"  value="{{ old('focus_area'), $form_one_data->focus_area }}"
                                 name="focus_area" />
                         </div>
                     </div>
@@ -117,13 +117,13 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Category</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->system_category }}"
+                            <input type="text" class="form-control" value="{{ old('system_category'), $form_one_data->system_category }}"
                                 name="system_category" />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Challenges</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->system_challenges }}"
+                            <input type="text" class="form-control" value="{{ old('system_challenges'), $form_one_data->system_challenges }}"
                                 name="system_challenges" />
                         </div>
                     </div>
