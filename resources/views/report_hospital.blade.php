@@ -212,14 +212,19 @@
 
         $("#reset").click(function() {
 
-
             console.log('remove selected');
-            $("#HIN").val("");
-            $("#institution_type").val("");
-            $("#system_name").val("");
-            $("#form_name").val("");
 
-            $("#system_name option:not(:disabled)").prop("selected", false);
+            $("#system_name").prop('selectedIndex', 0);
+            $('#system_name').change();
+
+            $("#HIN").prop('selectedIndex', 0);
+            $('#HIN').change();
+
+            $("#institution_type").prop('selectedIndex', 0);
+            $('#institution_type').change();
+
+            $("#form_name").prop('selectedIndex', 0);
+            $('#form_name').change();
 
         });
 
