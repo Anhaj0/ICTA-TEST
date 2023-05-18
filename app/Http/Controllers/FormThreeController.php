@@ -697,12 +697,21 @@ class FormThreeController extends Controller
 
                 Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
                 Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
-            } else {
+            } else if ($request->moh_status == 2) {
 
                 $details = [
                     'title' => "Enlistment Application Status for SLDHA",
                     'user' => "Dear sir,",
-                    'body' => "Your Enlistment Application form rejected by Ministry of Health.
+                    'body' => "Your Enlistment Application form rejected by Ministry of Health."
+                ];
+
+                Mail::to($request->applicant_email)->send(new \App\Mail\ApplicationStatus($details));
+                Mail::to($request->email_of_head)->send(new \App\Mail\ApplicationStatus($details));
+            }else {
+                $details = [
+                    'title' => "Enlistment Application Status for SLDHA",
+                    'user' => "Dear sir,",
+                    'body' => "Your Enlistment Application form reverted by Ministry of Health.
                         Please try again."
                 ];
 
