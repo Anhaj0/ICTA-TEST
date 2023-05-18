@@ -179,7 +179,7 @@ Route::get('/check_institution_form_three', [FormThreeController::class, "checkI
 Route::get('/check_system_name', [FormOneController::class, "checkSystemName"]);
 
 // Check institution ID exist or not in Form_one table
-Route::get('/check_form_one_id', [FormTwoController::class, "checkFormOne"])->name('check-institution')->middleware('isLoggedIn');
+Route::get('/check_form_one', [FormTwoController::class, "checkFormOne"])->name('check-institution')->middleware('isLoggedIn');
 
 // Check institution ID exist or not in Form_two table
 Route::get('/check_form_two_id', [FormThreeController::class, "checkFormTwo"])->name('check-institution')->middleware('isLoggedIn');
