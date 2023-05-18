@@ -487,6 +487,7 @@
                           /> -->
                             <textarea class="form-control" maxlength="500" name="proposal_intervention" rows="5"
                                 placeholder="Enter ... max length 500 characters" id="proposal_intervention" onkeyup="check_textarea(id)">{{ old('proposal_intervention') }}</textarea>
+                            <span id="validationMessage" style="display: none; color: red;">Invalid characters detected!</span>
                             @if ($errors->has('proposal_intervention'))
                                 <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
                             @endif

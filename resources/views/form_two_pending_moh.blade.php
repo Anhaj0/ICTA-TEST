@@ -371,7 +371,7 @@
                             >What are the Health System Challenges addressed by
                             the Digital Health Intervention?</label
                           >
-                            <textarea class="form-control" name="proposal_intervention" rows="5" >{{ $form_one_data->proposal_intervention }}</textarea>
+                            <textarea class="form-control" name="proposal_intervention" rows="5" onkeyup="check_textarea(id)">{{ $form_one_data->proposal_intervention }}</textarea>
                         </div>
                       </div>
 
