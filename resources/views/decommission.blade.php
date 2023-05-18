@@ -68,17 +68,18 @@
                                                     </td>
                                                 @endif
 
+
+                                                <input type="hidden" name="form_type"
+                                                    value={{ $implemented_places[$i]['attributes']['form_type'] }}>
+                                                <input type="hidden" name="form_id"
+                                                    value={{ $implemented_places[$i]['attributes']['form_id'] }}>
+                                                <input type="hidden" name="institution_id"
+                                                    value={{ $implemented_places[$i]['attributes']['hospital_i'] }}>
+                                                <input type="hidden" name="system_name"
+                                                    value={{ $implemented_places[$i]['attributes']['form_system_name'] }}>
+                                                <input type="hidden" name="implemented_places"
+                                                    value={{ $implemented_places[$i]['attributes']['implemented_places'] }}>
                                             </tr>
-                                            <input type="hidden" name="form_type"
-                                                value={{ $implemented_places[$i]['attributes']['form_type'] }}>
-                                            <input type="hidden" name="form_id"
-                                                value={{ $implemented_places[$i]['attributes']['form_id'] }}>
-                                            <input type="hidden" name="institution_id"
-                                                value={{ $implemented_places[$i]['attributes']['hospital_i'] }}>
-                                            <input type="hidden" name="system_name"
-                                                value={{ $implemented_places[$i]['attributes']['form_system_name'] }}>
-                                            <input type="hidden" name="implemented_places"
-                                                value={{ $implemented_places[$i]['attributes']['implemented_places'] }}>
                                         @endfor
                                     </tbody>
                                 </table>
@@ -134,7 +135,7 @@
 <script src="https://js.arcgis.com/4.15/"></script>
 
 <script type="text/javascript">
-    $("button#discontinue_row").click(function() {
+    $(document).on('click', '#discontinue_row', function() {
         var form_type = $(this).closest("tr").find("input[name='form_type']").val();
         var form_id = $(this).closest("tr").find("input[name='form_id']").val();
         var institution_id = $(this).closest("tr").find("input[name='institution_id']").val();
@@ -142,7 +143,7 @@
         var implemented_places = $(this).closest("tr").find("input[name='implemented_places']").val();
         var status = 2;
 
-        console.log(implemented_places);
+        console.log(form_type, form_id, institution_id, system_name, implemented_places);
 
         require([
             "esri/Map",
