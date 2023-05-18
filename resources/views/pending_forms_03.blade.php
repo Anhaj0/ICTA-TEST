@@ -146,7 +146,12 @@
                                                         {{--                                 @break --}}
                                                         @case($form_one_data->moh_status == 1 && $form_one_data->status == 1)
 {{--                                                            <a href="#">--}}
+                                                        @if(session('user_category') == 'Observer')
+                                                                <label class="btn btn-block btn-success btn-sm unclickable">Approved</label>
+                                                            @else
                                                                 <label class="btn btn-block btn-success btn-sm">Approved</label>
+                                                        @endif
+
 {{--                                                            </a>--}}
                                                         @break
 
@@ -158,10 +163,15 @@
                                                         @break
 
                                                         @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
-                                                            <a
-                                                                href="{{ URL::to('/form_three_edit_page/' . $form_one_data->id) }}">
-                                                                <label class="btn btn-block btn-primary btn-sm">Edit</label>
-                                                            </a>
+                                                            @if(session('user_category') == 'Observer')
+                                                                <label class="btn btn-block btn-primary btn-sm unclickable">Edit</label>
+                                                            @else
+                                                                <a
+                                                                    href="{{ URL::to('/form_three_edit_page/' . $form_one_data->id) }}">
+                                                                    <label class="btn btn-block btn-primary btn-sm">Edit</label>
+                                                                </a>
+                                                            @endif
+
                                                         @break
 
                                                         @default
