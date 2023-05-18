@@ -165,11 +165,14 @@ $(function () {
     function check_textarea(id){
      var val = $("#"+id).val();
     //  [$&+:;=?@#|'<>^*()%!-]
-      var regexname=  /^[^<>;]*$/;
-      if(val != ""){
+    //   var regexname=  /^[^<>;]*$/;
+        var regexname = /^[^<>;~!@#$%^&*\[\]+=:\s]*$/;
+
+        if(val != ""){
         if (!val.match(regexname)) {
             $('#span_'+id).show();
-            $('#span_'+id).text("Can not contain '<' and '>' in your text");
+            // $('#span_'+id).text("Can not contain '<' and '>' in your text");
+            $('#span_'+id).text("Invalid character");
             $('#submitbtn').attr('disabled', true);
             $('#span_submit_btn').show();
             $('#span_submit_btn').text("There are errors in some text fields, please recheck the form..");
