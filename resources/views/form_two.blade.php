@@ -46,9 +46,6 @@
 
             <div id="duplication_alert" style="display: none;" class="alert alert-success container">
                 <label class="text-center">You already submitted this form.</label>
-                @php
-                    header('refresh:3;url=/load_applications_two');
-                @endphp
             </div>
 
 
@@ -1665,6 +1662,10 @@ function load_table(){
                  $('#submitbtn').hide();
                  $('#hidesubmitbtn').show();
                  $('#duplication_alert').show();
+
+                 setTimeout(function() {
+                     window.location.href = "/load_applications_two";
+                 }, 3000);
              }
          },
          error: function(jqXHR, textStatus, errorThrown) {

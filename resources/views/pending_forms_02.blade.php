@@ -128,11 +128,15 @@
                                                             {{--                        <label class="btn btn-block btn-success btn-sm unclickable">Completed</label> --}}
                                                             {{--                        @break --}}
                                                             @case($form_one_data->moh_status == 1 && $form_one_data->status == 1)
-                                                                <a
-                                                                    href="{{ URL::to('/application_three/' . $form_one_data->id) }}">
-                                                                    <label
-                                                                        class="btn btn-block btn-success btn-sm">Continue</label>
-                                                                </a>
+                                                                @if(session('user_category') == 'Observer')
+                                                                    <label class="btn btn-block btn-success btn-sm unclickable">Continue</label>
+                                                                @else
+                                                                    <a
+                                                                        href="{{ URL::to('/application_three/' . $form_one_data->id) }}">
+                                                                        <label class="btn btn-block btn-success btn-sm">Continue</label>
+                                                                    </a>
+                                                                @endif
+
                                                             @break
 
                                                             @case($form_one_data->moh_status == 2 || $form_one_data->status == 2)
@@ -143,10 +147,15 @@
                                                             @break
 
                                                             @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
-                                                                <a
-                                                                    href="{{ URL::to('/form_two_edit_page/' . $form_one_data->id) }}">
-                                                                    <label class="btn btn-block btn-primary btn-sm">Edit</label>
-                                                                </a>
+                                                                @if(session('user_category') == 'Observer')
+                                                                    <label class="btn btn-block btn-primary btn-sm unclickable">Edit</label>
+                                                                @else
+                                                                    <a
+                                                                        href="{{ URL::to('/form_two_edit_page/' . $form_one_data->id) }}">
+                                                                        <label class="btn btn-block btn-primary btn-sm">Edit</label>
+                                                                    </a>
+                                                                @endif
+
                                                             @break
 
                                                             @default

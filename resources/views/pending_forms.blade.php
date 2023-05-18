@@ -170,7 +170,12 @@
                              @case($form_one_data->moh_status == 1 && $form_one_data->status == 1 )
 {{--                                 <a href="{{ URL::to('/application_three_one/'.$form_one_data->id) }}">--}}
                                      {{--                        <a href="{{ URL::to('/application_two/') }}">--}}
+                             @if(session('user_category') == 'Observer')
+                                     <label class="btn btn-block btn-success btn-sm unclickable">Continue</label>
+                                 @else
                                      <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>
+                             @endif
+
 {{--                                     <label id="form_one_continue" class="btn btn-block btn-success btn-sm" data-form-one-id="{{ $form_one_data->id }}">Continue</label>--}}
 {{--                                 </a>--}}
                                  @break
@@ -180,8 +185,14 @@
                                  <label class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
                                  @break
                              @case($form_one_data->moh_status == 3 || $form_one_data->status == 3)
-                                 <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}">
-                                     <label class="btn btn-block btn-primary btn-sm">Edit</label>  </a>
+
+                                     @if(session('user_category') == 'Observer')
+                                         <label class="btn btn-block btn-primary btn-sm unclickable">Edit</label>
+                                     @else
+                                     <a href="{{ URL::to('/form_one_edit_page/'.$form_one_data->id) }}">
+                                         <label class="btn btn-block btn-primary btn-sm">Edit</label>  </a>
+                                     @endif
+
                                  @break
                              @default
                                  <label class="btn btn-block btn-warning btn-sm unclickable">Pending</label>
@@ -246,7 +257,7 @@
                                                             class="btn btn-block btn-danger btn-sm unclickable">Rejected</label>
                                                     @endif
                                                     <?php   } ?>
-                                                </td>
+                                                </>
 
                                                 <td>
                                                     <a href="{{ URL::to('/preview_form_one/' . $form_one_data->id) }}">

@@ -47,9 +47,6 @@
 
             <div id="duplication_alert" style="display: none;" class="alert alert-success container">
                 <label class="text-center">You already submitted this form.</label>
-                @php
-                    header('refresh:3;url=/load_applications_three');
-                @endphp
             </div>
 
         <!-- general form elements -->
@@ -853,6 +850,10 @@
                     $('#submitbtn').hide();
                     $('#hidesubmitbtn').show();
                     $('#duplication_alert').show();
+
+                    setTimeout(function() {
+                        window.location.href = "/load_applications_three";
+                    }, 3000);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
