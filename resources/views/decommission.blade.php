@@ -136,6 +136,9 @@
 
 <script type="text/javascript">
     $(document).on('click', '#discontinue_row', function() {
+
+        toastr.success("Loading");
+
         var form_type = $(this).closest("tr").find("input[name='form_type']").val();
         var form_id = $(this).closest("tr").find("input[name='form_id']").val();
         var institution_id = $(this).closest("tr").find("input[name='institution_id']").val();
@@ -240,7 +243,13 @@
                             },
                             success: function(response) {
                                 console.log(response.message);
-                                location.reload();
+                                toastr.remove();
+                                toastr.success(response.message);
+                                setTimeout(function() {
+                                    // window.location.href = "/users";
+                                    location.reload();
+                                }, 2500);
+                                
                                 // log success message to console
                                 // $('#success-message').text(response.message); // display success message in HTML element
                             },
@@ -266,7 +275,8 @@
                     });
             }
         });
-
+        pieChartCanvas.style.display = "flex";
+        pieChartCanvas.style.justifyContent = "center";
     });
 </script>
 </body>
