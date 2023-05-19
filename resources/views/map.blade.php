@@ -619,11 +619,12 @@
                results2.features.forEach(function(feature) {
                    // Create multiple graphics with different symbols for the same feature
 
-                   console.log(feature.attributes.hospital_i);
+                   console.log("Filter - ",template,feature.attributes.hospital_i);
                    var graphic1 = new Graphic({
                        geometry: feature.geometry,
                        popupTemplate: template,
-                       symbol: simpleMarkerSymbol
+                       symbol: simpleMarkerSymbol,
+                       attributes: feature.attributes,
                    });
 
                    let textSymbol = {
