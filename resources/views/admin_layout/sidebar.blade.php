@@ -112,7 +112,7 @@
                         <?php }  ?>
 
 
-                        <?php  if(session('user_category') == 'Data Entry Officer'  || session('user_category') == 'Observer')   { ?>
+                        <?php  if(session('user_category') == 'Data Entry Officer')   { ?>
 
                         <li
                             class="nav-item {{ request()->is('application*') ? 'active menu-is-opening menu-open' : '' }}">
