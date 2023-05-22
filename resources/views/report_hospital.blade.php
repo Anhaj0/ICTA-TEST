@@ -16,7 +16,7 @@
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Report Generating Hospital</h3>
+                                <h3 class="card-title">Institution-Wise Report Generation</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body" id="form">
@@ -156,7 +156,7 @@
 
                                     <div class="form-row pl-3 pr-3 mr-3" style="float: right">
                                         <button style="width: 150px; " type="button" class="btn btn-secondary"
-                                            id="reset">Reset</button>
+                                            id="reset">Clear</button>
                                         <button style="width: 150px;" class="btn btn-success ml-2"
                                             id="set">Generate Report</button>
                                     </div>
@@ -184,12 +184,12 @@
                                                     <th>Health Institution Location</th>
                                                     <th>Information System</th>
                                                     <th>Focus Area</th>
-                                                    <th>system category </th>
-                                                    <th>system challenges</th>
-                                                    <th>version</th>
-                                                    <th>Release year</th>
-                                                    <th>#of health care workers</th>
-                                                    <th>#of health care facilities</th>
+                                                    <th>System Category </th>
+                                                    <th>System Challenges</th>
+                                                    <th>Version</th>
+                                                    <th>Release Year</th>
+                                                    <th>#of Health Care Workers</th>
+                                                    <th>#of Health Care Facilities</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body"></tbody>
@@ -226,6 +226,7 @@
             $("#form_name").prop('selectedIndex', 0);
             $('#form_name').change();
 
+            $('input[type="radio"]').prop('checked', false);
         });
 
 
@@ -248,6 +249,9 @@
                 var institutionType = $('#institution_type').val();
                 var systemName = $('#system_name').val();
                 var formName = $('#form_name').val();
+                var form_status = $('.form_status:checked').val();
+
+                console.log(form_status);
 
                 $('.error-message').empty();
 
@@ -294,7 +298,7 @@
                             institution_type: $('#institution_type').val(),
                             system_name: $('#system_name').val(),
                             form_name: $('#form_name').val(),
-                            form_status: $('.form_status').val(),
+                            form_status: $('.form_status:checked').val(),
                             _token: $('meta[name="csrf-token"]').attr(
                                 'content') // Include the CSRF token
                         },
@@ -356,6 +360,7 @@
                             $("#pending_users").DataTable().destroy();
 
                             var table = $("#pending_users").DataTable({
+
                                 "responsive": true,
                                 "lengthChange": false,
                                 "autoWidth": false,
@@ -363,14 +368,90 @@
                                         extend: 'excel',
                                         text: 'Download Excel',
                                         exportOptions: {
-                                            columns: ':visible'
+                                            columns: ':visible',
+                                            modifier: {
+                                                search: 'none'
+                                            }
                                         }
                                     },
                                     {
                                         extend: 'pdf',
                                         text: 'Download PDF',
+                                        title: '',
+                                        filename: 'institution_wise_report_generation',
+                                        customize: function(doc) {
+                                            var hin = $('#HIN').val();
+                                            var institutionType = $('#institution_type').val();
+                                            var systemName = $('#system_name').val();
+                                            var formName = $('#form_name').val();
+                                            var form_status = $('.form_status:checked').val();
+
+                                            // form_status === 'all' ? form_status.toUpperCase() : form_status
+
+                                            var institutionText = 'Institution: ' + (hin === 'all' ? hin.toUpperCase() : hin);
+                                            var institutionTypeText = 'Institution Type: ' + (institutionType === 'all' ? institutionType.toUpperCase() : institutionType);
+                                            var systemNameText = 'System Name: ' + (systemName === 'all' ? systemName.toUpperCase() : systemName);
+                                            var formText = 'Form: ' + (formName === 'all' ? formName.toUpperCase() : formName);
+                                            var formStatusText = 'Form Status: ' + (form_status === 'all' ? form_status.toUpperCase() : form_status);
+
+
+                                            doc.content.unshift(
+                                            {
+                                                text: 'Institution-Wise Report Generation',
+                                                fontSize: 18,
+                                                bold: true,
+                                                margin: [0, 0, 0, 10],
+                                                alignment: 'center'
+                                            },
+                                            {
+                                                columns: [
+                                                    {
+                                                        width: '50%',
+                                                        text: [
+                                                            {
+                                                                text: institutionText + '\n',
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            },
+                                                            {
+                                                                text: institutionTypeText + '\n',
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            },
+                                                            {
+                                                                text: systemNameText,
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        width: '50%',
+                                                        text: [
+                                                            {
+                                                                text: formText + '\n',
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            },
+                                                            {
+                                                                text: formStatusText,
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                columnGap: 10,
+                                                margin: [0, 10]
+                                            }
+                                        );
+                                        },
                                         exportOptions: {
-                                            columns: ':visible'
+                                            columns: ':lt(9)',
+                                            // columns: ':visible',
+                                            modifier: {
+                                                search: 'none'
+                                            }
                                         }
                                     },
                                     'colvis'
@@ -381,7 +462,8 @@
                                 }]
                             }).buttons().container().appendTo(
                                 '#pending_users_wrapper .col-md-6:eq(0)');
-                            $('#example2').DataTable({
+                            $(
+                                '#example2').DataTable({
                                 "paging": true,
                                 "lengthChange": false,
                                 "searching": false,
@@ -392,7 +474,8 @@
                             });
 
                             // Handle ColVis events
-                            table.on('column-visibility.dt', function(e, settings, column,
+                            table.on('column-visibility.dt', function(e, settings,
+                                column,
                                 state) {
                                 // Update Excel download button with visible columns when column visibility changes
                                 var visibleColumns = table.columns().visible()
@@ -407,7 +490,8 @@
                             function downloadExcel(data, filename) {
                                 var workbook = XLSX.utils.book_new();
                                 var worksheet = XLSX.utils.aoa_to_sheet(data);
-                                XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+                                XLSX.utils.book_append_sheet(workbook, worksheet,
+                                    'Sheet1');
                                 XLSX.writeFile(workbook, filename + '.xlsx');
                             }
 
@@ -418,26 +502,44 @@
                                 var visibleColumns = table.columns().visible()
                                     .toArray();
                                 var visibleData = data.map(function(row) {
-                                    return visibleColumns.map(function(colIdx) {
+                                    return visibleColumns.map(function(
+                                        colIdx) {
                                         return row[colIdx];
                                     });
                                 });
                                 downloadExcel(visibleData, 'table');
                             });
 
+                            // Convert data to PDF file and download it
                             $(document).on('click', '.buttons-pdf', function() {
+
                                 function generatePDF() {
+                                    // console.log('pdf generating');
                                     var visibleColumns = table.columns().visible()
                                         .toArray();
                                     var doc = new jsPDF();
+
+                                    doc.setFontSize(18);
+                                    doc.text('Report Generation Criteria', 10, 10);
+
+                                    // Custom Content
+                                    doc.setFontSize(12);
+                                    doc.text('Institution Name: ' + HIN, 10, 20);
+                                    doc.text('Institution Type: ' + institution_type,
+                                        10, 30);
+                                    doc.text('System Name: ' + system_name, 10, 40);
+                                    doc.text('Form Name: ' + form_name, 10, 50);
+                                    doc.text('Form Status: ' + form_status, 10, 60);
                                     doc.autoTable({
                                         html: '#example',
-                                        columns: visibleColumns.map(function(
-                                            colIdx) {
-                                            return table.column(colIdx)
-                                                .header()
-                                                .textContent.trim();
-                                        })
+                                        columns: visibleColumns.map(
+                                            function(
+                                                colIdx) {
+                                                return table.column(
+                                                        colIdx)
+                                                    // .header()
+                                                    .textContent.trim();
+                                            })
                                     });
                                     doc.save('table.pdf');
                                 }
@@ -463,7 +565,7 @@
 </script>
 
 <!-- Bootstrap 4 -->
-<script src="{{ asset('admin/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+{{-- <script src="{{ asset('admin/plugins/datatables/jquery.dataTables.min.js') }}"></script> --}}
 <!-- DataTables  & Plugins -->
 <script src="{{ asset('admin/plugins/datatables/jquery.dataTables.min.js') }}"
     src="../../plugins/datatables/jquery.dataTables.min.js"></script>
