@@ -155,7 +155,9 @@ class ReportGenerateController extends Controller
         );
         $form = $request->input('form_name');
         $system_name = $request->input('system_name');
-        $form_status = $request->input('moh_status');
+        $form_status = $request->input('form_status');
+
+        // dd($form_status);
 
         switch ($form_status) {
             case 'Approved':
