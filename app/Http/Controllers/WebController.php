@@ -572,8 +572,6 @@ class WebController extends Controller
             $places_implemented = null;
         }
 
-        // dd($three_status);
-
         if ($two_status == true) {
             $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
 
