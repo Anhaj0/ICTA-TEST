@@ -179,8 +179,8 @@
                                                 <tr>
                                                     <th>Institution</th>
                                                     <th>Health Institution Type</th>
-                                                    <th>Longitude</th>
-                                                    <th>Latitude </th>
+                                                    {{-- <th>Longitude</th>
+                                                    <th>Latitude </th> --}}
                                                     <th>Health Institution Location</th>
                                                     <th>Information System</th>
                                                     <th>Focus Area</th>
@@ -214,19 +214,21 @@
 
             console.log('remove selected');
 
-            $("#system_name").prop('selectedIndex', 0);
-            $('#system_name').change();
+            // $("#system_name").prop('selectedIndex', 0);
+            // $('#system_name').change();
 
-            $("#HIN").prop('selectedIndex', 0);
-            $('#HIN').change();
+            // $("#HIN").prop('selectedIndex', 0);
+            // $('#HIN').change();
 
-            $("#institution_type").prop('selectedIndex', 0);
-            $('#institution_type').change();
+            // $("#institution_type").prop('selectedIndex', 0);
+            // $('#institution_type').change();
 
-            $("#form_name").prop('selectedIndex', 0);
-            $('#form_name').change();
+            // $("#form_name").prop('selectedIndex', 0);
+            // $('#form_name').change();
 
-            $('input[type="radio"]').prop('checked', false);
+            // $('input[type="radio"]').prop('checked', false);
+
+            location.reload();
         });
 
 
@@ -311,8 +313,8 @@
                                 return [
                                     obj.institution_name,
                                     obj.institution_type,
-                                    obj.Longitude,
-                                    obj.Latitude,
+                                    // obj.Longitude,
+                                    // obj.Latitude,
                                     obj.institution_location,
                                     obj.system_name,
                                     obj.focus_area,
@@ -406,7 +408,7 @@
                                             {
                                                 columns: [
                                                     {
-                                                        width: '50%',
+                                                        width: '60%',
                                                         text: [
                                                             {
                                                                 text: institutionText + '\n',
@@ -426,7 +428,7 @@
                                                         ]
                                                     },
                                                     {
-                                                        width: '50%',
+                                                        width: '40%',
                                                         text: [
                                                             {
                                                                 text: formText + '\n',
@@ -457,7 +459,7 @@
                                     'colvis'
                                 ],
                                 columnDefs: [{
-                                    targets: [8, 9, 10, 11, 12],
+                                    targets: [9, 10],
                                     visible: false
                                 }]
                             }).buttons().container().appendTo(
@@ -579,6 +581,6 @@
 <script src="{{ asset('admin/plugins/pdfmake/vfs_fonts.js') }}"></script>
 <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.html5.min.js') }}"></script>
 <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.print.min.js') }}"></script>
-<script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script>
+{{-- <script src="{{ asset('admin/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script> --}}
 
 </html>
