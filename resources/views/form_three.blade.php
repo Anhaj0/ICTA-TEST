@@ -169,7 +169,7 @@
                             </div>
                         </div>
 
-                        <div class="form-row pl-3 pr-3">
+                        {{-- <div class="form-row pl-3 pr-3">
                             <label class="form-lable col-md-12">Has the system changed from the specifications given
                                 with Form-2 during the enlistment
                                 process? (If the answer is “Yes”, Please attach a new Form-2.)</label>
@@ -188,7 +188,7 @@
                                     <label class="form-check-label">No</label>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                         <div class="form-row pl-3 pr-3">
                             <label class="form-lable col-md-12"><u>Details of Implementation</u></label>

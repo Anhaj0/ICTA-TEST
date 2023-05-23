@@ -17,7 +17,7 @@
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Report Generating Hospital</h3>
+                                <h3 class="card-title">System-Wise Report Generation</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -39,7 +39,7 @@
                                                         value='form_three'>Form Three</option>
                                                 </select>
                                                 @if ($errors->has('form_name'))
-                                                    <span class="text-danger ">{{ $errors->first('form_name') }}</span>
+                                                    <span class="text-danger" id="error_form">{{ $errors->first('form_name') }}</span>
                                                 @endif
                                             </div>
 
@@ -66,7 +66,7 @@
                                                 </div>
                                                 @if ($errors->has('system_name'))
                                                     <span
-                                                        class="text-danger ">{{ $errors->first('system_name') }}</span>
+                                                        class="text-danger" id="error_system">{{ $errors->first('system_name') }}</span>
                                                 @endif
                                             </div>
 
@@ -139,6 +139,17 @@
 
 <script>
     $(document).ready(function() {
+
+
+        $('#system_name').on('change', function() {
+            $('#error_system').text(''); 
+        });
+
+        $('#form_name').on('change', function() {
+            $('#error_form').text('');
+        });
+
+
         setTimeout(function() {
             $("#error-message").hide();
         }, 3000); // Hide after 3 seconds
