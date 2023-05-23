@@ -44,9 +44,9 @@
 </div>
 @endif
 
-            <div id="duplication_alert" style="display: none;" class="alert alert-success container">
-                <label class="text-center">You already submitted this form.</label>
-            </div>
+{{--            <div id="duplication_alert" style="display: none;" class="alert alert-success container">--}}
+{{--                <label class="text-center">You already submitted this form.</label>--}}
+{{--            </div>--}}
 
 
             <!-- general form elements -->
@@ -1661,11 +1661,11 @@ function load_table(){
              }else {
                  $('#submitbtn').hide();
                  $('#hidesubmitbtn').show();
-                 $('#duplication_alert').show();
-
-                 setTimeout(function() {
-                     window.location.href = "/load_applications_two";
-                 }, 3000);
+                 // $('#duplication_alert').show();
+                 //
+                 // setTimeout(function() {
+                 //     window.location.href = "/load_applications_two";
+                 // }, 3000);
              }
          },
          error: function(jqXHR, textStatus, errorThrown) {

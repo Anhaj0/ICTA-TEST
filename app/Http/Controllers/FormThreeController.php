@@ -952,7 +952,10 @@ class FormThreeController extends Controller
             $exists = DB::table('form_three')
                 ->where('institution_id', $institutionId)
                 ->where('system_name', $systemName)
-                ->where('status', 2)->exists();
+                ->where(function ($query) {
+                    $query->where('status', 2)
+                        ->orWhere('moh_status', 2);
+                })->exists();
 
             if ($exists) {
                 return response()->json(['exists' => true]);

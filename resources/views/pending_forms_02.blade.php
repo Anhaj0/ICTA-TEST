@@ -131,10 +131,12 @@
                                                                 @if(session('user_category') == 'Observer')
                                                                     <label class="btn btn-block btn-success btn-sm unclickable">Continue</label>
                                                                 @else
-                                                                    <a
+                                                                    <a id="form_three_url" class="form_three_url"
                                                                         href="{{ URL::to('/application_three/' . $form_one_data->id) }}">
-                                                                        <label class="btn btn-block btn-success btn-sm">Continue</label>
+                                                                        <label class="btn btn-block btn-success btn-sm" id="form_two_continue_button"
+                                                                               data-form-one-id="{{ $form_one_data->id }}">Continue</label>
                                                                     </a>
+{{--                                                                    <span id="is_form3_submit" class="text-danger text-center" hidden>You have already submitted the Form 3 for this system</span>--}}
                                                                 @endif
 
                                                             @break
@@ -425,6 +427,33 @@
         });
 
     })();
+</script>
+
+<script>
+    $(document).ready(function (){
+       // $('#form_two_continue_button').prop('disabled', true);
+
+
+
+        // $('#form_two_continue_button').mouseover(function() {
+        //     // Code to execute when mouse is over the element
+        //     $('#form_three_url').attr('href', '#');
+        //     $('#is_form3_submit').prop('hidden', false);
+        // });
+        //
+        // // Mouseout event handler
+        // $('#form_two_continue_button').mouseout(function() {
+        //     // Code to execute when mouse leaves the element
+        //     $('#is_form3_submit').prop('hidden', true);
+        // });
+
+        // $('.form_three_url').click(function (){
+        //     var form_one_id = $('#form_two_continue_button').data('form-one-id');
+        //     alert(form_one_id)
+        // });
+
+
+    });
 </script>
 
 </body>

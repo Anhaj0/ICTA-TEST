@@ -23,10 +23,16 @@
                       <h5 class="modal-title" id="exampleModalCenterTitle">Choose Form 2 or Form 3 which you like to continue</h5>
                   </div>
                   <div class="modal-body" style="padding-left: 30%">
-                      <a style="margin: 10px" href="{{ URL::to('/application_two/') }}" id="form_two_link"><button class="btn btn-primary">Form 2</button></a>
-                      <a style="margin: 10px" href="{{ URL::to('/application_three_one/') }}" id="form_three_link"><button class="btn btn-primary">Form 3</button></a>
+{{--                      <a style="margin: 10px" href="{{ URL::to('/application_two/') }}" id="form_two_link">--}}
+                          <button style="margin: 10px" href="{{ URL::to('/application_two/') }}" class="btn btn-primary" id="form_two_button">Form 2</button>
+{{--                      </a>--}}
+{{--                      <a style="margin: 10px" href="{{ URL::to('/application_three_one/') }}" id="form_three_link">--}}
+                          <button style="margin: 10px" href="{{ URL::to('/application_three/') }}" class="btn btn-primary" id="form_three_button">Form 3</button>
+{{--                      </a>--}}
 
                   </div>
+                  <span id="is_form2_submit" class="text-danger text-center" hidden>You have already submitted the Form 2 for this system</span>
+                  <span id="is_form3_submit" class="text-danger text-center" hidden>You have already submitted the Form 3 for this system</span>
               </div>
           </div>
 
@@ -56,7 +62,7 @@
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Application 01 List</h3>
+                <h3 class="card-title">Application 01 Listy</h3>
               </div>
               <!-- /.card-header -->
               <div class="card-body">
@@ -338,19 +344,83 @@
         $(document).on('click', '#form_one_continue', function(){
             var form_one_id = $(this).data('form-one-id');
            // alert(form_one_id);
+          //  $('#form_two_button').prop('disabled', true); // Disable the button
+          //  $('#form_two_link').attr('href', 'javascript:void(0)'); // Reset the URL
             $('#myModal').modal('show');
-            $('#form_two_link').click(function() {
-                 {{-- var form_one_id = {{ $form_one_data->id }};--}}
-                 {{--$(this).attr('href', $(this).attr('href') + '?form_one_id=' + form_one_id);--}}
-                 {{--var form_one_id = {{ $form_one_data->id }};--}}
-                var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
-                $(this).attr('href', url);
+
+            $.ajax({
+                url: '/get_form_one_data_to_check',
+                type: 'GET',
+                data: {formOneId: form_one_id},
+                success: function (response) {
+                    if (response.formOneData){
+
+                        var system_name = response.formOneData.system_name;
+                        var institution_id = response.formOneData.institution_id;
+
+                        // Send an AJAX request to check if the institutionId exists in the Institution table
+                        $.ajax({
+                            url: '/check_institution_form_two',
+                            type: 'GET',
+                            data: {institutionId: institution_id, systemName: system_name},
+                            success: function(response) {
+                                if (response.exists) {
+                                    $('#form_two_button').prop('disabled', false);
+                                    $('#is_form2_submit').prop('hidden', true);
+                                }else {
+                                    $('#form_two_button').prop('disabled', true);
+                                    $('#is_form2_submit').prop('hidden', false);
+                                }
+                            },
+                            error: function(jqXHR, textStatus, errorThrown) {
+                                // alert('Error checking Institution ID.'+ errorThrown);
+                            }
+                        });
+
+                        $.ajax({
+                            url: '/check_institution_form_three',
+                            type: 'GET',
+                            data: {
+                                institutionId: institution_id,
+                                systemName: system_name
+                            },
+                            success: function(response) {
+                                if (response.exists) {
+                                    $('#form_three_button').prop('disabled', false);
+                                    $('#is_form3_submit').prop('hidden', true);
+                                } else {
+                                    $('#form_three_button').prop('disabled', true);
+                                    $('#is_form3_submit').prop('hidden', false);
+                                }
+                            },
+                            error: function(jqXHR, textStatus, errorThrown) {
+                                alert('Error checking Institution ID.' + errorThrown);
+                            }
+                        });
+
+                    }else {
+
+                    }
+                },
             });
 
-            $('#form_three_link').click(function() {
-                 {{--var form_one_id = {{ $form_one_data->id }};--}}
-                var url = $(this).attr('href').replace('application_three_one', 'application_three_one/' + form_one_id);
-                $(this).attr('href', url);
+            $('#form_two_button').click(function() {
+
+                // var url = $(this).attr('href').replace('application_two', 'application_two/' + form_one_id);
+                // $(this).attr('href', url);
+
+                // Construct the new URL based on the ID
+                var newUrl = '/application_two/' + form_one_id;
+
+
+                // Redirect to the new URL
+               window.location.href = newUrl;
+            });
+
+            $('#form_three_button').click(function() {
+
+                var newUrl = '/application_three/' + form_one_id;
+                window.location.href = newUrl;
             });
         });
     });

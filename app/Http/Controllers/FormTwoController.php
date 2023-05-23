@@ -1906,7 +1906,10 @@ class FormTwoController extends Controller
             $exists = DB::table('form_two')
                 ->where('institution_id', $institutionId)
                 ->where('system_name', $systemName )
-                ->where('status', 2)->exists();
+                ->where(function ($query) {
+                    $query->where('status', 2)
+                        ->orWhere('moh_status', 2);
+                })->exists();
 
             if ($exists)
             {
@@ -2006,6 +2009,19 @@ class FormTwoController extends Controller
         if ($formTwoData){
 
             return response()->json(['formTwoData' => $formTwoData]);
+        }
+    }
+
+    public function getFormOneDataToCheck(Request $request)
+    {
+        $form_one_id = $request->input('formOneId');
+
+//        $formTwoData = DB::table('form_two')->where('form_one_id', $form_one_id)->first();
+        $formOneData = DB::table('form_one')->where('id', $form_one_id)->first();
+
+        if ($formOneData){
+
+            return response()->json(['formOneData' => $formOneData]);
         }
     }
 
