@@ -155,7 +155,9 @@ class ReportGenerateController extends Controller
         );
         $form = $request->input('form_name');
         $system_name = $request->input('system_name');
-        $form_status = $request->input('moh_status');
+        $form_status = $request->input('form_status');
+
+        // dd($form_status);
 
         switch ($form_status) {
             case 'Approved':
@@ -449,6 +451,7 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_one.pdf', 'D'); // Output the PDF document
+        return redirect()->back()->refresh();
     }
 
 
@@ -490,9 +493,9 @@ class ReportGenerateController extends Controller
             'What data standards does your digital health project use?',
             'What information security standards does your digital health project use?',
             'Places (category) of Implementation',
-            'Copyright details',
-            'Licensing Type',
-            'Ownership [Person(s) / Organisation(s)]',
+            // 'Copyright details',
+            // 'Licensing Type',
+            // 'Ownership [Person(s) / Organisation(s)]',
             'Link to code documentation (optional)',
             'Link to a demo of the solution (Optional)',
             'Link to the solution wiki page (Optional)',
@@ -537,9 +540,9 @@ class ReportGenerateController extends Controller
                 $col->data_standards,
                 $col->security_standards,
                 $col->implementation_place,
-                $col->copyright_details,
-                $col->licensing_type,
-                $col->ownership,
+                // $col->copyright_details,
+                // $col->licensing_type,
+                // $col->ownership,
                 $col->code_link,
                 $col->demo_link,
                 $col->wiki_link,
@@ -557,7 +560,7 @@ class ReportGenerateController extends Controller
             foreach ($developer_details as $result) {
 
                 if (!$developer_details->isEmpty()) {
-                    $deliverables_details_status = 1;
+                    $developer_details_status = 1;
                 }
                 $other_developer_details[] = array(
                     $result->form_two_id,
@@ -648,10 +651,14 @@ class ReportGenerateController extends Controller
         foreach ($data as $col2) {
             $technical_details[] = array(
                 $col2->id,
-                $col2->software_architecture,
-                $col2->database_structure,
-                $col2->technical_standards,
-                $col2->security_certificates
+                'The document cannot be displayed in the PDF format.',
+                'The document cannot be displayed in the PDF format.',
+                'The document cannot be displayed in the PDF format.',
+                'The document cannot be displayed in the PDF format.',
+                // $col2->software_architecture,
+                // $col2->database_structure,
+                // $col2->technical_standards,
+                // $col2->security_certificates
 
             );
         }
@@ -671,8 +678,21 @@ class ReportGenerateController extends Controller
                 $col1->piloted_institution,
             );
         }
+        // copyright details
+        $copyright_headers = array(
+            'ID',
+            'Licensing Type',
+            'Ownership [Person(s) / Organisation(s)]',
+        );
 
-        // dd($technical_headers);
+        foreach ($data as $col) {
+            $copyright[] = array(
+                $col->id,
+                $col->licensing_type,
+                $col->ownership,
+            );
+        }
+
 
         //starting to create the pdf
         for ($j = 0; $j < count($data); $j++) {
@@ -720,7 +740,6 @@ class ReportGenerateController extends Controller
             $pdf->Cell($col1Width, $colHeight, 'Other Developer Name', 1);
             $pdf->Cell($col2Width, $colHeight, 'Other Developer Contact Email', 1);
             $pdf->Ln();
-
             if ($developer_details_status == 1) {
                 foreach ($other_developer_details as $other_developer_detail) {
                     if ($other_developer_detail[0] == $developer[$j][0]) {
@@ -731,22 +750,22 @@ class ReportGenerateController extends Controller
                     }
                 }
             }
-            $pdf->Ln();
+            // $pdf->Ln();
 
-            // technical details
+            // // technical details
 
-            $pdf->SetFont('Arial', 'U', 14);
-            $pdf->Cell(50, $colHeight, 'Technical Details', 0, 1, 1);
+            // $pdf->SetFont('Arial', 'U', 14);
+            // $pdf->Cell(50, $colHeight, 'Technical Details', 0, 1, 1);
 
-            for ($i = 1; $i < count($technical_headers); $i++) {
+            // for ($i = 1; $i < count($technical_headers); $i++) {
 
-                $row2 =   $technical_headers[$i] . '              :   ' . $technical_details[$j][$i];
-                $pdf->SetFont('Arial', 'B', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($row2, 0, strlen($technical_headers[$i]) + 3), 0, 0);
+            //     $row2 =   $technical_headers[$i] . '              :   ' . $technical_details[$j][$i];
+            //     $pdf->SetFont('Arial', 'B', 12);
+            //     $pdf->MultiCell($colWidth, $colHeight, substr($row2, 0, strlen($technical_headers[$i]) + 3), 0, 0);
 
-                $pdf->SetFont('Arial', '', 12);
-                $pdf->MultiCell($colWidth, $colHeight, substr($row2, strlen($technical_headers[$i]) + 3), 0, 1);
-            }
+            //     $pdf->SetFont('Arial', '', 12);
+            //     $pdf->MultiCell($colWidth, $colHeight, substr($row2, strlen($technical_headers[$i]) + 3), 0, 1);
+            // }
 
             $pdf->Ln();
 
@@ -762,6 +781,20 @@ class ReportGenerateController extends Controller
 
                 $pdf->SetFont('Arial', '', 12);
                 $pdf->MultiCell($colWidth, $colHeight, substr($row2, strlen($pilot_headers[$i]) + 3), 0, 1);
+            }
+
+            //copyright details
+            $pdf->SetFont('Arial', 'U', 14);
+            $pdf->Cell(50, $colHeight, 'Copyright Details', 0, 1, 1);
+
+            for ($i = 1; $i < count($copyright_headers); $i++) {
+
+                $row1 =   $copyright_headers[$i] . '              :   ' . $copyright[$j][$i];
+                $pdf->SetFont('Arial', 'B', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, 0, strlen($copyright_headers[$i]) + 3), 0, 0);
+
+                $pdf->SetFont('Arial', '', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, strlen($copyright_headers[$i]) + 3), 0, 1);
             }
 
             // Ownership table

@@ -205,14 +205,14 @@
                                     <a href="{{ URL::to('/report_hospital') }}"
                                         class="nav-link {{ request()->is('report_hospital*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
-                                        <p>Hospital Wise</p>
+                                        <p>Institution Wise</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a href="{{ URL::to('/report_approved_software') }}"
                                         class="nav-link {{ request()->is('report_approved_software*') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
-                                        <p>Software Wise</p>
+                                        <p>System Wise</p>
                                     </a>
                                 </li>
                             </ul>
