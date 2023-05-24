@@ -374,7 +374,7 @@ class FormThreeController extends Controller
             'applicant_email' => 'required',
             'name_of_head' => 'required',
             'designation_of_head' => 'required',
-            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             'signed' => 'required',
             'status' => 'required'
@@ -613,7 +613,9 @@ class FormThreeController extends Controller
 
         $request->validate([
             'form_id' => 'required',
-            'moh_status' => 'required'
+            'moh_status' => 'required',
+
+            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
         ]);
 
         $id = $request->form_id;
@@ -744,6 +746,7 @@ class FormThreeController extends Controller
             'email_of_head' => 'required|email',
             'date' => 'date_format:Y-m-d|required',
             //  'signed'=>'required',
+            'user_agree' => 'required',
             'outcome_file_new' => 'mimes:docx,pdf|max:5120',
             'implemented_details_file_new' => 'mimes:docx,pdf|max:5120'
         ]);

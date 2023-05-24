@@ -285,7 +285,9 @@ class FormTwoController extends Controller
             'applicant_email' => 'required',
             'name_of_head' => 'required',
             'designation_of_head' => 'required',
-            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             'signed' => 'required',
             'status' => 'required',
@@ -1221,7 +1223,9 @@ class FormTwoController extends Controller
             'applicant_email' => 'required',
             'name_of_head' => 'required',
             'designation_of_head' => 'required',
-            'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             // 'signed' => 'required',
             // 'status' => 'required',
@@ -1511,6 +1515,8 @@ class FormTwoController extends Controller
             'code_link' => 'nullable|url|max:255',
             'demo_link' => 'nullable|url|max:255',
             'wiki_link' => 'nullable|url|max:255',
+            'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
         ]);
 
         $data = array();

@@ -109,7 +109,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
-                            <input type="text" class="form-control"  value="{{ old('focus_area'), $form_one_data->focus_area }}"
+                            <input type="text" class="form-control"  value="{{ old('focus_area', $form_one_data->focus_area) }}"
                                 name="focus_area" />
                         </div>
                     </div>
@@ -117,13 +117,13 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Category</label>
-                            <input type="text" class="form-control" value="{{ old('system_category'), $form_one_data->system_category }}"
+                            <input type="text" class="form-control" value="{{ old('system_category', $form_one_data->system_category) }}"
                                 name="system_category" />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Challenges</label>
-                            <input type="text" class="form-control" value="{{ old('system_challenges'), $form_one_data->system_challenges }}"
+                            <input type="text" class="form-control" value="{{ old('system_challenges', $form_one_data->system_challenges) }}"
                                 name="system_challenges" />
                         </div>
                     </div>
@@ -131,25 +131,25 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-3 pr-3">
                             <label>Version</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->version }}"
+                            <input type="text" class="form-control" value="{{ old("version", $form_one_data->version) }}"
                                 name="version" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->release_year }}"
+                            <input type="text" class="form-control" value="{{ old("release_year", $form_one_data->release_year) }}"
                                 name="release_year" id="datepicker" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Health Care Workers</label>
-                            <input type="number" class="form-control" value="{{ $form_one_data->no_of_workers }}"
+                            <input type="number" class="form-control" value="{{ old("no_of_workers", $form_one_data->no_of_workers) }}"
                                 name="no_of_workers" />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Facilities</label>
-                            <input type="number" class="form-control" value="{{ $form_one_data->no_of_facilities }}"
+                            <input type="number" class="form-control" value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
                                 name="no_of_facilities" />
                         </div>
                     </div>
@@ -159,38 +159,38 @@
                             <label>Main Scope (e.g.: NCD, MCH, Medical
                                 Supplies)/Overview of digital health
                                 Implementation</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->main_scope }}"
+                            <input type="text" class="form-control" value="{{ old("main_scope", $form_one_data->main_scope) }}"
                                 name="main_scope" />
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12">Has the system changed from the specifications given with
-                            Form-2 during the enlistment
-                            process? (If the answer is “Yes”, Please attach a new Form-2.)</label>
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="yes" value="Yes" name="changed"
-                                    {{ 'Yes' ? 'checked' : '' }}>
-                                <label class="form-check-label">Yes</label>
-                            </div>
-                        </div>
+{{--                    <div class="form-row pl-3 pr-3">--}}
+{{--                        <label class="form-lable col-md-12">Has the system changed from the specifications given with--}}
+{{--                            Form-2 during the enlistment--}}
+{{--                            process? (If the answer is “Yes”, Please attach a new Form-2.)</label>--}}
+{{--                        <div class="form-group col-md-4">--}}
+{{--                            <div class="icheck-primary d-inline">--}}
+{{--                                <input type="radio" id="yes" value="Yes" name="changed"--}}
+{{--                                    {{ 'Yes' ? 'checked' : '' }}>--}}
+{{--                                <label class="form-check-label">Yes</label>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
 
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="yes" value="No" name="changed"
-                                    {{ 'No' ? 'checked' : '' }}>
-                                <label class="form-check-label">No</label>
-                            </div>
-                        </div>
-                    </div>
+{{--                        <div class="form-group col-md-4">--}}
+{{--                            <div class="icheck-primary d-inline">--}}
+{{--                                <input type="radio" id="yes" value="No" name="changed"--}}
+{{--                                    {{ 'No' ? 'checked' : '' }}>--}}
+{{--                                <label class="form-check-label">No</label>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
                     <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"><u>Details of Implementation</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label>Duration</label>
                             <input type="text" class="form-control" name="implementation_duration"
-                                value="{{ $form_one_data->implementation_duration }}" placeholder="Enter Duration" />
+                                value="{{ old("implementation_duration", $form_one_data->implementation_duration) }}" placeholder="Enter Duration" />
                             @if ($errors->has('implementation_duration'))
                                 <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
                             @endif
@@ -209,7 +209,7 @@
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+{{--                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}--}}
 
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
 
@@ -280,7 +280,7 @@
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="geographic_scope" name="geographic_scope" value="National"
-                                    {{ $form_one_data->geographic_scope == 'National' ? 'checked' : '' }}>
+                                    {{ old("geographic_scope", $form_one_data->geographic_scope) == 'National' ? 'checked' : '' }}>
                                 <label cFeatureLayerlass="form-check-label">National</label>
                             </div>
                         </div>
@@ -288,7 +288,7 @@
                         <div class="form-group col-md-4">
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="geographic_scope" name="geographic_scope"
-                                    value="Sub National"{{ $form_one_data->geographic_scope == 'Sub National' ? 'checked' : '' }}>
+                                    value="Sub National"{{ old("geographic_scope", $form_one_data->geographic_scope) == 'Sub National' ? 'checked' : '' }}>
                                 <label class="form-check-label">Sub National</label>
                             </div>
                         </div>
@@ -335,7 +335,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
                                     value="1-10"
-                                    {{ $form_one_data->no_of_health_workers == '1-10' ? 'checked' : '' }}>
+                                    {{ old("no_of_health_workers", $form_one_data->no_of_health_workers) == '1-10' ? 'checked' : '' }}>
                                 <label class="form-check-label">1-10</label>
                             </div>
                         </div>
@@ -344,7 +344,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
                                     value="10-100"
-                                    {{ $form_one_data->no_of_health_workers == '10-100' ? 'checked' : '' }}>
+                                    {{ old("no_of_health_workers", $form_one_data->no_of_health_workers) == '10-100' ? 'checked' : '' }}>
                                 <label class="form-check-label">10-100</label>
                             </div>
                         </div>
@@ -355,7 +355,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
                                     value="100-1000"
-                                    {{ $form_one_data->no_of_health_workers == '100-1000' ? 'checked' : '' }}>
+                                    {{ old("no_of_health_workers", $form_one_data->no_of_health_workers) == '100-1000' ? 'checked' : '' }}>
                                 <label class="form-check-label">100-1000</label>
                             </div>
                         </div>
@@ -364,7 +364,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
                                     value="1000-10000"
-                                    {{ $form_one_data->no_of_health_workers == '1000-10000' ? 'checked' : '' }}>
+                                    {{ old("no_of_health_workers", $form_one_data->no_of_health_workers) == '1000-10000' ? 'checked' : '' }}>
                                 <label class="form-check-label">1000-10000</label>
                             </div>
                         </div>
@@ -375,7 +375,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="no_of_health_workers" name="no_of_health_workers"
                                     value=">10000"
-                                    {{ $form_one_data->no_of_health_workers == '>10000' ? 'checked' : '' }}>
+                                    {{ old("no_of_health_workers", $form_one_data->no_of_health_workers) == '>10000' ? 'checked' : '' }}>
                                 <label class="form-check-label">>10000</label>
                             </div>
                         </div>
@@ -394,7 +394,7 @@
                             <label>How many clients will use the system? (Please provide an approximate value)
                                 ?</label>
                             <input type="number" class="form-control" name="clients"
-                                placeholder="Enter Your Answer" value="{{ $form_one_data->clients }}" />
+                                placeholder="Enter Your Answer" value="{{ old("clients", $form_one_data->clients) }}" />
                             @if ($errors->has('clients'))
                                 <span class="text-danger">{{ $errors->first('clients') }}</span>
                             @endif
@@ -403,7 +403,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label> Current users (at the date of submission of the form)?</label>
                             <input type="number" class="form-control" name="current_users"
-                                value="{{ $form_one_data->current_users }}" placeholder="Enter Your Answer" />
+                                value="{{ old("current_users", $form_one_data->current_users) }}" placeholder="Enter Your Answer" />
                             @if ($errors->has('current_users'))
                                 <span class="text-danger">{{ $errors->first('current_users') }}</span>
                             @endif
@@ -413,7 +413,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Users after full implementation</label>
-                            <input type="number" class="form-control" value="{{ $form_one_data->full_users }}"
+                            <input type="number" class="form-control" value="{{ old("full_users", $form_one_data->full_users) }}"
                                 name="full_users" placeholder="Enter Your Answer" />
                             @if ($errors->has('full_users'))
                                 <span class="text-danger">{{ $errors->first('full_users') }}</span>
@@ -427,7 +427,7 @@
                             to my knowledge</label>
                         <div class="form-group col-md-12 pr-3">
                             <label>Name of the Developer</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->developer_name }}"
+                            <input type="text" class="form-control" value="{{ old("developer_name", $form_one_data->developer_name) }}"
                                 name="developer_name" />
                         </div>
                     </div>
@@ -436,7 +436,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Designation:</label>
                             <input type="text" class="form-control"
-                                value="{{ $form_one_data->developer_designation }}" name="developer_designation" />
+                                value="{{ old("developer_designation", $form_one_data->developer_designation) }}" name="developer_designation" />
                             @if ($errors->has('developer_designation'))
                                 <span class="text-danger">{{ $errors->first('developer_designation') }}</span>
                             @endif
@@ -445,7 +445,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Date</label>
                             <input type="text" class="form-control dates"
-                                value="{{ $form_one_data->developer_date }}" name="developer_date" />
+                                value="{{ old("developer_date", $form_one_data->developer_date) }}" name="developer_date" />
                             @if ($errors->has('developer_date'))
                                 <span class="text-danger">{{ $errors->first('developer_date') }}</span>
                             @endif
@@ -538,14 +538,14 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Email of the Head of Institution:</label>
-                            <input type="email" class="form-control" value="{{ $form_one_data->email_of_head }}"
+                            <input type="email" class="form-control" value="{{ old("email_of_head", $form_one_data->email_of_head) }}"
                                 name="email_of_head" placeholder="Enter Email of the Head of Institution:" />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Date</label>
                             <input type="text" class="form-control dates" name="date"
-                                value="{{ $form_one_data->date }}" />
+                                value="{{ old("date", $form_one_data->date) }}" />
                         </div>
                     </div>
 
@@ -598,8 +598,8 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Comments Of Head</label>
-                            <textarea class="form-control" name="comments_of_head" rows="9" value="{{ old('comments_of_head') }}"
-                                placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
+                            <textarea class="form-control" name="comments_of_head" rows="9"
+                                      placeholder="Enter Your Comments">{{ old("comments_of_head", $form_one_data->comment) }}</textarea>
                             @if ($errors->has('comments_of_head'))
                                 <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                             @endif
@@ -612,7 +612,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Name</label>
                             <input type="text" class="form-control" name="name_of_head"
-                                value="{{ $form_one_data->name_of_head }}" placeholder="Enter Name" />
+                                value="{{ old("name_of_head", $form_one_data->name_of_head) }}" placeholder="Enter Name" />
                             @if ($errors->has('name_of_head'))
                                 <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
                             @endif
@@ -621,7 +621,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Designation</label>
                             <input type="text" class="form-control" name="designation_of_head"
-                                value="{{ $form_one_data->designation_of_head }}" placeholder="Enter Designation" />
+                                value="{{ old("designation_of_head", $form_one_data->designation_of_head) }}" placeholder="Enter Designation" />
                             @if ($errors->has('designation_of_head'))
                                 <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
                             @endif
@@ -633,7 +633,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Date</label>
                             <input type="text" class="form-control dates" name="approve_revert_date"
-                                value="{{ $form_one_data->approve_revert_date }}" placeholder="YYYY-MM-DD" />
+                                value="{{ old("approve_revert_date", $form_one_data->approve_revert_date) }}" placeholder="YYYY-MM-DD" />
                             @if ($errors->has('approve_revert_date'))
                                 <span class="text-danger">{{ $errors->first('approve_revert_date') }}</span>
                             @endif

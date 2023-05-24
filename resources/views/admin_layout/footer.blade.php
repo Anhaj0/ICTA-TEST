@@ -166,7 +166,7 @@ $(function () {
      var val = $("#"+id).val();
     //  [$&+:;=?@#|'<>^*()%!-]
     //   var regexname=  /^[^<>;]*$/;
-        var regexname = /^[^<>;~!@#$%^&*\[\]+=:\s]*$/;
+        var regexname = /^[^<>;~!@#$%^&*\[\]+=:]*$/;
 
         if(val != ""){
         if (!val.match(regexname)) {
