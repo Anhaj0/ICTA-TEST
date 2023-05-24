@@ -245,6 +245,8 @@
                 $('.text-danger_formName').empty();
                 $('.text-danger_institutionType').empty();
                 $('.text-danger_systemName').empty();
+                $('#form_status_span').empty();
+                
 
                 var isValid = true;
 
