@@ -270,7 +270,9 @@ class FormOneController extends Controller
             'form_id' => 'required',
             'applicant_email'=>'required',
             'name_of_head'=>'required',
-            'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
+            'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'designation_of_head'=>'required',
             'approve_revert_date'=>'date_format:Y-m-d|required',
             'signed'=>'required',
@@ -684,6 +686,9 @@ class FormOneController extends Controller
         $request->validate([
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
             'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
+            'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
 
             'form_id' => 'required',
             'moh_status'=>'required|in:1,2,3',
@@ -1097,7 +1102,7 @@ class FormOneController extends Controller
             'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
             'owners_category_05'=> 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'user_category_05'=> 'nullable|regex:/^[\pL\s]+$/u|string|max:255'
+            'user_category_05'=> 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
         ],
         [
              'HIN.required'=> 'The institution Name field is Required',
