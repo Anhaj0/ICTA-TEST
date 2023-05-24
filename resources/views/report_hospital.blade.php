@@ -151,6 +151,7 @@
                                                 </label>
                                             </div>
                                         </div>
+                                        <span class="text-danger" id="form_status_span"></span>
 
                                     </div>
 
@@ -278,6 +279,11 @@
 
                 if (formName === null) {
                     $('.text-danger_formName').text('Please select a form name.');
+                    isValid = false;
+                }
+
+                if (form_status === undefined) {
+                    $('#form_status_span').text('Please select a status.');
                     isValid = false;
                 }
 

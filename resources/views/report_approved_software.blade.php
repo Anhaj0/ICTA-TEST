@@ -75,7 +75,7 @@
                                         <div class="form-row pl-3 pr-3">
 
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Form Status</label>
+                                                <label>Form Status (MOH)</label>
                                                 <div style="display: flex; margin-top:5px;">
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
@@ -112,7 +112,12 @@
                                                             Reverted
                                                         </label>
                                                     </div>
+                                                    
                                                 </div>
+                                                @if ($errors->has('form_status'))
+                                                    <span
+                                                        class="text-danger" id="error_system">{{ $errors->first('system_name') }}</span>
+                                                @endif
 
                                             </div>
 

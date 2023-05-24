@@ -400,6 +400,29 @@
            SearchEvt.addEventListener("click", showCount);
            window.addEventListener("load", showCount);
 
+           window.addEventListener("load", showSystems);
+
+           var queryParameters = {
+               where: "1=1", // Specify the condition if needed
+               outFields: "system_name", // Specify the fields to retrieve
+               returnGeometry: false, // Exclude geometry from the results
+               groupByFieldsForStatistics: "system_name", // Specify the field to group by
+               outStatistics: [{
+                   statisticType: "count",
+                   onStatisticField: "system_name",
+                   outStatisticFieldName: "count"
+               }], // Specify the count of records for each system_name
+               f: "json" // Response format
+           };
+
+           function showSystems() {
+               var query = Implemented_Places_and_ALL_Hospital.queryParameters;
+               query.outSpatialReference = new SpatialReference(4326);
+               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           }
+
+
            function showCount() {
 
                //var where = " '1' = '1' ";
@@ -519,7 +542,7 @@
                }
 
            }
-           
+
            $("#clear").click(function() {
                $('input:checkbox').prop('checked', false);
                $("#empty_msg").addClass("d-none");
