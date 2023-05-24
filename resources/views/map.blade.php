@@ -188,8 +188,7 @@
                    // directly in the popupTemplate. If no fieldInfos is specifically set
                    // in the content, it defaults to whatever may be set within the popupTemplate.
                    type: "fields",
-                   fieldInfos: [
-                       {
+                   fieldInfos: [{
                            fieldName: "system_name",
                            label: "HIN",
                            format: {
@@ -398,7 +397,33 @@
 
            var SearchEvt = dom.byId("search");
 
-           on(SearchEvt, "click", function() {
+           SearchEvt.addEventListener("click", showCount);
+           window.addEventListener("load", showCount);
+
+           window.addEventListener("load", showSystems);
+
+           var queryParameters = {
+               where: "1=1", // Specify the condition if needed
+               outFields: "system_name", // Specify the fields to retrieve
+               returnGeometry: false, // Exclude geometry from the results
+               groupByFieldsForStatistics: "system_name", // Specify the field to group by
+               outStatistics: [{
+                   statisticType: "count",
+                   onStatisticField: "system_name",
+                   outStatisticFieldName: "count"
+               }], // Specify the count of records for each system_name
+               f: "json" // Response format
+           };
+
+           function showSystems() {
+               var query = Implemented_Places_and_ALL_Hospital.queryParameters;
+               query.outSpatialReference = new SpatialReference(4326);
+               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           }
+
+
+           function showCount() {
 
                //var where = " '1' = '1' ";
 
@@ -516,7 +541,7 @@
 
                }
 
-           });
+           }
 
            $("#clear").click(function() {
                $('input:checkbox').prop('checked', false);
@@ -538,39 +563,39 @@
 
 
 
-              function queryHospitalCountImplemented(where) {
-                  var query = Implemented_Places_and_ALL_Hospital.createQuery();
-                  query.where = where;
-                  query.outSpatialReference = new SpatialReference(4326);
+           function queryHospitalCountImplemented(where) {
+               var query = Implemented_Places_and_ALL_Hospital.createQuery();
+               query.where = where;
+               query.outSpatialReference = new SpatialReference(4326);
 
-                  console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-                  return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-              }
+               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           }
 
-        //    function queryHospitalCountImplemented(where) {
-        //        var query = Implemented_Places_and_ALL_Hospital.createQuery();
-        //        query.where = where;
-        //        query.outSpatialReference = new SpatialReference(4326);
+           //    function queryHospitalCountImplemented(where) {
+           //        var query = Implemented_Places_and_ALL_Hospital.createQuery();
+           //        query.where = where;
+           //        query.outSpatialReference = new SpatialReference(4326);
 
-        //        return Implemented_Places_and_ALL_Hospital.queryFeatures(query)
-        //            .then(function(result) {
-        //                // Extract the hospital_i values from the result
-        //                var hospitalIds = result.features.reduce(function(uniqueIds, feature) {
-        //                    var hospitalId = feature.attributes.hospital_i;
-        //                    if (!uniqueIds.includes(hospitalId)) {
-        //                        uniqueIds.push(hospitalId);
-        //                    }
-        //                    return uniqueIds;
-        //                }, []);
+           //        return Implemented_Places_and_ALL_Hospital.queryFeatures(query)
+           //            .then(function(result) {
+           //                // Extract the hospital_i values from the result
+           //                var hospitalIds = result.features.reduce(function(uniqueIds, feature) {
+           //                    var hospitalId = feature.attributes.hospital_i;
+           //                    if (!uniqueIds.includes(hospitalId)) {
+           //                        uniqueIds.push(hospitalId);
+           //                    }
+           //                    return uniqueIds;
+           //                }, []);
 
-        //                console.log(uniqueIds);
+           //                console.log(uniqueIds);
 
-        //                // Perform the grouped query using hospital_i values
-        //                query.where = where + " AND hospital_i IN (" + queryFeatures(query) + ")";
-        //                console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query))
-        //                return Implemented_Places_and_ALL_Hospital.queryFeatures(query);
-        //            });
-        //    }
+           //                // Perform the grouped query using hospital_i values
+           //                query.where = where + " AND hospital_i IN (" + queryFeatures(query) + ")";
+           //                console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query))
+           //                return Implemented_Places_and_ALL_Hospital.queryFeatures(query);
+           //            });
+           //    }
 
 
            function displayResultsImplemented(results2) {
@@ -619,7 +644,7 @@
                results2.features.forEach(function(feature) {
                    // Create multiple graphics with different symbols for the same feature
 
-                   console.log("Filter - ",template,feature.attributes.hospital_i);
+                   console.log("Filter - ", template, feature.attributes.hospital_i);
                    var graphic1 = new Graphic({
                        geometry: feature.geometry,
                        popupTemplate: template,
@@ -673,7 +698,7 @@
            }
            var where = " '1' = '1' ";
 
-           queryHospitalCount(where).then(displayResults);
+           ///////////////////////////////////////////////////////queryHospitalCount(where).then(displayResults);
 
            // Get the screen point from the view's click event
 

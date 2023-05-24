@@ -27,8 +27,8 @@
                                         <div class="form-group col-md-6 pr-3">
 
                                             <?php json_encode($allInstitutions); ?>
-                                            <label>Health Institution Name * (The institution you chose when user
-                                                registering)</label>
+                                            <label>Health Institution Name (The institution you chose when user
+                                                registering) *</label>
                                             <select class="form-control select2bs4" style="width: 100%;" name="HIN"
                                                 id="HIN">
                                                 <option selected="selected" disabled>Select health institution Name
@@ -113,7 +113,7 @@
                                     </div>
 
                                     <div class="form-group col-md-6 pr-3">
-                                        <label>Form Status</label>
+                                        <label>Form Status (MOH)</label>
                                         <div style="display: flex; margin-top:5px;">
                                             <div class="form-check ml-2">
                                                 <input class="form-check-input form_status" type="radio"
@@ -151,6 +151,7 @@
                                                 </label>
                                             </div>
                                         </div>
+                                        <span class="text-danger" id="form_status_span"></span>
 
                                     </div>
 
@@ -244,6 +245,8 @@
                 $('.text-danger_formName').empty();
                 $('.text-danger_institutionType').empty();
                 $('.text-danger_systemName').empty();
+                $('#form_status_span').empty();
+                
 
                 var isValid = true;
 
@@ -278,6 +281,11 @@
 
                 if (formName === null) {
                     $('.text-danger_formName').text('Please select a form name.');
+                    isValid = false;
+                }
+
+                if (form_status === undefined) {
+                    $('#form_status_span').text('Please select a status.');
                     isValid = false;
                 }
 
@@ -388,13 +396,22 @@
                                             var formName = $('#form_name').val();
                                             var form_status = $('.form_status:checked').val();
 
+                                            var formStatusText;
+
+                                            if(form_status){
+                                                formStatusText = 'Form Status: ' + (form_status === 'all' ? 'N/A' : form_status);
+                                            } else {
+                                                formStatusText ='Form Status: N/A';
+                                            }
+
                                             // form_status === 'all' ? form_status.toUpperCase() : form_status
+                                            console.log(form_status);
 
                                             var institutionText = 'Institution: ' + (hin === 'all' ? hin.toUpperCase() : hin);
                                             var institutionTypeText = 'Institution Type: ' + (institutionType === 'all' ? institutionType.toUpperCase() : institutionType);
                                             var systemNameText = 'System Name: ' + (systemName === 'all' ? systemName.toUpperCase() : systemName);
                                             var formText = 'Form: ' + (formName === 'all' ? formName.toUpperCase() : formName);
-                                            var formStatusText = 'Form Status: ' + (form_status === 'all' ? form_status.toUpperCase() : form_status);
+                                            
 
 
                                             doc.content.unshift(
