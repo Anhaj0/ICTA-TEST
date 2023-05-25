@@ -44,6 +44,13 @@
             </div>
         @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
+
         <!-- general form elements -->
         <div class="card card-primary">
             <div class="card-header">
@@ -63,13 +70,13 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
 
-                            <label>Health Institution Name</label>
+                            <label>Health Institution Name *</label>
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}"
                                 readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Health Institution Type</label>
+                            <label>Health Institution Type *</label>
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}"
                                 readonly />
                         </div>
@@ -78,21 +85,21 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label>
+                            <label>Health Institution Location (Longitude) *</label>
                             <input type="text" class="form-control" id="x_coordina"
                                 value="{{ $form_one_data->Longitude }}" placeholder="Enter Longitude" name="long"
                                 readonly />
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label>
+                            <label>Health Institution Location (Latitude) *</label>
                             <input type="text" class="form-control" id="y_coordina"
                                 value="{{ $form_one_data->Latitude }}" placeholder="Enter Latitude" name="lat"
                                 readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Health Institution Location (Address)</label>
+                            <label>Health Institution Location (Address) *</label>
 
                             <input type="text" class="form-control" name="institution_location"
                                 value="{{ $form_one_data->institution_location }}" readonly />
@@ -102,7 +109,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Health Information System/Digital
-                                Health Solution</label>
+                                Health Solution *</label>
                             <input type="text" class="form-control" value="{{ $form_one_data->system_name }}"
                                 name="system_name" readonly />
                         </div>
@@ -504,14 +511,14 @@
                     </div>
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                            <label>Name of the Applicant</label>
+                            <label>Name of the Applicant *</label>
                             <input type="text" class="form-control" name="applicant_name"
                                 value="{{ $form_one_data->applicant_name }}" placeholder="Enter Applicant Name"
                                 readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Contact Number</label>
+                            <label>Contact Number *</label>
                             <input type="text" class="form-control" name="applicant_contact"
                                 value="{{ $form_one_data->applicant_contact }}" placeholder="Enter Contact Number"
                                 readonly />
@@ -520,14 +527,14 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                            <label>Contact email</label>
+                            <label>Contact email *</label>
                             <input type="email" class="form-control" name="applicant_email"
                                 value="{{ $form_one_data->applicant_email }}" placeholder="Enter Contact email"
                                 readonly />
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Designation</label>
+                            <label>Designation *</label>
                             <input type="text" class="form-control" name="applicant_designation"
                                 value="{{ $form_one_data->applicant_designation }}" placeholder="Enter Designation"
                                 readonly />
@@ -537,15 +544,21 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                            <label>Email of the Head of Institution:</label>
+                            <label>Email of the Head of Institution: *</label>
                             <input type="email" class="form-control" value="{{ old("email_of_head", $form_one_data->email_of_head) }}"
                                 name="email_of_head" placeholder="Enter Email of the Head of Institution:" />
+                            @if ($errors->has('email_of_head'))
+                                <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Date</label>
+                            <label>Date *</label>
                             <input type="text" class="form-control dates" name="date"
-                                value="{{ old("date", $form_one_data->date) }}" />
+                                value="{{ old("date", $form_one_data->date) }}" placeholder="YYYY-MM-DD" />
+                            @if ($errors->has('date'))
+                                <span class="text-danger">{{ $errors->first('date') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -610,7 +623,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                            <label>Name</label>
+                            <label>Name *</label>
                             <input type="text" class="form-control" name="name_of_head"
                                 value="{{ old("name_of_head", $form_one_data->name_of_head) }}" placeholder="Enter Name" />
                             @if ($errors->has('name_of_head'))
@@ -619,7 +632,7 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Designation</label>
+                            <label>Designation *</label>
                             <input type="text" class="form-control" name="designation_of_head"
                                 value="{{ old("designation_of_head", $form_one_data->designation_of_head) }}" placeholder="Enter Designation" />
                             @if ($errors->has('designation_of_head'))
@@ -631,7 +644,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Date</label>
+                            <label>Date *</label>
                             <input type="text" class="form-control dates" name="approve_revert_date"
                                 value="{{ old("approve_revert_date", $form_one_data->approve_revert_date) }}" placeholder="YYYY-MM-DD" />
                             @if ($errors->has('approve_revert_date'))

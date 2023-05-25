@@ -42,6 +42,13 @@
                 @endphp
             </div>
         @endif
+
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
         <!-- general form elements -->
         <div class="card card-primary">
             <div class="card-header">
@@ -61,13 +68,13 @@
                         <div class="form-group col-md-6 pr-3">
 
                             <label
-                            >Health Institution Name</label>
+                            >Health Institution Name *</label>
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" readonly/>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Health Institution Type</label
+                            >Health Institution Type *</label
                             >
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" readonly/>
 
@@ -77,7 +84,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label
+                            <label>Health Institution Location (Longitude) *</label
                             >
                             <input
                                 type="text"
@@ -92,7 +99,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label
+                            <label>Health Institution Location (Latitude) *</label
                             >
                             <input
                                 type="text"
@@ -108,7 +115,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Health Institution Location (Address)</label
+                            >Health Institution Location (Address) *</label
                             >
 
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
@@ -120,7 +127,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label
                             >Name of the Health Information System/Digital
-                                Health Solution</label
+                                Health Solution *</label
                             >
                             <input
                                 type="text"
@@ -1385,7 +1392,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Name of the Applicant</label
+                            >Name of the Applicant *</label
                             >
                             <input
                                 type="text"
@@ -1399,7 +1406,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Contact Number</label
+                            >Contact Number *</label
                             >
                             <input
                                 type="text"
@@ -1416,7 +1423,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Contact email</label
+                            >Contact email *</label
                             >
                             <input
                                 type="email"
@@ -1430,7 +1437,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Designation</label
+                            >Designation *</label
                             >
                             <input
                                 type="text"
@@ -1447,26 +1454,34 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Email of the Head of Institution:</label
+                            >Email of the Head of Institution: *</label
                             >
                             <input
                                 type="email"
                                 class="form-control"
                                 value="{{ old("email_of_head", $form_one_data->email_of_head) }}"
                                 name="email_of_head"
+                                placeholder="Enter email of the head of institution"
 
                             />
+                            @if ($errors->has('email_of_head'))
+                                <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label> Date </label>
+                            <label> Date *</label>
                             <input
                                 type="text"
                                 class="form-control dates"
                                 value="{{ old("date", $form_one_data->date) }}"
                                 name="date"
+                                placeholder="YYYY-MM-DD"
 
                             />
+                            @if ($errors->has('date'))
+                                <span class="text-danger">{{ $errors->first('date') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -1529,7 +1544,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Name</label
+                            >Name *</label
                             >
                             <input
                                 type="text"
@@ -1545,7 +1560,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Designation</label
+                            >Designation *</label
                             >
                             <input
                                 type="text"
@@ -1580,7 +1595,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Date</label
+                            >Date *</label
                             >
                             <input
                                 type="text"

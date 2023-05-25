@@ -211,6 +211,7 @@ class FormThreeController extends Controller
                 'applicant_email' => 'required|email',
                 'applicant_designation' => 'required',
                 'email_of_head' => 'required|email|different:applicant_email',
+                'date' => 'nullable|date_format:Y-m-d|required',
                // 'date' => 'date_format:y-m-d|required',
                 //            'signed'=>'required',
                 'outcome' => 'mimes:docx,pdf|max:5120',
@@ -377,7 +378,10 @@ class FormThreeController extends Controller
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             'signed' => 'required',
-            'status' => 'required'
+            'status' => 'required',
+
+            'email_of_head' => 'required|email|different:applicant_email',
+            'date' => 'nullable|date_format:Y-m-d|required',
         ]);
 
         $id = $request->form_id;
@@ -614,8 +618,18 @@ class FormThreeController extends Controller
         $request->validate([
             'form_id' => 'required',
             'moh_status' => 'required',
+            'moh_updated' =>  'required',
 
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+
+            'applicant_name' => 'required',
+            'applicant_contact' => 'required|numeric|digits:10',
+            'applicant_email' => 'required|email',
+            'applicant_designation' => 'required',
+            'email_of_head' => 'required|email|different:applicant_email',
+            'date' => 'nullable|date_format:Y-m-d|required',
+            'name_of_head' => 'required',
+            'designation_of_head' => 'required',
         ]);
 
         $id = $request->form_id;
@@ -739,16 +753,19 @@ class FormThreeController extends Controller
 
         $request->validate([
             //  'applicant_signature'=>'',
+            //  'signed'=>'required',
+            'user_agree' => 'required',
+            'outcome_file_new' => 'mimes:docx,pdf|max:5120',
+            'implemented_details_file_new' => 'mimes:docx,pdf|max:5120',
+
             'applicant_name' => 'required',
             'applicant_contact' => 'required|numeric|digits:10',
             'applicant_email' => 'required|email',
             'applicant_designation' => 'required',
-            'email_of_head' => 'required|email',
-            'date' => 'date_format:Y-m-d|required',
-            //  'signed'=>'required',
-            'user_agree' => 'required',
-            'outcome_file_new' => 'mimes:docx,pdf|max:5120',
-            'implemented_details_file_new' => 'mimes:docx,pdf|max:5120'
+            'email_of_head' => 'required|email|different:applicant_email',
+            'date' => 'nullable|date_format:Y-m-d|required',
+            'name_of_head' => 'required',
+            'designation_of_head' => 'required',
         ]);
 
         $data = array();

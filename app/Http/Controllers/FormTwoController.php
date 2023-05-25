@@ -280,9 +280,15 @@ class FormTwoController extends Controller
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
             'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
 
+            'applicant_name' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+            'applicant_contact' => 'required|numeric|digits:10',
+            'applicant_email' => 'required|email|max:255',
+            'applicant_designation' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+            'email_of_head' => 'required|email|different:applicant_email',
+            'date' => 'nullable|date_format:Y-m-d|required',
+
             //already existing
             'form_id' => 'required',
-            'applicant_email' => 'required',
             'name_of_head' => 'required',
             'designation_of_head' => 'required',
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
@@ -1219,8 +1225,14 @@ class FormTwoController extends Controller
             'licensing_type_file_new'=> 'mimes:docx,pdf|max:5120',
             'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
 
+            'applicant_name' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+            'applicant_contact' => 'required|numeric|digits:10',
+            'applicant_email' => 'required|email|max:255',
+            'applicant_designation' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+            'email_of_head' => 'required|email|different:applicant_email',
+            'date' => 'nullable|date_format:Y-m-d|required',
+
             'form_id' => 'required',
-            'applicant_email' => 'required',
             'name_of_head' => 'required',
             'designation_of_head' => 'required',
             'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
@@ -1234,6 +1246,7 @@ class FormTwoController extends Controller
             'wiki_link' => 'nullable|url|max:255',
 
             'moh_status' => 'required',
+            'moh_updated' =>  'required',
         ]);
 
         $id = $request->form_id;

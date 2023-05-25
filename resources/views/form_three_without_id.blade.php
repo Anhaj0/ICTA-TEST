@@ -29,6 +29,13 @@
             </div>
         @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
+
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
             aria-labelledby="exampleModalLabel">
@@ -338,11 +345,11 @@
                                     console.log(id,name)
 
                                     $('#implemented_place option:selected').remove();
-                                    $('#implemented_place').append($('<option>', {
-                                        value: id + ',' + name,
-                                        text: name,
-                                        selected: true
-                                    }));
+                                    // $('#implemented_place').append($('<option>', {
+                                    //     value: id + ',' + name,
+                                    //     text: name,
+                                    //     selected: true
+                                    // }));
 
                                     var iplaces = $("#implemented_place").val();
                                     $("#implemented_places_copy").val(iplaces);
@@ -381,9 +388,6 @@
                             <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('outcome'))
                                 <span class="text-danger">{{ $errors->first('outcome') }}</span>
-                            @endif
-                            @if ($errors->any())
-                                <span class="text-danger"> Please add the file again.</span>
                             @endif
                         </div>
                     </div>
@@ -425,9 +429,6 @@
                             <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('implemented_details'))
                                 <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                            @endif
-                            @if ($errors->any())
-                                <span class="text-danger"> Please add the file again.</span>
                             @endif
                         </div>
                     </div>
