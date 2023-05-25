@@ -116,7 +116,7 @@
                                                 </div>
                                                 @if ($errors->has('form_status'))
                                                     <span
-                                                        class="text-danger" id="error_system">{{ $errors->first('system_name') }}</span>
+                                                        class="text-danger" id="error_system">{{ $errors->first('form_status') }}</span>
                                                 @endif
 
                                             </div>

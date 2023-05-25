@@ -19,7 +19,11 @@
                        </div>
                        <div class="card-body pl-3">
 
-                           @foreach ($health_systems as $key => $health_system)
+                           <div id="systemsContainer">
+
+                           </div>
+
+                           {{-- @foreach ($health_systems as $key => $health_system)
                                <div class="form-check ">
                                    <input class="form-check-input pl-3" type="checkbox" name="systems[]"
                                        id={{ $health_system->short_code }} value={{ $health_system->short_code }}>
@@ -27,7 +31,7 @@
                                        {{ $health_system->short_code }}
                                    </label>
                                </div>
-                           @endforeach
+                           @endforeach --}}
                        </div>
                    </div>
 
@@ -404,22 +408,66 @@
 
            var queryParameters = {
                where: "1=1", // Specify the condition if needed
-               outFields: "system_name", // Specify the fields to retrieve
+               outFields: "form_system_name", // Specify the fields to retrieve
                returnGeometry: false, // Exclude geometry from the results
-               groupByFieldsForStatistics: "system_name", // Specify the field to group by
+               groupByFieldsForStatistics: "form_system_name", // Specify the field to group by
                outStatistics: [{
                    statisticType: "count",
-                   onStatisticField: "system_name",
+                   onStatisticField: "form_system_name",
                    outStatisticFieldName: "count"
                }], // Specify the count of records for each system_name
                f: "json" // Response format
            };
 
+
+
            function showSystems() {
-               var query = Implemented_Places_and_ALL_Hospital.queryParameters;
+               var query = Implemented_Places_and_ALL_Hospital.createQuery();
+               query.queryParameters = queryParameters;
                query.outSpatialReference = new SpatialReference(4326);
-               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               Implemented_Places_and_ALL_Hospital.queryFeatures(query)
+                   .then(function(result) {
+                       var features = result.features;
+                       var distinctSystemNames = [];
+                       for (var i = 0; i < features.length; i++) {
+                           var form_system_name = features[i].attributes.form_system_name;
+                           if (!distinctSystemNames.includes(form_system_name)) {
+                               distinctSystemNames.push(form_system_name);
+                           }
+                       }
+                       console.log(distinctSystemNames);
+                       displaySystemNames(distinctSystemNames);
+                   })
+                   .catch(function(error) {
+                       console.error("Error:", error);
+                   });
+           }
+
+
+           function displaySystemNames(systemNames) {
+               var systemsContainer = document.getElementById(
+               "systemsContainer"); // Assuming you have a container with the id "systemsContainer" to hold the checkboxes
+
+               for (var i = 0; i < systemNames.length; i++) {
+                   var healthSystem = systemNames[i];
+                   var checkbox = document.createElement("input");
+                   checkbox.className = "form-check-input pl-3";
+                   checkbox.type = "checkbox";
+                   checkbox.name = "systems[]";
+                   checkbox.id = healthSystem;
+                   checkbox.value = healthSystem;
+
+                   var label = document.createElement("label");
+                   label.htmlFor = healthSystem;
+                   label.textContent = healthSystem;
+
+                   var div = document.createElement("div");
+                   div.className = "form-check";
+                   div.appendChild(checkbox);
+                   div.appendChild(label);
+
+                   systemsContainer.appendChild(div);
+               }
            }
 
 
