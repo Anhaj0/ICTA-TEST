@@ -37,9 +37,9 @@
         </nav>
 
         <div class="container-fluid p-5 center">
-            <div class="row justify-content-center">
+            <div class="row justify-content-center" style="min-width:75%;">
                 <div class="col-sm-12 col-md-12 col-lg-12">
-                    <div class="card shadow-2-strong" style="border-radius: 1rem; ">
+                    <div class="card shadow-2-strong" style="border-radius: 1rem;">
                         @if ($formTwoData == null && $formThreeData == null && $formOneData)
                             <div class="card-header p-2 "
                                 style="border-radius: 1rem 1rem 0 0; background-color: white;">
@@ -53,7 +53,7 @@
                             </div>
                             <div class="card-body p-5" id="general_overview">
 
-                                <form>
+                                {{-- <form> --}}
 
                                     <div class="row">
                                         <h4 class="font-weight-bold">1.&nbsp;&nbsp;&nbsp;&nbsp;</h4>
@@ -390,10 +390,10 @@
                                         <div class="form-group">
                                             <label class="h5 font-weight-bold">Link to a demo of the solution
                                                 (Optional):</label>
-                                            <h5 class="pt-3 pb-3"><span><a
-                                                        href="{{ $formOneData == null ? '' : $formOneData->demo_link }}"
-                                                        target="blank">{{ $formOneData == null ? '' : $formOneData->demo_link }}</a></span>
-                                            </h5>
+                                                <h5 class="pt-3 pb-3"><span><a
+                                                            href="{{ $formOneData == null ? '' : $formOneData->demo_link }}"
+                                                            target="blank">{{ $formOneData == null ? '' : $formOneData->demo_link }}</a></span>
+                                                </h5>
                                         </div>
                                     </div>
                                     <div class="row pl-5">
@@ -559,7 +559,7 @@
 
 
 
-                                </form>
+                                {{-- </form> --}}
 
                             </div>
                         @endif
@@ -900,7 +900,9 @@
                         @endif
 
                         @if (!$formThreeData && !$formTwoData && !$formOneData)
-                            <h1>No data to show</h1>
+                        <div style="background-color: #9EDDFF;">
+                            <h1 style="font: bold; padding: 50px; text-align:center;">No Systems Implemented yet to this Institution</h1>
+                        </div>
                         @endif
 
                     </div>
