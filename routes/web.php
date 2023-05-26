@@ -31,9 +31,9 @@ Route::get('/overview', [WebController::class, 'overview'])->name('map.overview'
 
 // Route::get('/overview_new', [WebController::class, 'overview_new']);
 
-Route::post('overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
+// Route::post('overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
 
-// Route::get('/overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
+Route::get('/overview_new', [WebController::class, 'overview_new'])->name('map.overview_new');
 
 Route::post('/register', [UserController::class, "user_register"])->name('user.register');
 

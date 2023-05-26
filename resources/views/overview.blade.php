@@ -14,7 +14,7 @@
             <h4 class="font-weight-bold p-1">{{ $health_systems == null ? '' : $health_systems[0]->institution_name }}
             </h4>
         </nav>
-        <form id="my-select-form" action={{ route('map.overview_new') }} method="POST">
+        <form id="my-select-form" action={{ route('map.overview_new') }} method="GET">
             @csrf
             @foreach ($health_systems as $index => $item)
                 @if ($index % 3 == 0)
