@@ -59,7 +59,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities',
-                    'moh_status'
+                    'moh_status',
+                    'status'
                 )
                     ->from('form_one')
                     ->unionAll(DB::table('form_two')->select(
@@ -76,7 +77,8 @@ class ReportGenerateController extends Controller
                         'release_year',
                         'no_of_workers',
                         'no_of_facilities',
-                        'moh_status'
+                        'moh_status',
+                        'status'
                     ))
                     ->unionAll(DB::table('form_three')->select(
                         'institution_name',
@@ -92,7 +94,8 @@ class ReportGenerateController extends Controller
                         'release_year',
                         'no_of_workers',
                         'no_of_facilities',
-                        'moh_status'
+                        'moh_status',
+                        'status'
                     ));
             } else {
                 $subquery->select(
@@ -109,7 +112,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities',
-                    'moh_status'
+                    'moh_status',
+                    'status'
                 )
                     ->from($form);
             }
@@ -130,6 +134,8 @@ class ReportGenerateController extends Controller
         if ($form_status != 'all') {
             $query->where('allForms.moh_status', $form_status);
         }
+
+        $query->where('allForms.status', 1);
 
         $data = $query->get();
 
@@ -191,6 +197,8 @@ class ReportGenerateController extends Controller
         if ($form_status != 'all') {
             $query->where('moh_status', $form_status);
         }
+
+        $query->where('status', 1);
 
         $data = $query->get();
 

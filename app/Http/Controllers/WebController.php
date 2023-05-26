@@ -517,11 +517,18 @@ class WebController extends Controller
 
             // $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->first();
 
-            $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            // $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
 
-            $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            // $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
 
-            $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->get();
+            // $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+            $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+
         } else {
             $formOneData = null;
             if ($two_status == true) {
@@ -537,16 +544,25 @@ class WebController extends Controller
         if ($two_status == true) {
             $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
 
-            $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+            // $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
 
-            $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+            // $funding_source = DB::table('form_two_funding_source')->where('form_two_id', '=', $formTwoData->id)->get();
 
-            $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+            // $owner_category = DB::table('form_two_owner_category')->where('form_two_id', '=', $formTwoData->id)->get();
+
+            // $user_category = DB::table('form_two_user_category')->where('form_two_id', '=', $formTwoData->id)->get();
+
+            // $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
+
+            // $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
         } else {
             $formTwoData = null;
-            $funding_source = null;
-            $owner_category = null;
-            $user_category = null;
+            if ($one_status == true) {
+            } else {
+                $funding_source = null;
+                $owner_category = null;
+                $user_category = null;
+            }
         }
         // dd($formThreeIds);
         //  form_three_Data
@@ -702,8 +718,6 @@ class WebController extends Controller
         } else {
             $allFilesOne = null;
         }
-
-
         return view('overview_new', compact(
             'allFilesOne',
             'allFiles2',

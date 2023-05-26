@@ -339,7 +339,7 @@
                                         <h5 class="font-weight-bold">18.3&nbsp;&nbsp;&nbsp;&nbsp;</h5>
                                         <div class="form-group">
                                             <label class="h5 font-weight-bold">Owners category:</label>
-                                            <!-- <h5 class="pt-3 pb-3"><span>{{ $formOneData == null ? '' : $formOneData->owners_category }}</span></h5> -->
+
                                             @if ($owner_category != null)
                                                 @foreach ($owner_category as $owner_cat)
                                                     <h5 class="pt-3 pb-3">
