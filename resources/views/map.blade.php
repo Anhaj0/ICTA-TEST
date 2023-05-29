@@ -407,7 +407,7 @@
            window.addEventListener("load", showSystems);
 
            var queryParameters = {
-               where: "1=1", // Specify the condition if needed
+               where: "status = '1'", // Specify the condition if needed
                outFields: "form_system_name", // Specify the fields to retrieve
                returnGeometry: false, // Exclude geometry from the results
                groupByFieldsForStatistics: "form_system_name", // Specify the field to group by
@@ -419,11 +419,10 @@
                f: "json" // Response format
            };
 
-
-
            function showSystems() {
                var query = Implemented_Places_and_ALL_Hospital.createQuery();
                query.queryParameters = queryParameters;
+               console.log('Query:', query); // Log the constructed query
                query.outSpatialReference = new SpatialReference(4326);
                Implemented_Places_and_ALL_Hospital.queryFeatures(query)
                    .then(function(result) {
@@ -446,7 +445,8 @@
 
            function displaySystemNames(systemNames) {
                var systemsContainer = document.getElementById(
-               "systemsContainer"); // Assuming you have a container with the id "systemsContainer" to hold the checkboxes
+                   "systemsContainer"
+                   ); // Assuming you have a container with the id "systemsContainer" to hold the checkboxes
 
                for (var i = 0; i < systemNames.length; i++) {
                    var healthSystem = systemNames[i];
@@ -826,6 +826,10 @@
                        {
                            layer: Teaching_Hospital,
                            title: "Teaching Hospital"
+                       },
+                       {
+                           layer: Other_Organization,
+                           title: "Other Organizations"
                        },
                        {
                            layer: Provincial_General_Hospital,
