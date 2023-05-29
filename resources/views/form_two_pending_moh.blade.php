@@ -149,6 +149,9 @@
                             name="focus_area"
 
                           />
+                            @if ($errors->has('focus_area'))
+                                <span class="text-danger">{{ $errors->first('focus_area') }}</span>
+                            @endif
 
                         </div>
                       </div>
@@ -165,6 +168,9 @@
                             name="system_category"
 
                           />
+                            @if ($errors->has('system_category'))
+                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -178,6 +184,9 @@
                             name="system_challenges"
 
                           />
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -191,6 +200,9 @@
                             name="version"
 
                           />
+                            @if ($errors->has('version'))
+                                <span class="text-danger">{{ $errors->first('version') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
@@ -203,6 +215,9 @@
                             id="datepicker"
 
                           />
+                            @if ($errors->has('release_year'))
+                                <span class="text-danger">{{ $errors->first('release_year') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
@@ -216,6 +231,9 @@
                             name="no_of_workers"
 
                           />
+                            @if ($errors->has('no_of_workers'))
+                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
@@ -229,6 +247,9 @@
                             name="no_of_facilities"
 
                           />
+                            @if ($errors->has('no_of_facilities'))
+                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -246,6 +267,9 @@
                             name="main_scope"
 
                           />
+                            @if ($errors->has('main_scope'))
+                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -282,6 +306,9 @@
                             name="project_start_date"
 
                           />
+                            @if ($errors->has('project_start_date'))
+                                <span class="text-danger">{{ $errors->first('project_start_date') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -447,6 +474,9 @@
                             name="other_systems"
 
                           />
+                            @if ($errors->has('other_systems'))
+                                <span class="text-danger">{{ $errors->first('other_systems') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -463,6 +493,9 @@
                             name="security_standards"
 
                           />
+                            @if ($errors->has('security_standards'))
+                                <span class="text-danger">{{ $errors->first('security_standards') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -479,6 +512,9 @@
                             placeholder="Enter Places (category) of Implementation"
 
                           />
+                            @if ($errors->has('implementation_place'))
+                                <span class="text-danger">{{ $errors->first('implementation_place') }}</span>
+                            @endif
 
                         </div>
                       </div>
@@ -589,6 +625,9 @@
                             placeholder="Enter Ownership [Person(s) / Organisation(s)]"
                             onkeyup="check_dataset(id)"
                             />
+                            @if ($errors->has('ownership'))
+                                <span class="text-danger">{{ $errors->first('ownership') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -658,6 +697,9 @@
                             value="{{ $ownerCategories["OwnerCate"]['owners_category_05'] }}"
 
                           />
+                            @if ($errors->has('owners_category_05'))
+                                <span class="text-danger">{{ $errors->first('owners_category_05') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -896,6 +938,9 @@
                             value="{{ $userCategories["UserCate"]['user_category_05'] }}"
 
                           />
+                            @if ($errors->has('user_category_05'))
+                                <span class="text-danger">{{ $errors->first('user_category_05') }}</span>
+                            @endif
                         </div>
                       </div>
                       @endif
@@ -985,6 +1030,9 @@
                             onkeyup="check_url(id)"
 
                           />
+                            @if ($errors->has('code_link'))
+                                <span class="text-danger">{{ $errors->first('code_link') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -1001,6 +1049,9 @@
                             onkeyup="check_url(id)"
 
                           />
+                            @if ($errors->has('demo_link'))
+                                <span class="text-danger">{{ $errors->first('demo_link') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -1019,6 +1070,9 @@
                             onkeyup="check_url(id)"
 
                           />
+                            @if ($errors->has('wiki_link'))
+                                <span class="text-danger">{{ $errors->first('wiki_link') }}</span>
+                            @endif
                         </div>
                       </div>
 
@@ -1246,6 +1300,9 @@
                             placeholder="Enter Approximate cost of development"
 
                           />
+                            @if ($errors->has('development_cost'))
+                                <span class="text-danger">{{ $errors->first('development_cost') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -1355,7 +1412,7 @@
                           <input
                             type="text"
                             class="form-control"
-                            value="{{ $form_one_data->applicant_name }}"
+                            value="{{ old("applicant_name",$form_one_data->applicant_name) }}"
                             name="applicant_name"
                             placeholder="Enter name of the applicant"
 
@@ -1370,9 +1427,9 @@
                             >Contact Number *</label
                           >
                           <input
-                            type="text"
+                            type="number"
                             class="form-control"
-                            value="{{ $form_one_data->applicant_contact }}"
+                            value="{{ old("applicant_contact",$form_one_data->applicant_contact) }}"
                             name="applicant_contact"
                             maxlength="10"
                             placeholder="0771234567 (10 Digits Only)"
@@ -1392,7 +1449,7 @@
                           <input
                             type="email"
                             class="form-control"
-                            value="{{$form_one_data->applicant_email }}"
+                            value="{{ old("applicant_email",$form_one_data->applicant_email) }}"
                                name="applicant_email"
                             placeholder="Enter Contact Email"
 
@@ -1409,7 +1466,7 @@
                           <input
                             type="text"
                             class="form-control"
-                            value="{{ $form_one_data->applicant_designation }}"
+                            value="{{ old("applicant_designation",$form_one_data->applicant_designation) }}"
                            name="applicant_designation"
                             placeholder="Enter designation"
 
@@ -1636,6 +1693,9 @@
                     <option class="text-danger h4" value="2">Reject</option>
                     <option class="text-danger h4" value="3">Revert</option>
                   </select>
+                              @if($errors->has('moh_status'))
+                                  <span class="text-danger">{{ $errors->first('moh_status') }}</span>
+                              @endif
                   </div>
                     <?php }  else { ?>
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
@@ -1649,9 +1709,9 @@
                                ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
                          } } ?>
 
-                        @if ($errors->has('moh_status'))
-                            <span class="text-danger">{{ $errors->first('moh_status') }}</span>
-                        @endif
+{{--                        @if ($errors->has('moh_status'))--}}
+{{--                            <span class="text-danger">{{ $errors->first('moh_status') }}</span>--}}
+{{--                        @endif--}}
 
                         <input hidden name="developer" id="developoers" value="{{ old('developer') }}">
 
@@ -1895,6 +1955,16 @@ $(document).ready(function() {
                 $('#emailError').show();
                 $('#add').prop('disabled', true);
             }
+        });
+    });
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
         });
     });
 </script>

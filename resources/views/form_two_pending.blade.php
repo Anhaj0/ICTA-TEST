@@ -516,8 +516,8 @@
                                 placeholder="Enter Places (category) of Implementation"
 
                             />
-                            @if ($errors->has('security_standards'))
-                                <span class="text-danger">{{ $errors->first('security_standards') }}</span>
+                            @if ($errors->has('implementation_place'))
+                                <span class="text-danger">{{ $errors->first('implementation_place') }}</span>
                             @endif
 
                         </div>
@@ -629,6 +629,9 @@
                                 placeholder="Enter Ownership [Person(s) / Organisation(s)]"
                                 onkeyup="check_dataset(id)"
                             />
+                            @if ($errors->has('ownership'))
+                                <span class="text-danger">{{ $errors->first('ownership') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -698,6 +701,9 @@
                                     value="{{ $ownerCategories["OwnerCate"]['owners_category_05'] }}"
 
                                 />
+                                @if ($errors->has('owners_category_05'))
+                                    <span class="text-danger">{{ $errors->first('owners_category_05') }}</span>
+                                @endif
                             </div>
                         </div>
 
@@ -926,6 +932,9 @@
                                     value="{{ $userCategories["UserCate"]['user_category_05'] }}"
 
                                 />
+                                @if ($errors->has('user_category_05'))
+                                    <span class="text-danger">{{ $errors->first('user_category_05') }}</span>
+                                @endif
                             </div>
                         </div>
                     @endif
@@ -1619,6 +1628,9 @@
                                 <option class="text-danger h4" value="2">Reject</option>
                                 <option class="text-warning h4" value="3">Revert</option>
                             </select>
+                            @if($errors->has('status'))
+                                <span class="text-danger">{{ $errors->first('status') }}</span>
+                            @endif
                         </div>
                         <?php }  else { ?>
                         <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
@@ -1863,6 +1875,16 @@
                 $('#emailError').show();
                 $('#add').prop('disabled', true);
             }
+        });
+    });
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
         });
     });
 </script>

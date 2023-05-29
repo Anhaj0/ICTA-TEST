@@ -229,7 +229,7 @@
                                         class="btn btn-info ml-3">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
-                                <span class="text-danger">{{ $errors->first('system_name') }}</span>
+                                <span id="system_name_error" class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
                             <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
@@ -1831,6 +1831,26 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
+            var systemName = $('#system_name').val();
+
+            $.ajax({
+                url: '/check_institution_form_two',
+                type: 'GET',
+                data: {institutionId: institutionId, systemName: systemName},
+                success: function(response) {
+                    if (response.exists) {
+                        $('#is_institution_exist').prop('hidden', true);
+                    }else {
+                        $('#is_institution_exist').prop('hidden', false);
+                        $('#system_name').val('');
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    // alert('Error checking Institution ID.'+ errorThrown);
+                }
+            });
+
+            // var institutionId = $(this).val();
             // if(institutionId){
             //     $('#system_name').prop('disabled', false);
             // }
@@ -1873,6 +1893,8 @@
     });
 
     $('#system_name').change(function() {
+
+        $('#system_name_error').hide();
 
         console.log("changed:");
         if ($(this).val() == "") {
@@ -2047,6 +2069,17 @@
 
             $('#add_system_name').prop('disabled', false);
         }
+    });
+
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
+        });
     });
 </script>
 

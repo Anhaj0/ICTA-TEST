@@ -1444,7 +1444,7 @@
                             type="text"
                             class="form-control"
                             name="applicant_name"
-                            value="{{ $form_one_data->applicant_name }}"
+                            value="{{ old("applicant_name",$form_one_data->applicant_name) }}"
                             placeholder="Enter Applicant Name"
                             id="applicant_name"
                             onkeyup="check_string(id)"
@@ -1466,7 +1466,7 @@
                             pattern="[0-9]{10}"
                             class="form-control"
                             name="applicant_contact"
-                            value="{{ $form_one_data->applicant_contact }}"
+                            value="{{ old("applicant_contact",$form_one_data->applicant_contact) }}"
                               placeholder="0771234567 (10 Digits Only)"
                               maxlength="10"
 
@@ -1486,7 +1486,7 @@
                             type="email"
                             class="form-control"
                             name="applicant_email"
-                            value="{{ $form_one_data->applicant_email }}"
+                            value="{{ old("applicant_email",$form_one_data->applicant_email) }}"
                             placeholder="Enter Contact email"
                             id="applicant_email"
                             onkeyup="check_email(id)"
@@ -1506,7 +1506,7 @@
                             type="text"
                             class="form-control"
                             name="applicant_designation"
-                            value="{{ $form_one_data->applicant_designation }}"
+                            value="{{ old("applicant_designation",$form_one_data->applicant_designation) }}"
                             placeholder="Enter Designation"
                             id="applicant_designation"
                             onkeyup="check_string(id)"
@@ -1795,9 +1795,15 @@ $(document).ready(function () {
     }
     })
 
+$(document).ready(function() {
+    $('.form-control').on('input', function() {
+        var inputField = $(this);
+        var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
 
-
-
+        // Hide the validation message
+        validationMessage.hide();
+    });
+});
 
 </script>
 

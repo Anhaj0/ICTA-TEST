@@ -1654,4 +1654,14 @@
         });
     });
 
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
+        });
+    });
+
 </script>

@@ -117,7 +117,13 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
                             <input type="text" class="form-control"  value="{{ old('focus_area', $form_one_data->focus_area) }}"
-                                name="focus_area" />
+                                name="focus_area"
+                                   placeholder="Enter Health Focus Area.. Max length 255 characters" id="focus_area"
+                                   onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('focus_area'))
+                                <span class="text-danger">{{ $errors->first('focus_area') }}</span>
+                            @endif
+                            <span id="span_focus_area" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -125,13 +131,24 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Category</label>
                             <input type="text" class="form-control" value="{{ old('system_category', $form_one_data->system_category) }}"
-                                name="system_category" />
+                                name="system_category" id="system_category"
+                                   placeholder="Enter Health system category.. Max length 255 characters" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_category'))
+                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
+                            @endif
+                            <span id="span_system_category" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Challenges</label>
                             <input type="text" class="form-control" value="{{ old('system_challenges', $form_one_data->system_challenges) }}"
-                                name="system_challenges" />
+                                name="system_challenges"
+                                   placeholder="Enter Health system challenges.. Max length 255 characters"
+                                   id="system_challenges" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                            <span id="span_system_challenges" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -139,25 +156,40 @@
                         <div class="form-group col-md-3 pr-3">
                             <label>Version</label>
                             <input type="text" class="form-control" value="{{ old("version", $form_one_data->version) }}"
-                                name="version" />
+                                name="version" placeholder="Enter Version"/>
+                            @if ($errors->has('version'))
+                                <span class="text-danger">{{ $errors->first('version') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
                             <input type="text" class="form-control" value="{{ old("release_year", $form_one_data->release_year) }}"
-                                name="release_year" id="datepicker" />
+                                name="release_year" id="datepicker" placeholder="Enter Release Year"/>
+                            @if ($errors->has('release_year'))
+                                <span class="text-danger">{{ $errors->first('release_year') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Health Care Workers</label>
                             <input type="number" class="form-control" value="{{ old("no_of_workers", $form_one_data->no_of_workers) }}"
-                                name="no_of_workers" />
+                                name="no_of_workers" placeholder="Enter No of health care workers" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_workers'))
+                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @endif
+                            <span id="span_no_of_workers" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Facilities</label>
                             <input type="number" class="form-control" value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
-                                name="no_of_facilities" />
+                                name="no_of_facilities" placeholder="Enter No of facilities"
+                                   id="no_of_facilities" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_facilities'))
+                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @endif
+                            <span id="span_no_of_facilities" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -167,7 +199,12 @@
                                 Supplies)/Overview of digital health
                                 Implementation</label>
                             <input type="text" class="form-control" value="{{ old("main_scope", $form_one_data->main_scope) }}"
-                                name="main_scope" />
+                                name="main_scope" placeholder="Enter Main Scope/Overview of digital health Implementation"
+                                   id="main_scope" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('main_scope'))
+                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
+                            @endif
+                            <span id="span_main_scope" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -197,10 +234,12 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Duration</label>
                             <input type="text" class="form-control" name="implementation_duration"
-                                value="{{ old("implementation_duration", $form_one_data->implementation_duration) }}" placeholder="Enter Duration" />
+                                value="{{ old("implementation_duration", $form_one_data->implementation_duration) }}" placeholder="Enter Duration"
+                                   id="implementation_duration" onkeyup="check_dataset(id)" />
                             @if ($errors->has('implementation_duration'))
                                 <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
                             @endif
+                            <span id="span_implementation_duration" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -435,7 +474,12 @@
                         <div class="form-group col-md-12 pr-3">
                             <label>Name of the Developer</label>
                             <input type="text" class="form-control" value="{{ old("developer_name", $form_one_data->developer_name) }}"
-                                name="developer_name" />
+                                name="developer_name" id="developer_name" onkeyup="check_string(id)"
+                                   placeholder="Enter name of the Developer"/>
+                            @if ($errors->has('developer_name'))
+                                <span class="text-danger">{{ $errors->first('developer_name') }}</span>
+                            @endif
+                            <span id="span_developer_name" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -443,10 +487,13 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Designation:</label>
                             <input type="text" class="form-control"
-                                value="{{ old("developer_designation", $form_one_data->developer_designation) }}" name="developer_designation" />
+                                value="{{ old("developer_designation", $form_one_data->developer_designation) }}"
+                                   name="developer_designation" id="developer_designation"
+                                   placeholder="Enter designation of the developer" onkeyup="check_string(id)"/>
                             @if ($errors->has('developer_designation'))
                                 <span class="text-danger">{{ $errors->first('developer_designation') }}</span>
                             @endif
+                            <span id="span_developer_designation" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -537,7 +584,12 @@
                             <label>Designation *</label>
                             <input type="text" class="form-control" name="applicant_designation"
                                 value="{{ $form_one_data->applicant_designation }}" placeholder="Enter Designation"
-                                readonly />
+                                   id="applicant_designation"
+                                   onkeyup="check_string(id)" readonly />
+                            @if ($errors->has('applicant_designation'))
+                                <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
+                            @endif
+                            <span id="span_applicant_designation" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -661,6 +713,9 @@
                                 <option class="text-danger h4" value="2">Reject</option>
                                 <option class="text-warning h4" value="3">Revert</option>
                             </select>
+                            @if($errors->has('status'))
+                                <span class="text-danger">{{ $errors->first('status') }}</span>
+                            @endif
                         </div>
                         <?php }  else { ?>
                         <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
@@ -748,6 +803,18 @@
 
         });
 
+    });
+
+
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
+        });
     });
 </script>
 
