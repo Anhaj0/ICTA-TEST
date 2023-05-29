@@ -20,6 +20,7 @@ class ReportGenerateController extends Controller
         $systemName = $request->input('system_name');
         $form = $request->input('form_name');
         $form_status = $request->input('form_status');
+        $form_status_hospital = $request->input('form_status_hospital');
 
 
         switch ($form_status) {
@@ -43,6 +44,27 @@ class ReportGenerateController extends Controller
                 break;
         }
 
+        switch ($form_status_hospital) {
+            case 'Approved':
+                $form_status_hospital = 1;
+                break;
+            case 'Pending':
+                $form_status_hospital = NULL;
+                break;
+            case 'Rejected':
+                $form_status_hospital = 2;
+                break;
+            case 'Reverted':
+                $form_status_hospital = 3;
+                break;
+            case 'all':
+                $form_status_hospital = 'all';
+                break;
+            case null:
+                $form_status_hospital = 'all';
+                break;
+        }
+
         $query = DB::table(function ($subquery) use ($form) {
             if ($form == 'all') {
                 $subquery->select(
@@ -59,7 +81,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities',
-                    'moh_status'
+                    'moh_status',
+                    'status'
                 )
                     ->from('form_one')
                     ->unionAll(DB::table('form_two')->select(
@@ -76,7 +99,8 @@ class ReportGenerateController extends Controller
                         'release_year',
                         'no_of_workers',
                         'no_of_facilities',
-                        'moh_status'
+                        'moh_status',
+                        'status'
                     ))
                     ->unionAll(DB::table('form_three')->select(
                         'institution_name',
@@ -92,7 +116,8 @@ class ReportGenerateController extends Controller
                         'release_year',
                         'no_of_workers',
                         'no_of_facilities',
-                        'moh_status'
+                        'moh_status',
+                        'status'
                     ));
             } else {
                 $subquery->select(
@@ -109,7 +134,8 @@ class ReportGenerateController extends Controller
                     'release_year',
                     'no_of_workers',
                     'no_of_facilities',
-                    'moh_status'
+                    'moh_status',
+                    'status'
                 )
                     ->from($form);
             }
@@ -131,6 +157,10 @@ class ReportGenerateController extends Controller
             $query->where('allForms.moh_status', $form_status);
         }
 
+        if ($form_status_hospital != 'all') {
+            $query->where('allForms.status', $form_status_hospital);
+        }
+
         $data = $query->get();
 
         // if ($request->validate->fails()) {
@@ -147,15 +177,20 @@ class ReportGenerateController extends Controller
             [
                 "form_name" => 'required',
                 'system_name' => 'required',
+                'form_status' => 'required',
+                'form_status_hospital' => 'required',
             ],
             [
-                "form_name.required" => 'field is required to genereate report',
-                "system_name.required" => 'field is required to genereate report',
+                "form_name.required" => 'form name is required to genereate report',
+                "system_name.required" => 'system name is required to genereate report',
+                "form_status.required" => 'form status(MOH) is required to genereate report',
+                "form_status_hospital.required" => 'form status(Hospital) is required to genereate report',
             ],
         );
         $form = $request->input('form_name');
         $system_name = $request->input('system_name');
         $form_status = $request->input('form_status');
+        $form_status_hospital = $request->input('form_status_hospital');
 
         // dd($form_status);
 
@@ -180,6 +215,27 @@ class ReportGenerateController extends Controller
                 break;
         }
 
+        switch ($form_status_hospital) {
+            case 'Approved':
+                $form_status_hospital = 1;
+                break;
+            case 'Pending':
+                $form_status_hospital = NULL;
+                break;
+            case 'Rejected':
+                $form_status_hospital = 2;
+                break;
+            case 'Reverted':
+                $form_status_hospital = 3;
+                break;
+            case 'all':
+                $form_status_hospital = 'all';
+                break;
+            case null:
+                $form_status_hospital = 'all';
+                break;
+        }
+
         $query = DB::table($form);
 
         if ($system_name != 'all') {
@@ -188,6 +244,10 @@ class ReportGenerateController extends Controller
 
         if ($form_status != 'all') {
             $query->where('moh_status', $form_status);
+        }
+
+        if ($form_status_hospital != 'all') {
+            $query->where('status', $form_status_hospital);
         }
 
         $data = $query->get();
@@ -220,47 +280,47 @@ class ReportGenerateController extends Controller
             'Health Institution Location',
             'Name of the Health Information System/Digital Health Solution',
             'Health Focus Area',
-            'Health system category',
-            'Health system challenges',
-            'version',
-            'Release year',
-            'No of health care workers',
-            'No of health care facilities',
-            'Overview of digital health Implementation',
-            'The primary purpose of the solution',
-            'Start date',
-            'Current stage',
-            'Summary of the proposal',
+            'Health System Category',
+            'Health System Challenges',
+            'Version',
+            'Release Year',
+            'No of Health Care Workers',
+            'No of Health Care Facilities',
+            'Overview of Digital Health Implementation',
+            'The Primary Purpose of the Solution',
+            'Start Date',
+            'Current Stage',
+            'Summary of the Proposal',
             'Proposed Solution',
             'If existing solutions are available for the same scope, rationale of the proposed solution',
             'What other system do you interoperate with?',
             'What data standards does your digital health project use?',
             'What information security standards does your digital health project use?',
             'Places (category) of Implementation',
-            'Copyright details',
-            'Licensing Type',
-            'Ownership [Person(s) / Organisation(s)]',
+            // 'Copyright Details',
+            // 'Licensing Type',
+            // 'Ownership [Person(s) / Organisation(s)]',
             // 'Owners category',
             // 'Front end user category of the proposing system',
             'Deliverables',
-            'Link to code documentation (optional)',
-            'Link to a demo of the solution (Optional)',
-            'Link to the solution wiki page (Optional)',
+            'Link to Code Documentation (optional)',
+            'Link to a Demo of the Solution (Optional)',
+            'Link to the Solution Wiki Page (Optional)',
             'Technical Details',
-            'Nature of the development',
-            'Funding details',
+            'Nature of the Development',
+            'Funding Details',
             // 'Funding source',
-            'Approximate cost of development',
-            'Conflicts of interests',
+            'Approximate Cost of Development',
+            'Conflicts of Interests',
             'Reusability Support',
-            'Implementation mechanism/support',
-            'Training support',
+            'Implementation Mechanism/Support',
+            'Training Support',
             'Investment Partner',
-            'Investment Partner contact number',
-            'Investment Partner email',
+            'Investment Partner Contact Number',
+            'Investment Partner Email',
             'Implementing Partner',
-            'Implementing Partner contact number',
-            'Implementing Partner contact email'
+            'Implementing Partner Contact Number',
+            'Implementing Partner Contact Email'
         );
         // Define status of tables that retrieving data through database
         $owner_status = 0;
@@ -295,9 +355,9 @@ class ReportGenerateController extends Controller
                 $col->data_standards,
                 $col->security_standards,
                 $col->implementation_place,
-                $col->copyright_details,
-                $col->licensing_type,
-                $col->ownership,
+                // $col->copyright_details,
+                // $col->licensing_type,
+                // $col->ownership,
                 // $noll->ownership,
                 // $noll->field_value,
                 $col->deliverables,
@@ -367,6 +427,21 @@ class ReportGenerateController extends Controller
                     $result->field_value,
                 );
             }
+
+            // copyright details
+            $copyright_headers = array(
+                'ID',
+                'Licensing Type',
+                'Ownership [Person(s) / Organisation(s)]',
+            );
+
+            foreach ($data as $col) {
+                $copyright[] = array(
+                    $col->id,
+                    $col->licensing_type,
+                    $col->ownership,
+                );
+            }
         }
 
 
@@ -397,6 +472,22 @@ class ReportGenerateController extends Controller
             }
 
             $col2Width = 100;
+
+
+            //copyright details
+            $pdf->SetFont('Arial', 'U', 14);
+            $pdf->Cell(50, $colHeight, 'Copyright Details', 0, 1, 1);
+
+            for ($i = 1; $i < count($copyright_headers); $i++) {
+
+                $row1 =   $copyright_headers[$i] . '              :   ' . $copyright[$j][$i];
+                $pdf->SetFont('Arial', 'B', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, 0, strlen($copyright_headers[$i]) + 3), 0, 0);
+
+                $pdf->SetFont('Arial', '', 12);
+                $pdf->MultiCell($colWidth, $colHeight, substr($row1, strlen($copyright_headers[$i]) + 3), 0, 1);
+            }
+
             // Ownership table
             $pdf->ln();
             $pdf->SetFont('Arial', 'B', 12);
@@ -434,7 +525,7 @@ class ReportGenerateController extends Controller
             // Details of funding
             $pdf->ln();
             $pdf->SetFont('Arial', 'B', 12);
-            $pdf->Cell($col2Width, $colHeight, 'Details of funding', 1);
+            $pdf->Cell($col2Width, $colHeight, 'Details of Funding', 1);
             $pdf->Ln();
 
             if ($funding_details_status == 1) {
@@ -476,17 +567,17 @@ class ReportGenerateController extends Controller
             'Health Institution Location',
             'Name of the Health Information System/Digital Health Solution',
             'Health Focus Area',
-            'Health system category',
-            'Health system challenges',
-            'version',
-            'Release year',
-            'No of health care workers',
-            'No of health care facilities',
-            'Overview of digital health Implementation',
-            'The primary purpose of the solution',
-            'Start date',
-            'Current stage',
-            'Summary of the proposal',
+            'Health System Category',
+            'Health system Challenges',
+            'Version',
+            'Release Year',
+            'No of Health Care Workers',
+            'No of Health Care Facilities',
+            'Overview of Digital Health Implementation',
+            'The Primary Purpose of the Solution',
+            'Start Date',
+            'Current Stage',
+            'Summary of the Proposal',
             'Proposed Solution',
             'If existing solutions are available for the same scope, rationale of the proposed solution',
             'What other system do you interoperate with?',
@@ -496,13 +587,13 @@ class ReportGenerateController extends Controller
             // 'Copyright details',
             // 'Licensing Type',
             // 'Ownership [Person(s) / Organisation(s)]',
-            'Link to code documentation (optional)',
-            'Link to a demo of the solution (Optional)',
-            'Link to the solution wiki page (Optional)',
+            'Link to Code Documentation (optional)',
+            'Link to a Demo of the Solution (Optional)',
+            'Link to the Solution Wiki Page (Optional)',
             'Technical Details',
-            'Nature of the development',
-            'Approximate cost of development',
-            'Conflicts of interests',
+            'Nature of the Development',
+            'Approximate Cost of Development',
+            'Conflicts of Interests',
         );
 
         // Define status of tables that retrieving data through database
@@ -874,12 +965,12 @@ class ReportGenerateController extends Controller
             'Health Institution Location',
             'Name of the Health Information System/Digital Health Solution',
             'Health Focus Area',
-            'Health system category',
-            'Health system challenges',
-            'version',
-            'Release year',
-            'No of health care workers',
-            'No of health care facilities',
+            'Health System Category',
+            'Health System Challenges',
+            'Version',
+            'Release Year',
+            'No of Health Care Workers',
+            'No of Health Care Facilities',
             // 'Overview of digital health Implementation',
             // 'The primary purpose of the solution',
             // 'Start date',

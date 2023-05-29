@@ -39,7 +39,8 @@
                                                         value='form_three'>Form Three</option>
                                                 </select>
                                                 @if ($errors->has('form_name'))
-                                                    <span class="text-danger" id="error_form">{{ $errors->first('form_name') }}</span>
+                                                    <span class="text-danger"
+                                                        id="error_form">{{ $errors->first('form_name') }}</span>
                                                 @endif
                                             </div>
 
@@ -65,17 +66,62 @@
                                                     </select>
                                                 </div>
                                                 @if ($errors->has('system_name'))
-                                                    <span
-                                                        class="text-danger" id="error_system">{{ $errors->first('system_name') }}</span>
+                                                    <span class="text-danger"
+                                                        id="error_system">{{ $errors->first('system_name') }}</span>
                                                 @endif
                                             </div>
 
                                         </div>
 
                                         <div class="form-row pl-3 pr-3">
-
                                             <div class="form-group col-md-6 pr-3">
-                                                <label>Form Status</label>
+                                                <label>Form Status (HOSPITAL)</label>
+                                                <div style="display: flex; margin-top:5px;">
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input form_status_hospital"
+                                                            type="radio" name="form_status_hospital"
+                                                            id="flexRadioDefaultHOS1" value='all'>
+                                                        <label class="form-check-label" for="flexRadioDefaultHOS1">
+                                                            All
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input form_status_hospital"
+                                                            type="radio" name="form_status_hospital"
+                                                            id="flexRadioDefaultHOS2" value='Approved'>
+                                                        <label class="form-check-label" for="flexRadioDefaultHOS2">
+                                                            Approved
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input form_status_hospital"
+                                                            type="radio" name="form_status_hospital"
+                                                            id="flexRadioDefaultHOS3" value='Pending'>
+                                                        <label class="form-check-label" for="flexRadioDefaultHOS3">
+                                                            Pending
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input form_status_hospital"
+                                                            type="radio" name="form_status_hospital"
+                                                            id="flexRadioDefaultHOS4" value='Rejected'>
+                                                        <label class="form-check-label" for="flexRadioDefaultHOS4">
+                                                            Rejected
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-2">
+                                                        <input class="form-check-input form_status_hospital"
+                                                            type="radio" name="form_status_hospital"
+                                                            id="flexRadioDefaultHOS5" value='Reverted'>
+                                                        <label class="form-check-label" for="flexRadioDefaultHOS5">
+                                                            Reverted
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <span class="text-danger" id="form_status_Hospital_span"></span>
+                                            </div>
+                                            <div class="form-group col-md-6 pr-3">
+                                                <label>Form Status (MOH)</label>
                                                 <div style="display: flex; margin-top:5px;">
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
@@ -93,26 +139,34 @@
                                                     </div>
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault3" value='Pending'>
+                                                            name="form_status" id="flexRadioDefault3"
+                                                            value='Pending'>
                                                         <label class="form-check-label" for="flexRadioDefault3">
                                                             Pending
                                                         </label>
                                                     </div>
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault4" value='Rejected'>
+                                                            name="form_status" id="flexRadioDefault4"
+                                                            value='Rejected'>
                                                         <label class="form-check-label" for="flexRadioDefault4">
                                                             Rejected
                                                         </label>
                                                     </div>
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault5" value='Reverted'>
+                                                            name="form_status" id="flexRadioDefault5"
+                                                            value='Reverted'>
                                                         <label class="form-check-label" for="flexRadioDefault5">
                                                             Reverted
                                                         </label>
                                                     </div>
+
                                                 </div>
+                                                @if ($errors->has('form_status'))
+                                                    <span class="text-danger"
+                                                        id="error_system">{{ $errors->first('form_status') }}</span>
+                                                @endif
 
                                             </div>
 
@@ -120,7 +174,8 @@
 
                                         <div class="form-row pl-3 pr-3 mr-3" style="float: right">
                                             <button style="width: 150px;" type="submit" class="btn btn-success ml-2"
-                                                id="set">Generate Report</button>
+                                                id="set">Generate
+                                                Report</button>
                                         </div>
                                         <!-- /.card-body -->
                                     </div>
@@ -142,7 +197,7 @@
 
 
         $('#system_name').on('change', function() {
-            $('#error_system').text(''); 
+            $('#error_system').text('');
         });
 
         $('#form_name').on('change', function() {

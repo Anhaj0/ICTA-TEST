@@ -2018,7 +2018,9 @@
 
                             }));
                         });
-                              $('#system_name').val('');
+                            $('#system_name').val('');
+                            $('#health_system_name').val('');
+                            $('#health_system_short_name').val('');
                     },
                     error: function(xhr, textStatus, errorThrown) {
                         console.log("Error updating data: " + errorThrown);

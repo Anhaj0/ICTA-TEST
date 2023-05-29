@@ -26,11 +26,11 @@
                                 <table id="user_details" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th>Enlishment Form</th>
+                                            <th>Enlistment Form</th>
                                             <th>Institution</th>
                                             <th>System Name</th>
                                             <th>Implemented Status</th>
-                                            <th>Disconinue</th>
+                                            <th>Discontinue</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -38,11 +38,11 @@
                                             <tr>
                                                 <td>
                                                     {{ $implemented_places[$i]['attributes']['form_type'] == '1'
-                                                        ? 'Enlishment form one'
+                                                        ? 'Enlistment form one'
                                                         : ($implemented_places[$i]['attributes']['form_type'] == '2'
-                                                            ? 'Enlishment form two'
+                                                            ? 'Enlistment form two'
                                                             : ($implemented_places[$i]['attributes']['form_type'] == '3'
-                                                                ? 'Enlishment form three'
+                                                                ? 'Enlistment form three'
                                                                 : null)) }}
                                                 </td>
 

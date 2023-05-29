@@ -19,7 +19,11 @@
                        </div>
                        <div class="card-body pl-3">
 
-                           @foreach ($health_systems as $key => $health_system)
+                           <div id="systemsContainer">
+
+                           </div>
+
+                           {{-- @foreach ($health_systems as $key => $health_system)
                                <div class="form-check ">
                                    <input class="form-check-input pl-3" type="checkbox" name="systems[]"
                                        id={{ $health_system->short_code }} value={{ $health_system->short_code }}>
@@ -27,7 +31,7 @@
                                        {{ $health_system->short_code }}
                                    </label>
                                </div>
-                           @endforeach
+                           @endforeach --}}
                        </div>
                    </div>
 
@@ -188,8 +192,7 @@
                    // directly in the popupTemplate. If no fieldInfos is specifically set
                    // in the content, it defaults to whatever may be set within the popupTemplate.
                    type: "fields",
-                   fieldInfos: [
-                       {
+                   fieldInfos: [{
                            fieldName: "system_name",
                            label: "HIN",
                            format: {
@@ -398,7 +401,77 @@
 
            var SearchEvt = dom.byId("search");
 
-           on(SearchEvt, "click", function() {
+           SearchEvt.addEventListener("click", showCount);
+           window.addEventListener("load", showCount);
+
+           window.addEventListener("load", showSystems);
+
+           var queryParameters = {
+               outFields: "system_name", // Specify the fields to retrieve
+               returnGeometry: false, // Exclude geometry from the results
+               groupByFieldsForStatistics: "system_name", // Specify the field to group by
+               outStatistics: [{
+                   statisticType: "count",
+                   onStatisticField: "system_name",
+                   outStatisticFieldName: "count"
+               }], // Specify the count of records for each system_name
+               f: "json" // Response format
+           };
+
+           function showSystems() {
+               var query = Implemented_Places.createQuery();
+               query.queryParameters = queryParameters;
+               query.where = " status = '1' ";
+               console.log('Query:', query); // Log the constructed query
+               query.outSpatialReference = new SpatialReference(4326);
+               Implemented_Places.queryFeatures(query)
+                   .then(function(result) {
+                       var features = result.features;
+                       var distinctSystemNames = [];
+                       for (var i = 0; i < features.length; i++) {
+                           var form_system_name = features[i].attributes.system_name;
+                           if (!distinctSystemNames.includes(form_system_name)) {
+                               distinctSystemNames.push(form_system_name);
+                           }
+                       }
+                       console.log(distinctSystemNames);
+                       displaySystemNames(distinctSystemNames);
+                   })
+                   .catch(function(error) {
+                       console.error("Error:", error);
+                   });
+           }
+
+
+           function displaySystemNames(systemNames) {
+               var systemsContainer = document.getElementById(
+                   "systemsContainer"
+                   ); // Assuming you have a container with the id "systemsContainer" to hold the checkboxes
+
+               for (var i = 0; i < systemNames.length; i++) {
+                   var healthSystem = systemNames[i];
+                   var checkbox = document.createElement("input");
+                   checkbox.className = "form-check-input pl-3";
+                   checkbox.type = "checkbox";
+                   checkbox.name = "systems[]";
+                   checkbox.id = healthSystem;
+                   checkbox.value = healthSystem;
+
+                   var label = document.createElement("label");
+                   label.htmlFor = healthSystem;
+                   label.textContent = healthSystem;
+
+                   var div = document.createElement("div");
+                   div.className = "form-check";
+                   div.appendChild(checkbox);
+                   div.appendChild(label);
+
+                   systemsContainer.appendChild(div);
+               }
+           }
+
+
+           function showCount() {
 
                //var where = " '1' = '1' ";
 
@@ -516,7 +589,7 @@
 
                }
 
-           });
+           }
 
            $("#clear").click(function() {
                $('input:checkbox').prop('checked', false);
@@ -538,39 +611,39 @@
 
 
 
-              function queryHospitalCountImplemented(where) {
-                  var query = Implemented_Places_and_ALL_Hospital.createQuery();
-                  query.where = where;
-                  query.outSpatialReference = new SpatialReference(4326);
+           function queryHospitalCountImplemented(where) {
+               var query = Implemented_Places_and_ALL_Hospital.createQuery();
+               query.where = where;
+               query.outSpatialReference = new SpatialReference(4326);
 
-                  console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-                  return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
-              }
+               console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+               return (Implemented_Places_and_ALL_Hospital.queryFeatures(query));
+           }
 
-        //    function queryHospitalCountImplemented(where) {
-        //        var query = Implemented_Places_and_ALL_Hospital.createQuery();
-        //        query.where = where;
-        //        query.outSpatialReference = new SpatialReference(4326);
+           //    function queryHospitalCountImplemented(where) {
+           //        var query = Implemented_Places_and_ALL_Hospital.createQuery();
+           //        query.where = where;
+           //        query.outSpatialReference = new SpatialReference(4326);
 
-        //        return Implemented_Places_and_ALL_Hospital.queryFeatures(query)
-        //            .then(function(result) {
-        //                // Extract the hospital_i values from the result
-        //                var hospitalIds = result.features.reduce(function(uniqueIds, feature) {
-        //                    var hospitalId = feature.attributes.hospital_i;
-        //                    if (!uniqueIds.includes(hospitalId)) {
-        //                        uniqueIds.push(hospitalId);
-        //                    }
-        //                    return uniqueIds;
-        //                }, []);
+           //        return Implemented_Places_and_ALL_Hospital.queryFeatures(query)
+           //            .then(function(result) {
+           //                // Extract the hospital_i values from the result
+           //                var hospitalIds = result.features.reduce(function(uniqueIds, feature) {
+           //                    var hospitalId = feature.attributes.hospital_i;
+           //                    if (!uniqueIds.includes(hospitalId)) {
+           //                        uniqueIds.push(hospitalId);
+           //                    }
+           //                    return uniqueIds;
+           //                }, []);
 
-        //                console.log(uniqueIds);
+           //                console.log(uniqueIds);
 
-        //                // Perform the grouped query using hospital_i values
-        //                query.where = where + " AND hospital_i IN (" + queryFeatures(query) + ")";
-        //                console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query))
-        //                return Implemented_Places_and_ALL_Hospital.queryFeatures(query);
-        //            });
-        //    }
+           //                // Perform the grouped query using hospital_i values
+           //                query.where = where + " AND hospital_i IN (" + queryFeatures(query) + ")";
+           //                console.log(Implemented_Places_and_ALL_Hospital.queryFeatures(query))
+           //                return Implemented_Places_and_ALL_Hospital.queryFeatures(query);
+           //            });
+           //    }
 
 
            function displayResultsImplemented(results2) {
@@ -619,7 +692,7 @@
                results2.features.forEach(function(feature) {
                    // Create multiple graphics with different symbols for the same feature
 
-                   console.log("Filter - ",template,feature.attributes.hospital_i);
+                   console.log("Filter - ", template, feature.attributes.hospital_i);
                    var graphic1 = new Graphic({
                        geometry: feature.geometry,
                        popupTemplate: template,
@@ -673,7 +746,7 @@
            }
            var where = " '1' = '1' ";
 
-           queryHospitalCount(where).then(displayResults);
+           ///////////////////////////////////////////////////////queryHospitalCount(where).then(displayResults);
 
            // Get the screen point from the view's click event
 
@@ -753,6 +826,10 @@
                        {
                            layer: Teaching_Hospital,
                            title: "Teaching Hospital"
+                       },
+                       {
+                           layer: Other_Organization,
+                           title: "Other Organizations"
                        },
                        {
                            layer: Provincial_General_Hospital,
