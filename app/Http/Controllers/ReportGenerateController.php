@@ -178,16 +178,19 @@ class ReportGenerateController extends Controller
                 "form_name" => 'required',
                 'system_name' => 'required',
                 'form_status' => 'required',
+                'form_status_hospital' => 'required',
             ],
             [
                 "form_name.required" => 'form name is required to genereate report',
                 "system_name.required" => 'system name is required to genereate report',
-                "form_status.required" => 'form status is required to genereate report',
+                "form_status.required" => 'form status(MOH) is required to genereate report',
+                "form_status_hospital.required" => 'form status(Hospital) is required to genereate report',
             ],
         );
         $form = $request->input('form_name');
         $system_name = $request->input('system_name');
         $form_status = $request->input('form_status');
+        $form_status_hospital = $request->input('form_status_hospital');
 
         // dd($form_status);
 
@@ -212,6 +215,27 @@ class ReportGenerateController extends Controller
                 break;
         }
 
+        switch ($form_status_hospital) {
+            case 'Approved':
+                $form_status_hospital = 1;
+                break;
+            case 'Pending':
+                $form_status_hospital = NULL;
+                break;
+            case 'Rejected':
+                $form_status_hospital = 2;
+                break;
+            case 'Reverted':
+                $form_status_hospital = 3;
+                break;
+            case 'all':
+                $form_status_hospital = 'all';
+                break;
+            case null:
+                $form_status_hospital = 'all';
+                break;
+        }
+
         $query = DB::table($form);
 
         if ($system_name != 'all') {
@@ -222,7 +246,9 @@ class ReportGenerateController extends Controller
             $query->where('moh_status', $form_status);
         }
 
-        $query->where('status', 1);
+        if ($form_status_hospital != 'all') {
+            $query->where('status', $form_status_hospital);
+        }
 
         $data = $query->get();
 
