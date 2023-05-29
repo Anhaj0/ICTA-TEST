@@ -43,6 +43,13 @@
     @endphp
 </div>
 @endif
+
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
                 <!-- general form elements -->
                 <div class="card card-primary">
                   <div class="card-header">
@@ -64,7 +71,7 @@
 
                       <!-- <?php json_encode($form_one_data); ?> -->
                           <label
-                            >Health Institution Name</label>
+                            >Health Institution Name *</label>
                           <select id="Institute_id" class="form-control select2bs4" style="width: 100%;" name="HIN" disabled>
                               <option value="">{{ $form_one_data->institution_name }}</option>
 
@@ -76,7 +83,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Health Institution Type</label
+                            >Health Institution Type *</label
                           >
                          <select class="form-control select2bs4" id="institution_type" style="width: 100%;" name="institution_type" disabled>
 
@@ -93,7 +100,7 @@
                       <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                          <label>Health Institution Location (Longitude)</label
+                          <label>Health Institution Location (Longitude) *</label
                         >
                           <input
                             type="text"
@@ -107,7 +114,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                          <label>Health Institution Location (Latitude)</label
+                          <label>Health Institution Location (Latitude) *</label
                         >
                           <input
                             type="text"
@@ -122,7 +129,7 @@
 
                          <div class="form-group col-md-6 pr-3">
                           <label
-                            >Health Institution Location (Address)</label
+                            >Health Institution Location (Address) *</label
                           >
 
                           <select class="form-control select2bs4" id="institution_location" style="width: 100%;" name="institution_location" disabled>
@@ -138,7 +145,7 @@
                         <div class="form-group col-md-6 pr-3">
                           <label
                             >Name of the Health Information System/Digital
-                            Health Solution</label
+                            Health Solution *</label
                           >
                           <input
                             type="text"
@@ -212,7 +219,7 @@
                         <div class="form-group col-md-3 pr-3">
                           <label >Version</label>
                           <input
-                            type="text"
+                            type="number"
                             class="form-control"
                             name="version"
                             value="{{ old("version", $form_one_data->version) }}"
@@ -1308,13 +1315,13 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Name of the Applicant</label
+                            >Name of the Applicant *</label
                           >
                           <input
                             type="text"
                             class="form-control"
                             name="applicant_name"
-                            value="{{ $form_one_data->applicant_name }}"
+                            value="{{ old("applicant_name",$form_one_data->applicant_name) }}"
                             placeholder="Enter Applicant Name"
 
                           />
@@ -1325,13 +1332,13 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Contact Number</label
+                            >Contact Number *</label
                           >
                           <input
                             type="text"
                             class="form-control"
                             name="applicant_contact"
-                            value="{{ $form_one_data->applicant_contact }}"
+                            value="{{ old("applicant_contact",$form_one_data->applicant_contact) }}"
                             placeholder="Enter Contact Number"
 
                           />
@@ -1344,13 +1351,13 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Contact Email</label
+                            >Contact Email *</label
                           >
                           <input
                             type="email"
                             class="form-control"
                             name="applicant_email"
-                            value="{{ $form_one_data->applicant_email }}"
+                            value="{{ old("applicant_email",$form_one_data->applicant_email) }}"
                             placeholder="Enter Contact email"
 
                           />
@@ -1361,13 +1368,13 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Designation</label
+                            >Designation *</label
                           >
                           <input
                             type="text"
                             class="form-control"
                             name="applicant_designation"
-                            value="{{ $form_one_data->applicant_designation }}"
+                            value="{{ old("applicant_designation",$form_one_data->applicant_designation) }}"
                             placeholder="Enter Designation"
 
                           />
@@ -1381,7 +1388,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Email of the Head of Institution:</label
+                            >Email of the Head of Institution: *</label
                           >
                           <input
                             type="email"
@@ -1398,7 +1405,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Date</label
+                            >Date *</label
                           >
                           <input
                             type="text"
@@ -1457,7 +1464,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Name</label
+                            >Name *</label
                           >
                           <input
                             type="text"
@@ -1474,7 +1481,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Designation</label
+                            >Designation *</label
                           >
                           <input
                             type="text"
@@ -1493,7 +1500,7 @@
                        <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Institution Head Status Update Date</label
+                            >Institution Head Status Update Date *</label
                           >
                           <input
                             type="text"
@@ -1532,7 +1539,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >MOH Status Update Date</label
+                            >MOH Status Update Date *</label
                           >
                           @if ($form_one_data->moh_updated)
                           <input
@@ -1566,10 +1573,10 @@
                     <option class="text-danger h4" value="2">Reject</option>
                     <option class="text-warning h4" value="3">Revert</option>
                   </select>
+                              @if ($errors->has('moh_status'))
+                                  <span class="text-danger">{{ $errors->first('moh_status') }}</span>
+                              @endif
                   </div>
-                        @if ($errors->has('moh_status'))
-                            <span class="text-danger">{{ $errors->first('moh_status') }}</span>
-                        @endif
                     <?php }  else { ?>
                        <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
                          <label for="exampleSelectBorder" >MOH Status</label>
@@ -1662,7 +1669,15 @@ $(document).ready(function () {
     });
 
 
+$(document).ready(function() {
+    $('.form-control').on('input', function() {
+        var inputField = $(this);
+        var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
 
+        // Hide the validation message
+        validationMessage.hide();
+    });
+});
 
 </script>
 

@@ -44,6 +44,13 @@
             </div>
         @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
+
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
              aria-labelledby="exampleModalLabel">
@@ -159,7 +166,7 @@
                     <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label>
+                            <label>Health Institution Location (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
                                    placeholder="Enter Longitude" name="long" />
                             @if ($errors->has('long'))
@@ -168,7 +175,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label>
+                            <label>Health Institution Location (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
                                    value="{{ old('lat') }}" placeholder="Enter Latitude" />
                             @if ($errors->has('lat'))
@@ -204,7 +211,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Health Information System/Digital
-                                Health Solution</label>
+                                Health Solution *</label>
                             <div style="display: flex">
                                 <select class="form-control select2bs4" id="system_name" style="width: 70%;"
                                         name="system_name">
@@ -222,7 +229,7 @@
                                         class="btn btn-info ml-3">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
-                                <span class="text-danger">{{ $errors->first('system_name') }}</span>
+                                <span id="system_name_error" class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
                             <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
@@ -544,9 +551,6 @@
                             <span
                                 class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file') }}</span>
                         @endif
-                        @if ($errors->any())
-                            <span class="text-danger"> Please add the file again.</span>
-                        @endif
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -696,9 +700,6 @@
                         <div style="padding-left: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
                         @if ($errors->has('licensing_type_file'))
                             <span class="text-danger">{{ $errors->first('licensing_type_file') }}</span>
-                        @endif
-                        @if ($errors->any())
-                            <span class="text-danger"> Please add the file again.</span>
                         @endif
                     </div>
 
@@ -1635,7 +1636,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }}</label>
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1830,6 +1831,26 @@
         $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
+            var systemName = $('#system_name').val();
+
+            $.ajax({
+                url: '/check_institution_form_two',
+                type: 'GET',
+                data: {institutionId: institutionId, systemName: systemName},
+                success: function(response) {
+                    if (response.exists) {
+                        $('#is_institution_exist').prop('hidden', true);
+                    }else {
+                        $('#is_institution_exist').prop('hidden', false);
+                        $('#system_name').val('');
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    // alert('Error checking Institution ID.'+ errorThrown);
+                }
+            });
+
+            // var institutionId = $(this).val();
             // if(institutionId){
             //     $('#system_name').prop('disabled', false);
             // }
@@ -1872,6 +1893,8 @@
     });
 
     $('#system_name').change(function() {
+
+        $('#system_name_error').hide();
 
         console.log("changed:");
         if ($(this).val() == "") {
@@ -2048,6 +2071,17 @@
 
             $('#add_system_name').prop('disabled', false);
         }
+    });
+
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
+        });
     });
 </script>
 

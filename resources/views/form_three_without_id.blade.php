@@ -29,6 +29,13 @@
             </div>
         @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
+
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
             aria-labelledby="exampleModalLabel">
@@ -206,7 +213,7 @@
                                     data-target="#myModal" value="">Add New</button>
                             </div>
                             @if ($errors->has('system_name'))
-                                <span class="text-danger">{{ $errors->first('system_name') }}</span>
+                                <span id="system_name_error" class="text-danger">{{ $errors->first('system_name') }}</span>
                             @endif
                             <span id="span_system_name" class="text-danger"></span>
                             <span id="is_institution_empty" class="text-danger" hidden>Select Institution First</span>
@@ -217,7 +224,13 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
                             <input type="text" class="form-control" name="focus_area"
-                                value="{{ old('focus_area') }}" />
+                                value="{{ old('focus_area') }}"
+                                   placeholder="Enter Health Focus Area.. Max length 255 characters" id="focus_area"
+                                   onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('focus_area'))
+                                <span class="text-danger">{{ $errors->first('focus_area') }}</span>
+                            @endif
+                            <span id="span_focus_area" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -225,39 +238,66 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Category</label>
                             <input type="text" class="form-control" name="system_category"
-                                value="{{ old('system_category') }}" />
+                                value="{{ old('system_category') }}"
+                                   placeholder="Enter Health system category.. Max length 255 characters"
+                                   id="system_category" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_category'))
+                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
+                            @endif
+                            <span id="span_system_category" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Health System Challenges</label>
                             <input type="text" class="form-control" id="system_challenges"
-                                name="system_challenges" value="{{ old('system_challenges') }}" />
+                                name="system_challenges" value="{{ old('system_challenges') }}"
+                                   placeholder="Enter Health system challenges.. Max length 255 characters"
+                                   id="system_challenges" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                            <span id="span_system_challenges" class="text-danger"></span>
                         </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-3 pr-3">
                             <label>Version</label>
-                            <input type="text" class="form-control" name="version"
-                                value="{{ old('version') }}" />
+                            <input type="number" class="form-control" name="version"
+                                value="{{ old('version') }}" placeholder="Enter Version"/>
+                            @if ($errors->has('version'))
+                                <span class="text-danger">{{ $errors->first('version') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>Release Year</label>
                             <input type="text" class="form-control" name="release_year" id="datepicker"
-                                value="{{ old('release_year') }}" />
+                                value="{{ old('release_year') }}" placeholder="Enter Release Year"/>
+                            @if ($errors->has('release_year'))
+                                <span class="text-danger">{{ $errors->first('release_year') }}</span>
+                            @endif
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Health Care Workers</label>
                             <input type="number" class="form-control" name="no_of_workers"
-                                value="{{ old('no_of_workers') }}" />
+                                value="{{ old('no_of_workers') }}" placeholder="Enter No of health care workers" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_workers'))
+                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @endif
+                            <span id="span_no_of_workers" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
                             <label>No Of Facilities</label>
                             <input type="number" class="form-control" name="no_of_facilities"
-                                value="{{ old('no_of_facilities') }}" />
+                                value="{{ old('no_of_facilities') }}" placeholder="Enter No of facilities"
+                                   id="no_of_facilities" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_facilities'))
+                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @endif
+                            <span id="span_no_of_facilities" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -267,7 +307,13 @@
                                 Supplies)/Overview of digital health
                                 Implementation</label>
                             <input type="text" class="form-control" name="main_scope"
-                                value="{{ old('main_scope') }}" />
+                                value="{{ old('main_scope') }}"
+                                   placeholder="Enter Main Scope/Overview of digital health Implementation"
+                                   id="main_scope" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('main_scope'))
+                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
+                            @endif
+                            <span id="span_main_scope" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -338,11 +384,11 @@
                                     console.log(id,name)
 
                                     $('#implemented_place option:selected').remove();
-                                    $('#implemented_place').append($('<option>', {
-                                        value: id + ',' + name,
-                                        text: name,
-                                        selected: true
-                                    }));
+                                    // $('#implemented_place').append($('<option>', {
+                                    //     value: id + ',' + name,
+                                    //     text: name,
+                                    //     selected: true
+                                    // }));
 
                                     var iplaces = $("#implemented_place").val();
                                     $("#implemented_places_copy").val(iplaces);
@@ -381,9 +427,6 @@
                             <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('outcome'))
                                 <span class="text-danger">{{ $errors->first('outcome') }}</span>
-                            @endif
-                            @if ($errors->any())
-                                <span class="text-danger"> Please add the file again.</span>
                             @endif
                         </div>
                     </div>
@@ -425,9 +468,6 @@
                             <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
                             @if ($errors->has('implemented_details'))
                                 <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                            @endif
-                            @if ($errors->any())
-                                <span class="text-danger"> Please add the file again.</span>
                             @endif
                         </div>
                     </div>
@@ -822,6 +862,30 @@
             }
         });
         $('#Institute_id').on('change', function() {
+
+            var institutionId = $('#Institute_id').val();
+            var systemName = $('#system_name').val();
+
+            $.ajax({
+                url: '/check_institution_form_three',
+                type: 'GET',
+                data: {
+                    institutionId: institutionId,
+                    systemName: systemName
+                },
+                success: function(response) {
+                    if (response.exists) {
+                        $('#is_institution_exist').prop('hidden', true);
+                    } else {
+                        $('#is_institution_exist').prop('hidden', false);
+                        $('#system_name').val('');
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    alert('Error checking Institution ID.' + errorThrown);
+                }
+            });
+
             var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
             $('#long').val("");
@@ -873,6 +937,8 @@
     });
 
     $('#system_name').change(function() {
+
+        $('#system_name_error').hide();
 
         console.log("changed:");
         if ($(this).val() == "") {
@@ -1023,6 +1089,17 @@
 
             $('#add_system_name').prop('disabled', false);
         }
+    });
+
+
+    $(document).ready(function() {
+        $('.form-control').on('input', function() {
+            var inputField = $(this);
+            var validationMessage = inputField.siblings('.text-danger'); // Assuming the validation message element is a sibling
+
+            // Hide the validation message
+            validationMessage.hide();
+        });
     });
 </script>
 
