@@ -20,6 +20,7 @@ class ReportGenerateController extends Controller
         $systemName = $request->input('system_name');
         $form = $request->input('form_name');
         $form_status = $request->input('form_status');
+        $form_status_hospital = $request->input('form_status_hospital');
 
 
         switch ($form_status) {
@@ -40,6 +41,27 @@ class ReportGenerateController extends Controller
                 break;
             case null:
                 $form_status = 'all';
+                break;
+        }
+
+        switch ($form_status_hospital) {
+            case 'Approved':
+                $form_status_hospital = 1;
+                break;
+            case 'Pending':
+                $form_status_hospital = NULL;
+                break;
+            case 'Rejected':
+                $form_status_hospital = 2;
+                break;
+            case 'Reverted':
+                $form_status_hospital = 3;
+                break;
+            case 'all':
+                $form_status_hospital = 'all';
+                break;
+            case null:
+                $form_status_hospital = 'all';
                 break;
         }
 
@@ -135,7 +157,9 @@ class ReportGenerateController extends Controller
             $query->where('allForms.moh_status', $form_status);
         }
 
-        $query->where('allForms.status', 1);
+        if ($form_status_hospital != 'all') {
+            $query->where('allForms.status', $form_status_hospital);
+        }
 
         $data = $query->get();
 
