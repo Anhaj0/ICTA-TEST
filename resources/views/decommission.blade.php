@@ -30,7 +30,7 @@
                                             <th>Institution</th>
                                             <th>System Name</th>
                                             <th>Implemented Status</th>
-                                            <th>Disconinue</th>
+                                            <th>Discontinue</th>
                                         </tr>
                                     </thead>
                                     <tbody>
