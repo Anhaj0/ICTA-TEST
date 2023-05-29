@@ -407,29 +407,29 @@
            window.addEventListener("load", showSystems);
 
            var queryParameters = {
-               where: "status = '1'", // Specify the condition if needed
-               outFields: "form_system_name", // Specify the fields to retrieve
+               outFields: "system_name", // Specify the fields to retrieve
                returnGeometry: false, // Exclude geometry from the results
-               groupByFieldsForStatistics: "form_system_name", // Specify the field to group by
+               groupByFieldsForStatistics: "system_name", // Specify the field to group by
                outStatistics: [{
                    statisticType: "count",
-                   onStatisticField: "form_system_name",
+                   onStatisticField: "system_name",
                    outStatisticFieldName: "count"
                }], // Specify the count of records for each system_name
                f: "json" // Response format
            };
 
            function showSystems() {
-               var query = Implemented_Places_and_ALL_Hospital.createQuery();
+               var query = Implemented_Places.createQuery();
                query.queryParameters = queryParameters;
+               query.where = " status = '1' ";
                console.log('Query:', query); // Log the constructed query
                query.outSpatialReference = new SpatialReference(4326);
-               Implemented_Places_and_ALL_Hospital.queryFeatures(query)
+               Implemented_Places.queryFeatures(query)
                    .then(function(result) {
                        var features = result.features;
                        var distinctSystemNames = [];
                        for (var i = 0; i < features.length; i++) {
-                           var form_system_name = features[i].attributes.form_system_name;
+                           var form_system_name = features[i].attributes.system_name;
                            if (!distinctSystemNames.includes(form_system_name)) {
                                distinctSystemNames.push(form_system_name);
                            }
