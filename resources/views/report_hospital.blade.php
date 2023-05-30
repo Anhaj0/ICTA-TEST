@@ -113,7 +113,7 @@
                                     </div>
                                     <div class="form-row pl-3 pr-3">
                                         <div class="form-group col-md-6 pr-3">
-                                            <label>Form Status (HOSPITAL)</label>
+                                            <label>Form Status (HOSPITAL) *</label>
                                             <div style="display: flex; margin-top:5px;">
                                                 <div class="form-check ml-2">
                                                     <input class="form-check-input form_status_hospital" type="radio"
@@ -161,7 +161,7 @@
                                         </div>
 
                                         <div class="form-group col-md-6 pr-3">
-                                            <label>Form Status (MOH)</label>
+                                            <label>Form Status (MOH) *</label>
                                             <div style="display: flex; margin-top:5px;">
                                                 <div class="form-check ml-2">
                                                     <input class="form-check-input form_status" type="radio"
@@ -295,6 +295,7 @@
                 $('.text-danger_formName').empty();
                 $('.text-danger_institutionType').empty();
                 $('.text-danger_systemName').empty();
+                $('#form_status_span').empty();
                 $('#form_status_Hospital_span').empty();
 
 

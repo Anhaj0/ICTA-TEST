@@ -542,7 +542,7 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_one.pdf', 'D'); // Output the PDF document
-        return redirect()->back()->refresh();
+        return redirect()->back();
     }
 
 
@@ -942,6 +942,8 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_two.pdf', 'D'); // Output the PDF document
+        return redirect()->back();
+
     }
 
 
@@ -1099,5 +1101,7 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_three.pdf', 'D'); // Output the PDF document
+        return redirect()->back();
+
     }
 }
