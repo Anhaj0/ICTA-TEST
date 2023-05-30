@@ -41,7 +41,7 @@
                 {{ Session::get('fail') }}
                 @php
                     Session::forget('fail');
-//                @endphp
+                @endphp
             </div>
         @endif
 
