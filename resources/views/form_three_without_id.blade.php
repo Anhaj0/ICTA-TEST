@@ -364,6 +364,8 @@
                                 <option disabled>Select health institution Name</option>
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
+
+
                                     <option
                                         {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
@@ -383,7 +385,8 @@
 
                                     console.log(id,name)
 
-                                    $('#implemented_place option:selected').remove();
+                                  //  $('#implemented_place option:selected').remove();
+
                                     // $('#implemented_place').append($('<option>', {
                                     //     value: id + ',' + name,
                                     //     text: name,
@@ -1099,6 +1102,21 @@
 
             // Hide the validation message
             validationMessage.hide();
+        });
+
+        $('#submitbtn').on('click', function (){
+           var check_implemented_place = $('#implemented_places_copy').val();
+           var institution_Id = $('#Institute_id').val();
+           var institution_Name = $('#institution_name').val();
+           var set_Institution = institution_Id+','+institution_Name;
+
+           if(check_implemented_place === null || check_implemented_place === ''){
+               // alert("it's null");
+               $('#implemented_places_copy').val(set_Institution);
+           }else {
+               // alert(check_implemented_place);
+           }
+
         });
     });
 </script>

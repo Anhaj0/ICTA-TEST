@@ -44,6 +44,12 @@
 </div>
 @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
 {{--            <div id="duplication_alert" style="display: none;" class="alert alert-success container">--}}
 {{--                <label class="text-center">You already submitted this form.</label>--}}
 {{--            </div>--}}

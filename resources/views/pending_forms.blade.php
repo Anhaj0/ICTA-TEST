@@ -27,7 +27,7 @@
                           <button style="margin: 10px" href="{{ URL::to('/application_two/') }}" class="btn btn-primary" id="form_two_button">Form 2</button>
 {{--                      </a>--}}
 {{--                      <a style="margin: 10px" href="{{ URL::to('/application_three_one/') }}" id="form_three_link">--}}
-                          <button style="margin: 10px" href="{{ URL::to('/application_three/') }}" class="btn btn-primary" id="form_three_button">Form 3</button>
+                          <button style="margin: 10px" href="{{ URL::to('/application_three_one/') }}" class="btn btn-primary" id="form_three_button">Form 3</button>
 {{--                      </a>--}}
 
                   </div>
@@ -419,7 +419,7 @@
 
             $('#form_three_button').click(function() {
 
-                var newUrl = '/application_three/' + form_one_id;
+                var newUrl = '/application_three_one/' + form_one_id;
                 window.location.href = newUrl;
             });
         });

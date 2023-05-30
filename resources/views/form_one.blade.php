@@ -1444,7 +1444,7 @@
                     }
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
-                    alert('Error checking Institution ID.'+ errorThrown);
+                  //  alert('Error checking Institution ID.'+ errorThrown);
                 }
             });
 
