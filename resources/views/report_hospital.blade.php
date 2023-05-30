@@ -113,7 +113,7 @@
                                     </div>
                                     <div class="form-row pl-3 pr-3">
                                         <div class="form-group col-md-6 pr-3">
-                                            <label>Form Status (HOSPITAL)</label>
+                                            <label>Form Status (HOSPITAL) *</label>
                                             <div style="display: flex; margin-top:5px;">
                                                 <div class="form-check ml-2">
                                                     <input class="form-check-input form_status_hospital" type="radio"
@@ -161,7 +161,7 @@
                                         </div>
 
                                         <div class="form-group col-md-6 pr-3">
-                                            <label>Form Status (MOH)</label>
+                                            <label>Form Status (MOH) *</label>
                                             <div style="display: flex; margin-top:5px;">
                                                 <div class="form-check ml-2">
                                                     <input class="form-check-input form_status" type="radio"
@@ -295,6 +295,7 @@
                 $('.text-danger_formName').empty();
                 $('.text-danger_institutionType').empty();
                 $('.text-danger_systemName').empty();
+                $('#form_status_span').empty();
                 $('#form_status_Hospital_span').empty();
 
 
@@ -336,12 +337,12 @@
                 }
 
                 if (form_status_hospital === undefined) {
-                    $('#form_status_span').text('Please select a status (Hospital).');
+                    $('#form_status_Hospital_span').text('Please select a status (Hospital).');
                     isValid = false;
                 }
 
                 if (form_status === undefined) {
-                    $('#form_status_Hospital_span').text('Please select a status (MOH).');
+                    $('#form_status_span').text('Please select a status (MOH).');
                     isValid = false;
                 }
 
@@ -448,52 +449,41 @@
                                         filename: 'institution_wise_report_generation',
                                         customize: function(doc) {
                                             var hin = $('#HIN').val();
-                                            var institutionType = $(
-                                                '#institution_type').val();
-                                            var systemName = $('#system_name')
-                                                .val();
-                                            var formName = $('#form_name')
-                                        .val();
-                                            var form_status = $(
-                                                '.form_status:checked')
-                                            .val();
-
+                                            var institutionType = $('#institution_type').val();
+                                            var systemName = $('#system_name').val();
+                                            var formName = $('#form_name').val();
+                                            var form_status = $('.form_status:checked').val();
+                                            var form_status_hospital =  $('.form_status_hospital:checked').val();
                                             var formStatusText;
+                                            var formStatusHospitalText;
 
                                             if (form_status) {
                                                 formStatusText =
-                                                    'Form Status: ' + (
-                                                        form_status === 'all' ?
-                                                        'N/A' : form_status);
+                                                    'Form Status (MOH): ' + (form_status === 'all' ? 'N/A' : form_status);
                                             } else {
                                                 formStatusText =
-                                                    'Form Status: N/A';
+                                                    'Form Status (MOH): N/A';
+                                            }
+
+                                            if (form_status_hospital) {
+                                                formStatusHospitalText =
+                                                    'Form Status (Hospital): ' + (form_status_hospital === 'all' ? 'N/A' : form_status_hospital);
+                                            } else {
+                                                formStatusHospitalText =
+                                                    'Form Status (Hospital): N/A';
                                             }
 
                                             // form_status === 'all' ? form_status.toUpperCase() : form_status
                                             console.log(form_status);
 
                                             var institutionText =
-                                                'Institution: ' + (hin ===
-                                                    'all' ? hin.toUpperCase() :
-                                                    hin);
+                                                'Institution: ' + (hin ==='all' ? hin.toUpperCase() : hin);
                                             var institutionTypeText =
-                                                'Institution Type: ' + (
-                                                    institutionType === 'all' ?
-                                                    institutionType
-                                                    .toUpperCase() :
-                                                    institutionType);
+                                                'Institution Type: ' + (institutionType === 'all' ? institutionType.toUpperCase() : institutionType);
                                             var systemNameText =
-                                                'System Name: ' + (
-                                                    systemName === 'all' ?
-                                                    systemName.toUpperCase() :
-                                                    systemName);
+                                                'System Name: ' + (systemName === 'all' ? systemName.toUpperCase() : systemName);
                                             var formText = 'Form: ' + (
-                                                formName === 'all' ?
-                                                formName.toUpperCase() :
-                                                formName);
-
-
+                                                formName === 'all' ? formName.toUpperCase() : formName);
 
                                             doc.content.unshift({
                                                 text: 'Institution-Wise Report Generation',
@@ -511,16 +501,16 @@
                                                                 fontSize: 12
                                                             },
                                                             {
-                                                                text: institutionTypeText +
-                                                                    '\n',
+                                                                text: institutionTypeText +'\n',
                                                                 bold: true,
                                                                 fontSize: 12
                                                             },
                                                             {
-                                                                text: systemNameText,
+                                                                text: formStatusHospitalText,
                                                                 bold: true,
                                                                 fontSize: 12
                                                             }
+                                                            
                                                         ]
                                                     },
                                                     {
@@ -528,6 +518,11 @@
                                                         text: [{
                                                                 text: formText +
                                                                     '\n',
+                                                                bold: true,
+                                                                fontSize: 12
+                                                            },
+                                                            {
+                                                                text: systemNameText + '\n',
                                                                 bold: true,
                                                                 fontSize: 12
                                                             },

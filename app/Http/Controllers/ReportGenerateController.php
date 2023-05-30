@@ -181,10 +181,10 @@ class ReportGenerateController extends Controller
                 'form_status_hospital' => 'required',
             ],
             [
-                "form_name.required" => 'form name is required to genereate report',
-                "system_name.required" => 'system name is required to genereate report',
-                "form_status.required" => 'form status(MOH) is required to genereate report',
-                "form_status_hospital.required" => 'form status(Hospital) is required to genereate report',
+                "form_name.required" => 'Please select a form name.',
+                "system_name.required" => 'Please select a health information system.',
+                "form_status.required" => 'Please select a status (MOH).',
+                "form_status_hospital.required" => 'Please select a status (Hospital).',
             ],
         );
         $form = $request->input('form_name');
@@ -542,7 +542,7 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_one.pdf', 'D'); // Output the PDF document
-        return redirect()->back()->refresh();
+        return redirect()->back();
     }
 
 
@@ -942,6 +942,8 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_two.pdf', 'D'); // Output the PDF document
+        return redirect()->back();
+
     }
 
 
@@ -1099,5 +1101,7 @@ class ReportGenerateController extends Controller
         $pdf->Ln();
 
         $pdf->Output('sldha_form_three.pdf', 'D'); // Output the PDF document
+        return redirect()->back();
+
     }
 }
