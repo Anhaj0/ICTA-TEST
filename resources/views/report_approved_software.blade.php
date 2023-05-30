@@ -118,7 +118,10 @@
                                                         </label>
                                                     </div>
                                                 </div>
-                                                <span class="text-danger" id="form_status_Hospital_span"></span>
+                                                @if ($errors->has('form_status_hospital'))
+                                                    <span class="text-danger"
+                                                        id="error_system">{{ $errors->first('form_status_hospital') }}</span>
+                                                @endif
                                             </div>
                                             <div class="form-group col-md-6 pr-3">
                                                 <label>Form Status (MOH)</label>
@@ -132,7 +135,8 @@
                                                     </div>
                                                     <div class="form-check ml-2">
                                                         <input class="form-check-input" type="radio"
-                                                            name="form_status" id="flexRadioDefault2" value='Approved'>
+                                                            name="form_status" id="flexRadioDefault2"
+                                                            value='Approved'>
                                                         <label class="form-check-label" for="flexRadioDefault2">
                                                             Approved
                                                         </label>
