@@ -45,6 +45,12 @@
             </div>
         @endif
 
+            @if ($errors->any())
+                <div class="alert alert-danger container">
+                    <label class="text-center">If you have attached files, please check again.</label>
+                </div>
+            @endif
+
 {{--            <div id="duplication_alert" style="display: none;" class="alert alert-success container">--}}
 {{--                <label class="text-center">You already submitted this form.</label>--}}
 {{--            </div>--}}
@@ -260,9 +266,6 @@
                                 @if ($errors->has('outcome'))
                                     <span class="text-danger">{{ $errors->first('outcome') }}</span>
                                 @endif
-                                @if ($errors->any())
-                                    <span class="text-danger"> Please add the file again.</span>
-                                @endif
                             </div>
                         </div>
                         <div class="form-row pl-3 pr-3">
@@ -304,9 +307,6 @@
                                 <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
                                 @if ($errors->has('implemented_details'))
                                     <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                                @endif
-                                @if ($errors->any())
-                                    <span class="text-danger"> Please add the file again.</span>
                                 @endif
                             </div>
                         </div>

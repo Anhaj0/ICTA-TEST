@@ -1571,6 +1571,9 @@
                                 <option class="text-danger h4" value="2">Reject</option>
                                 <option class="text-warning h4" value="3">Revert</option>
                             </select>
+                            @if($errors->has('status'))
+                                <span class="text-danger">{{ $errors->first('status') }}</span>
+                            @endif
                         </div>
                         <?php }  else { ?>
                         <div class=" form-group col-md-6 pr-3 pl-3 pb-3">
