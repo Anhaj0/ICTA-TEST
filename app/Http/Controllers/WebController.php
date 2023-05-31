@@ -488,9 +488,9 @@ class WebController extends Controller
         $formThreeData = null;
 
 
-        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->exists();
-        $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->exists();
-        $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->exists();
+        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.publish_status', '=',1)->exists();
+        $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('form_two.publish_status', '=',1)->exists();
+        $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('form_three.publish_status', '=',1)->exists();
 
         // $formThreeIds = null;
 
@@ -530,7 +530,6 @@ class WebController extends Controller
             $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
 
             $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
-
         } else {
             $formOneData = null;
             if ($two_status == true) {
