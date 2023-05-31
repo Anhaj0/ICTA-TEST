@@ -167,7 +167,7 @@
                                             <h5 class="pt-3 pb-3">
                                                 <span>{{ $formOneData == null ? '' : $formOneData->primary_purpose }}</span>
                                             </h5>
-                                            @if ($allFilesOne['files']['proposedSolutionFile'])
+                                            {{-- @if ($allFilesOne['files']['proposedSolutionFile'])
                                                 <div class="form-row pl-3 pr-3 mb-3">
                                                     <div class="input-group col-md-5 pr-3">
                                                         <a href="{{ url('/FileDownload' . '/' . $allFilesOne['files']['proposedSolutionFile'] . '/' . $allFilesOne['files']['proposedSolutionFilePath']) }}"
@@ -176,7 +176,7 @@
                                                                 style=""></i> &nbsp;Download Document </a>
                                                     </div>
                                                 </div>
-                                            @endif
+                                            @endif --}}
                                         </div>
                                     </div>
                                     <div class="row">
