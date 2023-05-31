@@ -721,7 +721,10 @@
                    resultsLayer.addMany([graphic1, graphic2]); // Add the graphics to the graphics layer
                });
 
-               view.goTo(results2.features);
+                view.goTo({
+                    target: results2.features,
+                    zoom: 10
+                });
 
            }
 
