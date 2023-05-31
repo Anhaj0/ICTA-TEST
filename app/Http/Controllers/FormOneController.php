@@ -1510,8 +1510,10 @@ class FormOneController extends Controller
                 ->where('institution_id', $institutionId)
                 ->where('system_name', $systemName )
                 ->where(function ($query) {
-                    $query->where('status', '!=', 2)
-                        ->where('moh_status', '!=', 2);
+                    $query->where('status', 2)
+                        ->where('moh_status', 2);
+//                    $query->where('status', '!=', 2)
+//                        ->where('moh_status', '!=', 2);
                 })->exists();
 
             if ($exists)
