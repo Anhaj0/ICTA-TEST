@@ -62,7 +62,7 @@
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Application 01 Listy</h3>
+                <h3 class="card-title">Application 01 List</h3>
               </div>
               <!-- /.card-header -->
               <div class="card-body">

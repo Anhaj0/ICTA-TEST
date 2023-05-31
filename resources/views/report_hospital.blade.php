@@ -457,21 +457,10 @@
                                             var formStatusText;
                                             var formStatusHospitalText;
 
-                                            if (form_status) {
-                                                formStatusText =
-                                                    'Form Status (MOH): ' + (form_status === 'all' ? 'N/A' : form_status);
-                                            } else {
-                                                formStatusText =
-                                                    'Form Status (MOH): N/A';
-                                            }
-
-                                            if (form_status_hospital) {
-                                                formStatusHospitalText =
-                                                    'Form Status (Hospital): ' + (form_status_hospital === 'all' ? 'N/A' : form_status_hospital);
-                                            } else {
-                                                formStatusHospitalText =
-                                                    'Form Status (Hospital): N/A';
-                                            }
+         
+                                            formStatusText = 'Form Status (MOH): ' + (form_status === 'all' ? 'ALL' : form_status);
+         
+                                            formStatusHospitalText = 'Form Status (Hospital): ' + (form_status_hospital === 'all' ? 'ALL' : form_status_hospital);
 
                                             // form_status === 'all' ? form_status.toUpperCase() : form_status
                                             console.log(form_status);
