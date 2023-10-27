@@ -25,7 +25,7 @@ return array(
     'App\\Http\\Middleware\\TrustHosts' => $baseDir . '/app/Http/Middleware/TrustHosts.php',
     'App\\Http\\Middleware\\TrustProxies' => $baseDir . '/app/Http/Middleware/TrustProxies.php',
     'App\\Http\\Middleware\\VerifyCsrfToken' => $baseDir . '/app/Http/Middleware/VerifyCsrfToken.php',
-    'App\\Mail\\Approvedapplication' => $baseDir . '/app/Mail/Approvedapplication.php',
+    'App\\Mail\\ApplicationStatus' => $baseDir . '/app/Mail/ApplicationStatus.php',
     'App\\Mail\\NewUserRegistration' => $baseDir . '/app/Mail/NewUserRegistration.php',
     'App\\Mail\\PasswordResetRequest' => $baseDir . '/app/Mail/PasswordResetRequest.php',
     'App\\Mail\\Pendingapplication' => $baseDir . '/app/Mail/Pendingapplication.php',

@@ -61,6 +61,11 @@
                 <input type="text" name="form_id" value="{{ $form_one_data->id }}" hidden>
                 <input type="text" name="form_two_id" id="form_two_id" value="{{ $form_one_data->form_two_id }}" hidden>
                 <div class="card-body">
+                    <div class="card-header header-padding" >
+                        <h2 class="card-title">
+                           &nbsp; Institution Data
+                        </h2>
+                    </div>
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
 
@@ -78,9 +83,9 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-
+                        <label class="form-lable col-md-12"><u>Health  Institution Location</u></label>
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude)</label
+                            <label> (Longitude)</label
                             >
                             <input
                                 type="text"
@@ -92,7 +97,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude)</label
+                            <label> (Latitude)</label
                             >
                             <input
                                 type="text"
@@ -105,11 +110,43 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Health Institution Location (Address)</label
+                            > (Address)</label
                             >
 
                             <input type="text" class="form-control" value="{{  $form_one_data->institution_location }}" readonly/>
                         </div>
+                        <div class="form-group col-md-3 pr-3">
+                            <label
+                            >No Of Health Care Workers</label
+                            >
+                            <input
+                                type="number"
+                                class="form-control"
+                                value="{{ $form_one_data->no_of_workers }}"
+                                name="no_of_workers"
+
+                            />
+                        </div>
+
+                        <div class="form-group col-md-3 pr-3">
+                            <label
+                            >Facilities of the Institution</label
+                            >
+                            <input
+                                type="number"
+                                class="form-control"
+                                value="{{ $form_one_data->no_of_facilities }}"
+                                name="no_of_facilities"
+
+                            />
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Summary of the Proposal
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -125,49 +162,6 @@
                                 readonly/>
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health Focus Area</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->focus_area}}"
-                                name="focus_area"
-
-                            />
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health System Category</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->system_category }}"
-                                name="system_category"
-
-                            />
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health System Challenges</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->system_challenges }}"
-                                name="system_challenges"
-
-                            />
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-3 pr-3">
                             <label >Version</label>
                             <input
@@ -191,31 +185,52 @@
                             />
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        {{-- <div class="form-group col-md-6 pr-3">
                             <label
-                            >No Of Health Care Workers</label
+                            >Health Focus Area</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
-                                value="{{ $form_one_data->no_of_workers }}"
-                                name="no_of_workers"
+                                value="{{ $form_one_data->focus_area}}"
+                                name="focus_area"
+
+                            />
+                        </div> --}}
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >What is the Health System Category?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ $form_one_data->system_category }}"
+                                name="system_category"
 
                             />
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-6 pr-3">
                             <label
-                            >No Of Facilities</label
+                            >What is the Digital Health Intervention</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
-                                value="{{ $form_one_data->no_of_facilities }}"
-                                name="no_of_facilities"
+                                value="{{ $form_one_data->system_challenges }}"
+                                name="system_challenges"
 
                             />
                         </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+
+
+
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -256,72 +271,10 @@
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"
-                        ><u>Details of Implementation</u></label
-                        >
-                        <div class="form-group col-md-6 pr-3">
-                            <label >Duration</label>
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="implementation_duration"
-                                value="{{ $form_one_data->implementation_duration }}"
-                                placeholder="Enter Duration"
-                                id="implementation_duration"
-                                onkeyup="check_dataset(id)"
-
-                            />
-                            @if ($errors->has('implementation_duration'))
-                                <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
-                            @endif
-                            <span id="span_implementation_duration" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label>Place/s implemented</label>
-
-                            <select onchange="places(this)" data-placeholder="Search and Select"
-                                    name="implemented_place" id="implemented_place" class="form-control select2bs4"
-                                    multiple>
-
-                                @for ($i = 0; $i < count($implemented_places); $i++)
-                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>
-                                        {{ $implemented_places[$i]->implemented_places }}</option>
-                                @endfor
-
-
-                            </select>
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>Outcome: (Please attach a detailed report)</label
-                            >
-                        </div>
-                    </div>
-
-                    @if (($allFiles3['files']['outcomeFile']))
-                        <div class="form-row pl-3 pr-3 mb-3">
-                            <div class="form-group col-md-6 pr-3">
-                                <a href="{{ url('/FileDownload'.'/'.$allFiles3['files']['outcomeFile']. '/'. $allFiles3['files']['outcomeFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Outcome Document </a>
-                            </div>
-                        </div>
-                    @endif
-
-                    <div class="form-row pl-3 pr-3" id="outcome_file_new">
-                        <div class="form-group col-md-5 pr-3">
-                            <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="outcome_file_new" >
-                                <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx files only, 5MB max file size)</label>
-                            </div>
-                            @if ($errors->has('outcome_file_new'))
-                                <span class="text-danger">{{ $errors->first('outcome_file_new') }}</span>
-                            @endif
-                        </div>
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of Implementation
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -374,6 +327,85 @@
                         </div>
                     </div>
 
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-6 pr-3">
+                            <label>Place/s implemented</label>
+
+                            <select onchange="places(this)" data-placeholder="Search and Select"
+                                    name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                    multiple>
+
+                                @for ($i = 0; $i < count($implemented_places); $i++)
+                                    <option value="{{$implemented_places[$i]->institution_id}},{{$implemented_places[$i]->implemented_places}}" selected>
+                                        {{ $implemented_places[$i]->implemented_places }}</option>
+                                @endfor
+
+
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of piloting
+                        </h2>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-6 pr-3">
+                            <label >Duration</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="implementation_duration"
+                                value="{{ $form_one_data->implementation_duration }}"
+                                placeholder="Enter Duration"
+                                id="implementation_duration"
+                                onkeyup="check_dataset(id)"
+
+                            />
+                            @if ($errors->has('implementation_duration'))
+                                <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
+                            @endif
+                            <span id="span_implementation_duration" class="text-danger"></span>
+                        </div>
+
+
+
+                    </div>
+
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>Outcome: (Please attach a detailed report)</label
+                            >
+                        </div>
+                    </div>
+
+                    @if (($allFiles3['files']['outcomeFile']))
+                        <div class="form-row pl-3 pr-3 mb-3">
+                            <div class="form-group col-md-6 pr-3">
+                                <a href="{{ url('/FileDownload'.'/'.$allFiles3['files']['outcomeFile']. '/'. $allFiles3['files']['outcomeFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Outcome Document </a>
+                            </div>
+                        </div>
+                    @endif
+
+                    <div class="form-row pl-3 pr-3" id="outcome_file_new">
+                        <div class="form-group col-md-5 pr-3">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="outcome_file_new" >
+                                <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+                            @if ($errors->has('outcome_file_new'))
+                                <span class="text-danger">{{ $errors->first('outcome_file_new') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+
+
 
                     <!--   <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -402,6 +434,13 @@
                         <span class="text-danger">{{ $errors->first('') }}</span>
                           @endif
                     </div> -->
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Users
+                        </h2>
+                    </div>
+
 
                     <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"
@@ -514,10 +553,14 @@
                         </div>
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of the developer
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-group col-md-12"
-                        ><u> Developer</u></label
-                        >
+
                         <label class="form-group col-md-12"> I hereby attest that all details provided above are true to my knowledge</label
                         >
                         <div class="form-group col-md-12 pr-3">
@@ -593,6 +636,12 @@
                         </div>
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Signatures of the Applicant/ Applicants
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label >Signatures of the developer and the applicant</label>
@@ -642,12 +691,10 @@
 
                         {{--                        </div>--}}
                     </div>
-                </div>
-                <div class="form-row pl-3 pr-3">
 
-                </div>
 
                 <div class="form-row pl-3 pr-3">
+                    <label class="form-lable col-md-12"><u>Applicant Details</u></label>
                     <div class="form-group col-md-6 pr-3">
                         <label>Name of the Applicant *</label>
                         <input
@@ -715,6 +762,7 @@
 
 
                 <div class="form-row pl-3 pr-3">
+                    <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
                     <div class="form-group col-md-6 pr-3">
                         <label
                         >Email of the Head of Institution: *</label
@@ -833,6 +881,7 @@
                 </div>
 
                 <div class="form-row pl-3 pr-3">
+                    <label class="form-lable col-md-12"><u>Status Update</u></label>
                     <div class="form-group col-md-6 pr-3">
                         <label>Institution Head Status Update Date</label>
                         <input
@@ -862,14 +911,14 @@
                     <?php      } else if($form_one_data->status == 2){ ?>
                     <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                    <?php } else {
+                    <?php } else { 
                         ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
 
                                                                                     } } ?>
                 </div>
 
-     </div>
                 <div class="form-row pl-3 pr-3">
+                    <label class="form-lable col-md-12"><u>MoH Verification</u></label>
                     <div class="form-group col-md-6 pr-3">
                         <label>MOH Status Update Date</label>
                         @if ($form_one_data->moh_updated)
@@ -923,8 +972,8 @@
 
 
                 </div>
-
-
+            </div>
+        </div>
             </form>
             <!-- /.card -->
         </div>

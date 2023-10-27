@@ -31,9 +31,9 @@
 
 
     {{-- map for select lat long in register modal --}}
-    
+
     <link rel="stylesheet" href="https://js.arcgis.com/4.25/esri/themes/light/main.css" />
-    
+
     <style type="text/css">
         .kbw-signature {
             width: 40%;
@@ -79,6 +79,12 @@
             -webkit-box-shadow: none;
             box-shadow: none;
             transition: unset;
+
+        }
+        .header-padding{
+
+            margin: 1rem;
+            background-color: rgb(25, 193, 235)!important;
 
         }
 

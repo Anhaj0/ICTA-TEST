@@ -97,12 +97,17 @@
             <form action={{ route('form.form_three_without_id') }} method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="card-body">
+                    <div class="card-header header-padding" >
+                        <h2 class="card-title">
+                           &nbsp; Institution Data
+                        </h2>
+                    </div>
                     <div class="form-row pl-3 pr-3">
                         <input name="form_two_id" id="form_two_id" value="{{ old('form_two_id') }}" hidden>
                         <div class="form-group col-md-6 pr-3">
 
                             <?php json_encode($allInstitutions); ?>
-                            <label>Health Institution Name (The institution you chose when user registering) *</label>
+                            <label>Health Institution Name * (The institution you chose when user registering)</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
                                 name="HIN">
                                 <option selected="selected" disabled>Select health institution Name</option>
@@ -147,9 +152,9 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-
+                        <label class="form-lable col-md-12"><u>Health  Institution Location</u></label>
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude) *</label>
+                            <label> (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
                                 placeholder="Enter Longitude" name="long" />
                             @if ($errors->has('long'))
@@ -158,7 +163,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude) *</label>
+                            <label>(Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
                                 value="{{ old('lat') }}" placeholder="Enter Latitude" />
                             @if ($errors->has('lat'))
@@ -170,7 +175,7 @@
                             value="{{ old('institution_name') }}">
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Health Institution Location (Address) *</label>
+                            <label>(Address) *</label>
 
                             <select class="form-control select2bs4" id="institution_location" style="width: 100%;"
                                 name="institution_location">
@@ -191,6 +196,36 @@
                         </div>
                     </div>
 
+                    <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-3 pr-3">
+                            <label>No Of Health Care Workers</label>
+                            <input type="number" class="form-control" name="no_of_workers"
+                                value="{{ old('no_of_workers') }}" placeholder="Enter No of health care workers" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_workers'))
+                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @endif
+                            <span id="span_no_of_workers" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-3 pr-3">
+                            <label>Facilities of the Institution</label>
+                            <input type="number" class="form-control" name="no_of_facilities"
+                                value="{{ old('no_of_facilities') }}" placeholder="Enter No of facilities"
+                                   id="no_of_facilities" onkeyup="check_number(id)"/>
+                            @if ($errors->has('no_of_facilities'))
+                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @endif
+                            <span id="span_no_of_facilities" class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Summary of the Proposal
+                        </h2>
+                    </div>
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
@@ -221,7 +256,7 @@
                                 for this Institution</span>
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                        {{-- <div class="form-group col-md-6 pr-3">
                             <label>Health Focus Area</label>
                             <input type="text" class="form-control" name="focus_area"
                                 value="{{ old('focus_area') }}"
@@ -231,16 +266,70 @@
                                 <span class="text-danger">{{ $errors->first('focus_area') }}</span>
                             @endif
                             <span id="span_focus_area" class="text-danger"></span>
-                        </div>
+                        </div> --}}
+
+                            <div class="form-group col-md-3 pr-3">
+                                <label>Version</label>
+                                <input type="number" class="form-control" name="version"
+                                    value="{{ old('version') }}" placeholder="Enter Version"/>
+                                @if ($errors->has('version'))
+                                    <span class="text-danger">{{ $errors->first('version') }}</span>
+                                @endif
+                            </div>
+
+                            <div class="form-group col-md-3 pr-3">
+                                <label>Release Year</label>
+                                <input type="text" class="form-control" name="release_year" id="datepicker"
+                                    value="{{ old('release_year') }}" placeholder="Enter Release Year"/>
+                                @if ($errors->has('release_year'))
+                                    <span class="text-danger">{{ $errors->first('release_year') }}</span>
+                                @endif
+                            </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label>Health System Category</label>
+                        {{-- <div class="form-group col-md-6 pr-3">
+                            <label>What is the Health System Category</label>
                             <input type="text" class="form-control" name="system_category"
                                 value="{{ old('system_category') }}"
-                                   placeholder="Enter Health system category.. Max length 255 characters"
+                                   placeholder=" ICT system that delivers one or more of the Digital Health Interventions.. Max length 255 characters"
                                    id="system_category" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_category'))
+                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
+                            @endif
+                            <span id="span_system_category" class="text-danger"></span>
+                        </div>  --}}
+                        <div class="form-group col-md-6 pr-3">
+                            <label for="system_category">What is the Health System Category?</label>
+                            <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
+                                <option selected="selected" disabled="disabled">Select Health System Category</option>
+                                <option value="Census, population information & data warehouse" {{ old('system_category') === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
+                                <option value="Civil registration & vital statistics"            {{ old('system_category') === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
+                                <option value="Client applications"                              {{ old('system_category') === 'Client applications' ? 'selected' : '' }}>Client applications</option>
+                                <option value="Client communication systems"                     {{ old('system_category') === 'Client communication systems' ? 'selected' : '' }}>Client communication systems</option>
+                                <option value="Clinical terminology & classifications"          {{ old('system_category') === 'Clinical terminology & classifications' ? 'selected' : '' }}>Clinical terminology & classifications</option>
+                                <option value="Community-based information system"               {{ old('system_category') === 'Community-based information system' ? 'selected' : '' }}>Community-based information system</option>
+                                <option value="Data interchange interoperability and accessibility" {{ old('system_category') === 'Data interchange interoperability and accessibility' ? 'selected' : '' }}>Data interchange interoperability and accessibility</option>
+                                <option value="Electronic medical record"                       {{ old('system_category') === 'Electronic medical record' ? 'selected' : '' }}>Electronic medical record</option>
+                                <option value="Emergency response systemI"                       {{ old('system_category') === 'Emergency response system' ? 'selected' : '' }}>Emergency response system</option>
+                                <option value="Environmental monitoring system"                {{ old('system_category') === 'Environmental monitoring system' ? 'selected' : '' }}>Environmental monitoring system</option>
+                                <option value="Facility management information system"           {{ old('system_category') === 'Facility management information system' ? 'selected' : '' }}>Facility management information system</option>
+                                <option value="Geographic information system (GIS)"              {{ old('system_category') === 'Geographic information system (GIS)' ? 'selected' : '' }}>Geographic information system (GIS)</option>
+                                <option value="Health finance & insurance information system"   {{ old('system_category') === 'Health finance & insurance information system' ? 'selected' : '' }}>Health finance & insurance information system</option>
+                                <option value="Health management information system (HMIS)"      {{ old('system_category') === 'Health management information system (HMIS)' ? 'selected' : '' }}>Health management information system (HMIS)</option>
+                                <option value="Human resource information system"                {{ old('system_category') === 'Human resource information system' ? 'selected' : '' }}>Human resource information system</option>
+                                <option value="Identification registries and directories*"       {{ old('system_category') === 'Identification registries and directories' ? 'selected' : '' }}>Identification registries and directories</option>
+                                <option value="Knowledge management system"                     {{ old('system_category') === 'Knowledge management system' ? 'selected' : '' }}>Knowledge management system</option>
+                                <option value="Laboratory & diagnostics information system"     {{ old('system_category') === 'Laboratory & diagnostics information system' ? 'selected' : '' }}>Laboratory & diagnostics information system</option>
+                                <option value="Learning & training system"                       {{ old('system_category') === 'Learning & training system' ? 'selected' : '' }}>Learning & training system</option>
+                                <option value="Logistics management information system (LMIS)"   {{ old('system_category') === 'Logistics management information system (LMIS)' ? 'selected' : '' }}>Logistics management information system (LMIS)</option>
+                                <option value="Pharmacy information system"                     {{ old('system_category') === 'Pharmacy information system' ? 'selected' : '' }}>Pharmacy information system</option>
+                                <option value="Public health and disease surveillance system"    {{ old('system_category') === 'Public health and disease surveillance system' ? 'selected' : '' }}>Public health and disease surveillance system</option>
+                                <option value="Research information system"                      {{ old('system_category') === 'Research information system' ? 'selected' : '' }}>Research information system</option>
+                                <option value="Shared Health Record & health information repositories" {{ old('system_category') === 'Shared Health Record & health information repositories' ? 'selected' : '' }}>Shared Health Record & health information repositories</option>
+                                <option value="Telemedicine"                                     {{ old('system_category') === 'Telemedicine' ? 'selected' : '' }}>Telemedicine</option>
+
+                            </select>
                             @if ($errors->has('system_category'))
                                 <span class="text-danger">{{ $errors->first('system_category') }}</span>
                             @endif
@@ -248,57 +337,17 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label>Health System Challenges</label>
+                            <label>What is the Digital Health Intervention</label>
                             <input type="text" class="form-control" id="system_challenges"
                                 name="system_challenges" value="{{ old('system_challenges') }}"
-                                   placeholder="Enter Health system challenges.. Max length 255 characters"
+                                   placeholder="Enter Digital Health Intervention?.. Max length 255 characters"
                                    id="system_challenges" onkeyup="check_dataset(id)"/>
                             @if ($errors->has('system_challenges'))
                                 <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
                             @endif
                             <span id="span_system_challenges" class="text-danger"></span>
                         </div>
-                    </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-3 pr-3">
-                            <label>Version</label>
-                            <input type="number" class="form-control" name="version"
-                                value="{{ old('version') }}" placeholder="Enter Version"/>
-                            @if ($errors->has('version'))
-                                <span class="text-danger">{{ $errors->first('version') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="form-group col-md-3 pr-3">
-                            <label>Release Year</label>
-                            <input type="text" class="form-control" name="release_year" id="datepicker"
-                                value="{{ old('release_year') }}" placeholder="Enter Release Year"/>
-                            @if ($errors->has('release_year'))
-                                <span class="text-danger">{{ $errors->first('release_year') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="form-group col-md-3 pr-3">
-                            <label>No Of Health Care Workers</label>
-                            <input type="number" class="form-control" name="no_of_workers"
-                                value="{{ old('no_of_workers') }}" placeholder="Enter No of health care workers" onkeyup="check_number(id)"/>
-                            @if ($errors->has('no_of_workers'))
-                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
-                            @endif
-                            <span id="span_no_of_workers" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group col-md-3 pr-3">
-                            <label>No Of Facilities</label>
-                            <input type="number" class="form-control" name="no_of_facilities"
-                                value="{{ old('no_of_facilities') }}" placeholder="Enter No of facilities"
-                                   id="no_of_facilities" onkeyup="check_number(id)"/>
-                            @if ($errors->has('no_of_facilities'))
-                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
-                            @endif
-                            <span id="span_no_of_facilities" class="text-danger"></span>
-                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -338,21 +387,54 @@
                         </div>
                     </div> --}}
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of Implementation
+                        </h2>
+                    </div>
+
+
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"><u>Details of Implementation</u></label>
-                        <div class="form-group col-md-6 pr-3">
-                            <label>Duration</label>
-                            <input type="text" class="form-control" name="implementation_duration"
-                                value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
-                                id="implementation_duration" onkeyup="check_dataset(id)" />
-                            @if ($errors->has('implementation_duration'))
-                                <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
+                        <label class="form-lable col-md-12">Geographic Scope of the project</label>
+
+                            <div class="form-group col-md-4">
+                                <div class="icheck-primary d-inline">
+                                    <input type="radio" id="geographic_scope" name="geographic_scope" value="National"
+                                        {{ old('geographic_scope') == 'National' ? 'checked' : '' }}>
+                                    <label class="form-check-label">National</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <div class="icheck-primary d-inline">
+                                    <input type="radio" id="geographic_scope" name="geographic_scope"
+                                        value="Sub National"{{ old('geographic_scope') == 'Sub National' ? 'checked' : '' }}>
+                                    <label class="form-check-label">Sub National</label>
+                                </div>
+                            </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution
+                                is to be
+                                implemented. (Please attach a detailed list if applicable)</label>
+                            <div class="custom-file col-md-5 pr-3">
+                                <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
+                                <input type="file" class="custom-file-input" name="implemented_details"
+                                    id="implemented_details">
+                                <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF or
+                                    .docx files only, 5MB max file size)</label>
+
+                            </div>
+                            <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
+                            @if ($errors->has('implemented_details'))
+                                <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
                             @endif
-                            <span id="span_implementation_duration" class="text-danger"></span>
-
                         </div>
-                        <br>
+                    </div>
 
+                    <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label>Place/s implemented</label><br>
 
@@ -417,6 +499,25 @@
 
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of piloting
+                        </h2>
+                    </div>
+
+                    <div class="form-row pr-3 pl-3">
+                        <div class="form-group col-md-6 pr-3">
+                            <label>Duration</label>
+                            <input type="text" class="form-control" name="implementation_duration"
+                                value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
+                                id="implementation_duration" onkeyup="check_dataset(id)" />
+                            @if ($errors->has('implementation_duration'))
+                                <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
+                            @endif
+                            <span id="span_implementation_duration" class="text-danger"></span>
+                        </div>
+                    </div>
+
                     <div class="form-row pr-3 pl-3">
                         <label>Outcome: (Please attach a detailed report)</label>
                         <div class="form-group col-md-12 pr-3">
@@ -433,46 +534,11 @@
                             @endif
                         </div>
                     </div>
-                    <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12">Geographic Scope of the project</label>
-                    </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="geographic_scope" name="geographic_scope" value="National"
-                                    {{ old('geographic_scope') == 'National' ? 'checked' : '' }}>
-                                <label class="form-check-label">National</label>
-                            </div>
-                        </div>
-
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="geographic_scope" name="geographic_scope"
-                                    value="Sub National"{{ old('geographic_scope') == 'Sub National' ? 'checked' : '' }}>
-                                <label class="form-check-label">Sub National</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution
-                                is to be
-                                implemented. (Please attach a detailed list if applicable)</label>
-                            <div class="custom-file col-md-5 pr-3">
-                                <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
-                                <input type="file" class="custom-file-input" name="implemented_details"
-                                    id="implemented_details">
-                                <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF or
-                                    .docx files only, 5MB max file size)</label>
-
-                            </div>
-                            <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
-                            @if ($errors->has('implemented_details'))
-                                <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                            @endif
-                        </div>
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Users
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -567,8 +633,13 @@
                         </div>
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of the developer
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-group col-md-12"><u> Developer</u></label>
                         <label class="form-group col-md-12"> I hereby attest that all details provided above are true
                             to my knowledge</label>
                         <div class="form-group col-md-12 pr-3">
@@ -607,7 +678,56 @@
                         </div>
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Signatures of the Applicant/ Applicants
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>Signatures of the developer and the applicant</label>
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    I/we/The company hereby attest that all details provided above are true to
+                                    my/our/company’s
+                                    knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion,
+                                    to decide on
+                                    applications for enlisting and/ or verification of electronic health information
+                                    systems and the
+                                    Ministry of Health shall not be liable for any loss whatsoever to me/us/the company
+                                    by reason of
+                                    any such decision made.
+                                    <br /><br />
+                                    Similarly, if my/our/company’s conduct violates any policies, regulations or
+                                    procedures of the
+                                    Ministry of Health, I/we/the company understand that enlisting status and/ or the
+                                    verification status
+                                    of the concerned health information system may be withdrawn, at the sole discretion
+                                    of the
+                                    Ministry.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <input type="radio" id="user_agree" value="agree" name="user_agree">
+                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                                {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+
+                            @if ($errors->has('user_agree'))
+                                <span class="text-danger">You need to accept the agreement</span>
+                            @endif
+                            <!-- Need To Add Digital Signature -->
+
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12"><u>Applicant Details</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label>Name of the Applicant *</label>
                             <input type="text" class="form-control" name="applicant_name"
@@ -660,6 +780,7 @@
 
 
                     <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label>Email of the Head of Institution: *</label>
                             <input type="email" class="form-control" value="{{ old('email_of_head') }}"
@@ -681,52 +802,13 @@
                             @endif
                         </div>
                     </div>
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>Signatures of the developer and the applicant</label>
-                            <ul class="list-group">
-                                <li class="list-group-item">
-                                    I/we/The company hereby attest that all details provided above are true to
-                                    my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves the right, in its sole discretion,
-                                    to decide on
-                                    applications for enlisting and/ or verification of electronic health information
-                                    systems and the
-                                    Ministry of Health shall not be liable for any loss whatsoever to me/us/the company
-                                    by reason of
-                                    any such decision made.
-                                    <br /><br />
-                                    Similarly, if my/our/company’s conduct violates any policies, regulations or
-                                    procedures of the
-                                    Ministry of Health, I/we/the company understand that enlisting status and/ or the
-                                    verification status
-                                    of the concerned health information system may be withdrawn, at the sole discretion
-                                    of the
-                                    Ministry.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
-                                {{ session('user_category') }} ) of {{ session('institute') }} *</label>
-
-                            @if ($errors->has('user_agree'))
-                                <span class="text-danger">You need to accept the agreement</span>
-                            @endif
-                            <!-- Need To Add Digital Signature -->
-
-                        </div>
-                    </div>
                     <div class="form-row pl-3 pr-3">
                         @if ($errors->has('signed'))
                             <span class="text-danger">{{ $errors->first('signed') }}</span>
                         @endif
                     </div>
+
 
                     <div class="card-footer">
                         <button type="submit" id="submitbtn" class="btn btn-primary">

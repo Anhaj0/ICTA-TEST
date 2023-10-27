@@ -64,6 +64,11 @@
                 @csrf
                 <input type="text" name="form_id" value="{{ $form_one_data->id }}" hidden>
                 <div class="card-body">
+                    <div class="card-header header-padding" >
+                        <h2 class="card-title">
+                           &nbsp; Institution Data
+                        </h2>
+                    </div>
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
 
@@ -82,9 +87,9 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-
+                        <label class="form-lable col-md-12"><u>Health  Institution Location</u></label>
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Longitude) *</label
+                            <label> (Longitude) *</label
                             >
                             <input
                                 type="text"
@@ -99,7 +104,7 @@
                         </div>
 
                         <div class="form-group col-md-3 pr-3">
-                            <label>Health Institution Location (Latitude) *</label
+                            <label> (Latitude) *</label
                             >
                             <input
                                 type="text"
@@ -115,12 +120,51 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Health Institution Location (Address) *</label
+                            > (Address) *</label
                             >
 
                             <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
 
                         </div>
+
+                        <div class="form-group col-md-3 pr-3">
+                            <label
+                            >No Of Health Care Workers</label
+                            >
+                            <input
+                                type="number"
+                                class="form-control"
+                                value="{{ old("no_of_workers", $form_one_data->no_of_workers) }}"
+                                name="no_of_workers"
+
+                            />
+                            @if ($errors->has('no_of_workers'))
+                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @endif
+                        </div>
+
+                        <div class="form-group col-md-3 pr-3">
+                            <label
+                            >Facilities of the Institution</label
+                            >
+                            <input
+                                type="number"
+                                class="form-control"
+                                value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
+                                name="no_of_facilities"
+
+                            />
+                            @if ($errors->has('no_of_facilities'))
+                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @endif
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Summary of the Proposal
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -142,59 +186,6 @@
 
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health Focus Area</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ old("focus_area", $form_one_data->focus_area)}}"
-                                name="focus_area"
-
-                            />
-                            @if ($errors->has('focus_area'))
-                                <span class="text-danger">{{ $errors->first('focus_area') }}</span>
-                            @endif
-
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health System Category</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ old("system_category", $form_one_data->system_category) }}"
-                                name="system_category"
-
-                            />
-                            @if ($errors->has('system_category'))
-                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Health System Challenges</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
-                                name="system_challenges"
-
-                            />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-3 pr-3">
                             <label >Version</label>
                             <input
@@ -224,35 +215,60 @@
                             @endif
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        {{-- <div class="form-group col-md-6 pr-3">
                             <label
-                            >No Of Health Care Workers</label
+                            >Health Focus Area</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
-                                value="{{ old("no_of_workers", $form_one_data->no_of_workers) }}"
-                                name="no_of_workers"
+                                value="{{ old("focus_area", $form_one_data->focus_area)}}"
+                                name="focus_area"
 
                             />
-                            @if ($errors->has('no_of_workers'))
-                                <span class="text-danger">{{ $errors->first('no_of_workers') }}</span>
+                            @if ($errors->has('focus_area'))
+                                <span class="text-danger">{{ $errors->first('focus_area') }}</span>
                             @endif
+
+                        </div> --}}
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-6 pr-3">
+                            <label class="form-lable col-md-12"
+                            >The Primary Purpose Of the Solution</label
+                            >
+                            <div class="form-group col-md-4">
+                                <div class="icheck-primary d-inline">
+                                    <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose" {{( old("primary_purpose", $form_one_data->primary_purpose) == 'Academic(Research)') ? 'checked' : ''}}>
+                                    <label class="form-check-label"
+                                    >Academic (Research)</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <div class="icheck-primary d-inline">
+                                    <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose" {{(old("primary_purpose", $form_one_data->primary_purpose) == 'Operational') ? 'checked' : ''}}>
+                                    <label class="form-check-label">Operational</label>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+
+                        <div class="form-group col-md-6 pr-3">
                             <label
-                            >No Of Facilities</label
+                            >What is the Digital Health Intervention</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
-                                value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
-                                name="no_of_facilities"
+                                value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
+                                name="system_challenges"
 
                             />
-                            @if ($errors->has('no_of_facilities'))
-                                <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
                             @endif
                         </div>
                     </div>
@@ -275,22 +291,117 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"
-                        >The Primary Purpose Of the Solution</label
-                        >
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose" {{( old("primary_purpose", $form_one_data->primary_purpose) == 'Academic(Research)') ? 'checked' : ''}}>
-                                <label class="form-check-label"
-                                >Academic (Research)</label>
-                            </div>
+
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >What are the Health System Challenges addressed by
+                                the Digital Health Intervention?</label
+                            >
+                            <input
+                            type="text-"
+                            class="form-control"
+                            name="proposal_intervention"
+                            value="{{ $form_one_data->proposal_intervention }}"
+                            placeholder="Enter Your Answer"
+                          />
+                            {{-- <textarea class="form-control"  name="proposal_intervention" rows="5" placeholder="Enter ..." >{{ old("proposal_intervention", $form_one_data->proposal_intervention) }}</textarea> --}}
+                            @if ($errors->has('proposal_intervention'))
+                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            @endif
                         </div>
 
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose" {{(old("primary_purpose", $form_one_data->primary_purpose) == 'Operational') ? 'checked' : ''}}>
-                                <label class="form-check-label">Operational</label>
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >What is the Health System Category?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ old("system_category", $form_one_data->system_category) }}"
+                                name="system_category"
+
+                            />
+                            @if ($errors->has('system_category'))
+                                <span class="text-danger">{{ $errors->first('system_category') }}</span>
+                            @endif
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Proposed Solution Details
+                        </h2>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label
+                            >Proposed Solution</label
+                            >
+                            <textarea class="form-control" name="proposed_solution"  rows="5" placeholder="Enter ..." >{{ old("proposed_solution", $form_one_data->proposed_solution) }}</textarea>
+                            @if ($errors->has('proposed_solution'))
+                                <span class="text-danger">{{ $errors->first('proposed_solution') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label
+                            >If existing solutions are available for the same
+                                scope, rationale of the proposed solution (Attach
+                                separate sheets if needed)</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ old("rationale_of_proposed_solution", $form_one_data->rationale_of_proposed_solution) }}"
+                                name="rationale_of_proposed_solution"
+
+                            />
+                            @if ($errors->has('rationale_of_proposed_solution'))
+                                <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    @if (($allFiles['files']['proposedSolutionFile']))
+                        <div class="form-row pl-3 pr-3 mb-3">
+                            <div class="input-group col-md-5 pr-3">
+                                <a href="{{ url('/FileDownload'.'/'.$allFiles['files']['proposedSolutionFile']. '/'. $allFiles['files']['proposedSolutionFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Document </a>
                             </div>
+                        </div>
+                    @endif
+
+                    <div class="form-row form-row pl-3 pr-3">
+                        <div class="form-group col-md-5 pr-3">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" id="rationale_of_proposed_solution_file">
+                                <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+                            <div style="padding-top: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
+                            @if ($errors->has('rationale_of_proposed_solution_file_new'))
+                                <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What other system do you interoperate with?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{old("other_systems", $form_one_data->other_systems) }}"
+                                name="other_systems"
+
+                            />
+                            @if ($errors->has('other_systems'))
+                                <span class="text-danger">{{ $errors->first('other_systems') }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -398,97 +509,23 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"
-                        ><u>Summary of the proposal</u></label
-                        >
+                        <label class="form-lable col-md-12"><u>Standards</u></label>
                         <div class="form-group col-md-12 pr-3">
-                            <label
-                            >What are the Health System Challenges addressed by
-                                the Digital Health Intervention?</label
-                            >
-                            <textarea class="form-control"  name="proposal_intervention" rows="5" placeholder="Enter ..." >{{ old("proposal_intervention", $form_one_data->proposal_intervention) }}</textarea>
-                            @if ($errors->has('proposal_intervention'))
-                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            <label> Data Standards?</label>
+                            <input type="text" class="form-control" name="data_standards"
+                                   value="{{ old('data_standards') }}" placeholder="Enter Your Answer"
+                                   id="data_standards" onkeyup="check_dataset(id)" />
+                            @if ($errors->has('data_standards'))
+                                <span class="text-danger">{{ $errors->first('data_standards') }}</span>
                             @endif
+                            <span id="span_data_standards" class="text-danger"></span>
                         </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >Proposed Solution</label
-                            >
-                            <textarea class="form-control" name="proposed_solution"  rows="5" placeholder="Enter ..." >{{ old("proposed_solution", $form_one_data->proposed_solution) }}</textarea>
-                            @if ($errors->has('proposed_solution'))
-                                <span class="text-danger">{{ $errors->first('proposed_solution') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label
-                            >If existing solutions are available for the same
-                                scope, rationale of the proposed solution (Attach
-                                separate sheets if needed)</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ old("rationale_of_proposed_solution", $form_one_data->rationale_of_proposed_solution) }}"
-                                name="rationale_of_proposed_solution"
-
-                            />
-                            @if ($errors->has('rationale_of_proposed_solution'))
-                                <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    @if (($allFiles['files']['proposedSolutionFile']))
-                        <div class="form-row pl-3 pr-3 mb-3">
-                            <div class="input-group col-md-5 pr-3">
-                                <a href="{{ url('/FileDownload'.'/'.$allFiles['files']['proposedSolutionFile']. '/'. $allFiles['files']['proposedSolutionFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Document </a>
-                            </div>
-                        </div>
-                    @endif
-
-                    <div class="form-row form-row pl-3 pr-3">
-                        <div class="form-group col-md-5 pr-3">
-                            <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="rationale_of_proposed_solution_file_new" id="rationale_of_proposed_solution_file">
-                                <label class="custom-file-label" for="customFile">Choose proposed solution (.PDF or .docx files only, 5MB max file size)</label>
-                            </div>
-                            <div style="padding-top: 10px"><label id="clear_proposed_solution_file" class="btn btn-danger">Clear</label></div>
-                            @if ($errors->has('rationale_of_proposed_solution_file_new'))
-                                <span class="text-danger">{{ $errors->first('rationale_of_proposed_solution_file_new') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label
-                            >What other system do you interoperate with?</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{old("other_systems", $form_one_data->other_systems) }}"
-                                name="other_systems"
-
-                            />
-                            @if ($errors->has('other_systems'))
-                                <span class="text-danger">{{ $errors->first('other_systems') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label
-                            >What information security standards does your
-                                digital health project use?</label
+                            >Security Standards?</label
                             >
                             <input
                                 type="text"
@@ -501,6 +538,12 @@
                                 <span class="text-danger">{{ $errors->first('security_standards') }}</span>
                             @endif
                         </div>
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Proposed Implementation
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -523,97 +566,54 @@
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3 mb-3">
-                        <label class="form-lable col-md-12"
-                        ><u>Copyright Details</u></label
-                        >
-                        <label class="form-lable col-md-12"
-                        >Licensing Type * :</label
-                        >
-                        @if (($allFiles['files']['licenFile']))
-                            <div class="input-group col-md-5 pr-3">
-                                <a href="{{ url('/FileDownload'.'/'.$allFiles['files']['licenFile']. '/'. $allFiles['files']['licenFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;&nbsp;Download Licensing Document </a>
-                            </div>
-                        @endif
-                        <!--  <div class="input-group col-md-5 pr-3">
-                          <input type="file" id="licensing_type_file" name="licensing_type_file" class="form-control" style="display:"/>
-                        </div> -->
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of piloting
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="No Licensing" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'No Licensing') ? 'checked' : ''}}>
-                                <label class="form-check-label">No Licensing</label>
-                            </div>
-                        </div>
 
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Commercial" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Commercial') ? 'checked' : ''}}>
-                                <label class="form-check-label">Commercial</label>
-                            </div>
-                        </div>
-                    </div>
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >Institutions where the system is piloted</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="piloted_institution"
+                                value="{{old("piloted_institution", $form_one_data->piloted_institution) }}"
+                                placeholder="Enter Institutions"
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Freemium" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Freemium') ? 'checked' : ''}}>
-                                <label class="form-check-label">Freemium</label>
-                            </div>
-                        </div>
-
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Public Domain" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Public Domain') ? 'checked' : ''}}>
-                                <label class="form-check-label">Public Domain</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Non-protective Free and Open Source Software" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Non-protective Free and Open Source Software') ? 'checked' : ''}}>
-                                <label class="form-check-label">Non-protective Free and Open Source Software</label>
-                            </div>
-                        </div>
-
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="protective Free and Open Source Software" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'protective Free and Open Source Software') ? 'checked' : ''}}>
-                                <label class="form-check-label">Protective Free and Open Source Software</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="icheck-primary d-inline">
-                                <input type="radio" id="licensing_type"  value="Owned by an entity of GoSL" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Owned by an entity of GoSL') ? 'checked' : ''}}>
-                                <label class="form-check-label">Owned by an entity of GoSL</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        @if ($errors->has('licensing_type'))
-                            <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
-                        @endif
-                    </div>
-
-                    <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
-                        <div class="form-group col-md-5 pr-3">
-                            <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="licensing_type_file_new" id="licensing_type_file">
-                                <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
-                            </div>
-                            <div style="padding-top: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
-                            @if ($errors->has('licensing_type_file_new'))
-                                <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
+                            />
+                            @if ($errors->has('piloted_institution'))
+                                <span class="text-danger">{{ $errors->first('piloted_institution') }}</span>
                             @endif
                         </div>
+
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >Duration</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="piloting_duration"
+                                value="{{ old("piloting_duration", $form_one_data->piloting_duration) }}"
+                                placeholder="Enter Principal Duration"
+
+                            />
+                            @if ($errors->has('piloting_duration'))
+                                <span class="text-danger">{{ $errors->first('piloting_duration') }}</span>
+                            @endif
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Ownership Details
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -709,235 +709,185 @@
 
                     @endif
 
-
-                    <!--************ START OF NEW FORM ELIMENTS **************** -->
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Copyright Details
+                        </h2>
+                    </div>
 
                     <div class="form-row pl-3 pr-3 mb-3">
                         <label class="form-lable col-md-12"
-                        ><u>Details of the developer</u></label
+                        >Licensing Type * :</label
                         >
-                        <label class="form-lable col-md-12">Name</label>
-                        <div class="input-group col-md-12 pr-3">
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="developer_name"
-                                value="{{ old("developer_name", $form_one_data->developer_name) }}"
-                                placeholder="Enter Developer Name"
+                        @if (($allFiles['files']['licenFile']))
+                            <div class="input-group col-md-5 pr-3">
+                                <a href="{{ url('/FileDownload'.'/'.$allFiles['files']['licenFile']. '/'. $allFiles['files']['licenFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;&nbsp;Download Licensing Document </a>
+                            </div>
+                        @endif
+                        <!--  <div class="input-group col-md-5 pr-3">
+                          <input type="file" id="licensing_type_file" name="licensing_type_file" class="form-control" style="display:"/>
+                        </div> -->
+                    </div>
 
-                            />
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="No Licensing" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'No Licensing') ? 'checked' : ''}}>
+                                <label class="form-check-label">No Licensing</label>
+                            </div>
                         </div>
-                        @if ($errors->has('developer_name'))
-                            <span class="text-danger">{{ $errors->first('developer_name') }}</span>
+
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="Commercial" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Commercial') ? 'checked' : ''}}>
+                                <label class="form-check-label">Commercial</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="Freemium" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Freemium') ? 'checked' : ''}}>
+                                <label class="form-check-label">Freemium</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="Public Domain" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Public Domain') ? 'checked' : ''}}>
+                                <label class="form-check-label">Public Domain</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="Non-protective Free and Open Source Software" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Non-protective Free and Open Source Software') ? 'checked' : ''}}>
+                                <label class="form-check-label">Non-protective Free and Open Source Software</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="protective Free and Open Source Software" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'protective Free and Open Source Software') ? 'checked' : ''}}>
+                                <label class="form-check-label">Protective Free and Open Source Software</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="icheck-primary d-inline">
+                                <input type="radio" id="licensing_type"  value="Owned by an entity of GoSL" name="licensing_type" {{(old("licensing_type", $form_one_data->licensing_type) == 'Owned by an entity of GoSL') ? 'checked' : ''}}>
+                                <label class="form-check-label">Owned by an entity of GoSL</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        @if ($errors->has('licensing_type'))
+                            <span class="text-danger">{{ $errors->first('licensing_type') }}</span>
                         @endif
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Contact Number</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="developer_contact"
-                                value="{{ old("developer_contact", $form_one_data->developer_contact) }}"
-                                placeholder="0771234567 (10 Digits Only)"
-                                maxlength="10"
-
-                            />
-                            @if ($errors->has('developer_contact'))
-                                <span class="text-danger">{{ $errors->first('developer_contact') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Contact Email</label
-                            >
-                            <input
-                                type="email"
-                                class="form-control"
-                                name="developer_email"
-                                value="{{old("developer_email", $form_one_data->developer_email) }}"
-                                placeholder="Enter Developer Email"
-
-                            />
-                            @if ($errors->has('developer_email'))
-                                <span class="text-danger">{{ $errors->first('developer_email') }}</span>
+                    <div class="form-row form-row pl-3 pr-3" id="licensing_new_file">
+                        <div class="form-group col-md-5 pr-3">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" name="licensing_type_file_new" id="licensing_type_file">
+                                <label class="custom-file-label" for="customFile">Choose Licensing Type (.PDF or .docx files only, 5MB max file size)</label>
+                            </div>
+                            <div style="padding-top: 10px"><label id="clear_licensing_type_file" class="btn btn-danger">Clear</label></div>
+                            @if ($errors->has('licensing_type_file_new'))
+                                <span class="text-danger">{{ $errors->first('licensing_type_file_new') }}</span>
                             @endif
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12">Please enlist the names/emails of the Team Members</label>
-                        <label class="form-lable col-md-12"><u>Principal contact (Mandatory)</u></label>
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Contact Number</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="principal_contact"
-                                value="{{old("principal_contact", $form_one_data->principal_contact) }}"
-                                placeholder="0771234567 (10 Digits Only)"
-                                maxlength="10"
-
-                            />
-                            @if ($errors->has('principal_contact'))
-                                <span class="text-danger">{{ $errors->first('principal_contact') }}</span>
-                            @endif
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Email</label
-                            >
-                            <input
-                                type="email"
-                                class="form-control"
-                                name="principal_email"
-                                value="{{ old("principal_email", $form_one_data->principal_email) }}"
-                                placeholder="Enter Principal Email"
-
-                            />
-                            @if ($errors->has('principal_email'))
-                                <span class="text-danger">{{ $errors->first('principal_email') }}</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Need to Add Other Team Members -->
-
-                    <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"><u>Other Team Members</u></label>
-
-                        <div class="card col-md-8 pl-3 pr-3 mt-2 mb-2">
-                              <div class="card-header" style="">
-                                <div class="form-row pl-3 pr-3 mt-3">
-                                    <div class="form-group col-md-5 pr-3" >
-                                        <input
-                                          type="text"
-                                          class="form-control"
-                                          id="name"
-                                          name="developer"
-                                          placeholder="Enter Developer Name"
-                                        />
-                                      </div>
-
-                                      <div class="form-group col-md-5 pr-3">
-                                        <input
-                                          type="email"
-                                          class="form-control"
-                                          id="email"
-                                          name="email"
-                                          placeholder="Enter Developer Email"
-                                        />
-                                          <span id="emailError" class="text-danger" style="display: none;">Invalid email format.</span>
-                                      </div>
-
-                                      <div class="form-group col-md-2 pr-3">
-                                            <input type="button" id="add" class="btn btn-primary"  value="Add Developer"/>
-
-                                        </div>
-                                </div>
-                            </div>
-
-                            <div class="card-header " id="cardBody">
-                                <div class="table-responsive">
-
-                                    <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
-                                        <thead class="bg-primary">
-                                        <tr>
-                                            <th>Select</th>
-                                            <th>Developer Name</th>
-                                            <th>Developer Email</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody >
-                                        @foreach($form_two_developer as $dev)
-                                            <tr>
-                                                <td><input type='checkbox' id='devChecked' name='select'></td>
-                                                <td>{{ $dev->member_name }}</td>
-                                                <td>{{ $dev->member_email }}</td>
-                                            </tr>
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                                <div class="form-row pl-2 pr-3 mt-3">
-                                     <input type="button" id="delete" class="btn btn-danger" value="Remove Developer From Team"/>
-                                </div>
-
-                            </div>
-
-                        </div>
-
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; User Category
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3 pt-2">
                         <label class="form-lable col-md-12"
-                        >Front user category of the proposing system</label
+                          >Front user category of the proposing system</label
                         >
                         <div class="form-group col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" {{ (($userCategories["UserCate"]['user_category_01'] == 'Medical Administrators') ? 'checked' : '') }} />
-                                <label class="form-check-label"
-                                >Medical Administrators</label
-                                >
-                            </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="user_category_01" value="Medical Administrators" {{ (($userCategories["UserCate"]['user_category_01'] == 'Medical Administrators') ? 'checked' : '') }} />
+                            <label class="form-check-label"
+                              >Medical Administrators</label
+                            >
+                          </div>
                         </div>
 
                         <div class="form-group col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" {{ (($userCategories["UserCate"]['user_category_02'] == 'Clinicians') ? 'checked' : '') }}/>
-                                <label class="form-check-label">Clinicians</label>
-                            </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="user_category_02" value="Clinicians" {{ (($userCategories["UserCate"]['user_category_02'] == 'Clinicians') ? 'checked' : '') }}/>
+                            <label class="form-check-label">Clinicians</label>
+                          </div>
                         </div>
+                      </div>
+
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" {{ (($userCategories["UserCate"]['user_category_03'] == 'Nurses') ? 'checked' : '') }}/>
+                            <label class="form-check-label">Nurses</label>
+                          </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_04'] == 'Paramedical professions supplementary to medicine') ? 'checked' : '') }}/>
+                            <label class="form-check-label"
+                              >Paramedical professions supplementary to
+                              medicine</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
+                            <label class="form-check-label"
+                              >Other</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      @if ($userCategories["UserCate"]['user_category_05'])
+
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-5 pr-3">
+                          <label
+                            >Other (Please Specify)</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control"
+                            name="user_category_05"
+                            value="{{ $userCategories["UserCate"]['user_category_05'] }}"
+
+                          />
+                            @if ($errors->has('user_category_05'))
+                                <span class="text-danger">{{ $errors->first('user_category_05') }}</span>
+                            @endif
+                        </div>
+                      </div>
+                      @endif
+
+                      <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Deliverables
+                        </h2>
                     </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_03" value="Nurses" {{ (($userCategories["UserCate"]['user_category_03'] == 'Nurses') ? 'checked' : '') }}/>
-                                <label class="form-check-label">Nurses</label>
-                            </div>
-                        </div>
-
-                        <div class="form-group col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_04'] == 'Paramedical professions supplementary to medicine') ? 'checked' : '') }}/>
-                                <label class="form-check-label"
-                                >Paramedical professions supplementary to
-                                    medicine</label
-                                >
-                            </div>
-                        </div>
-                    </div>
-
-
-                    @if ($userCategories["UserCate"]['user_category_05'])
-
-                        <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
-                                >
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    name="user_category_05"
-                                    value="{{ $userCategories["UserCate"]['user_category_05'] }}"
-
-                                />
-                                @if ($errors->has('user_category_05'))
-                                    <span class="text-danger">{{ $errors->first('user_category_05') }}</span>
-                                @endif
-                            </div>
-                        </div>
-                    @endif
 
                     <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"
@@ -1070,10 +1020,14 @@
                         </div>
                     </div>
 
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Technical Details
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"
-                        ><u>Technical Details</u></label
-                        >
+
                         <label class="form-lable col-md-12"
                         >Nature of the development</label
                         >
@@ -1239,10 +1193,14 @@
                         </div>
                     </div>
 
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Funding Details
+                        </h2>
+                    </div>
+
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"
-                        ><u>Funding details</u></label
-                        >
                         <label class="form-lable col-md-12"
                         >Funding source (Can select more than one)</label
                         >
@@ -1280,9 +1238,10 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
+
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Approximate cost of development</label
+                            >Approximate Cost Of Development in LKR</label
                             >
                             <input
                                 type="text"
@@ -1315,43 +1274,191 @@
                                 <span class="text-danger">{{ $errors->first('conflicts') }}</span>
                             @endif
                         </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Project Team
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <label class="form-lable col-md-12"><u>Details of piloting</u></label>
+                        <label class="form-lable col-md-12"><u>Principal contact (Mandatory)</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Duration</label
+                            >Contact Number</label
                             >
                             <input
                                 type="text"
                                 class="form-control"
-                                name="piloting_duration"
-                                value="{{ old("piloting_duration", $form_one_data->piloting_duration) }}"
-                                placeholder="Enter Principal Duration"
+                                name="principal_contact"
+                                value="{{old("principal_contact", $form_one_data->principal_contact) }}"
+                                placeholder="0771234567 (10 Digits Only)"
+                                maxlength="10"
 
                             />
-                            @if ($errors->has('piloting_duration'))
-                                <span class="text-danger">{{ $errors->first('piloting_duration') }}</span>
+                            @if ($errors->has('principal_contact'))
+                                <span class="text-danger">{{ $errors->first('principal_contact') }}</span>
                             @endif
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Institutions where the system is piloted</label
+                            >Email</label
+                            >
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="principal_email"
+                                value="{{ old("principal_email", $form_one_data->principal_email) }}"
+                                placeholder="Enter Principal Email"
+
+                            />
+                            @if ($errors->has('principal_email'))
+                                <span class="text-danger">{{ $errors->first('principal_email') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+
+
+                    <!--************ START OF NEW FORM ELIMENTS **************** -->
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Details of the Developers
+                        </h2>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3 mb-3">
+                        <label class="form-lable col-md-12">Name</label>
+                        <div class="input-group col-md-12 pr-3">
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="developer_name"
+                                value="{{ old("developer_name", $form_one_data->developer_name) }}"
+                                placeholder="Enter Developer Name"
+
+                            />
+                        </div>
+                        @if ($errors->has('developer_name'))
+                            <span class="text-danger">{{ $errors->first('developer_name') }}</span>
+                        @endif
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >Contact Number</label
                             >
                             <input
                                 type="text"
                                 class="form-control"
-                                name="piloted_institution"
-                                value="{{old("piloted_institution", $form_one_data->piloted_institution) }}"
-                                placeholder="Enter Institutions"
+                                name="developer_contact"
+                                value="{{ old("developer_contact", $form_one_data->developer_contact) }}"
+                                placeholder="0771234567 (10 Digits Only)"
+                                maxlength="10"
 
                             />
-                            @if ($errors->has('piloted_institution'))
-                                <span class="text-danger">{{ $errors->first('piloted_institution') }}</span>
+                            @if ($errors->has('developer_contact'))
+                                <span class="text-danger">{{ $errors->first('developer_contact') }}</span>
                             @endif
                         </div>
+
+                        <div class="form-group col-md-6 pr-3">
+                            <label
+                            >Contact Email</label
+                            >
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="developer_email"
+                                value="{{old("developer_email", $form_one_data->developer_email) }}"
+                                placeholder="Enter Developer Email"
+
+                            />
+                            @if ($errors->has('developer_email'))
+                                <span class="text-danger">{{ $errors->first('developer_email') }}</span>
+                            @endif
+                        </div>
+                    </div>
+
+
+                    <!-- Need to Add Other Team Members -->
+
+                    <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12"><u>Other Team Members</u></label>
+
+                        <div class="card col-md-8 pl-3 pr-3 mt-2 mb-2">
+                              <div class="card-header" style="">
+                                <div class="form-row pl-3 pr-3 mt-3">
+                                    <div class="form-group col-md-5 pr-3" >
+                                        <input
+                                          type="text"
+                                          class="form-control"
+                                          id="name"
+                                          name="developer"
+                                          placeholder="Enter Developer Name"
+                                        />
+                                      </div>
+
+                                      <div class="form-group col-md-5 pr-3">
+                                        <input
+                                          type="email"
+                                          class="form-control"
+                                          id="email"
+                                          name="email"
+                                          placeholder="Enter Developer Email"
+                                        />
+                                          <span id="emailError" class="text-danger" style="display: none;">Invalid email format.</span>
+                                      </div>
+
+                                      <div class="form-group col-md-2 pr-3">
+                                            <input type="button" id="add" class="btn btn-primary"  value="Add Developer"/>
+
+                                        </div>
+                                </div>
+                            </div>
+
+                            <div class="card-header " id="cardBody">
+                                <div class="table-responsive">
+
+                                    <table id="developer_tbl" class="rounded table test container table-bordered" style="width: 100%;">
+                                        <thead class="bg-primary">
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Developer Name</th>
+                                            <th>Developer Email</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody >
+                                        @foreach($form_two_developer as $dev)
+                                            <tr>
+                                                <td><input type='checkbox' id='devChecked' name='select'></td>
+                                                <td>{{ $dev->member_name }}</td>
+                                                <td>{{ $dev->member_email }}</td>
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="form-row pl-2 pr-3 mt-3">
+                                     <input type="button" id="delete" class="btn btn-danger" value="Remove Developer From Team"/>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; Signatures of the Applicant/ Applicants
+                        </h2>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -1396,9 +1503,7 @@
                         </div>
                     </div>
                     <div class="form-row pl-3 pr-3">
-
-                    </div>
-                    <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12"><u>Applicant Details</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label
                             >Name of the Applicant *</label
@@ -1461,6 +1566,7 @@
 
 
                     <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label
                             >Email of the Head of Institution: *</label

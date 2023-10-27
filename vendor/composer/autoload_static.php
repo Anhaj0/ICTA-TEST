@@ -554,7 +554,7 @@ class ComposerStaticInit0a6a6514258babad3b74bb97de6bc271
         'App\\Http\\Middleware\\TrustHosts' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustHosts.php',
         'App\\Http\\Middleware\\TrustProxies' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustProxies.php',
         'App\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyCsrfToken.php',
-        'App\\Mail\\Approvedapplication' => __DIR__ . '/../..' . '/app/Mail/Approvedapplication.php',
+        'App\\Mail\\ApplicationStatus' => __DIR__ . '/../..' . '/app/Mail/ApplicationStatus.php',
         'App\\Mail\\NewUserRegistration' => __DIR__ . '/../..' . '/app/Mail/NewUserRegistration.php',
         'App\\Mail\\PasswordResetRequest' => __DIR__ . '/../..' . '/app/Mail/PasswordResetRequest.php',
         'App\\Mail\\Pendingapplication' => __DIR__ . '/../..' . '/app/Mail/Pendingapplication.php',

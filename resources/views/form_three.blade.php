@@ -70,6 +70,11 @@
                       enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
+                        <div class="card-header header-padding" >
+                            <h2 class="card-title">
+                               &nbsp; Institution Data
+                            </h2>
+                        </div>
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-6 pr-3">
                                 <input type="hidden" id="form_id" value="{{ $form_one_data->id }}" readonly />
@@ -88,25 +93,44 @@
                         </div>
 
                         <div class="form-row pl-3 pr-3">
-
+                            <label class="form-lable col-md-12"><u>Health  Institution Location</u></label>
                             <div class="form-group col-md-3 pr-3">
-                                <label>Health Institution Location (Longitude) *</label>
+                                <label> (Longitude) *</label>
                                 <input type="text" class="form-control" id="x_coordina"
                                        value="{{ $form_one_data->Longitude }}" name="long" readonly />
                             </div>
 
                             <div class="form-group col-md-3 pr-3">
-                                <label>Health Institution Location (Latitude) *</label>
+                                <label> (Latitude) *</label>
                                 <input type="text" class="form-control" id="y_coordina"
                                        value="{{ $form_one_data->Latitude }}" name="lat" readonly />
                             </div>
 
                             <div class="form-group col-md-6 pr-3">
-                                <label>Health Institution Location (Address) *</label>
+                                <label> (Address) *</label>
 
                                 <input type="text" class="form-control" name="institution_location"
                                        value="{{ $form_one_data->institution_location }}" readonly />
                             </div>
+
+                            <div class="form-group col-md-3 pr-3">
+                                <label>No Of Health Care Workers</label>
+                                <input type="number" class="form-control" value="{{ $form_one_data->no_of_workers }}"
+                                       name="no_of_workers" readonly />
+                            </div>
+
+                            <div class="form-group col-md-3 pr-3">
+                                <label>Facilities of the Institution</label>
+                                <input type="number" class="form-control"
+                                       value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
+                            </div>
+
+                        </div>
+
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Summary of the Proposal
+                            </h2>
                         </div>
 
                         <div class="form-row pl-3 pr-3">
@@ -117,29 +141,6 @@
                                        name="system_name" readonly />
                             </div>
 
-                            <div class="form-group col-md-6 pr-3">
-                                <label>Health Focus Area</label>
-                                <input type="text" class="form-control" value="{{ $form_one_data->focus_area }}"
-                                       name="focus_area" readonly=true />
-                            </div>
-                        </div>
-
-                        <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-6 pr-3">
-                                <label>Health System Category</label>
-                                <input type="text" class="form-control"
-                                       value="{{ $form_one_data->system_category }}" name="system_category" readonly />
-                            </div>
-
-                            <div class="form-group col-md-6 pr-3">
-                                <label>Health System Challenges</label>
-                                <input type="text" class="form-control"
-                                       value="{{ $form_one_data->system_challenges }}" name="system_challenges"
-                                       readonly />
-                            </div>
-                        </div>
-
-                        <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-3 pr-3">
                                 <label>Version</label>
                                 <input type="text" class="form-control" value="{{ $form_one_data->version }}"
@@ -152,17 +153,33 @@
                                        name="release_year" readonly />
                             </div>
 
-                            <div class="form-group col-md-3 pr-3">
-                                <label>No Of Health Care Workers</label>
-                                <input type="number" class="form-control" value="{{ $form_one_data->no_of_workers }}"
-                                       name="no_of_workers" readonly />
+
+                            {{-- <div class="form-group col-md-6 pr-3">
+                                <label>Health Focus Area</label>
+                                <input type="text" class="form-control" value="{{ $form_one_data->focus_area }}"
+                                       name="focus_area" readonly=true />
+                            </div> --}}
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-6 pr-3">
+                                <label>What is the Health System Category?</label>
+                                <input type="text" class="form-control"
+                                       value="{{ $form_one_data->system_category }}" name="system_category" readonly />
                             </div>
 
-                            <div class="form-group col-md-3 pr-3">
-                                <label>No Of Facilities</label>
-                                <input type="number" class="form-control"
-                                       value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
+                            <div class="form-group col-md-6 pr-3">
+                                <label>What is the Digital Health Intervention</label>
+                                <input type="text" class="form-control"
+                                       value="{{ $form_one_data->system_challenges }}" name="system_challenges"
+                                       readonly />
                             </div>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+
+
+
                         </div>
 
                         <div class="form-row pl-3 pr-3">
@@ -196,78 +213,12 @@
                             </div>
                         </div> --}}
 
-                        <div class="form-row pl-3 pr-3">
-                            <label class="form-lable col-md-12"><u>Details of Implementation</u></label>
-                            <div class="form-group col-md-6 pr-3">
-                                <label>Duration</label>
-                                <input type="text" class="form-control" name="implementation_duration"
-                                       value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
-                                       id="implementation_duration" onkeyup="check_dataset(id)" />
-                                @if ($errors->has('implementation_duration'))
-                                    <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
-                                @endif
-                                <span id="span_implementation_duration" class="text-danger"></span>
-
-                            </div>
-
-                            <div class="form-group col-md-6 pr-3">
-                                <label>Place/s implemented</label><br>
-                                    <?php json_encode($allInstitutions); ?>
-
-                                <select onchange="places(this)" data-placeholder="Search and Select"
-                                        name="implemented_place" id="implemented_place" class="form-control select2bs4"
-                                        multiple>
-
-                                    {{--                                <option value="Colombo - 06">Colombo - 06</option> --}}
-
-                                    <option disabled>Select health institution Name</option>
-
-                                    @for ($i = 0; $i < count($allInstitutions); $i++)
-                                        <option
-                                            {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
-                                            value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
-                                            data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
-                                            data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
-                                            data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
-                                            data-address="{{ $allInstitutions[$i]['attributes']['address'] }}"
-                                            data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
-                                            {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
-                                    @endfor
-
-                                </select>
-
-                            </div>
-                            <div>
-                                <input type="hidden" id="implemented_places_copy" name="implemented_places_copy"
-                                       class="form-control">
-                            </div>
-                            <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-                            <script>
-                                function places(place) {
-                                    var iplaces = $("#implemented_place").val();
-                                    $("#implemented_places_copy").val(iplaces);
-                                    console.log(iplaces);
-                                }
-                            </script>
-
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Details of Implementation
+                            </h2>
                         </div>
 
-                        <div class="form-row pr-3 pl-3">
-                            <label>Outcome: (Please attach a detailed report)</label>
-                            <div class="form-group col-md-12 pr-3">
-
-                                <div class="custom-file col-md-5 pr-3">
-                                    <!-- <input type="file" id="outcome" name="outcome" class="form-control" /> -->
-                                    <input type="file" class="custom-file-input" name="outcome" id="outcome">
-                                    <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx
-                                        files only, 5MB max file size)</label>
-                                </div>
-                                <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
-                                @if ($errors->has('outcome'))
-                                    <span class="text-danger">{{ $errors->first('outcome') }}</span>
-                                @endif
-                            </div>
-                        </div>
                         <div class="form-row pl-3 pr-3">
                             <label class="form-lable col-md-12">Geographic Scope of the project</label>
                         </div>
@@ -310,6 +261,89 @@
                                 @endif
                             </div>
                         </div>
+                        <div class="form-row pl-3 pr-3" >
+                            <div class="form-group col-md-6 pr-3">
+                                <label>Place/s implemented</label><br>
+                                    <?php json_encode($allInstitutions); ?>
+
+                                <select onchange="places(this)" data-placeholder="Search and Select"
+                                        name="implemented_place" id="implemented_place" class="form-control select2bs4"
+                                        multiple>
+
+                                    {{--                                <option value="Colombo - 06">Colombo - 06</option> --}}
+
+                                    <option disabled>Select health institution Name</option>
+
+                                    @for ($i = 0; $i < count($allInstitutions); $i++)
+                                        <option
+                                            {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                            value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }},{{ $allInstitutions[$i]['attributes']['hospital_n'] }}"
+                                            data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
+                                            data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
+                                            data-y="{{ $allInstitutions[$i]['attributes']['y_coordina'] }}"
+                                            data-address="{{ $allInstitutions[$i]['attributes']['address'] }}"
+                                            data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
+                                            {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
+                                    @endfor
+
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Details of piloting
+                            </h2>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+
+                            <div class="form-group col-md-6 pr-3">
+                                <label>Duration</label>
+                                <input type="text" class="form-control" name="implementation_duration"
+                                       value="{{ old('implementation_duration') }}" placeholder="Enter Duration"
+                                       id="implementation_duration" onkeyup="check_dataset(id)" />
+                                @if ($errors->has('implementation_duration'))
+                                    <span class="text-danger">{{ $errors->first('implementation_duration') }}</span>
+                                @endif
+                                <span id="span_implementation_duration" class="text-danger"></span>
+
+                            </div>
+
+
+                            <div>
+                                <input type="hidden" id="implemented_places_copy" name="implemented_places_copy"
+                                       class="form-control">
+                            </div>
+                            <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+                            <script>
+                                function places(place) {
+                                    var iplaces = $("#implemented_place").val();
+                                    $("#implemented_places_copy").val(iplaces);
+                                    console.log(iplaces);
+                                }
+                            </script>
+
+                        </div>
+
+                        <div class="form-row pr-3 pl-3">
+                            <label>Outcome: (Please attach a detailed report)</label>
+                            <div class="form-group col-md-12 pr-3">
+
+                                <div class="custom-file col-md-5 pr-3">
+                                    <!-- <input type="file" id="outcome" name="outcome" class="form-control" /> -->
+                                    <input type="file" class="custom-file-input" name="outcome" id="outcome">
+                                    <label class="custom-file-label" for="customFile">Choose Outcome (.PDF or .docx
+                                        files only, 5MB max file size)</label>
+                                </div>
+                                <div style="padding-top: 10px"><label id="clear_outcome_file" class="btn btn-danger">Clear</label></div>
+                                @if ($errors->has('outcome'))
+                                    <span class="text-danger">{{ $errors->first('outcome') }}</span>
+                                @endif
+                            </div>
+                        </div>
+
 
                         <!--   <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -338,6 +372,12 @@
                             <span class="text-danger">{{ $errors->first('') }}</span>
 @endif
                         </div> -->
+
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Users
+                            </h2>
+                        </div>
 
                         <div class="form-row pl-3 pr-3">
                             <label class="form-lable col-md-12">How many health workers will use the system? (Please
@@ -434,8 +474,14 @@
                             </div>
                         </div>
 
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Details of the developer
+                            </h2>
+                        </div>
+
                         <div class="form-row pl-3 pr-3">
-                            <label class="form-group col-md-12"><u> Developer</u></label>
+
                             <label class="form-group col-md-12"> I hereby attest that all details provided above are
                                 true to my knowledge</label>
                             <div class="form-group col-md-12 pr-3">
@@ -504,7 +550,57 @@
                             @endif
                         </div>
 
+                        <div class="card-header header-padding">
+                            <h2 class="card-title">
+                                &nbsp; Signatures of the Applicant/ Applicants
+                            </h2>
+                        </div>
+
                         <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        I/we/The company hereby attest that all details provided above are true to
+                                        my/our/company’s
+                                        knowledge.<br /><br />
+                                        I understand that the Ministry of Health reserves the right, in its sole
+                                        discretion, to decide on
+                                        applications for enlisting and/ or verification of electronic health information
+                                        systems and the
+                                        Ministry of Health shall not be liable for any loss whatsoever to me/us/the
+                                        company by reason of
+                                        any such decision made.
+                                        <br /><br />
+                                        Similarly, if my/our/company’s conduct violates any policies, regulations or
+                                        procedures of the
+                                        Ministry of Health, I/we/the company understand that enlisting status and/ or
+                                        the verification status
+                                        of the concerned health information system may be withdrawn, at the sole
+                                        discretion of the
+                                        Ministry.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <input type="radio" id="user_agree" value="agree" name="user_agree">
+                                <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                                    {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+
+                                @if ($errors->has('user_agree'))
+                                    <span class="text-danger">You need to accept the agreement</span>
+                                @endif
+                                <!-- Need To Add Digital Signature -->
+
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+
+                        <div class="form-row pl-3 pr-3">
+                            <label class="form-lable col-md-12"><u>Applicant Details</u></label>
                             <div class="form-group col-md-6 pr-3">
                                 <label>Name of the Applicant *</label>
                                 <input type="text" class="form-control" name="applicant_name"
@@ -557,6 +653,7 @@
 
 
                         <div class="form-row pl-3 pr-3">
+                            <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
                             <div class="form-group col-md-6 pr-3">
                                 <label>Email of the Head of Institution: *</label>
                                 <input type="email" class="form-control" value="{{ old('email_of_head') }}"
@@ -580,49 +677,6 @@
                         </div>
 
                         <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-12 pr-3">
-                                <label>Signatures of the developer and the applicant</label>
-                                <ul class="list-group">
-                                    <li class="list-group-item">
-                                        I/we/The company hereby attest that all details provided above are true to
-                                        my/our/company’s
-                                        knowledge.<br /><br />
-                                        I understand that the Ministry of Health reserves the right, in its sole
-                                        discretion, to decide on
-                                        applications for enlisting and/ or verification of electronic health information
-                                        systems and the
-                                        Ministry of Health shall not be liable for any loss whatsoever to me/us/the
-                                        company by reason of
-                                        any such decision made.
-                                        <br /><br />
-                                        Similarly, if my/our/company’s conduct violates any policies, regulations or
-                                        procedures of the
-                                        Ministry of Health, I/we/the company understand that enlisting status and/ or
-                                        the verification status
-                                        of the concerned health information system may be withdrawn, at the sole
-                                        discretion of the
-                                        Ministry.
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-12 pr-3">
-                                <input type="radio" id="user_agree" value="agree" name="user_agree">
-                                <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
-                                    {{ session('user_category') }} ) of {{ session('institute') }} *</label>
-
-                                @if ($errors->has('user_agree'))
-                                    <span class="text-danger">You need to accept the agreement</span>
-                                @endif
-                                <!-- Need To Add Digital Signature -->
-
-                            </div>
-                        </div>
-
-                        <div class="card-footer">
-
                             <button type="submit" id="submitbtn" class="btn btn-primary">
                                 Submit
                             </button>
@@ -631,18 +685,20 @@
                             </div>
                             <h3 id="hidesubmitbtn"><span class="badge badge-success">You already submitted this form</span></h3>
 
-{{--                            @if ($formThreeCheck)--}}
-{{--                                <h3><span class="badge badge-success">You already filled</span></h3>--}}
-{{--                            @else--}}
-{{--                                <button type="submit" id="submitbtn" class="btn btn-primary">--}}
-{{--                                    Submit--}}
-{{--                                </button>--}}
-{{--                                <div class="row pl-2 pr-3">--}}
-{{--                                    <span id="span_submit_btn" class="text-danger"></span>--}}
-{{--                                </div>--}}
-{{--                            @endif--}}
+    {{--                            @if ($formThreeCheck)--}}
+    {{--                                <h3><span class="badge badge-success">You already filled</span></h3>--}}
+    {{--                            @else--}}
+    {{--                                <button type="submit" id="submitbtn" class="btn btn-primary">--}}
+    {{--                                    Submit--}}
+    {{--                                </button>--}}
+    {{--                                <div class="row pl-2 pr-3">--}}
+    {{--                                    <span id="span_submit_btn" class="text-danger"></span>--}}
+    {{--                                </div>--}}
+    {{--                            @endif--}}
 
                         </div>
+                        </div>
+
                 </form>
             @endforeach
         </div>
