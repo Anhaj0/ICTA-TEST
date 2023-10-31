@@ -885,6 +885,70 @@
                         @endif
                     </div>
 
+                    {{-- // newly add // --}}
+
+                    <div class="card-header header-padding">
+                        <h2 class="card-title">
+                            &nbsp; User Category
+                        </h2>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <label class="form-lable col-md-12">Front User Category of the Proposing System</label>
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="user_category_01"
+                                       value="Medical Administrators"
+                                    {{ !empty(old('user_category_01')) ? 'checked' : '' }} />
+                                <label class="form-check-label">Medical Administrators</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="user_category_02"
+                                       value="Clinicians" {{ !empty(old('user_category_02')) ? 'checked' : '' }} />
+                                <label class="form-check-label">Clinicians</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="user_category_03"
+                                       value="Nurses" {{ !empty(old('user_category_03')) ? 'checked' : '' }} />
+                                <label class="form-check-label">Nurses</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="user_category_04"
+                                       value="Paramedical professions supplementary to medicine"
+                                    {{ !empty(old('user_category_04')) ? 'checked' : '' }} />
+                                <label class="form-check-label">Paramedical professions supplementary to
+                                    medicine</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-5 pr-3">
+                            <label>Other (Please Specify)</label>
+                            <input type="text" class="form-control" name="user_category_05"
+                                   value="{{ old('user_category_05') }}" placeholder="Enter Other Front User Category"
+                                   id="user_category_05" onkeyup="check_string(id)" />
+                            @if ($errors->has('user_category_05'))
+                                <span class="text-danger">{{ $errors->first('user_category_05') }}</span>
+                            @endif
+                            <span id="span_user_category_05" class="text-danger"></span>
+
+                        </div>
+                    </div>
+
+                    {{-- /////////////////////////////////////////// --}}
+
                     <div class="card-header header-padding">
                         <h2 class="card-title">
                             &nbsp; Deliverables
