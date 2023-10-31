@@ -570,7 +570,7 @@
                                 <input type="radio" id="current_stage" value="Opportunity and Ideation"
                                        name="current_stage"
                                     {{ old('current_stage') == 'Opportunity and Ideation' ? 'checked' : '' }}>
-                                <label class="form-check-label">Opportunity and Ideation</label>
+                                <label class="form-check-label">1. Opportunity and Ideation</label>
                             </div>
                         </div>
 
@@ -579,7 +579,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Preparation and Completion"
                                     {{ old('current_stage') == 'Preparation and Completion' ? 'checked' : '' }}>
-                                <label class="form-check-label">Preparation and Completion</label>
+                                <label class="form-check-label">2. Preparation and Completion</label>
                             </div>
                         </div>
                     </div>
@@ -590,7 +590,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Analysis and Design"
                                     {{ old('current_stage') == 'Analysis and Design' ? 'checked' : '' }}>
-                                <label class="form-check-label">Analysis and Design</label>
+                                <label class="form-check-label">3. Analysis and Design</label>
                             </div>
                         </div>
 
@@ -599,7 +599,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Implementation Planning"
                                     {{ old('current_stage') == 'Implementation Planning' ? 'checked' : '' }}>
-                                <label class="form-check-label">Implementation Planning</label>
+                                <label class="form-check-label">4. Implementation Planning</label>
                             </div>
                         </div>
                     </div>
@@ -610,7 +610,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Developing or Adopting Solution"
                                     {{ old('current_stage') == 'Developing or Adopting Solution' ? 'checked' : '' }}>
-                                <label class="form-check-label">Developing or Adopting Solution</label>
+                                <label class="form-check-label">5. Developing or Adopting Solution</label>
                             </div>
                         </div>
 
@@ -619,7 +619,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Piloting and Evidence Generation"
                                     {{ old('current_stage') == 'Piloting and Evidence Generation' ? 'checked' : '' }}>
-                                <label class="form-check-label">Piloting and Evidence Generation</label>
+                                <label class="form-check-label">6. Piloting and Evidence Generation</label>
                             </div>
                         </div>
                     </div>
@@ -630,7 +630,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Package and Advocacy"
                                     {{ old('current_stage') == 'Package and Advocacy' ? 'checked' : '' }}>
-                                <label class="form-check-label">Package and Advocacy</label>
+                                <label class="form-check-label">7. Package and Advocacy</label>
                             </div>
                         </div>
 
@@ -638,7 +638,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="current_stage" name="current_stage" value="Deploying"
                                     {{ old('current_stage') == 'Deploying' ? 'checked' : '' }}>
-                                <label class="form-check-label">Deploying</label>
+                                <label class="form-check-label">8. Deploying</label>
                             </div>
                         </div>
                     </div>
@@ -648,7 +648,7 @@
                             <div class="icheck-primary d-inline">
                                 <input type="radio" id="current_stage" name="current_stage" value="Scaling Up"
                                     {{ old('current_stage') == 'Scaling Up' ? 'checked' : '' }}>
-                                <label class="form-check-label">Scaling Up</label>
+                                <label class="form-check-label">9. Scaling Up</label>
                             </div>
                         </div>
 
@@ -657,7 +657,7 @@
                                 <input type="radio" id="current_stage" name="current_stage"
                                        value="Handover or Complete"
                                     {{ old('current_stage') == 'Handover or Complete' ? 'checked' : '' }}>
-                                <label class="form-check-label">Handover or Complete</label>
+                                <label class="form-check-label">10. Handover or Complete</label>
                             </div>
                         </div>
                         @if ($errors->has('current_stage'))
