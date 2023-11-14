@@ -47,7 +47,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -121,7 +121,7 @@
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>Facilities of the Institution</label>
-                                <input type="number" class="form-control"
+                                <input type="text" class="form-control"
                                        value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
                             </div>
 
@@ -163,7 +163,7 @@
 
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-6 pr-3">
-                                <label>What is the Health System Category?</label>
+                                <label>What is the Health System Category? *</label>
                                 <input type="text" class="form-control"
                                        value="{{ $form_one_data->system_category }}" name="system_category" readonly />
                             </div>
@@ -586,7 +586,7 @@
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-12 pr-3">
                                 <input type="radio" id="user_agree" value="agree" name="user_agree">
-                                <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                                <label>This application is filled by {{ session('fname') }} {{ session('lname') }} (
                                     {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                                 @if ($errors->has('user_agree'))
@@ -669,7 +669,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label>Date *</label>
                                 <input type="text" class="form-control dates" name="date"
-                                       value="{{ old('date') }}" id="submitdate" placeholder="YYYY-MM-DD" />
+                                       value="{{ old('date',date('Y-m-d')) }}" id="submitdate" placeholder="YYYY-MM-DD" />
                                 @if ($errors->has('date'))
                                     <span class="text-danger">{{ $errors->first('date') }}</span>
                                 @endif

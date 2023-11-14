@@ -26,10 +26,10 @@ class FormOneController extends Controller
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'version'=>'nullable|numeric',
+            'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
-            'no_of_facilities'=>'nullable|integer',
+            'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
@@ -174,7 +174,7 @@ class FormOneController extends Controller
                 }
             }
 
-            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04];
+            $ucArray = [$request->user_category_01,$request->user_category_02,$request->user_category_03,$request->user_category_04,$request->user_category_05];
             foreach($ucArray as $user_category){
                 if(!$user_category ==null){
                      DB::table('form_one_user_category')->insert([
@@ -296,10 +296,10 @@ class FormOneController extends Controller
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'version'=>'nullable|numeric',
+            'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
-            'no_of_facilities'=>'nullable|integer',
+            'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
@@ -771,10 +771,10 @@ class FormOneController extends Controller
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'version'=>'nullable|numeric',
+            'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
-            'no_of_facilities'=>'nullable|integer',
+            'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
@@ -1171,10 +1171,10 @@ class FormOneController extends Controller
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
             'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
-            'version'=>'nullable|numeric',
+            'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
-            'no_of_facilities'=>'nullable|integer',
+            'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',

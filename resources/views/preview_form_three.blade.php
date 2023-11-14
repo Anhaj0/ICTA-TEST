@@ -128,12 +128,12 @@
                             />
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label
                             >Facilities of the Institution</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
                                 value="{{ $form_one_data->no_of_facilities }}"
                                 name="no_of_facilities"
@@ -202,7 +202,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >What is the Health System Category?</label
+                            >What is the Health System Category? *</label
                             >
                             <input
                                 type="text"
@@ -665,9 +665,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is approved by {{ session('fname') }}</label>
-
+                           <label>This application is filled by {{ $form_one_data->applicant_name }}  ( {{ $form_one_data->applicant_designation }} ) of {{ $form_one_data->institution_name }} *</label>
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
                             @endif

@@ -2702,7 +2702,7 @@ class WebController extends Controller
                     $allInstitutions = $institutions_list["features"];
                 }
 
-                // dd($implemented_places);
+                // dd($form_one_data);
 
 
                 return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions'));

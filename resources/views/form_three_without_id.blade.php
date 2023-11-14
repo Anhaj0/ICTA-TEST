@@ -31,7 +31,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -208,11 +208,11 @@
                             <span id="span_no_of_workers" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label>Facilities of the Institution</label>
-                            <input type="number" class="form-control" name="no_of_facilities"
-                                value="{{ old('no_of_facilities') }}" placeholder="Enter No of facilities"
-                                   id="no_of_facilities" onkeyup="check_number(id)"/>
+                            <input type="text" class="form-control" name="no_of_facilities"
+                                value="{{ old('no_of_facilities') }}" placeholder="Enter Facilities of the Institution"
+                                   id="no_of_facilities"/>
                             @if ($errors->has('no_of_facilities'))
                                 <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
                             @endif
@@ -270,7 +270,7 @@
 
                             <div class="form-group col-md-3 pr-3">
                                 <label>Version</label>
-                                <input type="number" class="form-control" name="version"
+                                <input type="text" class="form-control" name="version"
                                     value="{{ old('version') }}" placeholder="Enter Version"/>
                                 @if ($errors->has('version'))
                                     <span class="text-danger">{{ $errors->first('version') }}</span>
@@ -289,7 +289,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         {{-- <div class="form-group col-md-6 pr-3">
-                            <label>What is the Health System Category</label>
+                            <label>What is the Health System Category? *</label>
                             <input type="text" class="form-control" name="system_category"
                                 value="{{ old('system_category') }}"
                                    placeholder=" ICT system that delivers one or more of the Digital Health Interventions.. Max length 255 characters"
@@ -300,9 +300,9 @@
                             <span id="span_system_category" class="text-danger"></span>
                         </div>  --}}
                         <div class="form-group col-md-6 pr-3">
-                            <label for="system_category">What is the Health System Category?</label>
+                            <label for="system_category">What is the Health System Category? *</label>
                             <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
-                                <option selected="selected" disabled="disabled">Select Health System Category</option>
+                                <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
                                 <option value="Census, population information & data warehouse" {{ old('system_category') === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
                                 <option value="Civil registration & vital statistics"            {{ old('system_category') === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
                                 <option value="Client applications"                              {{ old('system_category') === 'Client applications' ? 'selected' : '' }}>Client applications</option>
@@ -715,7 +715,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} (
+                            <label>This application is filled by {{ session('fname') }} {{ session('lname') }} (
                                 {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                             @if ($errors->has('user_agree'))
@@ -796,7 +796,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Date *</label>
                             <input type="text" class="form-control dates" name="date"
-                                value="{{ old('date') }}" placeholder="YYYY-MM-DD" />
+                                value="{{ old('date',date('Y-m-d')) }}" placeholder="YYYY-MM-DD" />
                             @if ($errors->has('date'))
                                 <span class="text-danger">{{ $errors->first('date') }}</span>
                             @endif

@@ -159,18 +159,18 @@
                             <span id="span_no_of_workers" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label
                             >Facilities of the Institution</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
                                 name="no_of_facilities"
                                 value="{{ $form_one_data->no_of_facilities }}"
-                                placeholder="Enter No of facilities"
+                                placeholder="Enter Facilities of the Institution"
                                 id="no_of_facilities"
-                                onkeyup="check_number(id)"
+                                
                             />
                             @if ($errors->has('no_of_facilities'))
                                 <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
@@ -229,8 +229,7 @@
                         <div class="form-group col-md-3 pr-3">
                             <label >Version</label>
                             <input
-                                type="number"
-                                step="any"
+                                type="text"                                
                                 class="form-control"
                                 name="version"
                                 value="{{ $form_one_data->version }}"
@@ -352,14 +351,14 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >What is the Health System Category?</label
+                            >What is the Health System Category? *</label
                             >
                             <input
                                 type="text"
                                 class="form-control"
                                 name="system_category"
                                 value="{{ $form_one_data->system_category }}"
-                                placeholder="Enter Health system category.. Max length 255 characters"
+                                placeholder="ICT system that delivers one or more of the Digital Health Interventions"
                                 maxlength="255"
                                 id="system_category"
                                 onkeyup="check_dataset(id)"
@@ -382,7 +381,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >Proposed Solution</label
+                            >Proposed Solution (Details)</label
                             >
                             <!--   <input
                             type="text"
@@ -457,7 +456,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >What other system do you interoperate with?</label
+                            >What other systems do you intended to interoperate with??</label
                             >
                             <input
                                 type="text"
@@ -746,8 +745,8 @@
                     @if ($ownerCategories["OwnerCate"]['owners_category_05'])
                         <div class="form-row pl-3 pr-3" id="ownersCategoryOther" >
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -763,8 +762,8 @@
                     @else
                         <div class="form-row pl-3 pr-3" id="ownersCategoryOther" style="display: none">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -935,8 +934,8 @@
                     @if ( $userCategories["UserCate"]['user_category_05'])
                         <div class="form-row pl-3 pr-3" id="userCategoryOther" style="">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -951,8 +950,8 @@
                     @else
                         <div class="form-row pl-3 pr-3" id="userCategoryOther" style="display: none">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -1474,10 +1473,9 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-9 pr-3">
 
-                            <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is approved by {{ session('fname') }}</label>
+                           <label>This application is filled by {{ $form_one_data->applicant_name }}  ( {{ $form_one_data->applicant_designation }} ) of {{ $form_one_data->institution_name }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1616,7 +1614,7 @@
 
                         <div class="form-group col-md-6 pr-3">
 
-                            <label>Recommended and forwarded,</label><br>
+                            <label>Recommended and forwarded,</label>
                             <?php if($form_one_data->status == Null) { ?>
                             <label>Not approved</label>
                             <?php }  else { ?>

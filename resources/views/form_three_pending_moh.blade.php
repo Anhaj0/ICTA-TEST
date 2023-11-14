@@ -47,7 +47,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -145,17 +145,17 @@
                               <span id="span_no_of_workers" class="text-danger"></span>
                           </div>
 
-                          <div class="form-group col-md-3 pr-3">
+                          <div class="form-group col-md-9 pr-3">
                             <label
                               >Facilities of the Institution</label
                             >
                             <input
-                            type="number"
+                            type="text"
                             class="form-control"
                             value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
                             name="no_of_facilities"
-                            placeholder="Enter No of facilities"
-                            id="no_of_facilities" onkeyup="check_number(id)"
+                            placeholder="Enter Facilities of the Institution"
+                            id="no_of_facilities" 
 
                           />
                               @if ($errors->has('no_of_facilities'))
@@ -240,16 +240,45 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >What is the Health System Category?</label
+                            >What is the Health System Category? *</label
                           >
-                          <input
+                                  <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
+                                <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
+                                <option value="Census, population information & data warehouse" {{ $form_one_data->system_category === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
+                                <option value="Civil registration & vital statistics"            {{ $form_one_data->system_category === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
+                                <option value="Client applications"                              {{ $form_one_data->system_category === 'Client applications' ? 'selected' : '' }}>Client applications</option>
+                                <option value="Client communication systems"                     {{ $form_one_data->system_category === 'Client communication systems' ? 'selected' : '' }}>Client communication systems</option>
+                                <option value="Clinical terminology & classifications"          {{ $form_one_data->system_category === 'Clinical terminology & classifications' ? 'selected' : '' }}>Clinical terminology & classifications</option>
+                                <option value="Community-based information system"               {{ $form_one_data->system_category === 'Community-based information system' ? 'selected' : '' }}>Community-based information system</option>
+                                <option value="Data interchange interoperability and accessibility" {{ $form_one_data->system_category === 'Data interchange interoperability and accessibility' ? 'selected' : '' }}>Data interchange interoperability and accessibility</option>
+                                <option value="Electronic medical record"                       {{ $form_one_data->system_category === 'Electronic medical record' ? 'selected' : '' }}>Electronic medical record</option>
+                                <option value="Emergency response systemI"                       {{ $form_one_data->system_category === 'Emergency response system' ? 'selected' : '' }}>Emergency response system</option>
+                                <option value="Environmental monitoring system"                {{ $form_one_data->system_category === 'Environmental monitoring system' ? 'selected' : '' }}>Environmental monitoring system</option>
+                                <option value="Facility management information system"           {{ $form_one_data->system_category === 'Facility management information system' ? 'selected' : '' }}>Facility management information system</option>
+                                <option value="Geographic information system (GIS)"              {{ $form_one_data->system_category === 'Geographic information system (GIS)' ? 'selected' : '' }}>Geographic information system (GIS)</option>
+                                <option value="Health finance & insurance information system"   {{ $form_one_data->system_category === 'Health finance & insurance information system' ? 'selected' : '' }}>Health finance & insurance information system</option>
+                                <option value="Health management information system (HMIS)"      {{ $form_one_data->system_category === 'Health management information system (HMIS)' ? 'selected' : '' }}>Health management information system (HMIS)</option>
+                                <option value="Human resource information system"                {{ $form_one_data->system_category === 'Human resource information system' ? 'selected' : '' }}>Human resource information system</option>
+                                <option value="Identification registries and directories*"       {{ $form_one_data->system_category === 'Identification registries and directories' ? 'selected' : '' }}>Identification registries and directories</option>
+                                <option value="Knowledge management system"                     {{ $form_one_data->system_category === 'Knowledge management system' ? 'selected' : '' }}>Knowledge management system</option>
+                                <option value="Laboratory & diagnostics information system"     {{ $form_one_data->system_category === 'Laboratory & diagnostics information system' ? 'selected' : '' }}>Laboratory & diagnostics information system</option>
+                                <option value="Learning & training system"                       {{ $form_one_data->system_category === 'Learning & training system' ? 'selected' : '' }}>Learning & training system</option>
+                                <option value="Logistics management information system (LMIS)"   {{ $form_one_data->system_category === 'Logistics management information system (LMIS)' ? 'selected' : '' }}>Logistics management information system (LMIS)</option>
+                                <option value="Pharmacy information system"                     {{ $form_one_data->system_category === 'Pharmacy information system' ? 'selected' : '' }}>Pharmacy information system</option>
+                                <option value="Public health and disease surveillance system"    {{ $form_one_data->system_category === 'Public health and disease surveillance system' ? 'selected' : '' }}>Public health and disease surveillance system</option>
+                                <option value="Research information system"                      {{ $form_one_data->system_category === 'Research information system' ? 'selected' : '' }}>Research information system</option>
+                                <option value="Shared Health Record & health information repositories" {{ $form_one_data->system_category === 'Shared Health Record & health information repositories' ? 'selected' : '' }}>Shared Health Record & health information repositories</option>
+                                <option value="Telemedicine"                                     {{ $form_one_data->system_category === 'Telemedicine' ? 'selected' : '' }}>Telemedicine</option>
+
+                            </select>
+                         <!--  <input
                           type="text"
                           class="form-control"
                           value="{{ old('system_category', $form_one_data->system_category) }}"
                           name="system_category" id="system_category"
-                          placeholder="Enter Health system category.. Max length 255 characters" onkeyup="check_dataset(id)"
+                          placeholder="ICT system that delivers one or more of the Digital Health Interventions" onkeyup="check_dataset(id)"
 
-                        />
+                        /> -->
                             @if ($errors->has('system_category'))
                                 <span class="text-danger">{{ $errors->first('system_category') }}</span>
                             @endif
@@ -763,7 +792,7 @@
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label class="text-success">This form prepared by {{ $form_one_data->applicant_name }}</label>
+                            <label>This application is filled by {{ $form_one_data->applicant_name }}  ( {{ $form_one_data->applicant_designation }} ) of {{ $form_one_data->institution_name }} *</label>
                             <!-- Need To Add Digital Signature -->
                             <div class="form-group col-md-5 pr-3">
 
@@ -1040,7 +1069,7 @@
                         type="text"
                         class="form-control dates"
                         name="moh_updated"
-                        value="{{ old('moh_updated')}}"
+                        value="{{ old('moh_updated',date('Y-m-d')) }}"
                         placeholder="YYYY-MM-DD"
                       />
 

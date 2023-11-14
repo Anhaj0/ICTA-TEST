@@ -46,7 +46,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -149,7 +149,7 @@
                               >Facilities of the Institution</label
                             >
                             <input
-                              type="number"
+                              type="text"
                               class="form-control"
                               value="{{ $form_one_data->no_of_facilities }}"
                               name="no_of_facilities"
@@ -291,7 +291,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                              >What is the Health System Category?</label
+                              >What is the Health System Category? *</label
                             >
                             <input
                               type="text"
@@ -313,7 +313,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                           <label
-                            >Proposed Solution</label
+                            >Proposed Solution (Details)</label
                           >
                              <textarea class="form-control" name="proposed_solution"  rows="5" readonly >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
@@ -347,7 +347,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                           <label
-                            >What other system do you interoperate with?</label
+                            >What other systems do you intended to interoperate with??</label
                           >
                           <input
                             type="text"
@@ -638,8 +638,8 @@
                       @if ($ownerCategories["OwnerCate"]['owners_category_05'])
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-5 pr-3">
-                          <label
-                            >Other (Please Specify)</label
+                          <p
+                            >Other (Please Specify)</p
                           >
                           <input
                             type="text"
@@ -792,8 +792,8 @@
 
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-5 pr-3">
-                          <label
-                            >Other (Please Specify)</label
+                          <p
+                            >Other (Please Specify)</p
                           >
                           <input
                             type="text"
@@ -1412,7 +1412,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+                            <label>This application is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1537,7 +1537,7 @@
                           <input
                             type="text"
                             class="form-control dates"
-                            value="{{ old('date') }}"
+                            value="{{ old('date',date('Y-m-d')) }}"
                               name="date"
                             id="date"
                               placeholder="YYYY-MM-DD"
@@ -1827,6 +1827,22 @@ $(document).ready(function() {
         row += '</tr>';
         $('#developer_tbl tbody').append(row);
     });
+
+       $("input[name=owners_category_other_check]").change(function(){
+        if($("#owners_category_other_check").is(':checked')){
+            $('#ownersCategoryOther').css('display','');
+        }else{
+            $('#ownersCategoryOther').css('display','none');
+        }})
+
+    $("input[name=user_category_other_check]").change(function(){
+        if($("#user_category_other_check").is(':checked')){
+            $('#userCategoryOther').css('display','');
+        }else{
+            $('#userCategoryOther').css('display','none');
+        }
+    })
+
 });
 
 

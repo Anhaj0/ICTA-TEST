@@ -132,12 +132,12 @@
                             />
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label
                             >Facilities of the Institution</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
                                 value="{{ $form_one_data->no_of_facilities }}"
                                 name="no_of_facilities"
@@ -279,7 +279,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Health System Category</label
+                            >What is the Health System Category? *</label
                             >
                             <input
                                 type="text"
@@ -301,7 +301,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >Proposed Solution</label
+                            >Proposed Solution (Details)</label
                             >
                             <textarea class="form-control" name="proposed_solution" rows="5"  >{{ $form_one_data->proposed_solution }}</textarea>
                         </div>
@@ -347,7 +347,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >What other system do you interoperate with?</label
+                            >What other systems do you intended to interoperate with??</label
                             >
                             <input
                                 type="text"
@@ -627,7 +627,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox"  name="owners_category_05"  {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }}/>
+                                <input class="form-check-input" type="checkbox" name="owners_category_other_check" id="owners_category_other_check" {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }}/>
                                 <label class="form-check-label"
                                 >Others</label
                                 >
@@ -637,10 +637,10 @@
 
 
                     @if ($ownerCategories["OwnerCate"]['owners_category_05'])
-                        <div class="form-row pl-3 pr-3">
+                        <div class="form-row pl-3 pr-3" id="ownersCategoryOther">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -798,7 +798,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
+                                <input class="form-check-input" type="checkbox" name="user_category_other_check" id="user_category_other_check" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
                                 <label class="form-check-label"
                                 >Other</label
                                 >
@@ -808,10 +808,10 @@
 
                     @if ($userCategories["UserCate"]['user_category_05'])
 
-                        <div class="form-row pl-3 pr-3">
+                        <div class="form-row pl-3 pr-3" id="userCategoryOther">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -1433,8 +1433,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
 
-                            <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This appliacation is approved by {{ session('fname') }}</label>
+                          <label>This application is filled by {{ $form_one_data->applicant_name }}  ( {{ $form_one_data->applicant_designation }} ) of {{ $form_one_data->institution_name }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1552,7 +1551,7 @@
 
                         <div class="form-group col-md-6 pr-3">
 
-                            <label>Recommended and forwarded,</label><br>
+                            <label>Recommended and forwarded,</label>
                             <?php if($form_one_data->status == Null) { ?>
                             <label>Not approved</label>
                             <?php }  else { ?>
@@ -1990,6 +1989,21 @@ campaign :</label
             }
             //  $('#developer_tbl tbody').append(row);
         });
+
+         $("input[name=owners_category_other_check]").change(function(){
+        if($("#owners_category_other_check").is(':checked')){
+            $('#ownersCategoryOther').css('display','');
+        }else{
+            $('#ownersCategoryOther').css('display','none');
+        }})
+
+    $("input[name=user_category_other_check]").change(function(){
+        if($("#user_category_other_check").is(':checked')){
+            $('#userCategoryOther').css('display','');
+        }else{
+            $('#userCategoryOther').css('display','none');
+        }
+    })
 
     });
 

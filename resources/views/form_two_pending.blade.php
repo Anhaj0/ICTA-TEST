@@ -45,7 +45,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -143,12 +143,12 @@
                             @endif
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label
                             >Facilities of the Institution</label
                             >
                             <input
-                                type="number"
+                                type="text"
                                 class="form-control"
                                 value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
                                 name="no_of_facilities"
@@ -297,13 +297,64 @@
                             >What are the Health System Challenges addressed by
                                 the Digital Health Intervention?</label
                             >
-                            <input
+                            <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
+                                    <option selected="selected" disabled="disabled">Need or problem to be addressed</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Information</option>
+                                    <option value="Lack of population denominator" {{ $form_one_data->proposal_intervention === 'Lack of population denominator' ? 'selected' : '' }}>Lack of population denominator</option>
+                                    <option value="Delayed reporting of events" {{ $form_one_data->proposal_intervention === 'Delayed reporting of events' ? 'selected' : '' }}>Delayed reporting of events</option>
+                                    <option value="Lack of quality/ reliable data" {{ $form_one_data->proposal_intervention === 'Lack of quality/ reliable data' ? 'selected' : '' }}>Lack of quality/ reliable data</option>
+                                    <option value="Communication roadblocks" {{ $form_one_data->proposal_intervention === 'Communication roadblocks' ? 'selected' : '' }}>Communication roadblocks</option>
+                                    <option value="Lack of access to information or data" {{ $form_one_data->proposal_intervention === 'Lack of access to information or data' ? 'selected' : '' }}>Lack of access to information or data</option>
+                                    <option value="Insufficient utilization of data and information" {{ $form_one_data->proposal_intervention === 'Insufficient utilization of data and information' ? 'selected' : '' }}>Insufficient utilization of data and information</option>
+                                    <option value="Lack of unique identifier" {{ $form_one_data->proposal_intervention === 'Lack of unique identifier' ? 'selected' : '' }}>Lack of unique identifier</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Availability</option>
+                                    <option value="Insufficient supply of commodities" {{ $form_one_data->proposal_intervention === 'Insufficient supply of commodities' ? 'selected' : '' }}>Insufficient supply of commodities</option>
+                                    <option value="Insufficient supply of services" {{ $form_one_data->proposal_intervention === 'Insufficient supply of services' ? 'selected' : '' }}>Insufficient supply of services</option>
+                                    <option value="Insufficient supply of equipment" {{ $form_one_data->proposal_intervention === 'Insufficient supply of equipment' ? 'selected' : '' }}>Insufficient supply of equipment</option>
+                                    <option value="Insufficient supply of qualified health workers" {{ $form_one_data->proposal_intervention === 'Insufficient supply of qualified health workers' ? 'selected' : '' }}>Insufficient supply of qualified health workers</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Quality</option>
+                                    <option value="Poor patient experience" {{ $form_one_data->proposal_intervention === 'Poor patient experience' ? 'selected' : '' }}>Poor patient experience</option>
+                                    <option value="Insufficient health worker competence" {{ $form_one_data->proposal_intervention === 'Insufficient health worker competence' ? 'selected' : '' }}>Insufficient health worker competence</option>
+                                    <option value="Low quality health commodities" {{ $form_one_data->proposal_intervention === 'Low quality health commodities' ? 'selected' : '' }}>Low quality health commodities</option>
+                                    <option value="Low health worker motivation" {{ $form_one_data->proposal_intervention === 'Low health worker motivation' ? 'selected' : '' }}>Low health worker motivation</option>
+                                    <option value="Insufficient continuity of care" {{ $form_one_data->proposal_intervention === 'Insufficient continuity of care' ? 'selected' : '' }}>Insufficient continuity of care</option>
+                                    <option value="Inadequate supportive supervision" {{ $form_one_data->proposal_intervention === 'Inadequate supportive supervision' ? 'selected' : '' }}>Inadequate supportive supervision</option>
+                                    <option value="Poor adherence to guidelines" {{ $form_one_data->proposal_intervention === 'Poor adherence to guidelines' ? 'selected' : '' }}>Poor adherence to guidelines</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Acceptability</option>
+                                    <option value="Lack of alignment with local norms" {{ $form_one_data->proposal_intervention === 'Lack of alignment with local norms' ? 'selected' : '' }}>Lack of alignment with local norms</option>
+                                    <option value="Programs which do not address individual beliefs and practices " {{ $form_one_data->proposal_intervention === 'Programs which do not address individual beliefs and practices ' ? 'selected' : '' }}>Programs which do not address individual beliefs and practices </option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Utilization</option>
+                                    <option value="Low demand for services" {{ $form_one_data->proposal_intervention === 'Low demand for services' ? 'selected' : '' }}>Low demand for services</option>
+                                    <option value="Geographic inaccessibility" {{ $form_one_data->proposal_intervention === 'Geographic inaccessibility' ? 'selected' : '' }}>Geographic inaccessibility</option>
+                                    <option value="Low adherence to treatments" {{ $form_one_data->proposal_intervention === 'Low adherence to treatments' ? 'selected' : '' }}>Low adherence to treatments</option>
+                                    <option value="Loss to follow up" {{ $form_one_data->proposal_intervention === 'Loss to follow up' ? 'selected' : '' }}>Loss to follow up</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Efficiency</option>
+                                    <option value="Inadequate workflow management" {{ $form_one_data->proposal_intervention === 'Inadequate workflow management' ? 'selected' : '' }}>Inadequate workflow management</option>
+                                    <option value="Lack of inappropriate referrals" {{ $form_one_data->proposal_intervention === 'Lack of inappropriate referrals' ? 'selected' : '' }}>Lack of inappropriate referrals</option>
+                                    <option value="Poor planning and coordination" {{ $form_one_data->proposal_intervention === 'Poor planning and coordination' ? 'selected' : '' }}>Poor planning and coordination</option>
+                                    <option value="Delayed provision of care" {{ $form_one_data->proposal_intervention === 'Delayed provision of care' ? 'selected' : '' }}>Delayed provision of care</option>
+                                    <option value="Inadequate access to transportation" {{ $form_one_data->proposal_intervention === 'Inadequate access to transportation' ? 'selected' : '' }}>Inadequate access to transportation</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Cost</option>
+                                    <option value="High cost of manual processes" {{ $form_one_data->proposal_intervention === 'High cost of manual processes' ? 'selected' : '' }}>High cost of manual processes</option>
+                                    <option value="Lack of effective resource allocation" {{ $form_one_data->proposal_intervention === 'Lack of effective resource allocation' ? 'selected' : '' }}>Lack of effective resource allocation</option>
+                                    <option value="Client-side expenses" {{ $form_one_data->proposal_intervention === 'Client-side expenses' ? 'selected' : '' }}>Client-side expenses</option>
+                                    <option value="Lack of coordinated payer mechanism" {{ $form_one_data->proposal_intervention === 'Lack of coordinated payer mechanism' ? 'selected' : '' }}>Lack of coordinated payer mechanism</option>
+                                    <option disabled="disabled" style="font-weight: bold; color: red;">Accountability</option>
+                                    <option value="Insufficient patient engagement" {{ $form_one_data->proposal_intervention === 'Insufficient patient engagement' ? 'selected' : '' }}>Insufficient patient engagement</option>
+                                    <option value="Unaware of service entitlement" {{ $form_one_data->proposal_intervention === 'Unaware of service entitlement' ? 'selected' : '' }}>Unaware of service entitlement</option>
+                                    <option value="Absence of community feedback mechanisms" {{ $form_one_data->proposal_intervention === 'Absence of community feedback mechanisms' ? 'selected' : '' }}>Absence of community feedback mechanisms</option>
+                                    <option value="Lack of transparency in commodity transactions" {{ $form_one_data->proposal_intervention === 'Lack of transparency in commodity transactions' ? 'selected' : '' }}>Lack of transparency in commodity transactions</option>
+                                    <option value="Poor accountability between the levels of the health sector" {{ $form_one_data->proposal_intervention === 'Poor accountability between the levels of the health sector' ? 'selected' : '' }}>Poor accountability between the levels of the health sector</option>
+                                    <option value="Inadequate understanding of beneficiary populations" {{ $form_one_data->proposal_intervention === 'Inadequate understanding of beneficiary populations' ? 'selected' : '' }}>Inadequate understanding of beneficiary populations</option>
+
+                                </select>
+                          <!--   <input
                             type="text-"
                             class="form-control"
                             name="proposal_intervention"
                             value="{{ $form_one_data->proposal_intervention }}"
                             placeholder="Enter Your Answer"
-                          />
+                          /> -->
                             {{-- <textarea class="form-control"  name="proposal_intervention" rows="5" placeholder="Enter ..." >{{ old("proposal_intervention", $form_one_data->proposal_intervention) }}</textarea> --}}
                             @if ($errors->has('proposal_intervention'))
                                 <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
@@ -312,15 +363,44 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >What is the Health System Category?</label
+                            >What is the Health System Category? *</label
                             >
-                            <input
+                                    <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
+                                <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
+                                <option value="Census, population information & data warehouse" {{ $form_one_data->system_category === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
+                                <option value="Civil registration & vital statistics"            {{ $form_one_data->system_category === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
+                                <option value="Client applications"                              {{ $form_one_data->system_category === 'Client applications' ? 'selected' : '' }}>Client applications</option>
+                                <option value="Client communication systems"                     {{ $form_one_data->system_category === 'Client communication systems' ? 'selected' : '' }}>Client communication systems</option>
+                                <option value="Clinical terminology & classifications"          {{ $form_one_data->system_category === 'Clinical terminology & classifications' ? 'selected' : '' }}>Clinical terminology & classifications</option>
+                                <option value="Community-based information system"               {{ $form_one_data->system_category === 'Community-based information system' ? 'selected' : '' }}>Community-based information system</option>
+                                <option value="Data interchange interoperability and accessibility" {{ $form_one_data->system_category === 'Data interchange interoperability and accessibility' ? 'selected' : '' }}>Data interchange interoperability and accessibility</option>
+                                <option value="Electronic medical record"                       {{ $form_one_data->system_category === 'Electronic medical record' ? 'selected' : '' }}>Electronic medical record</option>
+                                <option value="Emergency response systemI"                       {{ $form_one_data->system_category === 'Emergency response system' ? 'selected' : '' }}>Emergency response system</option>
+                                <option value="Environmental monitoring system"                {{ $form_one_data->system_category === 'Environmental monitoring system' ? 'selected' : '' }}>Environmental monitoring system</option>
+                                <option value="Facility management information system"           {{ $form_one_data->system_category === 'Facility management information system' ? 'selected' : '' }}>Facility management information system</option>
+                                <option value="Geographic information system (GIS)"              {{ $form_one_data->system_category === 'Geographic information system (GIS)' ? 'selected' : '' }}>Geographic information system (GIS)</option>
+                                <option value="Health finance & insurance information system"   {{ $form_one_data->system_category === 'Health finance & insurance information system' ? 'selected' : '' }}>Health finance & insurance information system</option>
+                                <option value="Health management information system (HMIS)"      {{ $form_one_data->system_category === 'Health management information system (HMIS)' ? 'selected' : '' }}>Health management information system (HMIS)</option>
+                                <option value="Human resource information system"                {{ $form_one_data->system_category === 'Human resource information system' ? 'selected' : '' }}>Human resource information system</option>
+                                <option value="Identification registries and directories*"       {{ $form_one_data->system_category === 'Identification registries and directories' ? 'selected' : '' }}>Identification registries and directories</option>
+                                <option value="Knowledge management system"                     {{ $form_one_data->system_category === 'Knowledge management system' ? 'selected' : '' }}>Knowledge management system</option>
+                                <option value="Laboratory & diagnostics information system"     {{ $form_one_data->system_category === 'Laboratory & diagnostics information system' ? 'selected' : '' }}>Laboratory & diagnostics information system</option>
+                                <option value="Learning & training system"                       {{ $form_one_data->system_category === 'Learning & training system' ? 'selected' : '' }}>Learning & training system</option>
+                                <option value="Logistics management information system (LMIS)"   {{ $form_one_data->system_category === 'Logistics management information system (LMIS)' ? 'selected' : '' }}>Logistics management information system (LMIS)</option>
+                                <option value="Pharmacy information system"                     {{ $form_one_data->system_category === 'Pharmacy information system' ? 'selected' : '' }}>Pharmacy information system</option>
+                                <option value="Public health and disease surveillance system"    {{ $form_one_data->system_category === 'Public health and disease surveillance system' ? 'selected' : '' }}>Public health and disease surveillance system</option>
+                                <option value="Research information system"                      {{ $form_one_data->system_category === 'Research information system' ? 'selected' : '' }}>Research information system</option>
+                                <option value="Shared Health Record & health information repositories" {{ $form_one_data->system_category === 'Shared Health Record & health information repositories' ? 'selected' : '' }}>Shared Health Record & health information repositories</option>
+                                <option value="Telemedicine"                                     {{ $form_one_data->system_category === 'Telemedicine' ? 'selected' : '' }}>Telemedicine</option>
+
+                            </select>
+                           <!--  <input
                                 type="text"
                                 class="form-control"
                                 value="{{ old("system_category", $form_one_data->system_category) }}"
                                 name="system_category"
 
-                            />
+                            /> -->
                             @if ($errors->has('system_category'))
                                 <span class="text-danger">{{ $errors->first('system_category') }}</span>
                             @endif
@@ -337,7 +417,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >Proposed Solution</label
+                            >Proposed Solution (Details)</label
                             >
                             <textarea class="form-control" name="proposed_solution"  rows="5" placeholder="Enter ..." >{{ old("proposed_solution", $form_one_data->proposed_solution) }}</textarea>
                             @if ($errors->has('proposed_solution'))
@@ -390,7 +470,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >What other system do you interoperate with?</label
+                            >What other systems do you intended to interoperate with??</label
                             >
                             <input
                                 type="text"
@@ -679,7 +759,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox"  name="owners_category_05"  {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }}/>
+                                <input class="form-check-input" type="checkbox"  name="owners_category_other_check" id="owners_category_other_check" {{ (($ownerCategories["OwnerCate"]['owners_category_05']) ? 'checked' : '') }}/>
                                 <label class="form-check-label"
                                 >Others</label
                                 >
@@ -689,10 +769,10 @@
 
 
                     @if ($ownerCategories["OwnerCate"]['owners_category_05'])
-                        <div class="form-row pl-3 pr-3">
+                        <div class="form-row pl-3 pr-3" id="ownersCategoryOther">
                             <div class="form-group col-md-5 pr-3">
-                                <label
-                                >Other (Please Specify)</label
+                                <p
+                                >Other (Please Specify)</p
                                 >
                                 <input
                                     type="text"
@@ -854,7 +934,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="user_category_04" value="Paramedical professions supplementary to medicine" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
+                            <input class="form-check-input" type="checkbox" name="user_category_other_check" id="user_category_other_check" {{ (($userCategories["UserCate"]['user_category_05']) ? 'checked' : '') }}/>
                             <label class="form-check-label"
                               >Other</label
                             >
@@ -864,10 +944,10 @@
 
                       @if ($userCategories["UserCate"]['user_category_05'])
 
-                      <div class="form-row pl-3 pr-3">
+                      <div class="form-row pl-3 pr-3" id="userCategoryOther">
                         <div class="form-group col-md-5 pr-3">
-                          <label
-                            >Other (Please Specify)</label
+                          <p
+                            >Other (Please Specify)</p
                           >
                           <input
                             type="text"
@@ -1490,7 +1570,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label class="text-success">This form prepared by {{ $form_one_data->applicant_name }}</label>
+                             <label>This application is filled by {{ $form_one_data->applicant_name }}  ( {{ $form_one_data->applicant_designation }} ) of {{ $form_one_data->institution_name }} *</label>
                             <!-- Need To Add Digital Signature -->
                             <div class="form-group col-md-5 pr-3">
                                 <!-- <div id="sig"></div> -->
@@ -1612,7 +1692,7 @@
                             @if(session()->has("is_data_approver_login"))
                                 <label for="signature">
                                     <input style="" type="radio" id="signature" value="approver_agree" name="signed">
-                                    This appliacation is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
+                                    This application is approved by the <span class="text-primary">{{ session('designation') }}</span> of <span class="text-info">{{ session('institute') }}</span> *</label>
 
                                 <br>
                             @else
@@ -1621,7 +1701,7 @@
                                     ?>
                                 <label>
                                     <input style="" type="radio" id="signature" value="approver_agree" name="signed">
-                                    This appliacation is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
+                                    This application is approved by the <span class="text-primary">Data Approver</span> of <span class="text-info">{{ $form_one_data->institution_name }}</span> </label>
                             @endif
 
 
@@ -1716,7 +1796,7 @@
                                 type="text"
                                 class="form-control dates"
                                 name="approve_revert_date"
-                                value="{{ old("approve_revert_date", $form_one_data->approve_revert_date) }}"
+                                value="{{ old('approve_revert_date', $form_one_data->approve_revert_date ?: date('Y-m-d')) }}"
                                 placeholder="YYYY-MM-DD"
 
                             />
@@ -1992,6 +2072,24 @@
             // Hide the validation message
             validationMessage.hide();
         });
+
+           $("input[name=owners_category_other_check]").change(function(){
+        if($("#owners_category_other_check").is(':checked')){
+            $('#ownersCategoryOther').css('display','');
+        }else{
+            $('#ownersCategoryOther').css('display','none');
+        }})
+
+    $("input[name=user_category_other_check]").change(function(){
+        if($("#user_category_other_check").is(':checked')){
+            $('#userCategoryOther').css('display','');
+        }else{
+            $('#userCategoryOther').css('display','none');
+        }
+    })
+
+
+
     });
 </script>
 

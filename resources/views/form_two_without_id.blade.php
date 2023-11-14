@@ -46,7 +46,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger container">
-                    <label class="text-center">If you have attached files, please check again.</label>
+                    <label class="text-center">Please fill out all required fields.</label>
                 </div>
             @endif
 
@@ -223,11 +223,11 @@
                             <span id="span_no_of_workers" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group col-md-3 pr-3">
+                        <div class="form-group col-md-9 pr-3">
                             <label>Facilities of the Institution</label>
                             <input type="text" class="form-control" name="no_of_facilities"
-                                   value="{{ old('no_of_facilities') }}" placeholder="Enter No of facilities"
-                                   id="no_of_facilities" onkeyup="check_number(id)" />
+                                   value="{{ old('no_of_facilities') }}" placeholder="Enter Facilities of the Institution"
+                                   id="no_of_facilities" />
                             @if ($errors->has('no_of_facilities'))
                                 <span class="text-danger">{{ $errors->first('no_of_facilities') }}</span>
                             @endif
@@ -281,7 +281,7 @@
                         </div> --}}
                         <div class="form-group col-md-3 pr-3">
                             <label>Version</label>
-                            <input type="number" step="any" class="form-control" name="version"
+                            <input type="text" class="form-control" name="version"
                                    value="{{ old('version') }}" placeholder="Enter Version" />
                             @if ($errors->has('version'))
                                 <span class="text-danger">{{ $errors->first('version') }}</span>
@@ -371,7 +371,7 @@
                             {{-- <textarea class="form-control" maxlength="500" name="proposal_intervention" rows="5"
                                       placeholder="Details ... max length 500 characters" id="proposal_intervention" onkeyup="check_textarea(id)">{{ old('proposal_intervention') }}</textarea> --}}
                                       <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
-                                        <option selected="selected" disabled="disabled">Select Health System Challenges</option>
+                                        <option selected="selected" disabled="disabled">Need or problem to be addressed</option>
                                         <option disabled="disabled" style="font-weight: bold; color: red;">Information</option>
                                         <option value="Lack of population denominator" {{ old('proposal_intervention') === 'Lack of population denominator' ? 'selected' : '' }}>Lack of population denominator</option>
                                         <option value="Delayed reporting of events" {{ old('proposal_intervention') === 'Delayed reporting of events' ? 'selected' : '' }}>Delayed reporting of events</option>
@@ -429,7 +429,7 @@
                         </div>
 
                         {{-- <div class="form-group col-md-6 pr-3">
-                            <label>What is the Health System Category</label>
+                            <label>What is the Health System Category? *</label>
                             <input type="text" class="form-control" name="system_category"
                                 value="{{ old('system_category') }}"
                                 placeholder=" ICT system that delivers one or more of the Digital Health Interventions.. Max length 255 characters"
@@ -441,9 +441,9 @@
 
                         </div> --}}
                         <div class="form-group col-md-6 pr-3">
-                            <label for="system_category">What is the Health System Category?</label>
+                            <label for="system_category">What is the Health System Category? *</label>
                             <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
-                                <option selected="selected" disabled="disabled">Select Health System Category</option>
+                                <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
                                 <option value="Census, population information & data warehouse" {{ old('system_category') === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
                                 <option value="Civil registration & vital statistics"            {{ old('system_category') === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
                                 <option value="Client applications"                              {{ old('system_category') === 'Client applications' ? 'selected' : '' }}>Client applications</option>
@@ -487,7 +487,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label>Proposed Solution</label>
+                            <label>Proposed Solution (Details)</label>
                             <!--   <input
                             type="text"
                             class="form-control"
@@ -540,7 +540,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label>What other system do you interoperate with?</label>
+                            <label>What other systems do you intended to interoperate with??</label>
                             <input type="text" class="form-control" name="other_systems"
                                    placeholder="Enter Your Answer" value="{{ old('other_systems') }}"
                                    id="other_systems" onkeyup="check_dataset(id)" />
@@ -850,9 +850,21 @@
                         </div>
                     </div>
 
+
                     <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"  name="owners_category_other_check" id="owners_category_other_check"  {{ !empty(old('owners_category_05')) ? 'checked' : '' }}/>
+                                <label class="form-check-label"
+                                >Others</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3" id="ownersCategoryOther" style="display: none">
                         <div class="form-group col-md-5 pr-3">
-                            <label>Other (Please Specify)</label>
+                            <p>Other (Please Specify)</p>
                             <input type="text" class="form-control" name="owners_category_05"
                                    value="{{ old('owners_category_05') }}" placeholder="Enter Other Owner Category"
                                    id="owners_category_05" onkeyup="check_string(id)" />
@@ -1012,8 +1024,19 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"  name="user_category_other_check" id="user_category_other_check"  {{ !empty(old('user_category_05')) ? 'checked' : '' }}/>
+                                <label class="form-check-label"
+                                >Others</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row pl-3 pr-3" id="userCategoryOther" style="display: none">
                         <div class="form-group col-md-5 pr-3">
-                            <label>Other (Please Specify)</label>
+                            <p>Other (Please Specify)</p>
                             <input type="text" class="form-control" name="user_category_05"
                                    value="{{ old('user_category_05') }}" placeholder="Enter Other Front User Category"
                                    id="user_category_05" onkeyup="check_string(id)" />
@@ -1740,7 +1763,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This application is approved by  {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+                            <label>This application is filled by  {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1809,7 +1832,7 @@
                             @if ($errors->has('nameof_head'))
                                 <span class="text-danger">{{ $errors->first('nameof_head') }}</span>
                             @endif
-                            <span id="span_applicant_name" class="text-danger"></span>
+                            <span id="span_nameof_head" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
@@ -1826,18 +1849,18 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Designation *</label>
-                            <input type="text" class="form-control" name="applicant_designation"
+                            <input type="text" class="form-control" name="designation_of_head"
                                 {{-- id="applicant_designation" value="{{ session('designation') }}" --}}
                                 placeholder="Enter Designation" onkeyup="check_string(id)" maxlength="255" />
-                            @if ($errors->has('applicant_designation'))
-                                <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
+                            @if ($errors->has('designation_of_head'))
+                                <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
                             @endif
-                            <span id="span_applicant_designation" class="text-danger"></span>
+                            <span id="span_designation_of_head" class="text-danger"></span>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Date *</label>
-                            <input type="text" class="form-control dates" value="{{ old('date') }}"
+                            <input type="text" class="form-control dates" value="{{ old('date',date('Y-m-d')) }}"
                                    name="date" placeholder="YYYY-MM-DD" />
                             @if ($errors->has('date'))
                                 <span class="text-danger">{{ $errors->first('date') }}</span>
@@ -2279,6 +2302,22 @@
             // Hide the validation message
             validationMessage.hide();
         });
+
+          $("input[name=owners_category_other_check]").change(function(){
+        if($("#owners_category_other_check").is(':checked')){
+            $('#ownersCategoryOther').css('display','');
+        }else{
+            $('#ownersCategoryOther').css('display','none');
+        }})
+
+    $("input[name=user_category_other_check]").change(function(){
+        if($("#user_category_other_check").is(':checked')){
+            $('#userCategoryOther').css('display','');
+        }else{
+            $('#userCategoryOther').css('display','none');
+        }
+    })
+
     });
 </script>
 

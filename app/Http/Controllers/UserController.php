@@ -59,7 +59,7 @@ class UserController extends Controller
                     $request->session()->put("institute", $userData->organisation);
                     $request->session()->put("is_data_approver_login", true);
                     if ($userData->user_category == 'MOH - Health Information Unit Users') {
-                        return redirect("/users");
+                        return redirect("/load_applications_one");
                     }else if($userData->user_category == 'Data Approver'){
                         return redirect("/load_applications_one");
                     } else {
