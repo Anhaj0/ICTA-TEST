@@ -234,8 +234,57 @@
                         </div> --}}
                       </div>
 
+                   
+
                       <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
+
+
+                      </div>
+
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                          <label
+                            >Main Scope (e.g.: NCD, MCH, Medical
+                            Supplies)/Overview of digital health
+                            Implementation</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control"
+                            value="{{ old("main_scope", $form_one_data->main_scope) }}"
+                            name="main_scope"
+                            placeholder="Enter Main Scope/Overview of digital health Implementation"
+                            id="main_scope" onkeyup="check_dataset(id)"
+
+                          />
+                            @if ($errors->has('main_scope'))
+                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
+                            @endif
+                            <span id="span_main_scope" class="text-danger"></span>
+                        </div>
+                      </div>
+
+                    <div class="form-row pl-3 pr-3">
+                          <div class="form-group col-md-12 pr-3">
+                          <label
+                            >What is the Digital Health Intervention</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control"
+                            value="{{ old('system_challenges', $form_one_data->system_challenges) }}"
+                            name="system_challenges"
+                            placeholder="Enter Health system challenges.. Max length 255 characters"
+                            id="system_challenges" onkeyup="check_dataset(id)"
+
+                          />
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                            <span id="span_system_challenges" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group col-md-12 pr-3">
                           <label
                             >What is the Health System Category? *</label
                           >
@@ -283,52 +332,7 @@
                             <span id="span_system_category" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >What is the Digital Health Intervention</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ old('system_challenges', $form_one_data->system_challenges) }}"
-                            name="system_challenges"
-                            placeholder="Enter Health system challenges.. Max length 255 characters"
-                            id="system_challenges" onkeyup="check_dataset(id)"
-
-                          />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                            <span id="span_system_challenges" class="text-danger"></span>
-                        </div>
-                      </div>
-
-                      <div class="form-row pl-3 pr-3">
-
-
-                      </div>
-
-                      <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                          <label
-                            >Main Scope (e.g.: NCD, MCH, Medical
-                            Supplies)/Overview of digital health
-                            Implementation</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ old("main_scope", $form_one_data->main_scope) }}"
-                            name="main_scope"
-                            placeholder="Enter Main Scope/Overview of digital health Implementation"
-                            id="main_scope" onkeyup="check_dataset(id)"
-
-                          />
-                            @if ($errors->has('main_scope'))
-                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
-                            @endif
-                            <span id="span_main_scope" class="text-danger"></span>
-                        </div>
+                      
                       </div>
 
 {{--                       <div class="form-row pl-3 pr-3">--}}
@@ -379,22 +383,6 @@
                           </div>
                         </div>
                       </div>
-
-                      <div class="form-row pl-3 pr-3">
-                           <div class="form-group col-md-12 pr-3">
-                        <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution is to be
-                            implemented. (Please attach a detailed list if applicable)</label
-                        >
-                      </div>
-                    </div>
-
-                            @if (($allFiles3['files']['implemented_detailsFile']))
-                    <div class="form-row pl-3 pr-3 mb-3">
-                        <div class="input-group col-md-5 pr-3">
-                            <a href="{{ url('/FileDownload'.'/'.$allFiles3['files']['implemented_detailsFile']. '/'. $allFiles3['files']['implemented_detailsFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Implemented Details Document </a>
-                        </div>
-                      </div>
-                    @endif
 
                     <div class="form-row pl-3 pr-3" id="implemented_details_file_new">
                         <div class="form-group col-md-5 pr-3">
@@ -912,7 +900,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Date</label
+                            >Application Submitted Date *</label
                           >
                           <input
                             type="text"
@@ -966,7 +954,7 @@
                         </div>
                           <div class="form-group col-md-6 pr-3">
                           <label
-                            >Comments Of Head</label
+                            >Comments</label
                           >
                           <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments" readonly>{{$form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))
@@ -980,7 +968,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Name</label
+                            >Name of the Approver *</label
                           >
                           <input
                             type="text"
@@ -998,7 +986,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Designation</label
+                            >Designation *</label
                           >
                           <input
                             type="text"

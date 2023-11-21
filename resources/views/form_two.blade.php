@@ -144,7 +144,7 @@
                             />
                           </div>
 
-                          <div class="form-group col-md-3 pr-3">
+                          <div class="form-group col-md-9 pr-3">
                             <label
                               >Facilities of the Institution</label
                             >
@@ -222,7 +222,7 @@
                             <label class="form-lable col-md-12"
                               >The Primary Purpose Of the Solution</label
                             >
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : 'disabled'}}>
                                     <label class="form-check-label"
@@ -230,27 +230,13 @@
                               </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : 'disabled'}}>
                                     <label class="form-check-label">Operational</label>
                               </div>
                             </div>
-                          </div>
-
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >What is the Digital Health Intervention</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ $form_one_data->system_challenges }}"
-                            name="system_challenges"
-                            readonly
-                          />
-                        </div>
+                          </div>                      
                       </div>
 
 
@@ -273,9 +259,9 @@
 
                       <div class="form-row pl-3 pr-3">
 
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
-                              >What are the Health System Challenges addressed by
+                              >What is the Key Health System Challenge addressed by
                               the Digital Health Intervention?</label
                             >
                             <input
@@ -288,8 +274,10 @@
                           />
                               {{-- <textarea class="form-control" name="proposal_intervention"  rows="5" readonly>{{ $form_one_data->proposal_intervention }}</textarea> --}}
                           </div>
+                      </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                       <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
                               >What is the Health System Category? *</label
                             >

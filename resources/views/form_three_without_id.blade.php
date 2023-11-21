@@ -285,9 +285,39 @@
                                     <span class="text-danger">{{ $errors->first('release_year') }}</span>
                                 @endif
                             </div>
+                    </div>      
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>Main Scope (e.g.: NCD, MCH, Medical
+                                Supplies)/Overview of digital health
+                                Implementation</label>
+                            <input type="text" class="form-control" name="main_scope"
+                                value="{{ old('main_scope') }}"
+                                   placeholder="Enter Main Scope/Overview of digital health Implementation"
+                                   id="main_scope" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('main_scope'))
+                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
+                            @endif
+                            <span id="span_main_scope" class="text-danger"></span>
+                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">
+                      <div class="form-group col-md-12 pr-3">
+                            <label>What is the Digital Health Intervention</label>
+                            <input type="text" class="form-control" id="system_challenges"
+                                name="system_challenges" value="{{ old('system_challenges') }}"
+                                   placeholder="Enter Digital Health Intervention?.. Max length 255 characters"
+                                   id="system_challenges" onkeyup="check_dataset(id)"/>
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                            <span id="span_system_challenges" class="text-danger"></span>
+                        </div>
+                     </div>   
+
+                                   <div class="form-row pl-3 pr-3">
                         {{-- <div class="form-group col-md-6 pr-3">
                             <label>What is the Health System Category? *</label>
                             <input type="text" class="form-control" name="system_category"
@@ -299,7 +329,7 @@
                             @endif
                             <span id="span_system_category" class="text-danger"></span>
                         </div>  --}}
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label for="system_category">What is the Health System Category? *</label>
                             <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
                                 <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
@@ -334,36 +364,8 @@
                                 <span class="text-danger">{{ $errors->first('system_category') }}</span>
                             @endif
                             <span id="span_system_category" class="text-danger"></span>
-                        </div>
+                        </div>                
 
-                        <div class="form-group col-md-6 pr-3">
-                            <label>What is the Digital Health Intervention</label>
-                            <input type="text" class="form-control" id="system_challenges"
-                                name="system_challenges" value="{{ old('system_challenges') }}"
-                                   placeholder="Enter Digital Health Intervention?.. Max length 255 characters"
-                                   id="system_challenges" onkeyup="check_dataset(id)"/>
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                            <span id="span_system_challenges" class="text-danger"></span>
-                        </div>
-
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>Main Scope (e.g.: NCD, MCH, Medical
-                                Supplies)/Overview of digital health
-                                Implementation</label>
-                            <input type="text" class="form-control" name="main_scope"
-                                value="{{ old('main_scope') }}"
-                                   placeholder="Enter Main Scope/Overview of digital health Implementation"
-                                   id="main_scope" onkeyup="check_dataset(id)"/>
-                            @if ($errors->has('main_scope'))
-                                <span class="text-danger">{{ $errors->first('main_scope') }}</span>
-                            @endif
-                            <span id="span_main_scope" class="text-danger"></span>
-                        </div>
                     </div>
 
                     {{-- <div class="form-row pl-3 pr-3">
@@ -412,26 +414,6 @@
                                     <label class="form-check-label">Sub National</label>
                                 </div>
                             </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution
-                                is to be
-                                implemented. (Please attach a detailed list if applicable)</label>
-                            <div class="custom-file col-md-5 pr-3">
-                                <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
-                                <input type="file" class="custom-file-input" name="implemented_details"
-                                    id="implemented_details">
-                                <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF or
-                                    .docx files only, 5MB max file size)</label>
-
-                            </div>
-                            <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
-                            @if ($errors->has('implemented_details'))
-                                <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                            @endif
-                        </div>
                     </div>
 
                     <div class="form-row pl-3 pr-3">

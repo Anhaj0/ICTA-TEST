@@ -211,7 +211,7 @@
                             <label class="form-lable col-md-12"
                             >The Primary Purpose Of the Solution</label
                             >
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( $form_one_data->primary_purpose == 'Academic(Research)') ? 'checked' : ''}}>
                                     <label class="form-check-label"
@@ -219,26 +219,14 @@
                                 </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{($form_one_data->primary_purpose == 'Operational') ? 'checked' : ''}}>
                                     <label class="form-check-label">Operational</label>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >What is the Digital Health Intervention</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->system_challenges }}"
-                                name="system_challenges"
-
-                            />
-                        </div>
+                       
                     </div>
 
 
@@ -262,9 +250,9 @@
 
                     <div class="form-row pl-3 pr-3">
 
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
-                            >What are the Health System Challenges addressed by
+                            >What is the Key Health System Challenge addressed by
                                 the Digital Health Intervention?</label
                             >
                             <input
@@ -276,8 +264,27 @@
                           />
                             {{-- <textarea class="form-control" name="proposal_intervention" rows="5" >{{ $form_one_data->proposal_intervention }}</textarea> --}}
                         </div>
+                      </div>
 
-                        <div class="form-group col-md-6 pr-3">
+
+                    <div class="form-row pl-3 pr-3">
+                       <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What is the Digital Health Intervention?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ $form_one_data->system_challenges }}"
+                                name="system_challenges"
+
+                            />
+                        </div>
+                    </div>
+
+                      <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-12 pr-3">
                             <label
                             >What is the Health System Category? *</label
                             >
@@ -1535,13 +1542,15 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Date *</label
+                            >Application Submitted Date *</label
                             >
                             <input
                                 type="text"
                                 class="form-control dates"
+                                style="pointer-events: none"
                                 value="{{ $form_one_data->date }}"
                                 name="date"
+                                readonly
 
                             />
                         </div>
@@ -1573,7 +1582,7 @@
                         </div>
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Comments Of Head</label
+                            >Comments</label
                             >
                             <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                             @if ($errors->has('comments_of_head'))
@@ -1587,7 +1596,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Name</label
+                            >Name of the Approver *</label
                             >
                             <input
                                 type="text"
@@ -1604,7 +1613,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Designation</label
+                            >Designation *</label
                             >
                             <input
                                 type="text"
@@ -1763,7 +1772,7 @@ campaign :</label
                     </div>
                       <div class="form-group col-md-6 pr-3">
                       <label
-                        >Comments Of Head</label
+                        >Comments</label
                       >
                       <textarea class="form-control"  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{ $form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))

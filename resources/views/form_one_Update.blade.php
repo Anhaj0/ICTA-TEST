@@ -276,7 +276,7 @@
                             <label class="form-lable col-md-12"
                               >The Primary Purpose Of the Solution</label
                             >
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose" {{ old("primary_purpose", $form_one_data->primary_purpose) == 'Academic(Research)' ? 'checked' : ''}} >
                                     <label class="form-check-label"
@@ -284,7 +284,7 @@
                               </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose" {{ old("primary_purpose", $form_one_data->primary_purpose) == 'Operational' ? 'checked' : ''}} >
                                     <label class="form-check-label">Operational</label>
@@ -343,9 +343,9 @@
                         </div>
                       </div>
                       <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
-                              >What are the Health System Challenges addressed by
+                              >What is the Key Health System Challenge addressed by
                               the Digital Health Intervention?</label>
                             <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
                                     <option selected="selected" disabled="disabled">Need or problem to be addressed</option>
@@ -412,10 +412,13 @@
                             <span id="span_proposal_intervention" class="text-danger"></span>
                           </div>
 
-                          <div class="form-group col-md-6 pr-3">
+                       </div>
+
+                      <div class="form-row pl-3 pr-3">
+                          <div class="form-group col-md-12 pr-3">
                             <label
                               >What is the Health System Category? *</label>
-                                       <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
+                           <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
                                 <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
                                 <option value="Census, population information & data warehouse" {{ $form_one_data->system_category === 'Census, population information & data warehouse' ? 'selected' : '' }}>Census, population information & data warehouse</option>
                                 <option value="Civil registration & vital statistics"            {{ $form_one_data->system_category === 'Civil registration & vital statistics' ? 'selected' : '' }}>Civil registration & vital statistics</option>
@@ -1724,7 +1727,7 @@
 
                         </div>
                           <div class="form-group col-md-6 pr-3">
-                          <label> Comments Of Head </label
+                          <label> Comments </label
                           >
                           <textarea class="form-control"  readonly name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                           @if ($errors->has('comments_of_head'))

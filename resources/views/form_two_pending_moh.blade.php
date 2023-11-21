@@ -236,7 +236,7 @@
                             <label class="form-lable col-md-12"
                               >The Primary Purpose Of the Solution</label
                             >
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Academic(Research)" {{( old("primary_purpose", $form_one_data->primary_purpose) == 'Academic(Research)') ? 'checked' : ''}}>
                                     <label class="form-check-label"
@@ -244,7 +244,7 @@
                               </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" name="primary_purpose" value="Operational" {{(old("primary_purpose", $form_one_data->primary_purpose) == 'Operational') ? 'checked' : ''}}>
                                     <label class="form-check-label">Operational</label>
@@ -291,9 +291,9 @@
 
                       <div class="form-row pl-3 pr-3">
 
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
-                              >What are the Health System Challenges addressed by
+                              >What is the Key Health System Challenge addressed by
                               the Digital Health Intervention?</label
                             >
                             <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
@@ -359,8 +359,11 @@
                                   <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
                               @endif
                           </div>
+                     </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                      <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-12 pr-3">
                             <label>What is the Health System Category? *</label>
                            <!--  <input
                                type="text"
@@ -1669,14 +1672,16 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Date *</label
+                            >Application Submitted Date *</label
                           >
                           <input
                             type="text"
                             class="form-control dates"
+                            style="pointer-events: none"
                             value="{{ old("date", $form_one_data->date) }}"
                               name="date"
                             placeholder="YYYY-MM-DD"
+                            readonly
 
                           />
                             @if ($errors->has('date'))
@@ -1711,7 +1716,7 @@
                         </div>
                           <div class="form-group col-md-6 pr-3">
                           <label
-                            >Comments Of Head</label
+                            >Comments</label
                           >
                           <textarea class="form-control"  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{ old("comments_of_head", $form_one_data->comment) }}</textarea>
                           @if ($errors->has('comments_of_head'))

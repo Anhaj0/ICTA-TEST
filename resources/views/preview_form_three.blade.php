@@ -199,39 +199,13 @@
                         </div> --}}
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >What is the Health System Category? *</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->system_category }}"
-                                name="system_category"
+                   
 
-                            />
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >What is the Digital Health Intervention</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ $form_one_data->system_challenges }}"
-                                name="system_challenges"
-
-                            />
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
+                    
 
 
 
-                    </div>
+                    <!-- </div> -->
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -250,7 +224,7 @@
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
+                  <!--   <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"
                         >Has the system changed from the specifications given with Form-2 during the enlistment
                             process? (If the answer is “Yes”, Please attach a new Form-2.)</label
@@ -269,6 +243,36 @@
                                 <label class="form-check-label">No</label>
                             </div>
                         </div>
+                    </div> -->
+
+                <div class="form-row pl-3 pr-3">
+                     <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What is the Digital Health Intervention?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ $form_one_data->system_challenges }}"
+                                name="system_challenges"
+
+                            />
+                        </div>
+                </div>        
+
+                     <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What is the Health System Category? *</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ $form_one_data->system_category }}"
+                                name="system_category"
+
+                            />
+                        </div>                       
                     </div>
 
                     <div class="card-header header-padding">
@@ -299,23 +303,7 @@
                         </div>
                     </div>
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the solution is to be
-                                implemented. (Please attach a detailed list if applicable)</label
-                            >
-                        </div>
-                    </div>
-
-                    @if (($allFiles3['files']['implemented_detailsFile']))
-                        <div class="form-row pl-3 pr-3 mb-3">
-                            <div class="input-group col-md-5 pr-3">
-                                <a href="{{ url('/FileDownload'.'/'.$allFiles3['files']['implemented_detailsFile']. '/'. $allFiles3['files']['implemented_detailsFilePath'] ) }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Implemented Details Document </a>
-                            </div>
-                        </div>
-                    @endif
-
-                    <div class="form-row pl-3 pr-3" id="implemented_details_file_new">
+           <!--          <div class="form-row pl-3 pr-3" id="implemented_details_file_new">
                         <div class="form-group col-md-5 pr-3">
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" name="implemented_details_file_new" >
@@ -325,7 +313,7 @@
                                 <span class="text-danger">{{ $errors->first('implemented_details_file_new') }}</span>
                             @endif
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
@@ -780,14 +768,16 @@
 
                     <div class="form-group col-md-6 pr-3">
                         <label
-                        >Date</label
+                        >Application Submitted Date *</label
                         >
                         <input
                             type="text"
                             class="form-control dates"
                             name="date"
+                            style="pointer-events: none"
                             value="{{ $form_one_data->date }}"
                             placeholder="YYYY-MM-DD"
+                            readonly
 
                         />
                     </div>
@@ -831,7 +821,7 @@
                     </div>
                     <div class="form-group col-md-6 pr-3">
                         <label
-                        >Comments Of Head</label
+                        >Comments</label
                         >
                         <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                         @if ($errors->has('comments_of_head'))
@@ -845,7 +835,7 @@
                 <div class="form-row pl-3 pr-3">
                     <div class="form-group col-md-6 pr-3">
                         <label
-                        >Name</label
+                        >Name of the Approver *</label
                         >
                         <input
                             type="text"
@@ -862,7 +852,7 @@
 
                     <div class="form-group col-md-6 pr-3">
                         <label
-                        >Designation</label
+                        >Designation *</label
                         >
                         <input
                             type="text"

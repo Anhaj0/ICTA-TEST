@@ -119,7 +119,7 @@
                                        name="no_of_workers" readonly />
                             </div>
 
-                            <div class="form-group col-md-3 pr-3">
+                            <div class="form-group col-md-9 pr-3">
                                 <label>Facilities of the Institution</label>
                                 <input type="text" class="form-control"
                                        value="{{ $form_one_data->no_of_facilities }}" name="no_of_facilities" readonly />
@@ -242,25 +242,7 @@
                             </div>
                         </div>
 
-                        <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-12 pr-3">
-                                <label>If Sub-national; please list the Provinces/RDHS/MOH/Institutions where the
-                                    solution is to be
-                                    implemented. (Please attach a detailed list if applicable)</label>
-                                <div class="custom-file col-md-5 pr-3">
-                                    <!-- <input type="file" id="implemented_details" name="implemented_details" class="form-control" /> -->
-                                    <input type="file" class="custom-file-input" name="implemented_details"
-                                           id="implemented_details">
-                                    <label class="custom-file-label" for="customFile">Choose Implemented Details (.PDF
-                                        or .docx files only, 5MB max file size)</label>
-
-                                </div>
-                                <div style="padding-top: 10px"><label id="clear_implemented_details_file" class="btn btn-danger">Clear</label></div>
-                                @if ($errors->has('implemented_details'))
-                                    <span class="text-danger">{{ $errors->first('implemented_details') }}</span>
-                                @endif
-                            </div>
-                        </div>
+                       
                         <div class="form-row pl-3 pr-3" >
                             <div class="form-group col-md-6 pr-3">
                                 <label>Place/s implemented</label><br>

@@ -239,7 +239,7 @@
                             <label class="form-lable col-md-12"
                             >The Primary Purpose Of the Solution</label
                             >
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Academic(Research)" name="primary_purpose" {{( old("primary_purpose", $form_one_data->primary_purpose) == 'Academic(Research)') ? 'checked' : ''}}>
                                     <label class="form-check-label"
@@ -247,30 +247,14 @@
                                 </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Operational" name="primary_purpose" {{(old("primary_purpose", $form_one_data->primary_purpose) == 'Operational') ? 'checked' : ''}}>
                                     <label class="form-check-label">Operational</label>
                                 </div>
                             </div>
                         </div>
-
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label
-                            >What is the Digital Health Intervention</label
-                            >
-                            <input
-                                type="text"
-                                class="form-control"
-                                value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
-                                name="system_challenges"
-
-                            />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                        </div>
+                        
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -292,9 +276,9 @@
 
                     <div class="form-row pl-3 pr-3">
 
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-12 pr-3">
                             <label
-                            >What are the Health System Challenges addressed by
+                            >What is the Key Health System Challenge addressed by
                                 the Digital Health Intervention?</label
                             >
                             <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
@@ -360,8 +344,29 @@
                                 <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
                             @endif
                         </div>
+                    </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                    <div class="form-row pl-3 pr-3">
+
+                    <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What is the Digital Health Intervention?</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
+                                name="system_challenges"
+
+                            />
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="form-row pl-3 pr-3">
+
+                        <div class="form-group col-md-12 pr-3">
                             <label
                             >What is the Health System Category? *</label
                             >
@@ -1665,13 +1670,15 @@
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
-                            <label> Date *</label>
+                            <label>Application Submitted Date *</label>
                             <input
                                 type="text"
                                 class="form-control dates"
+                                style="pointer-events: none"
                                 value="{{ old("date", $form_one_data->date) }}"
                                 name="date"
                                 placeholder="YYYY-MM-DD"
+                                readonly
 
                             />
                             @if ($errors->has('date'))
@@ -1725,7 +1732,7 @@
                         </div>
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Comments Of Head</label
+                            >Comments</label
                             >
                             <textarea class="form-control"  name="comments_of_head" rows="9" value="" placeholder="Enter Your Comments">{{ old("comments_of_head", $form_one_data->comment) }}</textarea>
                             @if ($errors->has('comments_of_head'))
@@ -1739,14 +1746,15 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Name *</label
+                            >Name of the Approver *</label
                             >
                             <input
                                 type="text"
                                 class="form-control"
                                 name="name_of_head"
-                                value="{{ old("name_of_head", $form_one_data->name_of_head) }}"
+                                value="{{ old('name_of_head', session('fname').' '. session('lname')) }}"
                                 placeholder="Enter Name"
+                                readonly
                             />
                             @if ($errors->has('name_of_head'))
                                 <span class="text-danger">{{ $errors->first('name_of_head') }}</span>
@@ -1761,8 +1769,9 @@
                                 type="text"
                                 class="form-control"
                                 name="designation_of_head"
-                                value="{{ old("designation_of_head", $form_one_data->designation_of_head) }}"
+                                value="{{ old('designation_of_head', session('designation')) }}"
                                 placeholder="Enter Designation"
+                                readonly
                             />
                             @if ($errors->has('designation_of_head'))
                                 <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
@@ -1790,7 +1799,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label
-                            >Date *</label
+                            >Date of Approval *</label
                             >
                             <input
                                 type="text"

@@ -303,7 +303,7 @@
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                             <label class="form-lable col-md-12">The Primary Purpose Of the Solution</label>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Academic(Research)"
                                            name="primary_purpose"
@@ -312,7 +312,7 @@
                                 </div>
                             </div>
 
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <div class="icheck-primary d-inline">
                                     <input type="radio" id="primary_purpose" value="Operational"
                                            name="primary_purpose"
@@ -323,21 +323,7 @@
                             @if ($errors->has('primary_purpose'))
                                 <span class="text-danger">{{ $errors->first('primary_purpose') }}</span>
                             @endif
-                        </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                            <label>What is the Digital Health Intervention</label>
-                            <input type="text" class="form-control" name="system_challenges"
-                                   value="{{ old('system_challenges') }}"
-                                   placeholder="Digital functionality for addressing the Health System Challenge.. Max length 255 characters"
-                                   id="system_challenges" onkeyup="check_dataset(id)" />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                            <span id="span_system_challenges" class="text-danger"></span>
-
-
-                        </div>
+                        </div>                      
                     </div>
 
                     <div class="form-row pl-3 pr-3">
@@ -358,8 +344,8 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
-                            <label>What are the Health System Challenges addressed by
+                        <div class="form-group col-md-12 pr-3">
+                            <label>What is the Key Health System Challenge addressed by
                                 the Digital Health Intervention?</label>
                             <!--  <input
                             type="text-"
@@ -439,8 +425,28 @@
                             @endif
                             <span id="span_system_category" class="text-danger"></span>
 
-                        </div> --}}
-                        <div class="form-group col-md-6 pr-3">
+                        </div> --}}                    
+
+                    </div>
+
+                    <div class="form-row pl-3 pr-3">
+                      <div class="form-group col-md-12 pr-3">
+                            <label>What is the Digital Health Intervention?</label>
+                            <input type="text" class="form-control" name="system_challenges"
+                                   value="{{ old('system_challenges') }}"
+                                   placeholder="Digital functionality for addressing the Health System Challenge.. Max length 255 characters"
+                                   id="system_challenges" onkeyup="check_dataset(id)" />
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                            @endif
+                            <span id="span_system_challenges" class="text-danger"></span>
+
+
+                        </div>
+                     </div>
+
+                      <div class="form-row pl-3 pr-3">
+        <div class="form-group col-md-12 pr-3">
                             <label for="system_category">What is the Health System Category? *</label>
                             <select class="form-control" name="system_category" id="system_category" onchange="check_dataset(this.value)">
                                 <option selected="selected" disabled="disabled">ICT system that delivers one or more of the Digital Health Interventions</option>
@@ -476,8 +482,7 @@
                             @endif
                             <span id="span_system_category" class="text-danger"></span>
                         </div>
-
-                    </div>
+                     </div>
 
                     <div class="card-header header-padding">
                         <h2 class="card-title">
@@ -1824,7 +1829,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
-                        <div class="form-group col-md-6 pr-3">
+                     <!--    <div class="form-group col-md-6 pr-3">
                             <label>Name of Head of the institution *</label>
                             <input type="text" class="form-control" name="nameof_head" placeholder="Enter Name of Head of the institution:"
                                 {{-- value="{{ session('fname').' '. session('lname') }}" placeholder="Enter Applicant Name" --}}
@@ -1833,7 +1838,7 @@
                                 <span class="text-danger">{{ $errors->first('nameof_head') }}</span>
                             @endif
                             <span id="span_nameof_head" class="text-danger"></span>
-                        </div>
+                        </div> -->
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Email of the Head of Institution: *</label>
@@ -1847,7 +1852,7 @@
 
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                      <!--   <div class="form-group col-md-6 pr-3">
                             <label>Designation *</label>
                             <input type="text" class="form-control" name="designation_of_head"
                                 {{-- id="applicant_designation" value="{{ session('designation') }}" --}}
@@ -1856,7 +1861,7 @@
                                 <span class="text-danger">{{ $errors->first('designation_of_head') }}</span>
                             @endif
                             <span id="span_designation_of_head" class="text-danger"></span>
-                        </div>
+                        </div> -->
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Date *</label>
