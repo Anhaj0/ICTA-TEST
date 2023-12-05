@@ -294,28 +294,6 @@
                                <span class="text-danger">{{ $errors->first('primary_purpose') }}</span>
                             @endif
                           </div>
-
-
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >What is the Digital Health Intervention?</label
-                          >
-                          <!-- <input
-                            type="text"
-                            class="form-control"
-                            name="system_challenges"
-                            value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
-                            placeholder="Enter Health system challenges.. Max length 255 characters"
-                            maxlength="255"
-                            id="system_challenges"
-                            onkeyup="check_dataset(id)"
-                          /> -->
-                          @if ($errors->has('system_challenges'))
-                          <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                      @endif
-                      <span id="span_system_challenges" class="text-danger"></span>
-                        </div>
                       </div>
 
 

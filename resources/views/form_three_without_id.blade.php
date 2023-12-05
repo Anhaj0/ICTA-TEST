@@ -353,52 +353,6 @@
 
                     {{-- .. --}}
 
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
-                            <label>What is the Digital Health Intervention?</label>
-                            <select class="form-control" name="system_challenges" id="system_challenges">
-                                <option value="">Select Digital Health Interventions</option>
-
-                                @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; @endphp
-
-                                @foreach($digital_health_interventions as $intervention)
-
-                                    @if ($intervention->topic == '1')
-                                        @if (!$topic1)
-                                            <option disabled="disabled" style="font-weight: bold; color: red;">1.0 CLIENTS</option>
-                                            @php $topic1 = true; @endphp
-                                        @endif
-                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
-                                    @elseif ($intervention->topic == '2' )
-                                        @if (!$topic2)
-                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.0 HEALTHCARE PROVIDERS</option>
-                                            @php $topic2 = true; @endphp
-                                        @endif
-                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
-                                    @elseif ($intervention->topic == '3' )
-                                        @if (!$topic3)
-                                            <option disabled="disabled" style="font-weight: bold; color: red;">3.0 HEALTH STSTEM MANAGERS</option>
-                                            @php $topic3 = true; @endphp
-                                        @endif
-                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
-                                    @elseif ($intervention->topic == '4' )
-                                        @if (!$topic4)
-                                            <option disabled="disabled" style="font-weight: bold; color: red;">4.0 DATA SERVICES</option>
-                                            @php $topic4 = true; @endphp
-                                        @endif
-                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
-                                    @endif
-
-                                @endforeach
-
-                            </select>
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                            <span id="span_system_challenges" class="text-danger"></span>
-                        </div>
-                    </div>
-
                                    <div class="form-row pl-3 pr-3">
                         {{-- <div class="form-group col-md-6 pr-3">
                             <label>What is the Health System Category? *</label>

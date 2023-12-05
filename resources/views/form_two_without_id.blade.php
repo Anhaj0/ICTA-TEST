@@ -711,32 +711,6 @@
                             <span id="span_data_standards" class="text-danger"></span>
                         </div>
                     </div>
-{{-- newly added --}}
-                    {{-- <div class="form-group col-md-12 pr-3">
-                      <div class="form-group col-md-12 pr-3">
-                            <label>Technical and the interoperability standards </label>
-                            <input type="text" class="form-control" name="data_standards"
-                                   value="{{ old('data_standards') }}" placeholder="Enter Your Answer"
-                                   id="data_standards" onkeyup="check_dataset(id)" />
-                            @if ($errors->has('data_standards'))
-                           <span class="text-danger">{{ $errors->first('data_standards') }}</span>
-                       @endif
-                       <span id="span_data_standards" class="text-danger"></span>
-
-                        </div>
-                        <div class="form-group col-md-6 pr-3">
-                            <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="techAndinteratibility_file"
-                                     id="techAndinteratibility_filesoftware_architecture">
-                                <label class="custom-file-label" for="customFile">Attach standards documents here (.PDF or .docx files only, 5MB max file size)</label>
-                            </div>
-                            <div style="padding-top: 10px"><label id="clear_techAndinteratibility_file" class="btn btn-danger">Clear</label></div>
-
-                            @if ($errors->has('techAndinteratibility_file'))
-                                <span class="text-danger">{{ $errors->first('techAndinteratibility_file') }}</span>
-                            @endif
-                        </div>
-                    </div> --}}
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -750,6 +724,22 @@
                             <span id="span_security_standards" class="text-danger"></span>
                         </div>
                     </div>
+
+                    {{-- newly added --}}
+                    {{-- <div class="form-group col-md-12 pr-3">
+                      <div class="form-group col-md-12 pr-3">
+                            <label>Technical and the interoperability standards </label>
+                            <input type="text" class="form-control" name="data_standards"
+                                   value="{{ old('data_standards') }}" placeholder="Enter Your Answer"
+                                   id="data_standards" onkeyup="check_dataset(id)" />
+                            @if ($errors->has('data_standards'))
+                           <span class="text-danger">{{ $errors->first('data_standards') }}</span>
+                       @endif
+                       <span id="span_data_standards" class="text-danger"></span>
+
+                        </div>
+                    </div> --}}
+                    {{-- --- --}}
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
@@ -1336,6 +1326,36 @@
                             @endif
                         </div>
                     </div>
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-6 pr-3">
+                          <label
+                            >Technical and the interoperability standards used (Please attach the document)</label>
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="techAndinteratibility_file" id="techAndinteratibility_filesoftware_architecture"customFile">
+                            <label class="custom-file-label" for="customFile">Choose Technical and the interoperability standards (.PDF or .docx files only, 5MB max file size)</label>
+                          </div>
+                            <div style="padding-top: 10px"><label id="clear_techAndinteratibility_file" class="btn btn-danger">Clear</label></div>
+
+                          @if ($errors->has('techAndinteratibility_file'))
+                             <span class="text-danger">{{ $errors->first('techAndinteratibility_file') }}</span>
+                          @endif
+                        </div>
+
+                        <div class="form-group col-md-6 pr-3">
+                          <label
+                            >System Security Certificates: (Please attach the document)</label
+                          >
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="security_certificates_file" id="security_certificates_file">
+                            <label class="custom-file-label" for="customFile">Choose Security Certificates (.PDF or .docx files only, 5MB max file size)</label>
+                          </div>
+                            <div style="padding-top: 10px"><label id="clear_security_certificates_file" class="btn btn-danger">Clear</label></div>
+                          @if ($errors->has('security_certificates_file'))
+                             <span class="text-danger">{{ $errors->first('security_certificates_file') }}</span>
+                          @endif
+                        </div>
+                      </div>
 
                     <div class="card-header header-padding">
                         <h2 class="card-title">

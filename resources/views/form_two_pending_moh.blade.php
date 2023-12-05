@@ -251,22 +251,6 @@
                               </div>
                             </div>
                           </div>
-
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >What is the Digital Health Intervention</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
-                            name="system_challenges"
-
-                          />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                        </div>
                       </div>
 
                       <div class="form-row pl-3 pr-3">
