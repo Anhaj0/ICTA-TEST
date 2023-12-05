@@ -25,16 +25,16 @@ class FormOneController extends Controller
             'system_name'=>'required',
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
-            'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'system_challenges'=>'required',
             'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
             'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
             'current_stage'=>'',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'rationale_of_proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'other_systems'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -279,7 +279,7 @@ class FormOneController extends Controller
             'name_of_head'=>'required|regex:/^[\pL\s]+$/u|string|max:50',
             'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
             'designation_of_head'=>'required|regex:/^[\pL\s\0-9]+$/u|max:100',
             'approve_revert_date'=>'date_format:Y-m-d|required',
             'signed'=>'required',
@@ -295,12 +295,12 @@ class FormOneController extends Controller
             'system_name'=>'required',
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
-            'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'system_challenges'=>'required',
             'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
             'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
             'current_stage'=>'',
@@ -732,9 +732,13 @@ class FormOneController extends Controller
                 ];
 
            }
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
 
        // DB::table('form_one')->where('id', $id)->get();
-          return view('form_one_pending_moh',compact('form_one_data','form_one_deliverables','ownerCategories','userCategories','deliverables', 'funding_sources', 'allFiles'));
+          return view('form_one_pending_moh',compact('form_one_data','form_one_deliverables','ownerCategories','userCategories','deliverables', 'funding_sources', 'allFiles','digital_health_interventions','health_system_challenge'));
     }
 
      public function form_one_approval_moh(Request $request){
@@ -744,7 +748,7 @@ class FormOneController extends Controller
             'rationale_of_proposed_solution_file_new'=> 'mimes:docx,pdf|max:5120',
             'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
 
             'form_id' => 'required',
             'moh_status'=>'required|in:1,2,3',
@@ -770,12 +774,12 @@ class FormOneController extends Controller
             'system_name'=>'required',
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
-            'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'system_challenges'=>'required',
             'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
             'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
             'current_stage'=>'',
@@ -1170,16 +1174,16 @@ class FormOneController extends Controller
 
             'focus_area'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
             'system_category'=>'required',
-            'system_challenges'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'system_challenges'=>'required',
             'version'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'release_year'=>'nullable|date_format:Y',
             'no_of_workers'=>'nullable|integer',
             'no_of_facilities'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope'=>'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'primary_purpose'=>'',
             'project_start_date'=>'nullable|date_format:Y-m-d',
             'current_stage'=>'',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'rationale_of_proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'other_systems'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',

@@ -251,21 +251,6 @@
                             </div>
                           </div>
 
-                        <div class="form-group col-md-6 pr-3">
-                          <label
-                            >What is the Digital Health Intervention</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ old("system_challenges", $form_one_data->system_challenges) }}"
-                            name="system_challenges"
-
-                          />
-                            @if ($errors->has('system_challenges'))
-                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
-                            @endif
-                        </div>
                       </div>
 
 
@@ -290,77 +275,156 @@
                         </div>
                       </div>
 
-                      <div class="form-row pl-3 pr-3">
-
+                    <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label
-                              >What is the Key Health System Challenge addressed by
-                              the Digital Health Intervention?</label
-                            >
-                            <select class="form-control" name="proposal_intervention" id="proposal_intervention" onchange="check_dataset(this.value)">
-                                    <option selected="selected" disabled="disabled">Need or problem to be addressed</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Information</option>
-                                    <option value="Lack of population denominator" {{ $form_one_data->proposal_intervention === 'Lack of population denominator' ? 'selected' : '' }}>Lack of population denominator</option>
-                                    <option value="Delayed reporting of events" {{ $form_one_data->proposal_intervention === 'Delayed reporting of events' ? 'selected' : '' }}>Delayed reporting of events</option>
-                                    <option value="Lack of quality/ reliable data" {{ $form_one_data->proposal_intervention === 'Lack of quality/ reliable data' ? 'selected' : '' }}>Lack of quality/ reliable data</option>
-                                    <option value="Communication roadblocks" {{ $form_one_data->proposal_intervention === 'Communication roadblocks' ? 'selected' : '' }}>Communication roadblocks</option>
-                                    <option value="Lack of access to information or data" {{ $form_one_data->proposal_intervention === 'Lack of access to information or data' ? 'selected' : '' }}>Lack of access to information or data</option>
-                                    <option value="Insufficient utilization of data and information" {{ $form_one_data->proposal_intervention === 'Insufficient utilization of data and information' ? 'selected' : '' }}>Insufficient utilization of data and information</option>
-                                    <option value="Lack of unique identifier" {{ $form_one_data->proposal_intervention === 'Lack of unique identifier' ? 'selected' : '' }}>Lack of unique identifier</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Availability</option>
-                                    <option value="Insufficient supply of commodities" {{ $form_one_data->proposal_intervention === 'Insufficient supply of commodities' ? 'selected' : '' }}>Insufficient supply of commodities</option>
-                                    <option value="Insufficient supply of services" {{ $form_one_data->proposal_intervention === 'Insufficient supply of services' ? 'selected' : '' }}>Insufficient supply of services</option>
-                                    <option value="Insufficient supply of equipment" {{ $form_one_data->proposal_intervention === 'Insufficient supply of equipment' ? 'selected' : '' }}>Insufficient supply of equipment</option>
-                                    <option value="Insufficient supply of qualified health workers" {{ $form_one_data->proposal_intervention === 'Insufficient supply of qualified health workers' ? 'selected' : '' }}>Insufficient supply of qualified health workers</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Quality</option>
-                                    <option value="Poor patient experience" {{ $form_one_data->proposal_intervention === 'Poor patient experience' ? 'selected' : '' }}>Poor patient experience</option>
-                                    <option value="Insufficient health worker competence" {{ $form_one_data->proposal_intervention === 'Insufficient health worker competence' ? 'selected' : '' }}>Insufficient health worker competence</option>
-                                    <option value="Low quality health commodities" {{ $form_one_data->proposal_intervention === 'Low quality health commodities' ? 'selected' : '' }}>Low quality health commodities</option>
-                                    <option value="Low health worker motivation" {{ $form_one_data->proposal_intervention === 'Low health worker motivation' ? 'selected' : '' }}>Low health worker motivation</option>
-                                    <option value="Insufficient continuity of care" {{ $form_one_data->proposal_intervention === 'Insufficient continuity of care' ? 'selected' : '' }}>Insufficient continuity of care</option>
-                                    <option value="Inadequate supportive supervision" {{ $form_one_data->proposal_intervention === 'Inadequate supportive supervision' ? 'selected' : '' }}>Inadequate supportive supervision</option>
-                                    <option value="Poor adherence to guidelines" {{ $form_one_data->proposal_intervention === 'Poor adherence to guidelines' ? 'selected' : '' }}>Poor adherence to guidelines</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Acceptability</option>
-                                    <option value="Lack of alignment with local norms" {{ $form_one_data->proposal_intervention === 'Lack of alignment with local norms' ? 'selected' : '' }}>Lack of alignment with local norms</option>
-                                    <option value="Programs which do not address individual beliefs and practices " {{ $form_one_data->proposal_intervention === 'Programs which do not address individual beliefs and practices ' ? 'selected' : '' }}>Programs which do not address individual beliefs and practices </option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Utilization</option>
-                                    <option value="Low demand for services" {{ $form_one_data->proposal_intervention === 'Low demand for services' ? 'selected' : '' }}>Low demand for services</option>
-                                    <option value="Geographic inaccessibility" {{ $form_one_data->proposal_intervention === 'Geographic inaccessibility' ? 'selected' : '' }}>Geographic inaccessibility</option>
-                                    <option value="Low adherence to treatments" {{ $form_one_data->proposal_intervention === 'Low adherence to treatments' ? 'selected' : '' }}>Low adherence to treatments</option>
-                                    <option value="Loss to follow up" {{ $form_one_data->proposal_intervention === 'Loss to follow up' ? 'selected' : '' }}>Loss to follow up</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Efficiency</option>
-                                    <option value="Inadequate workflow management" {{ $form_one_data->proposal_intervention === 'Inadequate workflow management' ? 'selected' : '' }}>Inadequate workflow management</option>
-                                    <option value="Lack of inappropriate referrals" {{ $form_one_data->proposal_intervention === 'Lack of inappropriate referrals' ? 'selected' : '' }}>Lack of inappropriate referrals</option>
-                                    <option value="Poor planning and coordination" {{ $form_one_data->proposal_intervention === 'Poor planning and coordination' ? 'selected' : '' }}>Poor planning and coordination</option>
-                                    <option value="Delayed provision of care" {{ $form_one_data->proposal_intervention === 'Delayed provision of care' ? 'selected' : '' }}>Delayed provision of care</option>
-                                    <option value="Inadequate access to transportation" {{ $form_one_data->proposal_intervention === 'Inadequate access to transportation' ? 'selected' : '' }}>Inadequate access to transportation</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Cost</option>
-                                    <option value="High cost of manual processes" {{ $form_one_data->proposal_intervention === 'High cost of manual processes' ? 'selected' : '' }}>High cost of manual processes</option>
-                                    <option value="Lack of effective resource allocation" {{ $form_one_data->proposal_intervention === 'Lack of effective resource allocation' ? 'selected' : '' }}>Lack of effective resource allocation</option>
-                                    <option value="Client-side expenses" {{ $form_one_data->proposal_intervention === 'Client-side expenses' ? 'selected' : '' }}>Client-side expenses</option>
-                                    <option value="Lack of coordinated payer mechanism" {{ $form_one_data->proposal_intervention === 'Lack of coordinated payer mechanism' ? 'selected' : '' }}>Lack of coordinated payer mechanism</option>
-                                    <option disabled="disabled" style="font-weight: bold; color: red;">Accountability</option>
-                                    <option value="Insufficient patient engagement" {{ $form_one_data->proposal_intervention === 'Insufficient patient engagement' ? 'selected' : '' }}>Insufficient patient engagement</option>
-                                    <option value="Unaware of service entitlement" {{ $form_one_data->proposal_intervention === 'Unaware of service entitlement' ? 'selected' : '' }}>Unaware of service entitlement</option>
-                                    <option value="Absence of community feedback mechanisms" {{ $form_one_data->proposal_intervention === 'Absence of community feedback mechanisms' ? 'selected' : '' }}>Absence of community feedback mechanisms</option>
-                                    <option value="Lack of transparency in commodity transactions" {{ $form_one_data->proposal_intervention === 'Lack of transparency in commodity transactions' ? 'selected' : '' }}>Lack of transparency in commodity transactions</option>
-                                    <option value="Poor accountability between the levels of the health sector" {{ $form_one_data->proposal_intervention === 'Poor accountability between the levels of the health sector' ? 'selected' : '' }}>Poor accountability between the levels of the health sector</option>
-                                    <option value="Inadequate understanding of beneficiary populations" {{ $form_one_data->proposal_intervention === 'Inadequate understanding of beneficiary populations' ? 'selected' : '' }}>Inadequate understanding of beneficiary populations</option>
+                            <label>What is the Key Health System Challenge addressed by the Digital Health Intervention.?</label>
+                            <select class="form-control" name="proposal_intervention" id="proposal_intervention">
+                                <option  style="font-weight: bold; color: rgb(0, 110, 255);">Need or problem to be addressed</option>
+
+                                @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; $topic5 = false; $topic6 = false;$topic7 = false;$topic8 = false; @endphp
+
+                                @foreach($health_system_challenge as $system_challenges)
+
+                                    @if ($system_challenges->topic == '1')
+                                        @if (!$topic1)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">1.Information</option>
+                                            @php $topic1 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '2' )
+                                        @if (!$topic2)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.Availability</option>
+                                            @php $topic2 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '3' )
+                                        @if (!$topic3)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">3.Quality</option>
+                                            @php $topic3 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '4' )
+                                        @if (!$topic4)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">4.Acceptability</option>
+                                            @php $topic4 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '5' )
+                                        @if (!$topic5)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">5.Utilization</option>
+                                            @php $topic5 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '6' )
+                                        @if (!$topic6)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">6.Efficiency</option>
+                                            @php $topic6 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '7' )
+                                        @if (!$topic7)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">7.Cost</option>
+                                            @php $topic7 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '8' )
+                                        @if (!$topic8)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">8.Accountability</option>
+                                            @php $topic8 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @endif
+
+                                @endforeach
+
+                            </select>
+                            @if ($errors->has('proposal_intervention'))
+                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            @endif
+                            <span id="span_proposal_intervention" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label>What is the Digital Health Intervention?</label>
+                                <select class="form-control" name="system_challenges" id="system_challenges" >
+                                    <option value="">Select Digital Health Interventions</option>
+
+                                    @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; @endphp
+
+                                    @foreach($digital_health_interventions as $intervention)
+
+                                        @if ($intervention->topic == '1')
+                                            @if (!$topic1)
+                                                <option disabled="disabled" style="font-weight: bold; color: red;">1.0 CLIENTS</option>
+                                                @php $topic1 = true; @endphp
+                                            @endif
+                                            <option value="{{ $intervention->discription }}"
+                                                {{ (old('system_challenges') == $intervention->discription || $form_one_data->system_challenges == $intervention->discription) ? 'selected' : '' }}>
+                                                {{ $intervention->discription }}
+                                            </option>
+                                        @elseif ($intervention->topic == '2' )
+                                            @if (!$topic2)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.0 HEALTHCARE PROVIDERS</option>
+                                                @php $topic2 = true; @endphp
+                                            @endif
+                                               <option value="{{ $intervention->discription }}"
+                                                {{ (old('system_challenges') == $intervention->discription || $form_one_data->system_challenges == $intervention->discription) ? 'selected' : '' }}>
+                                                {{ $intervention->discription }}
+                                            </option>
+                                        @elseif ($intervention->topic == '3' )
+                                            @if (!$topic3)
+                                                <option disabled="disabled" style="font-weight: bold; color: red;">3.0 HEALTH STSTEM MANAGERS</option>
+                                                @php $topic3 = true; @endphp
+                                            @endif
+                                               <option value="{{ $intervention->discription }}"
+                                                {{ (old('system_challenges') == $intervention->discription || $form_one_data->system_challenges == $intervention->discription) ? 'selected' : '' }}>
+                                                {{ $intervention->discription }}
+                                            </option>
+                                        @elseif ($intervention->topic == '4' )
+                                            @if (!$topic4)
+                                                <option disabled="disabled" style="font-weight: bold; color: red;">4.0 DATA SERVICES</option>
+                                                @php $topic4 = true; @endphp
+                                            @endif
+                                               <option value="{{ $intervention->discription }}"
+                                                {{ (old('system_challenges') == $intervention->discription || $form_one_data->system_challenges == $intervention->discription) ? 'selected' : '' }}>
+                                                {{ $intervention->discription }}
+                                            </option>
+                                        @endif
+
+                                    @endforeach
 
                                 </select>
-                           <!--  <input
-                            type="text-"
-                            class="form-control"
-                            name="proposal_intervention"
-                            value="{{ $form_one_data->proposal_intervention }}"
-                            placeholder="Enter Your Answer"
-                          /> -->
-                              {{-- <textarea class="form-control" name="proposal_intervention" rows="5" >{{ old("proposal_intervention", $form_one_data->proposal_intervention) }}</textarea> --}}
-                              @if ($errors->has('proposal_intervention'))
-                                  <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
-                              @endif
-                          </div>
-
+                                @if ($errors->has('system_challenges'))
+                                    <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
+                                @endif
+                                <span id="span_system_challenges" class="text-danger"></span>
+                            </div>
                         </div>
 
                       <div class="form-row pl-3 pr-3">

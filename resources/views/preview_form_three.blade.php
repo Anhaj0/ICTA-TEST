@@ -199,9 +199,9 @@
                         </div> --}}
                     </div>
 
-                   
 
-                    
+
+
 
 
 
@@ -223,6 +223,31 @@
                             />
                         </div>
                     </div>
+
+                    {{-- newly created --}}
+
+                    <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label
+                            >What is the Key Health System Challenge addressed by
+                                the Digital Health Intervention?</label
+                            >
+                              <input
+                            type="text-"
+                            class="form-control"
+                            name="proposal_intervention"
+                            value="{{ $form_one_data->proposal_intervention }}"
+                            placeholder="Enter Your Answer"
+                          />
+                            {{-- <textarea class="form-control"  name="proposal_intervention" rows="5" placeholder="Enter ..." maxlength="500" id="proposal_intervention" onkeyup="check_textarea(id)">{{ $form_one_data->proposal_intervention }}</textarea> --}}
+                            @if ($errors->has('proposal_intervention'))
+                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            @endif
+                            <span id="span_proposal_intervention" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    {{-- .. --}}
 
                   <!--   <div class="form-row pl-3 pr-3">
                         <label class="form-lable col-md-12"
@@ -258,7 +283,7 @@
 
                             />
                         </div>
-                </div>        
+                </div>
 
                      <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
@@ -272,7 +297,7 @@
                                 name="system_category"
 
                             />
-                        </div>                       
+                        </div>
                     </div>
 
                     <div class="card-header header-padding">
@@ -899,7 +924,7 @@
                     <?php      } else if($form_one_data->status == 2){ ?>
                     <h3><span class="badge badge-danger">Rejected</span></h3>
 
-                    <?php } else { 
+                    <?php } else {
                         ?><h3><span class="badge badge-warning">Reverted</span></h3><?php
 
                                                                                     } } ?>

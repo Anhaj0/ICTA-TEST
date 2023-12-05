@@ -293,7 +293,7 @@ class FormTwoController extends Controller
             'designation_of_head' => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
             'comments_of_head' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             'signed' => 'required',
             'status' => 'required',
@@ -316,7 +316,7 @@ class FormTwoController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'project_start_date' => 'nullable|date_format:Y-m-d',
             'rationale_of_proposed_solution' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'other_systems' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -623,7 +623,7 @@ class FormTwoController extends Controller
                 'institution_name' => 'required',
                 'long' => 'required',
                 'lat' => 'required',
-                 'institution_location' => 'required',
+                'institution_location' => 'required',
                 'system_name' => 'required',
                 'focus_area' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
                 'system_category' => 'required',
@@ -632,11 +632,11 @@ class FormTwoController extends Controller
                 'release_year' => 'nullable|date_format:Y',
                 'no_of_workers' => 'nullable|integer',
                 'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-                'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'main_scope'=>'required',
                 // 'primary_purpose'=>'',
                 'project_start_date' => 'nullable|date_format:Y-m-d',
                 // 'current_stage'=>'',
-                'proposal_intervention' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+                'proposal_intervention' => 'required',
                 'proposed_solution' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
                 'rationale_of_proposed_solution' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
                 'other_systems' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -668,9 +668,9 @@ class FormTwoController extends Controller
                 'applicant_contact' => 'required|numeric|digits:10',
                 'applicant_email' => 'required|email|max:255',
                 'applicant_designation' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
-                'nameof_head' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+                // 'nameof_head' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
                 'email_of_head' => 'required|email|different:applicant_email',
-                'designation_of_head' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
+                // 'designation_of_head' => 'required|regex:/^[\pL\s]+$/u|string|max:255',
                 'date' => 'nullable|date_format:Y-m-d|required',
                 // 'signed'=>'required',
                 'user_agree' => 'required',
@@ -1262,7 +1262,11 @@ class FormTwoController extends Controller
        //  dd($form_one_data);
 
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_two_pending_moh', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+
+        return view('form_two_pending_moh', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_two_approval_moh(Request $request)
@@ -1286,7 +1290,7 @@ class FormTwoController extends Controller
             'designation_of_head' => 'required|regex:/^[\pL\s\0-9]+$/u|max:100',
             'comments_of_head'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
             'approve_revert_date' => 'date_format:Y-m-d|required',
             // 'signed' => 'required',
             // 'status' => 'required',
@@ -1311,7 +1315,7 @@ class FormTwoController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'project_start_date' => 'nullable|date_format:Y-m-d',
             'rationale_of_proposed_solution' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'other_systems' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
@@ -1621,7 +1625,7 @@ class FormTwoController extends Controller
             'demo_link' => 'nullable|url|max:255',
             'wiki_link' => 'nullable|url|max:255',
             'proposed_solution'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
-            'proposal_intervention'=>'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:500',
+            'proposal_intervention'=>'required',
 
             // missing validations
             'system_name' => 'required',
@@ -1632,7 +1636,7 @@ class FormTwoController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
             'project_start_date' => 'nullable|date_format:Y-m-d',
             'rationale_of_proposed_solution' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
             'other_systems' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',

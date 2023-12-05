@@ -162,18 +162,28 @@
                         </div>
 
                         <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label>What is the Key Health System Challenge addressed by the Digital Health Intervention *</label>
+                                <input type="text" class="form-control"
+                                       value="{{ $form_one_data->proposal_intervention }}" name="proposal_intervention" readonly />
+                            </div>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
+                            <div class="form-group col-md-12 pr-3">
+                                <label>What is the Digital Health Intervention? </label>
+                                <input type="text" class="form-control"
+                                       value="{{ $form_one_data->system_challenges }}" name="system_challenges" readonly />
+                            </div>
+                        </div>
+
+                        <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-6 pr-3">
                                 <label>What is the Health System Category? *</label>
                                 <input type="text" class="form-control"
                                        value="{{ $form_one_data->system_category }}" name="system_category" readonly />
                             </div>
 
-                            <div class="form-group col-md-6 pr-3">
-                                <label>What is the Digital Health Intervention</label>
-                                <input type="text" class="form-control"
-                                       value="{{ $form_one_data->system_challenges }}" name="system_challenges"
-                                       readonly />
-                            </div>
                         </div>
 
                         <div class="form-row pl-3 pr-3">
@@ -242,7 +252,7 @@
                             </div>
                         </div>
 
-                       
+
                         <div class="form-row pl-3 pr-3" >
                             <div class="form-group col-md-6 pr-3">
                                 <label>Place/s implemented</label><br>

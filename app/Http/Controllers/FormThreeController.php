@@ -31,6 +31,7 @@ class FormThreeController extends Controller
             'developer_date' => '',
             //  'applicant_name'=>'',
             //   'applicant_contact'=>'',
+            'proposal_intervention' => 'required',
             'applicant_name' => 'required',
             'applicant_contact' => 'required|numeric|digits:10',
             'applicant_email' => 'required|email',
@@ -57,6 +58,7 @@ class FormThreeController extends Controller
                 'Latitude' => $request->lat,
                 'system_name' => $request->system_name,
                 'focus_area' => $request->focus_area,
+                'proposal_intervention' => $request->proposal_intervention,
                 'system_category' => $request->system_category,
                 'system_challenges' => $request->system_challenges,
                 'version' => $request->version,
@@ -193,7 +195,8 @@ class FormThreeController extends Controller
                 'release_year' => 'nullable|date_format:Y',
                 'no_of_workers' => 'nullable|integer',
                 'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-                'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+                'main_scope'=>'required',
+                'proposal_intervention' => 'required',
                 'implementation_duration' => '',
                 'implemented_place' => '',
                 'geographic_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -237,6 +240,7 @@ class FormThreeController extends Controller
                 'Latitude' => $request->lat,
                 'system_name' => $request->system_name,
                 'focus_area' => $request->focus_area,
+                'proposal_intervention' => $request->proposal_intervention,
                 'system_category' => $request->system_category,
                 'system_challenges' => $request->system_challenges,
                 'version' => $request->version,
@@ -400,7 +404,8 @@ class FormThreeController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
+            'proposal_intervention' => 'required',
             'implementation_duration' => '',
             'implemented_place' => '',
             'geographic_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -426,6 +431,7 @@ class FormThreeController extends Controller
             ->update([
                 'system_name' => $request->system_name,
                 'focus_area' => $request->focus_area,
+                'proposal_intervention' => $request->proposal_intervention,
                 'system_category' => $request->system_category,
                 'system_challenges' => $request->system_challenges,
                 'version' => $request->version,
@@ -642,8 +648,10 @@ class FormThreeController extends Controller
 
         $implemented_places = DB::table('form_three_implemented_place')->where('form_three_id', $id)->where('system_name', $form_one_data->system_name)->get();
 
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
         // dd($implemented_places);
-        return view('form_three_pending_moh', compact('form_one_data', 'allFiles', 'allInstitutions', 'implemented_places'));
+        return view('form_three_pending_moh', compact('form_one_data', 'allFiles', 'allInstitutions', 'implemented_places','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_three_approval_moh(Request $request)
@@ -679,7 +687,8 @@ class FormThreeController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
+            'proposal_intervention' => 'required',
             'implementation_duration' => '',
             'implemented_place' => '',
             'geographic_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -706,6 +715,7 @@ class FormThreeController extends Controller
                 //new
                 'system_name' => $request->system_name,
                 'focus_area' => $request->focus_area,
+                'proposal_intervention' => $request->proposal_intervention,
                 'system_category' => $request->system_category,
                 'system_challenges' => $request->system_challenges,
                 'version' => $request->version,
@@ -846,7 +856,8 @@ class FormThreeController extends Controller
             'release_year' => 'nullable|date_format:Y',
             'no_of_workers' => 'nullable|integer',
             'no_of_facilities' => 'nullable|regex:/^[\pL\s\0-9]+$/u|string|max:255',
-            'main_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
+            'main_scope'=>'required',
+            'proposal_intervention' => 'required',
             'implementation_duration' => '',
             'implemented_place' => '',
             'geographic_scope' => 'nullable|regex:/^[\pL\s]+$/u|string|max:255',
@@ -867,6 +878,7 @@ class FormThreeController extends Controller
         $data = array();
         $data['system_name'] = $request->system_name;
         $data['focus_area'] = $request->focus_area;
+        $data['proposal_intervention'] = $request->proposal_intervention;
         $data['system_category'] = $request->system_category;
         $data['system_challenges'] = $request->system_challenges;
         $data['version'] = $request->version;

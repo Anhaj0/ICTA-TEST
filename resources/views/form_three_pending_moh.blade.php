@@ -155,7 +155,7 @@
                             value="{{ old("no_of_facilities", $form_one_data->no_of_facilities) }}"
                             name="no_of_facilities"
                             placeholder="Enter Facilities of the Institution"
-                            id="no_of_facilities" 
+                            id="no_of_facilities"
 
                           />
                               @if ($errors->has('no_of_facilities'))
@@ -237,7 +237,7 @@
                         </div> --}}
                       </div>
 
-                     
+
 
                       <div class="form-row pl-3 pr-3">
 
@@ -268,26 +268,151 @@
                         </div>
                       </div>
 
-                       <div class="form-row pl-3 pr-3">
+                      {{-- newly created --}}
 
-                         <div class="form-group col-md-12 pr-3">
-                          <label
-                            >What is the Digital Health Intervention?</label
-                          >
-                          <input
-                            type="text"
-                            class="form-control"
-                            value="{{ old('system_challenges', $form_one_data->system_challenges) }}"
-                            name="system_challenges"
-                            placeholder="Enter Health system challenges.. Max length 255 characters"
-                            id="system_challenges" onkeyup="check_dataset(id)"
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>What is the Key Health System Challenge addressed by the Digital Health Intervention.?</label>
+                            <select class="form-control" name="proposal_intervention" id="proposal_intervention">
+                                <option  style="font-weight: bold; color: rgb(0, 110, 255);">Need or problem to be addressed</option>
 
-                          />
+                                @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; $topic5 = false; $topic6 = false;$topic7 = false;$topic8 = false; @endphp
+
+                                @foreach($health_system_challenge as $system_challenges)
+
+                                    @if ($system_challenges->topic == '1')
+                                        @if (!$topic1)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">1.Information</option>
+                                            @php $topic1 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '2' )
+                                        @if (!$topic2)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.Availability</option>
+                                            @php $topic2 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '3' )
+                                        @if (!$topic3)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">3.Quality</option>
+                                            @php $topic3 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '4' )
+                                        @if (!$topic4)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">4.Acceptability</option>
+                                            @php $topic4 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '5' )
+                                        @if (!$topic5)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">5.Utilization</option>
+                                            @php $topic5 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '6' )
+                                        @if (!$topic6)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">6.Efficiency</option>
+                                            @php $topic6 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '7' )
+                                        @if (!$topic7)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">7.Cost</option>
+                                            @php $topic7 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @elseif ($system_challenges->topic == '8' )
+                                        @if (!$topic8)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">8.Accountability</option>
+                                            @php $topic8 = true; @endphp
+                                        @endif
+                                            <option value="{{ $system_challenges->discription }}"
+                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->proposal_intervention == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ $system_challenges->discription }}
+                                        </option>
+                                    @endif
+
+                                @endforeach
+
+                            </select>
+                            @if ($errors->has('proposal_intervention'))
+                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            @endif
+                            <span id="span_proposal_intervention" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                      {{-- .. --}}
+
+                      <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>What is the Digital Health Intervention?</label>
+                            <select class="form-control" name="system_challenges" id="system_challenges">
+                                <option value="">Select Digital Health Interventions</option>
+
+                                @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; @endphp
+
+                                @foreach($digital_health_interventions as $intervention)
+
+                                    @if ($intervention->topic == '1')
+                                        @if (!$topic1)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">1.0 CLIENTS</option>
+                                            @php $topic1 = true; @endphp
+                                        @endif
+                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
+                                    @elseif ($intervention->topic == '2' )
+                                        @if (!$topic2)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.0 HEALTHCARE PROVIDERS</option>
+                                            @php $topic2 = true; @endphp
+                                        @endif
+                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
+                                    @elseif ($intervention->topic == '3' )
+                                        @if (!$topic3)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">3.0 HEALTH STSTEM MANAGERS</option>
+                                            @php $topic3 = true; @endphp
+                                        @endif
+                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
+                                    @elseif ($intervention->topic == '4' )
+                                        @if (!$topic4)
+                                            <option disabled="disabled" style="font-weight: bold; color: red;">4.0 DATA SERVICES</option>
+                                            @php $topic4 = true; @endphp
+                                        @endif
+                                            <option value="{{ $intervention->discription }}">{{ $intervention->discription }}</option>
+                                    @endif
+
+                                @endforeach
+
+                            </select>
                             @if ($errors->has('system_challenges'))
                                 <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
                             @endif
                             <span id="span_system_challenges" class="text-danger"></span>
                         </div>
+                    </div>
+
+                       <div class="form-row pl-3 pr-3">
 
                         <div class="form-group col-md-12 pr-3">
                           <label
@@ -336,7 +461,7 @@
                             <span id="span_system_category" class="text-danger"></span>
                         </div>
 
-                       
+
                       </div>
 
 {{--                       <div class="form-row pl-3 pr-3">--}}

@@ -73,6 +73,10 @@ class WebController extends Controller
 
     public function form_one_new()
     {
+         //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
 
         $curl = curl_init();
 
@@ -124,12 +128,18 @@ class WebController extends Controller
 
         // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
 
-        return view('form_one', compact('allInstitutions', 'user', 'systems'));
+        return view('form_one', compact('allInstitutions', 'user', 'systems','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_two_get($id)
     {
 
+
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
 
         $form_one_data =  DB::table('form_one')
             ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
@@ -332,7 +342,7 @@ class WebController extends Controller
         //  dd($form_one_data);
 
 
-        return view('form_two', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'form_two_developer'));
+        return view('form_two', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'form_two_developer','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_two_without_id()
@@ -369,7 +379,13 @@ class WebController extends Controller
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
 
-        return view('form_two_without_id', compact('allInstitutions', 'systems'));
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+        return view('form_two_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_three_new()
@@ -913,6 +929,12 @@ class WebController extends Controller
             try {
                 $id = Crypt::decryptString($token);
 
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
                 $form_one_data =  DB::table('form_one')
                     ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
                     ->leftjoin('form_one_deliverables', 'form_one_deliverables.form_one_id', '=', 'form_one.id')
@@ -1134,7 +1156,7 @@ class WebController extends Controller
                 }
 
 
-                return view('form_one_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+                return view('form_one_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -1149,6 +1171,13 @@ class WebController extends Controller
 
             try {
                 //   $id = Crypt::decryptString($token);
+
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+                // dd($digital_health_interventions);
 
                 $form_one_data =  DB::table('form_one')
                     ->leftjoin('form_one_file_upload', 'form_one_file_upload.form_one_id', '=', 'form_one.id')
@@ -1343,7 +1372,7 @@ class WebController extends Controller
                 }
 
 
-                return view('form_one_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+                return view('form_one_pending', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -1666,7 +1695,13 @@ class WebController extends Controller
                 //   dd($form_one_data);
 
 
-                return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+                return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -1989,7 +2024,12 @@ class WebController extends Controller
                 //   dd($form_one_data);
 
 
-                return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+                return view('form_two_pending', compact('form_one_data',  'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -2029,6 +2069,12 @@ class WebController extends Controller
 
     public function form_three_get($id)
     {
+
+        //select interventions from database
+
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
 
         $form_one_datas =  DB::table('form_two')->where('form_two.id', $id)->get();
         //  dd($form_one_datas);
@@ -2254,11 +2300,17 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
-        return view('form_three', compact('form_one_datas', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions'));
+        return view('form_three', compact('form_one_datas', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_three_get_one($id)
     {
+
+        //select interventions from database
+
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
 
         $form_one_datas =  DB::table('form_one')->where('form_one.id', $id)->get();
         //  dd($form_one_datas);
@@ -2484,12 +2536,19 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
-        return view('form_three', compact('form_one_datas', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions'));
+        return view('form_three', compact('form_one_datas', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'formThreeCheck', 'allInstitutions','digital_health_interventions','health_system_challenge'));
     }
 
 
     public function form_three_without_id()
     {
+
+        //select interventions from database
+
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -2520,7 +2579,7 @@ class WebController extends Controller
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
 
-        return view('form_three_without_id', compact('allInstitutions', 'systems'));
+        return view('form_three_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge'));
         // return view('form_three_without_id');
     }
 
@@ -2607,8 +2666,14 @@ class WebController extends Controller
 
                 // dd($implemented_places);
 
+        //select interventions from database
 
-                return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions'));
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+
+                return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -2705,7 +2770,13 @@ class WebController extends Controller
                 // dd($form_one_data);
 
 
-                return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions'));
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+
+                return view('form_three_pending', compact('form_one_data',  'allFiles', 'implemented_places', 'allInstitutions','digital_health_interventions','health_system_challenge'));
             } catch (DecryptException $e) {
                 abort(404);
             }
@@ -2904,8 +2975,15 @@ class WebController extends Controller
             ];
         }
 
+
+        //select interventions from database
+
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_one_Update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles'));
+        return view('form_one_Update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_two_edit_page($id)
@@ -3179,8 +3257,14 @@ class WebController extends Controller
         }
 
 
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+
+
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_two_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer'));
+        return view('form_two_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles', 'allFiles2', 'form_two_developer','digital_health_interventions','health_system_challenge'));
     }
 
     public function form_three_edit_page($id)
@@ -3427,8 +3511,15 @@ class WebController extends Controller
             $allInstitutions = $institutions_list["features"];
         }
 
+
+        //select interventions from database
+        $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
+        $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
+        //dd($health_system_challenge);
+        //dd($digital_health_interventions);
+
         // DB::table('form_one')->where('id', $id)->get();
-        return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3', 'implemented_places', 'allInstitutions'));
+        return view('form_three_update', compact('form_one_data', 'form_one_deliverables', 'ownerCategories', 'userCategories', 'deliverables', 'funding_sources', 'allFiles3', 'implemented_places', 'allInstitutions','digital_health_interventions','health_system_challenge'));
     }
 
     public function report_generate_hospital()
