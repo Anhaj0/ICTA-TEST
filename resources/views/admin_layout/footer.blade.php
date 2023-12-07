@@ -86,7 +86,7 @@ $(function () {
  function check_string(id){
      var val = $("#"+id).val();
 
-      var regexname=  /^[A-Za-z\s,.]+$/;
+      var regexname=  /^[A-Za-z\s,.\0-9]+$/;
       if(val != ""){
         if (!val.match(regexname)) {
             $('#span_'+id).show();

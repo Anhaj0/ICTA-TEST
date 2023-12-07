@@ -685,6 +685,18 @@
                         </div>
                       </div>
 
+                       <div class="form-row pl-3 pr-3">
+                        <div class="form-group col-md-12 pr-3">
+                            <label>Technical and the interoperability standards</label>
+                            <textarea class="form-control" maxlength="500" name="interoperability_standards" rows="5"
+                          placeholder="Technical and the interoperability standards ... max length 500 characters" id="interoperability_standards" onkeyup="check_textarea(id)">{{$form_one_data->interoperability_standards }}</textarea>
+                            @if ($errors->has('interoperability_standards'))
+                                <span class="text-danger">{{ $errors->first('interoperability_standards') }}</span>
+                            @endif
+                          <span id="span_interoperability_standards" class="text-danger"></span>
+                        </div>
+                    </div>
+
                       <div class="card-header header-padding">
                         <h2 class="card-title">
                             &nbsp; Proposed Implementation

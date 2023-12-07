@@ -72,6 +72,7 @@ class FormTwoController extends Controller
                 'other_systems' => $request->other_systems,
                 'data_standards' => $request->data_standards,
                 'security_standards' => $request->security_standards,
+                'interoperability_standards' => $request->interoperability_standards,
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
@@ -373,6 +374,7 @@ class FormTwoController extends Controller
                 'other_systems' => $request->other_systems,
                 'data_standards' => $request->data_standards,
                 'security_standards' => $request->security_standards,
+                'interoperability_standards' => $request->interoperability_standards,
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
@@ -741,6 +743,7 @@ class FormTwoController extends Controller
                 'other_systems' => $request->other_systems,
                 'data_standards' => $request->data_standards,
                 'security_standards' => $request->security_standards,
+                'interoperability_standards' => $request->interoperability_standards,
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
@@ -1369,6 +1372,7 @@ class FormTwoController extends Controller
                 'other_systems' => $request->other_systems,
                 'data_standards' => $request->data_standards,
                 'security_standards' => $request->security_standards,
+                'interoperability_standards' => $request->interoperability_standards,
                 'implementation_place' => $request->implementation_place,
                 'ownership' => $request->ownership,
                 'licensing_type' => $request->licensing_type,
@@ -1687,6 +1691,7 @@ class FormTwoController extends Controller
         $data['other_systems'] = $request->other_systems;
         //  $data['data_standards'] = $request->data_standards;
         $data['security_standards'] = $request->security_standards;
+        $data['interoperability_standards'] = $request->interoperability_standards;
         $data['implementation_place'] = $request->implementation_place;
         $data['licensing_type'] = $request->licensing_type;
         $data['ownership'] = $request->ownership;
