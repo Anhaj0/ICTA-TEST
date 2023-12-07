@@ -235,15 +235,15 @@
                               <input
                             type="text-"
                             class="form-control"
-                            name="proposal_intervention"
-                            value="{{ $form_one_data->proposal_intervention }}"
+                            name="system_challenges"
+                            value="{{ $form_one_data->system_challenges }}"
                             placeholder="Enter Your Answer"
                           />
-                            {{-- <textarea class="form-control"  name="proposal_intervention" rows="5" placeholder="Enter ..." maxlength="500" id="proposal_intervention" onkeyup="check_textarea(id)">{{ $form_one_data->proposal_intervention }}</textarea> --}}
-                            @if ($errors->has('proposal_intervention'))
-                                <span class="text-danger">{{ $errors->first('proposal_intervention') }}</span>
+                            {{-- <textarea class="form-control"  name="system_challenges" rows="5" placeholder="Enter ..." maxlength="500" id="system_challenges" onkeyup="check_textarea(id)">{{ $form_one_data->system_challenges }}</textarea> --}}
+                            @if ($errors->has('system_challenges'))
+                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>
                             @endif
-                            <span id="span_proposal_intervention" class="text-danger"></span>
+                            <span id="span_system_challenges" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -278,8 +278,8 @@
                             <input
                                 type="text"
                                 class="form-control"
-                                value="{{ $form_one_data->system_challenges }}"
-                                name="system_challenges"
+                                value="{{ $form_one_data->proposal_intervention }}"
+                                name="proposal_intervention"
 
                             />
                         </div>

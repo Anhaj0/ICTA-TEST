@@ -258,11 +258,11 @@
                             <input
                             type="text-"
                             class="form-control"
-                            name="proposal_intervention"
-                            value="{{ $form_one_data->proposal_intervention }}"
+                            name="system_challenges"
+                            value="{{ $form_one_data->system_challenges }}"
                             placeholder="Enter Your Answer"
                           />
-                            {{-- <textarea class="form-control" name="proposal_intervention" rows="5" >{{ $form_one_data->proposal_intervention }}</textarea> --}}
+                            {{-- <textarea class="form-control" name="system_challenges" rows="5" >{{ $form_one_data->system_challenges }}</textarea> --}}
                         </div>
                       </div>
 
@@ -275,8 +275,8 @@
                             <input
                                 type="text"
                                 class="form-control"
-                                value="{{ $form_one_data->system_challenges }}"
-                                name="system_challenges"
+                                value="{{ $form_one_data->proposal_intervention }}"
+                                name="proposal_intervention"
 
                             />
                         </div>
