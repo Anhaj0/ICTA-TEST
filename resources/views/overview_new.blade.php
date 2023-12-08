@@ -40,7 +40,52 @@
             <div class="row justify-content-center" style="min-width:75%;">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="card shadow-2-strong" style="border-radius: 1rem;">
-                        @if ($formTwoData == null && $formThreeData == null && $formOneData)
+
+                        @if ($formOneData != null && $formTwoData != null && $formThreeData != null)
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Current Form</h5>
+                        </div>
+
+                        @include('overview_three', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Previous Form Two</h5>
+                        </div>
+
+                        @include('overview_two', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Previous Form One</h5>
+                        </div>
 
                         @include('overview_one', [
                             'allFilesOne' => $allFilesOne,
@@ -57,12 +102,14 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
-                    
-                        @endif
 
-                        @if (!$formThreeData && $formTwoData)
+                        @elseif ($formOneData ==null && $formTwoData != null && $formThreeData != null)
 
-                          @include('overview_two', [
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Current Form</h5>
+                        </div>
+
+                        @include('overview_three', [
                             'allFilesOne' => $allFilesOne,
                             'allFiles2' => $allFiles2,
                             'form_two_developer' => $form_two_developer,
@@ -77,12 +124,13 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
-                    
-                        @endif
 
-                        @if ($formThreeData)
 
-                         @include('overview_three', [
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Previous Form Two</h5>
+                        </div>
+
+                        @include('overview_two', [
                             'allFilesOne' => $allFilesOne,
                             'allFiles2' => $allFiles2,
                             'form_two_developer' => $form_two_developer,
@@ -97,7 +145,148 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
-                      
+
+                        @elseif ($formOneData !=null && $formTwoData == null && $formThreeData != null)
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Current Form</h5>
+                        </div>
+
+                        @include('overview_three', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Previous Form One</h5>
+                        </div>
+
+                        @include('overview_one', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        @elseif ($formOneData !=null && $formTwoData != null && $formThreeData == null)
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Current Form</h5>
+                        </div>
+
+                        @include('overview_two', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+
+                        <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
+                            <h5 class="font-weight-bold p-2">Previous Form One</h5>
+                        </div>
+
+                        @include('overview_one', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        @elseif ($formOneData ==null && $formTwoData == null && $formThreeData != null)
+
+                        @include('overview_three', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        @elseif ($formOneData ==null && $formTwoData != null && $formThreeData == null)
+
+                        @include('overview_two', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+                        @elseif ($formOneData !=null && $formTwoData == null && $formThreeData == null)
+
+                        @include('overview_one', [
+                            'allFilesOne' => $allFilesOne,
+                            'allFiles2' => $allFiles2,
+                            'form_two_developer' => $form_two_developer,
+                            'institution' => $institution,
+                            'formOneData' => $formOneData,
+                            'formTwoData' => $formTwoData,
+                            'formThreeData' => $formThreeData,
+                            'funding_source' => $funding_source,
+                            'owner_category' => $owner_category,
+                            'user_category' => $user_category,
+                            'allFiles' => $allFiles,
+                            'implemented_name' => $implemented_name,
+                            'places_implemented' => $places_implemented,
+                        ])
+
+
                         @endif
 
                         @if (!$formThreeData && !$formTwoData && !$formOneData)

@@ -1,0 +1,90 @@
+warning: in the working copy of 'resources/views/form_three_without_id.blade.php', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/resources/views/form_three_without_id.blade.php b/resources/views/form_three_without_id.blade.php[m
+[1mindex e3ac8a11..1aa3b1a7 100755[m
+[1m--- a/resources/views/form_three_without_id.blade.php[m
+[1m+++ b/resources/views/form_three_without_id.blade.php[m
+[36m@@ -305,6 +305,84 @@[m
+ [m
+                     {{-- newly created --}}[m
+ [m
+[32m+[m[32m                    <div class="form-row pl-3 pr-3">[m
+[32m+[m[32m                        <div class="form-group col-md-12 pr-3">[m
+[32m+[m[32m                            <label>What is the Key Health System Challenge addressed by the Digital Health Intervention.?</label>[m
+[32m+[m[32m                            <select class="form-control" name="proposal_intervention" id="proposal_intervention">[m
+[32m+[m[32m                                <option  style="font-weight: bold; color: rgb(0, 110, 255);">Need or problem to be addressed</option>[m
+[32m+[m
+[32m+[m[32m                                @php $topic1 = false; $topic2 = false;$topic3 = false;$topic4 = false; $topic5 = false; $topic6 = false;$topic7 = false;$topic8 = false; @endphp[m
+[32m+[m
+[32m+[m[32m                                @foreach($health_system_challenge as $system_challenges)[m
+[32m+[m
+[32m+[m[32m                                    @if ($system_challenges->topic == '1')[m
+[32m+[m[32m                                        @if (!$topic1)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">1.Information</option>[m
+[32m+[m[32m                                            @php $topic1 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                        <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '2' )[m
+[32m+[m[32m                                        @if (!$topic2)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">2.Availability</option>[m
+[32m+[m[32m                                            @php $topic2 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '3' )[m
+[32m+[m[32m                                        @if (!$topic3)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">3.Quality</option>[m
+[32m+[m[32m                                            @php $topic3 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '4' )[m
+[32m+[m[32m                                        @if (!$topic4)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">4.Acceptability</option>[m
+[32m+[m[32m                                            @php $topic4 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '5' )[m
+[32m+[m[32m                                        @if (!$topic5)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">5.Utilization</option>[m
+[32m+[m[32m                                            @php $topic5 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '6' )[m
+[32m+[m[32m                                        @if (!$topic6)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">6.Efficiency</option>[m
+[32m+[m[32m                                            @php $topic6 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '7' )[m
+[32m+[m[32m                                        @if (!$topic7)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">7.Cost</option>[m
+[32m+[m[32m                                            @php $topic7 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @elseif ($system_challenges->topic == '8' )[m
+[32m+[m[32m                                        @if (!$topic8)[m
+[32m+[m[32m                                            <option disabled="disabled" style="font-weight: bold; color: red;">8.Accountability</option>[m
+[32m+[m[32m                                            @php $topic8 = true; @endphp[m
+[32m+[m[32m                                        @endif[m
+[32m+[m[32m                                            <option value="{{ $system_challenges->discription }}" @if(old('proposal_intervention') == $system_challenges->discription) selected @endif>{{ $system_challenges->discription }}</option>[m
+[32m+[m
+[32m+[m[32m                                    @endif[m
+[32m+[m
+[32m+[m[32m                                @endforeach[m
+[32m+[m
+[32m+[m[32m                            </select>[m
+[32m+[m[32m                            @if ($errors->has('system_challenges'))[m
+[32m+[m[32m                                <span class="text-danger">{{ $errors->first('system_challenges') }}</span>[m
+[32m+[m[32m                            @endif[m
+[32m+[m[32m                            <span id="span_system_challenges" class="text-danger"></span>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+                     <div class="form-row pl-3 pr-3">[m
+                         <div class="form-group col-md-12 pr-3">[m
+                             <label>What is the Digital Health Intervention?</label>[m

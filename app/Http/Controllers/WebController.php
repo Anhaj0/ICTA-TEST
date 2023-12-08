@@ -463,6 +463,391 @@ class WebController extends Controller
         ));
     }
 
+    // public function overview_new(Request $request)
+    // {
+
+    //     // dd($request);
+    //     $datas = explode(',', $request->h_system);
+
+    //     //system_name
+    //     $health_s = $datas[0];
+    //     //institution_id
+    //     $id = $datas[1];
+
+    //     $curl = curl_init();
+
+    //     curl_setopt_array($curl, array(
+    //         CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/" . $id . "?f=json", // your preferred link
+    //         CURLOPT_RETURNTRANSFER => true,
+    //         CURLOPT_ENCODING => "",
+    //         CURLOPT_TIMEOUT => 30000,
+    //         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+    //         CURLOPT_CUSTOMREQUEST => "GET",
+    //         CURLOPT_HTTPHEADER => array(
+    //             // Set Here Your Requesred Headers
+    //             'Content-Type: application/json',
+    //         ),
+    //     ));
+    //     $response = curl_exec($curl);
+    //     $err = curl_error($curl);
+    //     curl_close($curl);
+
+    //     if ($err) {
+    //         echo "cURL Error #:" . $err;
+    //     } else {
+
+    //         $institution = json_decode($response, true);
+    //     }
+
+    //     $formOneData = null;
+    //     $formTwoData = null;
+    //     $formThreeData = null;
+
+
+    //     $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.publish_status', '=',1)->exists();
+    //     $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('form_two.publish_status', '=',1)->exists();
+    //     $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('form_three.publish_status', '=',1)->exists();
+    //     // dd($one_status,$two_status,$three_status);
+    //     // $formThreeIds = null;
+
+    //     $formThreeIds = DB::table('form_three_implemented_place')
+    //         ->select('form_three_id')
+    //         ->where('institution_id', $id)
+    //         ->where('system_name', $health_s)
+    //         ->pluck('form_three_id');
+
+    //     $implemented_name = DB::table('form_three_implemented_place')
+    //         ->select('implemented_places')
+    //         ->where('institution_id', $id)
+    //         ->where('system_name', $health_s)
+    //         ->get();
+
+    //     // form one data
+    //     if ($one_status == true) {
+    //         $formOneData = DB::table('form_one')
+    //             ->select('form_one.*')
+    //             ->where('form_one.institution_id', '=', $id)
+    //             ->where('form_one.system_name', '=', $health_s)
+    //             ->where('form_one.moh_status', '=', '1')
+    //             ->where('form_one.status', '=', '1')
+    //             ->where('form_one.publish_status', '=', '1')
+    //             ->first();
+
+    //         // $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->first();
+
+    //         // $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //         // $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //         // $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //         $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+    //         $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+    //         $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+    //     } else {
+    //         $formOneData = null;
+    //         if ($one_status == false && $two_status == true) {
+    //             // newly added- test
+
+
+    //             $funding_source = null;
+    //             $owner_category = null;
+    //             $user_category = null;
+
+
+    //             $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+    //             $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
+    //             $form_two_developer = DB::table('developer_team')
+    //                 ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+    //                 ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //                 ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+
+    //                 ////////////////////////////////////////
+
+    //                 if (!($AllFiles2 == Null)) {
+    //                     $software_architectureFile = Null;
+    //                     $software_architecturePath = Null;
+    //                     $database_structureFile = Null;
+    //                     $database_structurePath = Null;
+    //                     $technical_standardsFile = Null;
+    //                     $technical_standardsPath = Null;
+    //                     $security_certificatesFile = Null;
+    //                     $security_certificatesPath = Null;
+
+    //                     foreach ($AllFiles2 as $file) {
+    //                         if ($file->file_path == 'uploads/software_architecture/') {
+    //                             $software_architectureFile = $file->file_name;
+    //                             $software_architecturePath =  "software_architecture";
+    //                         } else if ($file->file_path == 'uploads/database_structure/') {
+    //                             $database_structureFile = $file->file_name;
+    //                             $database_structurePath = "database_structure";
+    //                         } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+    //                             $technical_standardsFile = $file->file_name;
+    //                             $technical_standardsPath = "techAndinteratibility";
+    //                         } else if ($file->file_path == 'uploads/security_certificates/') {
+    //                             $security_certificatesFile = $file->file_name;
+    //                             $security_certificatesPath = "security_certificates";
+    //                         }
+    //                     }
+
+    //                     $allFiles2 = [
+    //                         "files" => [
+    //                             "software_architectureFile" => $software_architectureFile,
+    //                             "database_structureFile" => $database_structureFile,
+    //                             "technical_standardsFile" => $technical_standardsFile,
+    //                             "security_certificatesFile" => $security_certificatesFile,
+    //                             "software_architecturePath" => $software_architecturePath,
+    //                             "database_structurePath" => $database_structurePath,
+    //                             "technical_standardsPath" => $technical_standardsPath,
+    //                             "security_certificatesPath" => $security_certificatesPath
+    //                         ]
+    //                     ];
+    //                 }
+
+
+    //                 ///////////////////////////////////////
+
+    //         } else {
+    //             $funding_source = null;
+    //             $owner_category = null;
+    //             $user_category = null;
+    //             $form_two_developer  = null;
+    //             $allFiles2 = null;
+    //         }
+    //     }
+
+    //     // form two data
+
+    //     if ($one_status == true && $two_status == true) {
+    //         $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+    //         // dd($formTwoData);
+    //         // $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
+
+    //         // $funding_source = DB::table('form_two_funding_source')->where('form_two_id', '=', $formTwoData->id)->get();
+
+    //         // $owner_category = DB::table('form_two_owner_category')->where('form_two_id', '=', $formTwoData->id)->get();
+
+    //         // $user_category = DB::table('form_two_user_category')->where('form_two_id', '=', $formTwoData->id)->get();
+
+    //         // $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
+
+    //         // $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
+
+
+    //         /////////////////////////testing/////////////////
+
+    //             $formOneData = DB::table('form_one')
+    //             ->select('form_one.*')
+    //             ->where('form_one.institution_id', '=', $id)
+    //             ->where('form_one.system_name', '=', $health_s)
+    //             ->where('form_one.moh_status', '=', '1')
+    //             ->where('form_one.status', '=', '1')
+    //             ->where('form_one.publish_status', '=', '1')
+    //             ->first();
+    //             // dd($formOneData);
+
+    //             // $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->first();
+
+    //             // $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //             // $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //             // $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+
+    //                 $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+    //                 $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+    //                 $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+    //         ////////////////////////////////////////////////
+
+    //     } else {
+    //         $formTwoData = null;
+    //         if ($one_status == true) {
+    //         } else {
+    //             $funding_source = null;
+    //             $owner_category = null;
+    //             $user_category = null;
+    //         }
+    //     }
+    //     // dd($formThreeIds);
+    //     //  form_three_Data
+    //     if ($three_status == true) {
+    //         $places_implemented = null;
+    //         if (count($formThreeIds) > 0) {
+    //             $form_three_id = $formThreeIds[0];
+
+    //             $places_implemented = DB::table('form_three_implemented_place')
+    //                 ->select('implemented_places')
+    //                 ->where('form_three_id', $form_three_id)
+    //                 ->where('system_name', $health_s)
+    //                 ->where('status', 1)
+    //                 ->get();
+
+    //             $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+    //         } else {
+    //             // dd('no id');
+    //             $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+    //         }
+    //     } else {
+    //         $formThreeData = null;
+    //         $places_implemented = null;
+    //     }
+
+    //     if ($two_status == true) {
+    //         $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
+
+    //         // $AllFiles2 = DB::table('form_two_file_upload')
+    //         //     ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
+    //         //     ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //         //     ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+    //         $form_two_developer = DB::table('developer_team')
+    //             ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+    //             ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //             ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+    //         // ->where('form_two.id',$id)
+    //         // ->select('developer_team.*')->get();
+
+    //         // dd($form_two_developer);
+
+    //         if (!($AllFiles2 == Null)) {
+    //             $software_architectureFile = Null;
+    //             $software_architecturePath = Null;
+    //             $database_structureFile = Null;
+    //             $database_structurePath = Null;
+    //             $technical_standardsFile = Null;
+    //             $technical_standardsPath = Null;
+    //             $security_certificatesFile = Null;
+    //             $security_certificatesPath = Null;
+
+    //             foreach ($AllFiles2 as $file) {
+    //                 if ($file->file_path == 'uploads/software_architecture/') {
+    //                     $software_architectureFile = $file->file_name;
+    //                     $software_architecturePath =  "software_architecture";
+    //                 } else if ($file->file_path == 'uploads/database_structure/') {
+    //                     $database_structureFile = $file->file_name;
+    //                     $database_structurePath = "database_structure";
+    //                 } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+    //                     $technical_standardsFile = $file->file_name;
+    //                     $technical_standardsPath = "techAndinteratibility";
+    //                 } else if ($file->file_path == 'uploads/security_certificates/') {
+    //                     $security_certificatesFile = $file->file_name;
+    //                     $security_certificatesPath = "security_certificates";
+    //                 }
+    //             }
+
+    //             $allFiles2 = [
+    //                 "files" => [
+    //                     "software_architectureFile" => $software_architectureFile,
+    //                     "database_structureFile" => $database_structureFile,
+    //                     "technical_standardsFile" => $technical_standardsFile,
+    //                     "security_certificatesFile" => $security_certificatesFile,
+    //                     "software_architecturePath" => $software_architecturePath,
+    //                     "database_structurePath" => $database_structurePath,
+    //                     "technical_standardsPath" => $technical_standardsPath,
+    //                     "security_certificatesPath" => $security_certificatesPath
+    //                 ]
+    //             ];
+    //         }
+    //     } else {
+    //         $form_two_developer  = null;
+    //         $allFiles2 = null;
+    //     }
+    //     if ($three_status == true) {
+    //         $AllFiles = DB::table('form_three_file_upload')->where('form_three_id', $formThreeData->id)->get();
+
+
+    //         // $AllFiles = DB::table('form_three_file_upload')
+    //         //     ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
+    //         //     ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
+    //         //     ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+    //         //     ->where('form_one.institution_id', $id)->get();
+
+    //         if (!($AllFiles == Null)) {
+    //             $outcomeFile = Null;
+    //             $outcomeFilePath = Null;
+    //             $implemented_detailsFile = Null;
+    //             $implemented_detailsFilePath = Null;
+
+    //             foreach ($AllFiles as $file) {
+    //                 if ($file->file_path == 'uploads/outcome/') {
+    //                     $outcomeFile = $file->file_name;
+    //                     $outcomeFilePath =  "outcome";
+    //                 } else if ($file->file_path == 'uploads/implemented_details/') {
+    //                     $implemented_detailsFile = $file->file_name;
+    //                     $implemented_detailsFilePath = "implemented_details";
+    //                 }
+    //             }
+
+    //             $allFiles = [
+    //                 "files" => [
+    //                     "outcomeFile" => $outcomeFile,
+    //                     "implemented_detailsFile" => $implemented_detailsFile,
+    //                     "outcomeFilePath" => $outcomeFilePath,
+    //                     "implemented_detailsFilePath" => $implemented_detailsFilePath
+    //                 ]
+    //             ];
+    //         }
+    //     } else {
+    //         $allFiles = null;
+    //     }
+
+    //     if ($one_status == true) {
+    //         $AllFilesOne = DB::table('form_one_file_upload')->where('form_one_id', $formOneData->id)->get();
+
+    //         if (!($AllFilesOne == Null)) {
+    //             $licenFile = Null;
+    //             $licenFilePath = Null;
+    //             $proposedSolutionFile = Null;
+    //             $proposedSolutionFilePath = Null;
+
+    //             foreach ($AllFilesOne as $file) {
+    //                 if ($file->file_path == 'uploads/proposed_solution/') {
+    //                     $proposedSolutionFile = $file->file_name;
+    //                     $proposedSolutionFilePath =  "proposed_solution";
+    //                 } else if ($file->file_path == 'uploads/licensing_type/') {
+    //                     $licenFile = $file->file_name;
+    //                     $licenFilePath = "licensing_type";
+    //                 }
+    //             }
+
+    //             $allFilesOne = [
+    //                 "files" => [
+    //                     "licenFile" => $licenFile,
+    //                     "proposedSolutionFile" => $proposedSolutionFile,
+    //                     "licenFilePath" => $licenFilePath,
+    //                     "proposedSolutionFilePath" => $proposedSolutionFilePath
+    //                 ]
+    //             ];
+    //         }
+    //     } else {
+    //         $allFilesOne = null;
+    //     }
+
+
+    //     return view('overview_new', compact(
+    //         'allFilesOne',
+    //         'allFiles2',
+    //         'form_two_developer',
+    //         'institution',
+    //         'formOneData',
+    //         'formTwoData',
+    //         'formThreeData',
+    //         'funding_source',
+    //         'owner_category',
+    //         'user_category',
+    //         'allFiles',
+    //         'implemented_name',
+    //         'places_implemented'
+    //     ));
+    // }
+
+
     public function overview_new(Request $request)
     {
 
@@ -508,8 +893,6 @@ class WebController extends Controller
         $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('form_two.publish_status', '=',1)->exists();
         $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('form_three.publish_status', '=',1)->exists();
 
-        // $formThreeIds = null;
-
         $formThreeIds = DB::table('form_three_implemented_place')
             ->select('form_three_id')
             ->where('institution_id', $id)
@@ -522,8 +905,10 @@ class WebController extends Controller
             ->where('system_name', $health_s)
             ->get();
 
-        // form one data
-        if ($one_status == true) {
+
+        if($one_status == true && $two_status == true && $three_status == true){
+
+            //Get FormOne Data
             $formOneData = DB::table('form_one')
                 ->select('form_one.*')
                 ->where('form_one.institution_id', '=', $id)
@@ -533,94 +918,44 @@ class WebController extends Controller
                 ->where('form_one.publish_status', '=', '1')
                 ->first();
 
-            // $formOneData = DB::table('form_one')->leftjoin('form_one_funding_source', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->first();
+            $AllFilesOne = DB::table('form_one_file_upload')->where('form_one_id', $formOneData->id)->get();
 
-            // $funding_source = DB::table('form_one_funding_source')->leftjoin('form_one', 'form_one_funding_source.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+            if (!($AllFilesOne == Null)) {
+                $licenFile = Null;
+                $licenFilePath = Null;
+                $proposedSolutionFile = Null;
+                $proposedSolutionFilePath = Null;
 
-            // $owner_category = DB::table('form_one_owner_category')->leftjoin('form_one', 'form_one_owner_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+                foreach ($AllFilesOne as $file) {
+                    if ($file->file_path == 'uploads/proposed_solution/') {
+                        $proposedSolutionFile = $file->file_name;
+                        $proposedSolutionFilePath =  "proposed_solution";
+                    } else if ($file->file_path == 'uploads/licensing_type/') {
+                        $licenFile = $file->file_name;
+                        $licenFilePath = "licensing_type";
+                    }
+                }
 
-            // $user_category = DB::table('form_one_user_category')->leftjoin('form_one', 'form_one_user_category.form_one_id', '=', 'form_one.id')->where('form_one.institution_id', '=', $id)->where('form_one.moh_status', '=', '1')->Where('form_one.status', '=', '1')->Where('form_one.publish_status', '=', '1')->get();
+                $allFilesOne = [
+                    "files" => [
+                        "licenFile" => $licenFile,
+                        "proposedSolutionFile" => $proposedSolutionFile,
+                        "licenFilePath" => $licenFilePath,
+                        "proposedSolutionFilePath" => $proposedSolutionFilePath
+                    ]
+                ];
+            }
 
             $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
 
             $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
 
             $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
-        } else {
-            $formOneData = null;
-            if ($two_status == true) {
-            } else {
-                $funding_source = null;
-                $owner_category = null;
-                $user_category = null;
-            }
-        }
 
-        // form two data
-
-        if ($two_status == true) {
+            //Get FormTwo Data
             $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
 
-            // $funding_source = DB::table('form_two_funding_source')->leftjoin('form_two', 'form_two_funding_source.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
-
-            // $funding_source = DB::table('form_two_funding_source')->where('form_two_id', '=', $formTwoData->id)->get();
-
-            // $owner_category = DB::table('form_two_owner_category')->where('form_two_id', '=', $formTwoData->id)->get();
-
-            // $user_category = DB::table('form_two_user_category')->where('form_two_id', '=', $formTwoData->id)->get();
-
-            // $owner_category = DB::table('form_two_owner_category')->leftjoin('form_two', 'form_two_owner_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
-
-            // $user_category = DB::table('form_two_user_category')->leftjoin('form_two', 'form_two_user_category.form_two_id', '=', 'form_two.id')->where('form_two.institution_id', '=', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->Where('form_two.publish_status', '=', '1')->get();
-        } else {
-            $formTwoData = null;
-            if ($one_status == true) {
-            } else {
-                $funding_source = null;
-                $owner_category = null;
-                $user_category = null;
-            }
-        }
-        // dd($formThreeIds);
-        //  form_three_Data
-        if ($three_status == true) {
-            $places_implemented = null;
-            if (count($formThreeIds) > 0) {
-                $form_three_id = $formThreeIds[0];
-
-                $places_implemented = DB::table('form_three_implemented_place')
-                    ->select('implemented_places')
-                    ->where('form_three_id', $form_three_id)
-                    ->where('system_name', $health_s)
-                    ->where('status', 1)
-                    ->get();
-
-                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
-            } else {
-                // dd('no id');
-                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
-            }
-        } else {
-            $formThreeData = null;
-            $places_implemented = null;
-        }
-
-        if ($two_status == true) {
             $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
-
-            // $AllFiles2 = DB::table('form_two_file_upload')
-            //     ->leftjoin('form_two', 'form_two.id', '=', 'form_two_file_upload.form_two_id')
-            //     ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-            //     ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
-
-            $form_two_developer = DB::table('developer_team')
-                ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
-                ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-                ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
-            // ->where('form_two.id',$id)
-            // ->select('developer_team.*')->get();
-
-            // dd($form_two_developer);
 
             if (!($AllFiles2 == Null)) {
                 $software_architectureFile = Null;
@@ -661,19 +996,32 @@ class WebController extends Controller
                     ]
                 ];
             }
-        } else {
-            $form_two_developer  = null;
-            $allFiles2 = null;
-        }
-        if ($three_status == true) {
+
+            $form_two_developer = DB::table('developer_team')
+                ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+                ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+                ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+
+            //Get FormThree Data
+            $places_implemented = null;
+            if (count($formThreeIds) > 0) {
+                $form_three_id = $formThreeIds[0];
+
+                $places_implemented = DB::table('form_three_implemented_place')
+                    ->select('implemented_places')
+                    ->where('form_three_id', $form_three_id)
+                    ->where('system_name', $health_s)
+                    ->where('status', 1)
+                    ->get();
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            } else {
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            }
+
             $AllFiles = DB::table('form_three_file_upload')->where('form_three_id', $formThreeData->id)->get();
-
-
-            // $AllFiles = DB::table('form_three_file_upload')
-            //     ->leftjoin('form_three', 'form_three.id', '=', 'form_three_file_upload.form_three_id')
-            //     ->leftjoin('form_two', 'form_two.id', '=', 'form_three.form_two_id')
-            //     ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
-            //     ->where('form_one.institution_id', $id)->get();
 
             if (!($AllFiles == Null)) {
                 $outcomeFile = Null;
@@ -700,11 +1048,135 @@ class WebController extends Controller
                     ]
                 ];
             }
-        } else {
-            $allFiles = null;
-        }
 
-        if ($one_status == true) {
+
+        } else if($one_status == false && $two_status == true && $three_status == true) {
+
+            //Get FormOne Data
+            $formOneData = null;
+            $AllFilesOne = null;
+            $allFilesOne = null;
+            $funding_source = null;
+            $owner_category = null;
+            $user_category = null;
+
+            //Get FormTwo Data
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+
+            $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
+
+            if (!($AllFiles2 == Null)) {
+                $software_architectureFile = Null;
+                $software_architecturePath = Null;
+                $database_structureFile = Null;
+                $database_structurePath = Null;
+                $technical_standardsFile = Null;
+                $technical_standardsPath = Null;
+                $security_certificatesFile = Null;
+                $security_certificatesPath = Null;
+
+                foreach ($AllFiles2 as $file) {
+                    if ($file->file_path == 'uploads/software_architecture/') {
+                        $software_architectureFile = $file->file_name;
+                        $software_architecturePath =  "software_architecture";
+                    } else if ($file->file_path == 'uploads/database_structure/') {
+                        $database_structureFile = $file->file_name;
+                        $database_structurePath = "database_structure";
+                    } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+                        $technical_standardsFile = $file->file_name;
+                        $technical_standardsPath = "techAndinteratibility";
+                    } else if ($file->file_path == 'uploads/security_certificates/') {
+                        $security_certificatesFile = $file->file_name;
+                        $security_certificatesPath = "security_certificates";
+                    }
+                }
+
+                $allFiles2 = [
+                    "files" => [
+                        "software_architectureFile" => $software_architectureFile,
+                        "database_structureFile" => $database_structureFile,
+                        "technical_standardsFile" => $technical_standardsFile,
+                        "security_certificatesFile" => $security_certificatesFile,
+                        "software_architecturePath" => $software_architecturePath,
+                        "database_structurePath" => $database_structurePath,
+                        "technical_standardsPath" => $technical_standardsPath,
+                        "security_certificatesPath" => $security_certificatesPath
+                    ]
+                ];
+            }
+
+            $form_two_developer = DB::table('developer_team')
+                ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+                ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+                ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+
+
+            //Get FormThree Data
+            $places_implemented = null;
+            if (count($formThreeIds) > 0) {
+                $form_three_id = $formThreeIds[0];
+
+                $places_implemented = DB::table('form_three_implemented_place')
+                    ->select('implemented_places')
+                    ->where('form_three_id', $form_three_id)
+                    ->where('system_name', $health_s)
+                    ->where('status', 1)
+                    ->get();
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            } else {
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            }
+
+            $AllFiles = DB::table('form_three_file_upload')->where('form_three_id', $formThreeData->id)->get();
+
+            if (!($AllFiles == Null)) {
+                $outcomeFile = Null;
+                $outcomeFilePath = Null;
+                $implemented_detailsFile = Null;
+                $implemented_detailsFilePath = Null;
+
+                foreach ($AllFiles as $file) {
+                    if ($file->file_path == 'uploads/outcome/') {
+                        $outcomeFile = $file->file_name;
+                        $outcomeFilePath =  "outcome";
+                    } else if ($file->file_path == 'uploads/implemented_details/') {
+                        $implemented_detailsFile = $file->file_name;
+                        $implemented_detailsFilePath = "implemented_details";
+                    }
+                }
+
+                $allFiles = [
+                    "files" => [
+                        "outcomeFile" => $outcomeFile,
+                        "implemented_detailsFile" => $implemented_detailsFile,
+                        "outcomeFilePath" => $outcomeFilePath,
+                        "implemented_detailsFilePath" => $implemented_detailsFilePath
+                    ]
+                ];
+            }
+
+
+        } else if ($one_status == true&& $two_status == false && $three_status == true) {
+
+            //Get FormTwo Data
+            $formTwoData = null;
+            $AllFiles2 = null;
+            $allFiles2 = null;
+            $form_two_developer = null;
+
+            //Get FormOne Data
+            $formOneData = DB::table('form_one')
+                ->select('form_one.*')
+                ->where('form_one.institution_id', '=', $id)
+                ->where('form_one.system_name', '=', $health_s)
+                ->where('form_one.moh_status', '=', '1')
+                ->where('form_one.status', '=', '1')
+                ->where('form_one.publish_status', '=', '1')
+                ->first();
+
             $AllFilesOne = DB::table('form_one_file_upload')->where('form_one_id', $formOneData->id)->get();
 
             if (!($AllFilesOne == Null)) {
@@ -732,9 +1204,358 @@ class WebController extends Controller
                     ]
                 ];
             }
-        } else {
+
+            $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+
+            //Get FormThree Data
+            $places_implemented = null;
+            if (count($formThreeIds) > 0) {
+                $form_three_id = $formThreeIds[0];
+
+                $places_implemented = DB::table('form_three_implemented_place')
+                    ->select('implemented_places')
+                    ->where('form_three_id', $form_three_id)
+                    ->where('system_name', $health_s)
+                    ->where('status', 1)
+                    ->get();
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            } else {
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            }
+
+            $AllFiles = DB::table('form_three_file_upload')->where('form_three_id', $formThreeData->id)->get();
+
+            if (!($AllFiles == Null)) {
+                $outcomeFile = Null;
+                $outcomeFilePath = Null;
+                $implemented_detailsFile = Null;
+                $implemented_detailsFilePath = Null;
+
+                foreach ($AllFiles as $file) {
+                    if ($file->file_path == 'uploads/outcome/') {
+                        $outcomeFile = $file->file_name;
+                        $outcomeFilePath =  "outcome";
+                    } else if ($file->file_path == 'uploads/implemented_details/') {
+                        $implemented_detailsFile = $file->file_name;
+                        $implemented_detailsFilePath = "implemented_details";
+                    }
+                }
+
+                $allFiles = [
+                    "files" => [
+                        "outcomeFile" => $outcomeFile,
+                        "implemented_detailsFile" => $implemented_detailsFile,
+                        "outcomeFilePath" => $outcomeFilePath,
+                        "implemented_detailsFilePath" => $implemented_detailsFilePath
+                    ]
+                ];
+            }
+
+        } else if ($one_status == true && $two_status == true && $three_status == false) {
+
+            //Get FormOne Data
+            $formOneData = DB::table('form_one')
+                ->select('form_one.*')
+                ->where('form_one.institution_id', '=', $id)
+                ->where('form_one.system_name', '=', $health_s)
+                ->where('form_one.moh_status', '=', '1')
+                ->where('form_one.status', '=', '1')
+                ->where('form_one.publish_status', '=', '1')
+                ->first();
+
+            $AllFilesOne = DB::table('form_one_file_upload')->where('form_one_id', $formOneData->id)->get();
+
+            if (!($AllFilesOne == Null)) {
+                $licenFile = Null;
+                $licenFilePath = Null;
+                $proposedSolutionFile = Null;
+                $proposedSolutionFilePath = Null;
+
+                foreach ($AllFilesOne as $file) {
+                    if ($file->file_path == 'uploads/proposed_solution/') {
+                        $proposedSolutionFile = $file->file_name;
+                        $proposedSolutionFilePath =  "proposed_solution";
+                    } else if ($file->file_path == 'uploads/licensing_type/') {
+                        $licenFile = $file->file_name;
+                        $licenFilePath = "licensing_type";
+                    }
+                }
+
+                $allFilesOne = [
+                    "files" => [
+                        "licenFile" => $licenFile,
+                        "proposedSolutionFile" => $proposedSolutionFile,
+                        "licenFilePath" => $licenFilePath,
+                        "proposedSolutionFilePath" => $proposedSolutionFilePath
+                    ]
+                ];
+            }
+
+            $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+
+            //Get FormTwo Data
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+
+            $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
+
+            if (!($AllFiles2 == Null)) {
+                $software_architectureFile = Null;
+                $software_architecturePath = Null;
+                $database_structureFile = Null;
+                $database_structurePath = Null;
+                $technical_standardsFile = Null;
+                $technical_standardsPath = Null;
+                $security_certificatesFile = Null;
+                $security_certificatesPath = Null;
+
+                foreach ($AllFiles2 as $file) {
+                    if ($file->file_path == 'uploads/software_architecture/') {
+                        $software_architectureFile = $file->file_name;
+                        $software_architecturePath =  "software_architecture";
+                    } else if ($file->file_path == 'uploads/database_structure/') {
+                        $database_structureFile = $file->file_name;
+                        $database_structurePath = "database_structure";
+                    } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+                        $technical_standardsFile = $file->file_name;
+                        $technical_standardsPath = "techAndinteratibility";
+                    } else if ($file->file_path == 'uploads/security_certificates/') {
+                        $security_certificatesFile = $file->file_name;
+                        $security_certificatesPath = "security_certificates";
+                    }
+                }
+
+                $allFiles2 = [
+                    "files" => [
+                        "software_architectureFile" => $software_architectureFile,
+                        "database_structureFile" => $database_structureFile,
+                        "technical_standardsFile" => $technical_standardsFile,
+                        "security_certificatesFile" => $security_certificatesFile,
+                        "software_architecturePath" => $software_architecturePath,
+                        "database_structurePath" => $database_structurePath,
+                        "technical_standardsPath" => $technical_standardsPath,
+                        "security_certificatesPath" => $security_certificatesPath
+                    ]
+                ];
+            }
+
+            $form_two_developer = DB::table('developer_team')
+                ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+                ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+                ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+
+
+            //Get FormThree Data
+            $places_implemented = null;
+            $formThreeData = null;
+            $AllFiles = null;
+            $allFiles = null;
+
+        } else if ($one_status == false && $two_status == false && $three_status == true ) {
+
+            //Get FormThree Data
+            $places_implemented = null;
+            if (count($formThreeIds) > 0) {
+                $form_three_id = $formThreeIds[0];
+
+                $places_implemented = DB::table('form_three_implemented_place')
+                    ->select('implemented_places')
+                    ->where('form_three_id', $form_three_id)
+                    ->where('system_name', $health_s)
+                    ->where('status', 1)
+                    ->get();
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.id', '=', $formThreeIds[0])->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            } else {
+
+                $formThreeData = DB::table('form_three')->select('id', 'clients', 'current_users', 'full_users', 'geographic_scope', 'outcome', 'implemented_place', 'implementation_duration', 'no_of_health_workers', 'lastupdate')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('moh_status', '=', '1')->where('publish_status', '=', '1')->first();
+            }
+
+            $AllFiles = DB::table('form_three_file_upload')->where('form_three_id', $formThreeData->id)->get();
+
+            if (!($AllFiles == Null)) {
+                $outcomeFile = Null;
+                $outcomeFilePath = Null;
+                $implemented_detailsFile = Null;
+                $implemented_detailsFilePath = Null;
+
+                foreach ($AllFiles as $file) {
+                    if ($file->file_path == 'uploads/outcome/') {
+                        $outcomeFile = $file->file_name;
+                        $outcomeFilePath =  "outcome";
+                    } else if ($file->file_path == 'uploads/implemented_details/') {
+                        $implemented_detailsFile = $file->file_name;
+                        $implemented_detailsFilePath = "implemented_details";
+                    }
+                }
+
+                $allFiles = [
+                    "files" => [
+                        "outcomeFile" => $outcomeFile,
+                        "implemented_detailsFile" => $implemented_detailsFile,
+                        "outcomeFilePath" => $outcomeFilePath,
+                        "implemented_detailsFilePath" => $implemented_detailsFilePath
+                    ]
+                ];
+            }
+
+            //Get FormTwo Data
+            $formTwoData = null;
+            $AllFiles2 = null;
+            $allFiles2 = null;
+            $form_two_developer = null;
+
+            //Get FormOne Data
+            $formOneData = null;
+            $AllFilesOne = null;
             $allFilesOne = null;
+            $funding_source = null;
+            $owner_category = null;
+            $user_category = null;
+
+
+
+        } else if ($one_status == false && $two_status == true && $three_status == false ) {
+
+            //Get FormTwo Data
+            $formTwoData = DB::table('form_two')->select('id', 'developer_name', 'developer_contact', 'developer_email', 'principal_contact', 'principal_email', 'piloting_duration', 'piloted_institution', 'principal_contact', 'software_architecture', 'database_structure', 'technical_standards', 'security_certificates', 'lastupdate', 'institution_name')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('moh_status', '=', '1')->Where('publish_status', '=', '1')->first();
+
+            $AllFiles2 = DB::table('form_two_file_upload')->where('form_two_id', $formTwoData->id)->get();
+
+            if (!($AllFiles2 == Null)) {
+                $software_architectureFile = Null;
+                $software_architecturePath = Null;
+                $database_structureFile = Null;
+                $database_structurePath = Null;
+                $technical_standardsFile = Null;
+                $technical_standardsPath = Null;
+                $security_certificatesFile = Null;
+                $security_certificatesPath = Null;
+
+                foreach ($AllFiles2 as $file) {
+                    if ($file->file_path == 'uploads/software_architecture/') {
+                        $software_architectureFile = $file->file_name;
+                        $software_architecturePath =  "software_architecture";
+                    } else if ($file->file_path == 'uploads/database_structure/') {
+                        $database_structureFile = $file->file_name;
+                        $database_structurePath = "database_structure";
+                    } else if ($file->file_path == 'uploads/techAndinteratibility/') {
+                        $technical_standardsFile = $file->file_name;
+                        $technical_standardsPath = "techAndinteratibility";
+                    } else if ($file->file_path == 'uploads/security_certificates/') {
+                        $security_certificatesFile = $file->file_name;
+                        $security_certificatesPath = "security_certificates";
+                    }
+                }
+
+                $allFiles2 = [
+                    "files" => [
+                        "software_architectureFile" => $software_architectureFile,
+                        "database_structureFile" => $database_structureFile,
+                        "technical_standardsFile" => $technical_standardsFile,
+                        "security_certificatesFile" => $security_certificatesFile,
+                        "software_architecturePath" => $software_architecturePath,
+                        "database_structurePath" => $database_structurePath,
+                        "technical_standardsPath" => $technical_standardsPath,
+                        "security_certificatesPath" => $security_certificatesPath
+                    ]
+                ];
+            }
+
+            $form_two_developer = DB::table('developer_team')
+                ->leftjoin('form_two', 'form_two.id', '=', 'developer_team.form_two_id')
+                ->leftjoin('form_one', 'form_one.id', '=', 'form_two.form_one_id')
+                ->where('form_one.institution_id', $id)->where('form_two.moh_status', '=', '1')->Where('form_two.status', '=', '1')->get();
+
+
+            //Get FormOne Data
+            $formOneData = null;
+            $AllFilesOne = null;
+            $allFilesOne = null;
+            $funding_source = null;
+            $owner_category = null;
+            $user_category = null;
+
+            //Get FormThree Data
+            $places_implemented = null;
+            $formThreeData = null;
+            $AllFiles = null;
+            $allFiles = null;
+
+        } else if ($one_status == true && $two_status == false && $three_status == false ) {
+
+            //Get FormOne Data
+            $formOneData = DB::table('form_one')
+                ->select('form_one.*')
+                ->where('form_one.institution_id', '=', $id)
+                ->where('form_one.system_name', '=', $health_s)
+                ->where('form_one.moh_status', '=', '1')
+                ->where('form_one.status', '=', '1')
+                ->where('form_one.publish_status', '=', '1')
+                ->first();
+
+            $AllFilesOne = DB::table('form_one_file_upload')->where('form_one_id', $formOneData->id)->get();
+
+            if (!($AllFilesOne == Null)) {
+                $licenFile = Null;
+                $licenFilePath = Null;
+                $proposedSolutionFile = Null;
+                $proposedSolutionFilePath = Null;
+
+                foreach ($AllFilesOne as $file) {
+                    if ($file->file_path == 'uploads/proposed_solution/') {
+                        $proposedSolutionFile = $file->file_name;
+                        $proposedSolutionFilePath =  "proposed_solution";
+                    } else if ($file->file_path == 'uploads/licensing_type/') {
+                        $licenFile = $file->file_name;
+                        $licenFilePath = "licensing_type";
+                    }
+                }
+
+                $allFilesOne = [
+                    "files" => [
+                        "licenFile" => $licenFile,
+                        "proposedSolutionFile" => $proposedSolutionFile,
+                        "licenFilePath" => $licenFilePath,
+                        "proposedSolutionFilePath" => $proposedSolutionFilePath
+                    ]
+                ];
+            }
+
+            $funding_source = DB::table('form_one_funding_source')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $owner_category = DB::table('form_one_owner_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+            $user_category = DB::table('form_one_user_category')->where('form_one_id', '=', $formOneData->id)->get();
+
+
+            //Get FormTwo Data
+            $formTwoData = null;
+            $AllFiles2 = null;
+            $allFiles2 = null;
+            $form_two_developer = null;
+
+            //Get FormThree Data
+            $places_implemented = null;
+            $formThreeData = null;
+            $AllFiles = null;
+            $allFiles = null;
+
+
         }
+
         return view('overview_new', compact(
             'allFilesOne',
             'allFiles2',
