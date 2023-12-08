@@ -2,13 +2,9 @@
                                 style="border-radius: 1rem 1rem 0 0; background-color: white;">
                                 <div class="d-flex justify-content-between">
                                     <h4 class="font-weight-bold p-2">General Overview</h4>
-                                    <div class="mt-2 pr-2">
-                                        <a href="/"><button type="button"
-                                                class="btn btn-primary">Home</button></a>
-                                    </div>
                                 </div>
                             </div>
-                            <div class="card-body p-5" id="general_overview">                                
+                            <div class="card-body p-5" id="general_overview">
                                     <div class="row">
                                         <h4 class="font-weight-bold">1.&nbsp;&nbsp;&nbsp;&nbsp;</h4>
                                         <div class="form-group">
