@@ -218,7 +218,7 @@
                                             @php $topic1 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '2' )
@@ -227,7 +227,7 @@
                                             @php $topic2 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '3' )
@@ -236,7 +236,7 @@
                                             @php $topic3 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '4' )
@@ -245,7 +245,7 @@
                                             @php $topic4 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '5' )
@@ -254,7 +254,7 @@
                                             @php $topic5 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '6' )
@@ -263,7 +263,7 @@
                                             @php $topic6 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '7' )
@@ -272,7 +272,7 @@
                                             @php $topic7 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @elseif ($system_challenges->topic == '8' )
@@ -281,7 +281,7 @@
                                             @php $topic8 = true; @endphp
                                         @endif
                                             <option value="{{ $system_challenges->discription }}"
-                                            {{ (old('proposal_intervention') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
+                                            {{ (old('system_challenges') == $system_challenges->discription || $form_one_data->system_challenges == $system_challenges->discription) ? 'selected' : '' }}>
                                             {{ $system_challenges->discription }}
                                         </option>
                                     @endif
@@ -313,25 +313,25 @@
                                             <option disabled="disabled" style="font-weight: bold; color: red;">1.0 CLIENTS</option>
                                             @php $topic1 = true; @endphp
                                         @endif
-                                            <option value="{{ $intervention->discription }}"  {{ (old('system_challenges') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
+                                            <option value="{{ $intervention->discription }}"  {{ (old('proposal_intervention') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
                                     @elseif ($intervention->topic == '2' )
                                         @if (!$topic2)
                                             <option disabled="disabled" style="font-weight: bold; color: red;">2.0 HEALTHCARE PROVIDERS</option>
                                             @php $topic2 = true; @endphp
                                         @endif
-                                            <option value="{{ $intervention->discription }}"  {{ (old('system_challenges') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
+                                            <option value="{{ $intervention->discription }}"  {{ (old('proposal_intervention') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
                                     @elseif ($intervention->topic == '3' )
                                         @if (!$topic3)
                                             <option disabled="disabled" style="font-weight: bold; color: red;">3.0 HEALTH STSTEM MANAGERS</option>
                                             @php $topic3 = true; @endphp
                                         @endif
-                                            <option value="{{ $intervention->discription }}"  {{ (old('system_challenges') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
+                                            <option value="{{ $intervention->discription }}"  {{ (old('proposal_intervention') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
                                     @elseif ($intervention->topic == '4' )
                                         @if (!$topic4)
                                             <option disabled="disabled" style="font-weight: bold; color: red;">4.0 DATA SERVICES</option>
                                             @php $topic4 = true; @endphp
                                         @endif
-                                            <option value="{{ $intervention->discription }}"  {{ (old('system_challenges') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
+                                            <option value="{{ $intervention->discription }}"  {{ (old('proposal_intervention') == $intervention->discription || $form_one_data->proposal_intervention == $intervention->discription) ? 'selected' : '' }}>{{ $intervention->discription }}</option>
                                     @endif
 
                                 @endforeach

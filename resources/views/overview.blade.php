@@ -1,7 +1,7 @@
 @include('web_layout.header')
 <style type="text/css">
     body {
-        font-family: Arial, sans-serif !important;
+        font-family: system-ui !important;
         font-style: italic;
     }
 </style>
@@ -10,7 +10,7 @@
     @if (empty($health_systems[0]))
         <h1 style="font: bold; padding: 50px; text-align:center;">No Systems Implemented yet to this Institution</h1>
     @else
-        <nav class="navbar " style="background-color: white; font-family: Arial,sans-serif!important;font-style: normal;">
+        <nav class="navbar " style="background-color: white; font-family: system-ui !important;font-style: normal;">
             <h4 class="font-weight-bold p-1">{{ $health_systems == null ? '' : $health_systems[0]->institution_name }}
             </h4>
         </nav>
