@@ -108,6 +108,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -159,6 +160,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -210,6 +212,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -261,6 +264,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -288,6 +292,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -314,6 +319,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -340,6 +346,7 @@
                                 <a href="/">
                                     <button type="button" class="btn btn-primary">Home</button>
                                 </a>
+                                <button type="button" class="btn btn-primary" onclick="goBack()">Back</button>
                             </div>
                         </div>
 
@@ -365,3 +372,9 @@
 </body>
 
 </html>
+
+<script>
+    function goBack() {
+        window.history.back();
+    }
+</script>
