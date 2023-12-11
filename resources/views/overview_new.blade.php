@@ -103,6 +103,14 @@
                             'places_implemented' => $places_implemented,
                         ])
 
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
+
                         @elseif ($formOneData ==null && $formTwoData != null && $formThreeData != null)
 
                         <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
@@ -145,6 +153,14 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
+
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
 
                         @elseif ($formOneData !=null && $formTwoData == null && $formThreeData != null)
 
@@ -189,6 +205,14 @@
                             'places_implemented' => $places_implemented,
                         ])
 
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
+
                         @elseif ($formOneData !=null && $formTwoData != null && $formThreeData == null)
 
                         <div class="card-header p-2 " style="border-radius: 1rem 1rem 0 0 ; background-color: rgb(25, 193, 235);">
@@ -232,6 +256,15 @@
                             'places_implemented' => $places_implemented,
                         ])
 
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
+
+
                         @elseif ($formOneData ==null && $formTwoData == null && $formThreeData != null)
 
                         @include('overview_three', [
@@ -249,6 +282,14 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
+
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
 
                         @elseif ($formOneData ==null && $formTwoData != null && $formThreeData == null)
 
@@ -268,6 +309,14 @@
                             'places_implemented' => $places_implemented,
                         ])
 
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
+
                         @elseif ($formOneData !=null && $formTwoData == null && $formThreeData == null)
 
                         @include('overview_one', [
@@ -285,6 +334,14 @@
                             'implemented_name' => $implemented_name,
                             'places_implemented' => $places_implemented,
                         ])
+
+                        <div class="container d-flex justify-content-end">
+                            <div class="mt-2 p-4">
+                                <a href="/">
+                                    <button type="button" class="btn btn-primary">Home</button>
+                                </a>
+                            </div>
+                        </div>
 
 
                         @endif
