@@ -216,3 +216,5 @@ Route::get('/system_name', [WebController::class, 'get_system_name']);
 
 // Get the Form one data to get the system name and institution_id
 Route::get('/get_form_one_data_to_check', [FormTwoController::class, "getFormOneDataToCheck"]);
+
+Route::get('/user_guide', [WebController::class, "user_guide"])->middleware('isLoggedIn');

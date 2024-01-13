@@ -5228,4 +5228,9 @@ class WebController extends Controller
 
         return response()->json($data);
     }
+
+    public function user_guide()
+    {
+        return view('user_guide');
+    }
 }

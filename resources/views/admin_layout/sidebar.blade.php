@@ -233,6 +233,18 @@
                             </li>
                             <?php }  ?>
 
+                                <li
+                                class="nav-item {{ request()->is('user_guide*') ? 'active menu-is-opening menu-open' : '' }}">
+                                <a href="{{ URL::to('/user_guide') }}"
+                                    class="nav-link {{ request()->is('user_guide*') ? 'active' : '' }}">
+                                    <i class="nav-icon fas  fa-copy"></i>
+                                    <p>
+                                        User Guide
+                                        {{-- <i class="right fas fa-angle-left"></i> --}}
+                                    </p>
+                                </a>
+                            </li>
+
 
                     </ul>
                 </nav>
