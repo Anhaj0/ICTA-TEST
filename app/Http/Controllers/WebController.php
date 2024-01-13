@@ -171,8 +171,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -1809,8 +1809,8 @@ class WebController extends Controller
 
 
                     foreach ($form_one_owner_category as $form_one_owner) {
-                        if ($form_one_owner->field_value == "Local government") {
-                            $owners_category_01 = "Local government";
+                        if ($form_one_owner->field_value == "Line Ministry") {
+                            $owners_category_01 = "Line Ministry";
                         } else if ($form_one_owner->field_value == "NGO") {
                             $owners_category_02 = "NGO";
                         } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -2025,8 +2025,8 @@ class WebController extends Controller
 
 
                     foreach ($form_one_owner_category as $form_one_owner) {
-                        if ($form_one_owner->field_value == "Local government") {
-                            $owners_category_01 = "Local government";
+                        if ($form_one_owner->field_value == "Line Ministry") {
+                            $owners_category_01 = "Line Ministry";
                         } else if ($form_one_owner->field_value == "NGO") {
                             $owners_category_02 = "NGO";
                         } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -2266,8 +2266,8 @@ class WebController extends Controller
 
 
                     foreach ($form_one_owner_category as $form_one_owner) {
-                        if ($form_one_owner->field_value == "Local government") {
-                            $owners_category_01 = "Local government";
+                        if ($form_one_owner->field_value == "Line Ministry") {
+                            $owners_category_01 = "Line Ministry";
                         } else if ($form_one_owner->field_value == "NGO") {
                             $owners_category_02 = "NGO";
                         } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -2595,8 +2595,8 @@ class WebController extends Controller
 
 
                     foreach ($form_one_owner_category as $form_one_owner) {
-                        if ($form_one_owner->field_value == "Local government") {
-                            $owners_category_01 = "Local government";
+                        if ($form_one_owner->field_value == "Line Ministry") {
+                            $owners_category_01 = "Line Ministry";
                         } else if ($form_one_owner->field_value == "NGO") {
                             $owners_category_02 = "NGO";
                         } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -2925,8 +2925,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -3161,8 +3161,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -3629,8 +3629,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -3849,8 +3849,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -4117,8 +4117,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -4443,8 +4443,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -4655,8 +4655,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {
@@ -4924,8 +4924,8 @@ class WebController extends Controller
 
 
             foreach ($form_one_owner_category as $form_one_owner) {
-                if ($form_one_owner->field_value == "Local government") {
-                    $owners_category_01 = "Local government";
+                if ($form_one_owner->field_value == "Line Ministry") {
+                    $owners_category_01 = "Line Ministry";
                 } else if ($form_one_owner->field_value == "NGO") {
                     $owners_category_02 = "NGO";
                 } else if ($form_one_owner->field_value == "Provincial Department of Health Services") {

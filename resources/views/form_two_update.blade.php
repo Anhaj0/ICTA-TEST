@@ -803,9 +803,9 @@
                         >
                         <div class="form-group col-md-4">
                           <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="Local government" name="owners_category_01"  {{ (($ownerCategories["OwnerCate"]['owners_category_01'] == 'Local government') ? 'checked' : '') }}/>
+                            <input class="form-check-input" type="checkbox" value="Line Ministry" name="owners_category_01"  {{ (($ownerCategories["OwnerCate"]['owners_category_01'] == 'Line Ministry') ? 'checked' : '') }}/>
                             <label class="form-check-label"
-                              >Local government</label
+                              >Line Ministry</label
                             >
                           </div>
                         </div>

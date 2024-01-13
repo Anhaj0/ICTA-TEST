@@ -846,10 +846,10 @@
                         <label class="form-lable col-md-12">Owners Category</label>
                         <div class="form-group col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Local government"
+                                <input class="form-check-input" type="checkbox" value="Line Ministry"
                                        name="owners_category_01"
                                     {{ !empty(old('owners_category_01')) ? 'checked' : '' }} />
-                                <label class="form-check-label">Local government</label>
+                                <label class="form-check-label">Line Ministry</label>
                             </div>
                         </div>
 
