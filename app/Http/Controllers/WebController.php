@@ -893,10 +893,33 @@ class WebController extends Controller
         $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('form_two.publish_status', '=',1)->exists();
         $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('form_three.publish_status', '=',1)->exists();
 
+
+       if($one_status == false && $two_status == false && $three_status == false){
+
+             $formThreeIds = DB::table('form_three_implemented_place')
+            ->select('form_three_id')
+            ->where('institution_id', $id)
+            ->where('system_name', $health_s)
+            ->where('status', 1)
+            ->pluck('form_three_id');
+
+             $id = DB::table('form_three')
+             ->select('institution_id')
+             ->where('id', $formThreeIds[0] )
+             ->where('publish_status', 1 )
+             ->pluck('institution_id');
+
+        $one_status = DB::table('form_one')->where('form_one.institution_id', '=', $id)->where('form_one.system_name', '=', $health_s)->where('form_one.publish_status', '=',1)->exists();
+        $two_status = DB::table('form_two')->where('form_two.institution_id', '=', $id)->where('form_two.system_name', '=', $health_s)->where('form_two.publish_status', '=',1)->exists();
+        $three_status = DB::table('form_three')->where('form_three.institution_id', '=', $id)->where('form_three.system_name', '=', $health_s)->where('form_three.publish_status', '=',1)->exists();
+
+        }
+
         $formThreeIds = DB::table('form_three_implemented_place')
             ->select('form_three_id')
             ->where('institution_id', $id)
             ->where('system_name', $health_s)
+            ->where('status', 1)
             ->pluck('form_three_id');
 
         $implemented_name = DB::table('form_three_implemented_place')
