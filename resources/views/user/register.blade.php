@@ -229,7 +229,7 @@
                                     <option value="{{ 'disabled' }}" selected disabled>Select type of the
                                         organization</option>
                                     <option value="{{ 'ministry' }}"
-                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>MOH Institutions
+                                        {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>Ministry of Health Institutions
                                     </option>
                                     <option value="{{ 'other' }}"
                                         {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
@@ -294,8 +294,7 @@
                             <div class="col-10" style="text-align:left">
                                 <select class="form-control select2bs4" name="ministry_organization"
                                     id="select_organization">
-                                    <option selected disabled>Select MOH
-                                        Institutions</option>
+    <option selected disabled>Select Ministry of Health Institutions</option>
                                     @for ($i = 0; $i < count($allInstitutions); $i++)
                                         @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'MOH')
                                             <option
