@@ -783,14 +783,14 @@
 
 
 
-                       $('body').prepend(
-                           '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
-                       );
-                       if ($(this).hasClass('pull-bs-canvas-right'))
-                           $('.bs-canvas-right').addClass('mr-0');
-                       else
-                           $('.bs-canvas-left').addClass('ml-0');
-                       return false;
+                       // $('body').prepend(
+                       //     '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
+                       // );
+                       // if ($(this).hasClass('pull-bs-canvas-right'))
+                       //     $('.bs-canvas-right').addClass('mr-0');
+                       // else
+                       //     $('.bs-canvas-left').addClass('ml-0');
+                       // return false;
 
                    }
                });
@@ -879,14 +879,26 @@
        jQuery(document).ready(function($) {
 
            $('.institute').prop('checked', true);
-           //   $(document).on('click', '#viewDiv', function() {
-           //     $('body').prepend('<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>');
-           //     if ($(this).hasClass('pull-bs-canvas-right'))
-           //       $('.bs-canvas-right').addClass('mr-0');
-           //     else
-           //       $('.bs-canvas-left').addClass('ml-0');
-           //     return false;
-           //   });
+             // $(document).on('click', '#viewDiv', function() {
+               $('body').prepend('<div class="bs-canvas-overlay position-fixed w-100 h-100"></div>');
+               if ($(this).hasClass('pull-bs-canvas-right'))
+                 $('.bs-canvas-right').addClass('mr-0');
+               else
+                 $('.bs-canvas-left').addClass('ml-0');
+               // return false;
+             // });
+
+                $(document).on('click', 'body', function() {
+                // $('body');                    
+               $('body').prepend('<div class="bs-canvas-overlay position-fixed w-100 h-100"></div>');
+               // alert(this);
+               if ($(this).hasClass('pull-bs-canvas-right'))
+                  $('.bs-canvas-right').addClass('mr-0');
+               else
+               
+              $('.bs-canvas-left').addClass('ml-0');
+               return false;
+             });
 
            $(document).on('click', '.bs-canvas-close, .bs-canvas-overlay', function() {
                var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $(

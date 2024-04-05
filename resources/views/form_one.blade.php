@@ -189,12 +189,12 @@
                             value="{{ old('institution_name') }}">
 
                         <div class="form-group col-md-6 pr-3">
-                            <label> (Address) *</label>
+                            <label> (Address)</label>
 
                             <select class="form-control select2bs4" id="institution_location" style="width: 100%;"
                                 name="institution_location">
 
-                                <option selected="selected" disabled="disabled">Select health Institution Location
+                                <option selected="selected" disabled="disabled"> Health Institution Location
                                 </option>
                                 @for ($y = 0; $y < count($allInstitutions); $y++)
                                     <option
@@ -327,7 +327,7 @@
                         <div class="form-group col-md-12 pr-3">
                             <label>Main Scope (e.g. NCD, MCH, Medical
                                 Supplies)/Overview of digital health
-                                Implementation</label>
+                                Implementation *</label>
                             <input type="text" class="form-control" name="main_scope"
                                 value="{{ old('main_scope') }}"
                                 placeholder="Enter Main Scope/Overview of digital health Implementation"
@@ -343,7 +343,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label>What is the Key Health System Challenge addressed by the Digital Health Intervention.?</label>
+                            <label>What is the Key Health System Challenge addressed by the Digital Health Intervention.? *</label>
                             <select class="form-control" name="system_challenges" id="system_challenges">
                                 <option  value="" style="font-weight: bold; color: rgb(0, 110, 255);">Need or problem to be addressed</option>
 
@@ -413,7 +413,7 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label>What is the Digital Health Intervention?</label>
+                            <label>What is the Digital Health Intervention? *</label>
                             <select class="form-control" name="proposal_intervention" id="proposal_intervention">
                                 <option value="">Select Digital Health Interventions</option>
 
@@ -1718,11 +1718,14 @@
             $('#long').val(x);
             $('#institution_name').val(name);
             $("#institution_location option[data-address='" + id + "']").attr("selected", "selected");
-            $("#institution_location option[value='" + address + "']").attr("selected", "selected");
+            // $("#institution_location option[value='" + address + "']").attr("selected", "selected");
+            $("#institution_location").val(address);
             $("#institution_location").trigger('change');
             $("#institution_type option[data-type='" + id + "']").attr("selected", "selected");
-            $("#institution_type option[value='" + type + "']").attr("selected", "selected");
-            $("#institution_type").trigger('change');
+            // $("#institution_type option[value='" + type + "']").attr("selected", "selected");
+            // $("#institution_type").trigger('change');
+            $("#institution_type").val(type);
+            $("#institution_type").change();
             $("#institution_type").attr('readonly', true);
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);

@@ -21,7 +21,7 @@ class FormOneController extends Controller
             'institution_name' => 'required',
             'long' => 'required',
             'lat' => 'required',
-            'institution_location' => 'required',
+            // 'institution_location' => 'required',
             'system_name'=>'required',
             'focus_area'=>'nullable|regex:/^[\pL\s,.\0-9]+$/u|string|max:255',
             'system_category'=>'required',

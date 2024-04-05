@@ -124,7 +124,7 @@
 
                          <div class="form-group col-md-6 pr-3">
                           <label
-                            > (Address) *</label
+                            > (Address)</label
                           >
 
                           <input type="text" class="form-control" name="institution_location" value="{{ $form_one_data->institution_location }}" readonly/>

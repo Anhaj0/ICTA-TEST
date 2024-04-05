@@ -134,7 +134,7 @@
 
                          <div class="form-group col-md-6 pr-3">
                           <label
-                            > (Address) *</label
+                            > (Address)</label
                           >
 
                           <select class="form-control select2bs4" id="institution_location" style="width: 100%;" name="institution_location" disabled>
