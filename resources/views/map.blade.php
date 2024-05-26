@@ -1,5 +1,29 @@
    @include('web_layout.header')
+ <style>
+    .navbar-toggler-icon {
+  width: 30px;
+  height: 30px;
+  background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath stroke="%23ffffff" stroke-width="3" d="M4 7h22M4 15h22M4 23h22"/%3E%3C/svg%3E'); /* Changed color to red */
+}
 
+     .full-height {
+      height: 100vh;
+      z-index: 5550;
+    }
+     .custom-border {
+          background-color: #49b0f2;
+    }
+        .no-radius {
+    border-radius: 0 !important;
+    }
+    .no-click-effect:focus,
+.no-click-effect:active,
+.no-click-effect:focus:active {
+    outline: none;
+    box-shadow: none; /* Preserve original background color */
+    border-color: initial; /* Preserve original border color */
+}
+  </style>
 
    <body>
 
@@ -7,7 +31,11 @@
 
            <!-- left menu start -->
 
-           <div class="bs-canvas bs-canvas-left position-fixed bg-light h-100">
+           <div class="bs-canvas bs-canvas-left position-fixed bg-light h-100 full-height">
+ <button class="no-click-effect no-radius left-middle text-light custom-border  btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" id="toggleButton">
+    <span class="navbar-toggler-icon" ></span>
+    Sidebar
+  </button>
                <header class="bs-canvas-header pt-4 pb-4 ">
                    <h4 class="d-inline-block mb-0 text-light font-weight-bold">Sri Lanka Digital Health Atlas</h4>
                    <!-- <button type="button" class="bs-canvas-close close" aria-label="Close"><span aria-hidden="true" class="text-light">&times;</span></button> -->
@@ -755,7 +783,7 @@
 
            SL_Boundary.on("click", function(event) {
 
-               console.log('hi');
+               // console.log('hi');
            });
 
            view.on("click", function(event) {
@@ -879,34 +907,67 @@
        jQuery(document).ready(function($) {
 
            $('.institute').prop('checked', true);
-             // $(document).on('click', '#viewDiv', function() {
-               $('body').prepend('<div class="bs-canvas-overlay position-fixed w-100 h-100"></div>');
-               if ($(this).hasClass('pull-bs-canvas-right'))
-                 $('.bs-canvas-right').addClass('mr-0');
-               else
-                 $('.bs-canvas-left').addClass('ml-0');
-               // return false;
-             // });
-
-                $(document).on('click', 'body', function() {
-                // $('body');                    
-               $('body').prepend('<div class="bs-canvas-overlay position-fixed w-100 h-100"></div>');
-               // alert(this);
-               if ($(this).hasClass('pull-bs-canvas-right'))
-                  $('.bs-canvas-right').addClass('mr-0');
-               else
-               
-              $('.bs-canvas-left').addClass('ml-0');
-               return false;
-             });
+           //   $(document).on('click', '#viewDiv', function() {
+           //     $('body').prepend('<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>');
+           //     if ($(this).hasClass('pull-bs-canvas-right'))
+           //       $('.bs-canvas-right').addClass('mr-0');
+           //     else
+           //       $('.bs-canvas-left').addClass('ml-0');
+           //     return false;
+           //   });
 
            $(document).on('click', '.bs-canvas-close, .bs-canvas-overlay', function() {
-               var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $(
-                   '.bs-canvas');
-               elm.removeClass('mr-0 ml-0');
-               $('.bs-canvas-overlay').remove();
-               return false;
+               // var elm = $(this).hasClass('bs-canvas-close') ? $(this).closest('.bs-canvas') : $(
+               //     '.bs-canvas');
+               // elm.removeClass('mr-0 ml-0');
+               // $('.bs-canvas-overlay').remove();
+               // return false;
            });
+
+// $('#toggleButton').on('click', function() {
+//     if ($(this).hasClass('pull-bs-canvas-right')) {
+//         $('.bs-canvas-right').removeClass('mr-0');
+//         $('.bs-canvas-left').addClass('ml-0').removeClass('d-none');
+//         $(this).removeClass('pull-bs-canvas-right');
+//     } else {
+//         $('.bs-canvas-left').removeClass('ml-0');
+//         $('.bs-canvas-right').addClass('mr-0').removeClass('d-none');
+//         $(this).addClass('pull-bs-canvas-right');
+//     }
+//     return false;
+// });
+
+$('#toggleButton').on('click', function() {
+    $('.bs-canvas-left, .bs-canvas-right').toggleClass('ml-0 mr-0');
+    $(this).toggleClass('pull-bs-canvas-right');
+    return false;
+});
+
+
+
+
+        //    $('#toggleButton').on('click', function() {
+        //     // $('body').prepend(
+        //         // '<div class="bs-canvas-overlay bg-dark position-fixed w-100 h-100"></div>'
+        //     // );
+        //     if ($(this).hasClass('pull-bs-canvas-right'))
+        //         $('.bs-canvas-right').addClass('mr-0');
+        //     else
+        //         $('.bs-canvas-left').addClass('ml-0');
+        //     return false;
+        // });
+
+//         $('#toggleButton').on('click', function() {
+//     if ($(this).hasClass('pull-bs-canvas-right')) {
+//         $('.bs-canvas-right').removeClass('mr-0').addClass('ml-0');
+//         $(this).removeClass('pull-bs-canvas-right');
+//     } else {
+//         $('.bs-canvas-left').removeClass('ml-0').addClass('mr-0');
+//         $(this).addClass('pull-bs-canvas-right');
+//     }
+//     return false;
+// });
+    
        });
    </script>
 

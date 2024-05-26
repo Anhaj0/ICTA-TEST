@@ -147,6 +147,17 @@
                 margin-right: -60%;
             }
 
+             .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 58vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
+
 
         }
 
@@ -177,6 +188,17 @@
                 margin-right: -48%;
             }
 
+            .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 48vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
+
         }
 
         /*// Medium devices tablets, 768px and up*/
@@ -205,6 +227,17 @@
                 right: 0;
                 margin-right: -38%;
             }
+
+              .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 38vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
 
         }
 
@@ -235,6 +268,17 @@
                 margin-right: -28%;
             }
 
+                .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 28vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
+
         }
 
         @media (min-width: 1200px) and (max-width: 1599.98px) {
@@ -262,6 +306,17 @@
                 right: 0;
                 margin-right: -23%;
             }
+
+                  .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 23vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
 
         }
 
@@ -292,6 +347,17 @@
                 right: 0;
                 margin-right: -20%;
             }
+
+             .left-middle {
+            position: fixed; /* Fixes the position relative to the viewport */
+            margin-left: 23vw;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+             z-index: 7000;
+        }
 
         }
     </style>
