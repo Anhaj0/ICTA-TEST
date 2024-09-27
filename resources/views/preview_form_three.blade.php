@@ -574,11 +574,11 @@
 
                     <div class="form-row pl-3 pr-3">
 
-                        <label class="form-group col-md-12"> I hereby attest that all details provided above are true to my knowledge</label
-                        >
+                      <!--   <label class="form-group col-md-12"> I hereby attest that all details provided above are true to my knowledge</label
+                        > -->
                         <div class="form-group col-md-12 pr-3">
                             <label
-                            >Name of the Developer</label>
+                            >Name of the Developer / Company</label>
                             <input
                                 type="text"
                                 class="form-control"
@@ -613,16 +613,13 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-                            <label
-                            >Designation:</label
-                            >
+                            <label>Contact Details</label>
                             <input
                                 type="text"
                                 class="form-control"
                                 value="{{ $form_one_data->developer_designation }}"
                                 name="developer_designation"
                                 id="developer_designation"
-                                onkeyup="check_string(id)"
 
                             />
                             @if ($errors->has('developer_designation'))
@@ -660,17 +657,9 @@
                             <label >Signatures of the developer and the applicant</label>
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                    I/we/The company hereby attest that all details provided above are true to my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on
-                                    applications for enlisting and/ or verification of electronic health information systems and the
-                                    Ministry of Health shall not be liable for any loss whatsoever to me/us/the company by reason of
-                                    any such decision made.
-                                    <br /><br />
-                                    Similarly, if my/our/company’s conduct violates any policies, regulations or procedures of the
-                                    Ministry of Health, I/we/the company understand that enlisting status and/ or the verification status
-                                    of the concerned health information system may be withdrawn, at the sole discretion of the
-                                    Ministry.
+                                 I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                                 </li>
                             </ul>
                         </div>
@@ -716,6 +705,7 @@
                             placeholder="Enter Applicant Name"
                             id="applicant_name"
                             onkeyup="check_string(id)"
+                            readonly
                         />
                         <span id="span_applicant_name" class="text-danger"></span>
                     </div>
@@ -732,6 +722,7 @@
                             value="{{ $form_one_data->applicant_contact }}"
                             placeholder="0771234567 (10 Digits Only)"
                             maxlength="10"
+                            readonly
 
                         />
                     </div>
@@ -750,6 +741,7 @@
                             placeholder="Enter Contact email"
                             id="applicant_email"
                             onkeyup="check_email(id)"
+                            readonly
                         />
                         <span id="span_applicant_email" class="text-danger"></span>
                     </div>
@@ -766,6 +758,7 @@
                             placeholder="Enter Designation"
                             id="applicant_designation"
                             onkeyup="check_string(id)"
+                            readonly
                         />
                         <span id="span_applicant_designation" class="text-danger"></span>
                     </div>
@@ -786,6 +779,7 @@
                             placeholder="Enter Email of the Head of Institution:"
                             id="email_of_head"
                             onkeyup="check_email(id)"
+                            readonly
                         />
                         <span id="span_email_of_head" class="text-danger"></span>
 
@@ -848,7 +842,7 @@
                         <label
                         >Comments</label
                         >
-                        <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
+                        <textarea class="form-control" readonly  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                         @if ($errors->has('comments_of_head'))
                             <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                         @endif
@@ -868,6 +862,7 @@
                             name="name_of_head"
                             value="{{ $form_one_data->name_of_head }}"
                             placeholder="Enter Name"
+                            readonly
 
                         />
                         @if ($errors->has('name_of_head'))
@@ -885,6 +880,7 @@
                             name="designation_of_head"
                             value="{{ $form_one_data->designation_of_head }}"
                             placeholder="Enter Designation"
+                            readonly
 
                         />
                         @if ($errors->has('designation_of_head'))
@@ -941,6 +937,7 @@
                                 name="moh_updated"
                                 placeholder="YYYY-MM-DD"
                                 value="{{ date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
+                                readonly
 
                             />
                         @else

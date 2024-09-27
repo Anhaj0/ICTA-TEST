@@ -124,14 +124,15 @@
                         <input name="form_one_id" id="form_one_id" value="{{ old('form_one_id') }}" hidden>
                         <div class="form-group col-md-6 pr-3">
 
-                            <?php json_encode($allInstitutions); ?>
+                            <?php json_encode($allInstitutions); 
+                             $institutionID = $institutionID->organization_id; ?>
                             <label>Health Institution Name * (The institution you chose when user registering)</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
-                                    name="HIN">
+                                    name="HIN" readonly="readonly">
                                 <option selected="selected" disabled>Select health institution Name</option>
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                        {{ (old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] || $institutionID ==  $allInstitutions[$i]['attributes']['hospital_i'])  ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
@@ -150,7 +151,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Institution Type *</label>
                             <select class="form-control select2bs4" id="institution_type" style="width: 100%;"
-                                    name="institution_type">
+                                    name="institution_type" readonly="readonly">
                                 <option selected="selected" disabled="disabled">Select health Institution Type</option>
 
                                 @for ($k = 0; $k < count($allInstitutions); $k++)
@@ -173,7 +174,7 @@
                         <div class="form-group col-md-3 pr-3">
                             <label> (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
-                                   placeholder="Enter Longitude" name="long" />
+                                   placeholder="Enter Longitude" name="long" readonly="readonly"/>
                             @if ($errors->has('long'))
                                 <span class="text-danger">{{ $errors->first('long') }}</span>
                             @endif
@@ -182,7 +183,7 @@
                         <div class="form-group col-md-3 pr-3">
                             <label> (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
-                                   value="{{ old('lat') }}" placeholder="Enter Latitude" />
+                                   value="{{ old('lat') }}" placeholder="Enter Latitude" readonly="readonly"/>
                             @if ($errors->has('lat'))
                                 <span class="text-danger">{{ $errors->first('lat') }}</span>
                             @endif
@@ -195,7 +196,7 @@
                             <label> (Address)</label>
 
                             <select class="form-control select2bs4" id="institution_location" style="width: 100%;"
-                                    name="institution_location">
+                                    name="institution_location" readonly="readonly">
 
                                 <option selected="selected" disabled="disabled"> Health Institution Location
                                 </option>
@@ -1801,23 +1802,9 @@
                         <div class="form-group col-md-12 pr-3">
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                    I/we/The company hereby attest that all details
-                                    provided above are true to my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves
-                                    the right, in its sole discretion, to decide on
-                                    applications for enlisting and/ or verification of
-                                    electronic health information systems and the
-                                    Ministry of Health shall not be liable for any
-                                    loss whatsoever to me/us/the company by reason of
-                                    any such decision made.<br /><br />
-                                    Similarly, if my/our/company’s conduct violates
-                                    any policies, regulations or procedures of the
-                                    Ministry of Health, I/we/the company understand
-                                    that enlisting status and/ or the verification
-                                    status of the concerned health information system
-                                    may be withdrawn, at the sole discretion of the
-                                    Ministry.
+                                  I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                                 </li>
                             </ul>
                         </div>
@@ -2111,7 +2098,7 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        $('#Institute_id').on('change', function() {
+        // $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
             var systemName = $('#system_name').val();
@@ -2169,7 +2156,7 @@
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
-        });
+        // });
         if ($("#Institute_id option[disabled]:selected").val() == null) {
             $("#institution_type").attr('readonly', true);
             $("#institution_location").attr('readonly', true);

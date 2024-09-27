@@ -50,6 +50,12 @@
                 </div>
             @endif
 
+             @if ($data_approver_availability == 0)
+                <div class="alert alert-danger container">
+                    <label class="text-center">Before filling out the application, ask a data approver to register for this institution. You won't be able to proceed with the application without a data approver.</label>
+                </div>
+            @endif
+
 
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
@@ -119,16 +125,16 @@
                     </div>
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
-
-                            <?php json_encode($allInstitutions); ?>
+                            <?php json_encode($allInstitutions); 
+                            $institutionID = $institutionID->organization_id; ?>
                             <label>Health Institution Name * (The institution you chose when user registering)</label>
                             <select id="Institute_id" class="form-control select2bs4" style="width: 100%;"
-                                name="HIN">
-                                <option selected="selected" disabled>Select health institution Name</option>
+                                name="HIN" readonly="readonly">
+                                <option selected="selected" disabled="disabled">Select health institution Name</option>
 
                                 @for ($i = 0; $i < count($allInstitutions); $i++)
                                     <option
-                                        {{ old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] ? 'selected' : '' }}
+                                        {{ (old('HIN') == $allInstitutions[$i]['attributes']['hospital_i'] || $institutionID ==  $allInstitutions[$i]['attributes']['hospital_i'])  ? 'selected' : '' }}
                                         value="{{ $allInstitutions[$i]['attributes']['hospital_i'] }}"
                                         data-type="{{ $allInstitutions[$i]['attributes']['hospital_c'] }}"
                                         data-x="{{ $allInstitutions[$i]['attributes']['x_coordina'] }}"
@@ -137,7 +143,6 @@
                                         data-name="{{ $allInstitutions[$i]['attributes']['hospital_n'] }}">
                                         {{ $allInstitutions[$i]['attributes']['hospital_n'] }}</option>
                                 @endfor
-
                             </select>
                             @if ($errors->has('HIN'))
                                 <span class="text-danger ">{{ $errors->first('HIN') }}</span>
@@ -147,7 +152,7 @@
                         <div class="form-group col-md-6 pr-3">
                             <label>Health Institution Type *</label>
                             <select class="form-control select2bs4" id="institution_type" style="width: 100%;"
-                                name="institution_type">
+                                name="institution_type" readonly="readonly">
                                 <option selected="selected" disabled="disabled">Select health Institution Type</option>
 
                                 @for ($k = 0; $k < count($allInstitutions); $k++)
@@ -170,7 +175,7 @@
                         <div class="form-group col-md-3 pr-3">
                             <label> (Longitude) *</label>
                             <input type="text" class="form-control" id="long" value="{{ old('long') }}"
-                                placeholder="Enter Longitude" name="long" />
+                                placeholder="Enter Longitude" name="long" readonly="readonly"/>
                             @if ($errors->has('long'))
                                 <span class="text-danger">{{ $errors->first('long') }}</span>
                             @endif
@@ -179,7 +184,7 @@
                         <div class="form-group col-md-3 pr-3">
                             <label> (Latitude) *</label>
                             <input type="text" class="form-control" name="lat" id="lat"
-                                value="{{ old('lat') }}" placeholder="Enter Latitude" />
+                                value="{{ old('lat') }}" placeholder="Enter Latitude" readonly="readonly"/>
                             @if ($errors->has('lat'))
                                 <span class="text-danger">{{ $errors->first('lat') }}</span>
                             @endif
@@ -192,7 +197,7 @@
                             <label> (Address)</label>
 
                             <select class="form-control select2bs4" id="institution_location" style="width: 100%;"
-                                name="institution_location">
+                                name="institution_location" readonly="readonly">
 
                                 <option selected="selected" disabled="disabled"> Health Institution Location
                                 </option>
@@ -1438,23 +1443,9 @@
                         <div class="form-group col-md-12 pr-3">
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                    I/we/The company hereby attest that all details
-                                    provided above are true to my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves
-                                    the right, in its sole discretion, to decide on
-                                    applications for enlisting and/ or verification of
-                                    electronic health information systems and the
-                                    Ministry of Health shall not be liable for any
-                                    loss whatsoever to me/us/the company by reason of
-                                    any such decision made.<br /><br />
-                                    Similarly, if my/our/company’s conduct violates
-                                    any policies, regulations or procedures of the
-                                    Ministry of Health, I/we/the company understand
-                                    that enlisting status and/ or the verification
-                                    status of the concerned health information system
-                                    may be withdrawn, at the sole discretion of the
-                                    Ministry.
+                                    I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                                 </li>
                             </ul>
                         </div>
@@ -1538,9 +1529,13 @@
 
                         <div class="form-group col-md-6 pr-3">
                             <label>Email of the Head of Institution: *</label>
-                            <input type="email" class="form-control" value="{{ old('email_of_head') }}"
+                            @if($data_approver)
+                            <input type="email" readonly class="form-control" value="{{ $data_approver->email }}"
                                 name="email_of_head" placeholder="Enter Email of the Head of Institution"
                                 id="email_of_head" onkeyup="check_email(id)" maxlength="255" />
+                            @else
+                                <input type="email" readonly class="form-control" value="No Data Approver available">
+                            @endif
                             @if ($errors->has('email_of_head'))
                                 <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
                             @endif
@@ -1671,7 +1666,7 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        $('#Institute_id').on('change', function() {
+        // $('#Institute_id').on('change', function() {
 
             var institutionId = $(this).val();
             var systemName = $('#system_name').val();
@@ -1713,26 +1708,28 @@
             var x = $('option:selected', this).data("x");
             var y = $('option:selected', this).data("y");
             var address = $('option:selected', this).data("address");
-            console.log(type);
+            console.log(id);
             $('#lat').val(y);
             $('#long').val(x);
             $('#institution_name').val(name);
             $("#institution_location option[data-address='" + id + "']").attr("selected", "selected");
-            // $("#institution_location option[value='" + address + "']").attr("selected", "selected");
+            $("#institution_location option[value='" + address + "']").attr("selected", "selected");
             $("#institution_location").val(address);
             $("#institution_location").trigger('change');
             $("#institution_type option[data-type='" + id + "']").attr("selected", "selected");
-            // $("#institution_type option[value='" + type + "']").attr("selected", "selected");
-            // $("#institution_type").trigger('change');
+            $("#institution_type option[value='" + type + "']").attr("selected", "selected");
+            $("#institution_type").trigger('change');
             $("#institution_type").val(type);
             $("#institution_type").change();
-            $("#institution_type").attr('readonly', true);
+            $("#institution_id").attr('readonly', true);
+            // $("#institution_type").attr('readonly', true);
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
-        });
+        // });
 
         if ($("#Institute_id option[disabled]:selected").val() == null) {
+            $("#institution_name").attr('readonly', true);
             $("#institution_type").attr('readonly', true);
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);

@@ -797,8 +797,7 @@
                     </div>
 
                       <div class="form-row pl-3 pr-3">
-                        <label class="form-group col-md-12"> I hereby attest that all details provided above are true to my knowledge</label
-                        >
+                        <!-- <label class="form-group col-md-12"> I hereby attest that all details provided above are true to my knowledge</label> -->
                          <div class="form-group col-md-12 pr-3">
                         <label
                           >Name of the Developer</label>
@@ -843,7 +842,7 @@
                       <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-6 pr-3">
                           <label
-                            >Designation:</label
+                            >Contact Details</label
                           >
                           <input
                     type="text"
@@ -851,7 +850,7 @@
                     value="{{ old("developer_designation", $form_one_data->developer_designation) }}"
                     name="developer_designation"
                     id="developer_designation"
-                    onkeyup="check_string(id)"
+                    
 
                   />
                           @if ($errors->has('developer_designation'))
@@ -860,7 +859,7 @@
                           <span id="span_developer_designation" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group col-md-6 pr-3">
+                      <!--   <div class="form-group col-md-6 pr-3">
                           <label
                             >Date</label
                           >
@@ -875,7 +874,7 @@
                           @if ($errors->has('developer_date'))
                               <span class="text-danger">{{ $errors->first('developer_date') }}</span>
                           @endif
-                        </div>
+                        </div> -->
                       </div>
 
                       <div class="card-header header-padding">
@@ -888,17 +887,9 @@
                         <div class="form-group col-md-12 pr-3">
                           <ul class="list-group">
                             <li class="list-group-item">
-                                I/we/The company hereby attest that all details provided above are true to my/our/company’s
-                                knowledge.<br /><br />
-                                I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on
-                                applications for enlisting and/ or verification of electronic health information systems and the
-                                Ministry of Health shall not be liable for any loss whatsoever to me/us/the company by reason of
-                                any such decision made.
-                                <br /><br />
-                                Similarly, if my/our/company’s conduct violates any policies, regulations or procedures of the
-                                Ministry of Health, I/we/the company understand that enlisting status and/ or the verification status
-                                of the concerned health information system may be withdrawn, at the sole discretion of the
-                                Ministry.
+                             I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                             </li>
                           </ul>
                         </div>

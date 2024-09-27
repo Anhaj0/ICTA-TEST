@@ -1428,23 +1428,9 @@
                             <label >Signatures of the applicant/ applicants</label>
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                    I/we/The company hereby attest that all details
-                                    provided above are true to my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves
-                                    the right, in its sole discretion, to decide on
-                                    applications for enlisting and/ or verification of
-                                    electronic health information systems and the
-                                    Ministry of Health shall not be liable for any
-                                    loss whatsoever to me/us/the company by reason of
-                                    any such decision made.<br /><br />
-                                    Similarly, if my/our/company’s conduct violates
-                                    any policies, regulations or procedures of the
-                                    Ministry of Health, I/we/the company understand
-                                    that enlisting status and/ or the verification
-                                    status of the concerned health information system
-                                    may be withdrawn, at the sole discretion of the
-                                    Ministry.
+                                  I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                                 </li>
                             </ul>
                         </div>
@@ -1481,6 +1467,7 @@
                                 name="applicant_name"
                                 id="applicant_name"
                                 onkeyup="check_string(id)"
+                                readonly
                             />
                             <span id="span_applicant_name" class="text-danger"></span>
                         </div>
@@ -1497,6 +1484,7 @@
                                 name="applicant_contact"
                                 placeholder="0771234567 (10 Digits Only)"
                                 maxlength="10"
+                                readonly
                             />
                         </div>
                     </div>
@@ -1513,6 +1501,7 @@
                                 name="applicant_email"
                                 id="applicant_email"
                                 onkeyup="check_email(id)"
+                                readonly
                             />
                             <span id="span_applicant_email" class="text-danger"></span>
 
@@ -1529,6 +1518,7 @@
                                 name="applicant_designation"
                                 id="applicant_designation"
                                 onkeyup="check_string(id)"
+                                readonly
                             />
                             <span id="span_applicant_designation" class="text-danger"></span>
 
@@ -1549,6 +1539,7 @@
                                 name="email_of_head"
                                 id="email_of_head"
                                 onkeyup="check_email(id)"
+                                readonly
                             />
                             <span id="span_email_of_head" class="text-danger"></span>
                         </div>
@@ -1597,7 +1588,7 @@
                             <label
                             >Comments</label
                             >
-                            <textarea class="form-control"   name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
+                            <textarea class="form-control" readonly  name="comments_of_head" rows="9" placeholder="Enter Your Comments">{{$form_one_data->comment }}</textarea>
                             @if ($errors->has('comments_of_head'))
                                 <span class="text-danger">{{ $errors->first('comments_of_head') }}</span>
                             @endif
@@ -1617,6 +1608,7 @@
                                 name="name_of_head"
                                 value="{{ $form_one_data->name_of_head }}"
                                 placeholder="Enter Name"
+                                readonly
 
                             />
                             @if ($errors->has('name_of_head'))
@@ -1634,6 +1626,7 @@
                                 name="designation_of_head"
                                 value="{{ $form_one_data->designation_of_head }}"
                                 placeholder="Enter Designation"
+                                readonly
 
                             />
                             @if ($errors->has('designation_of_head'))
@@ -1654,6 +1647,7 @@
                                 name="approve_revert_date"
                                 value="{{$form_one_data->approve_revert_date }}"
                                 placeholder="YYYY-MM-DD"
+                                readonly
 
                             />
                             @if ($errors->has('approve_revert_date'))
@@ -1692,6 +1686,7 @@
                                     class="form-control dates"
                                     name="moh_updated"
                                     value="{{date('Y-m-d',strtotime($form_one_data->moh_updated)) }}"
+                                    readonly
 
                                 />
                                 @if ($errors->has('moh_updated'))

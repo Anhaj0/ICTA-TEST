@@ -232,7 +232,7 @@
                                         {{ old('organization_type') == 'ministry' ? 'selected' : '' }}>Ministry of Health Institutions
                                     </option>
                                     <option value="{{ 'other' }}"
-                                        {{ old('organization_type') == 'other' ? 'selected' : '' }}>Other
+                                        {{ old('organization_type') == 'other' ? 'selected' : '' }}>Virtual / Other
                                         Organizations</option>
                                 </select>
                                 @if ($errors->has('organization_type'))
@@ -249,7 +249,7 @@
                                     <select class="form-control select2bs4" name="other_organization"
                                         id="select_other_organization">
                                         <option selected disabled>
-                                            Select Other Organization
+                                            Select Virtual / Other Organization
                                         </option>
                                         @for ($i = 0; $i < count($allInstitutions); $i++)
                                             @if ($allInstitutions[$i]['attributes']['hospital_type'] == 'Other')

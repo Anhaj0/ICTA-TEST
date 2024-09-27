@@ -1457,23 +1457,9 @@
                         <div class="form-group col-md-12 pr-3">
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                    I/we/The company hereby attest that all details
-                                    provided above are true to my/our/company’s
-                                    knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves
-                                    the right, in its sole discretion, to decide on
-                                    applications for enlisting and/ or verification of
-                                    electronic health information systems and the
-                                    Ministry of Health shall not be liable for any
-                                    loss whatsoever to me/us/the company by reason of
-                                    any such decision made.<br /><br />
-                                    Similarly, if my/our/company’s conduct violates
-                                    any policies, regulations or procedures of the
-                                    Ministry of Health, I/we/the company understand
-                                    that enlisting status and/ or the verification
-                                    status of the concerned health information system
-                                    may be withdrawn, at the sole discretion of the
-                                    Ministry.
+                                   I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                                 </li>
                             </ul>
                         </div>
@@ -1506,6 +1492,7 @@
                                 placeholder="Enter Applicant Name"
                                 id="applicant_name"
                                 onkeyup="check_string(id)"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_name'))
@@ -1527,6 +1514,7 @@
                                 value="{{ $form_one_data->applicant_contact }}"
                                 placeholder="0771234567 (10 Digits Only)"
                                 maxlength="10"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_contact'))
@@ -1548,6 +1536,7 @@
                                 placeholder="Enter Contact email"
                                 id="applicant_email"
                                 onkeyup="check_email(id)"
+                                readonly
 
                             />
                             @if ($errors->has('applicant_email'))
@@ -1568,6 +1557,7 @@
                                 placeholder="Enter Designation"
                                 id="applicant_designation"
                                 onkeyup="check_string(id)"
+                                readonly
                             />
                             @if ($errors->has('applicant_designation'))
                                 <span class="text-danger">{{ $errors->first('applicant_designation') }}</span>
@@ -1591,6 +1581,7 @@
                                 placeholder="Enter Email of the Head of Institution:"
                                 id="email_of_head"
                                 onkeyup="check_email(id)"
+                                readonly
                             />
                             @if ($errors->has('email_of_head'))
                                 <span class="text-danger">{{ $errors->first('email_of_head') }}</span>

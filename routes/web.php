@@ -217,4 +217,10 @@ Route::get('/system_name', [WebController::class, 'get_system_name']);
 // Get the Form one data to get the system name and institution_id
 Route::get('/get_form_one_data_to_check', [FormTwoController::class, "getFormOneDataToCheck"]);
 
-Route::get('/user_guide', [WebController::class, "user_guide"])->middleware('isLoggedIn');
+Route::get('/user_guide_docs', [WebController::class, "user_guide"])->middleware('isLoggedIn');
+
+Route::get('/moh_approved_forms_docs', [WebController::class, "moh_approved_forms_docs"])->middleware('isLoggedIn');
+
+Route::get('/SOP_docs', [WebController::class, "SOP_docs"])->middleware('isLoggedIn');
+
+Route::get('/WHO_classification_docs', [WebController::class, "WHO_classification_docs"])->middleware('isLoggedIn');

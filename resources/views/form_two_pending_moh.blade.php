@@ -1615,23 +1615,9 @@
                           <label >Signatures of the applicant/ applicants</label>
                           <ul class="list-group">
                             <li class="list-group-item">
-                              I/we/The company hereby attest that all details
-                              provided above are true to my/our/company’s
-                              knowledge.<br /><br />
-                              I understand that the Ministry of Health reserves
-                              the right, in its sole discretion, to decide on
-                              applications for enlisting and/ or verification of
-                              electronic health information systems and the
-                              Ministry of Health shall not be liable for any
-                              loss whatsoever to me/us/the company by reason of
-                              any such decision made.<br /><br />
-                              Similarly, if my/our/company’s conduct violates
-                              any policies, regulations or procedures of the
-                              Ministry of Health, I/we/the company understand
-                              that enlisting status and/ or the verification
-                              status of the concerned health information system
-                              may be withdrawn, at the sole discretion of the
-                              Ministry.
+                             I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
+                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
+                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
                             </li>
                           </ul>
                         </div>
@@ -1660,6 +1646,7 @@
                           >
                           <input
                             type="text"
+                            readonly
                             class="form-control"
                             value="{{ old("applicant_name",$form_one_data->applicant_name) }}"
                             name="applicant_name"
@@ -1677,6 +1664,7 @@
                           >
                           <input
                             type="number"
+                            readonly
                             class="form-control"
                             value="{{ old("applicant_contact",$form_one_data->applicant_contact) }}"
                             name="applicant_contact"
@@ -1697,6 +1685,7 @@
                           >
                           <input
                             type="email"
+                            readonly
                             class="form-control"
                             value="{{ old("applicant_email",$form_one_data->applicant_email) }}"
                                name="applicant_email"
@@ -1714,6 +1703,7 @@
                           >
                           <input
                             type="text"
+                            readonly
                             class="form-control"
                             value="{{ old("applicant_designation",$form_one_data->applicant_designation) }}"
                            name="applicant_designation"
@@ -1735,6 +1725,7 @@
                           >
                           <input
                             type="email"
+                            readonly
                             class="form-control"
                             value="{{ old("email_of_head", $form_one_data->email_of_head) }}"
                             name="email_of_head"
@@ -1810,6 +1801,7 @@
                           >
                           <input
                             type="text"
+                            readonly
                             class="form-control"
                             name="name_of_head"
                             value="{{ old("name_of_head", $form_one_data->name_of_head) }}"
@@ -1827,6 +1819,7 @@
                           >
                           <input
                             type="text"
+                            readonly
                             class="form-control"
                             name="designation_of_head"
                             value="{{ old("designation_of_head", $form_one_data->designation_of_head) }}"
@@ -1866,6 +1859,7 @@
                           >
                           <input
                             type="text"
+                            readonly
                             class="form-control dates"
                             name="approve_revert_date"
                             value="{{old("approve_revert_date", $form_one_data->approve_revert_date) }}"

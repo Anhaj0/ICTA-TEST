@@ -125,10 +125,18 @@ class WebController extends Controller
         // $systems = DB::select('select * from health_system where status= 1');
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
+        $data_approver = DB::table('user')->where('user_category', 'Data Approver')->where('organization_id', $institutionID->organization_id)->first();
+        // dd($data_approver->email);
+         if ($data_approver) {
+            $data_approver_availability = 1;
+        } else {
+            $data_approver_availability = 0;
+        }
 
+          
         // $allInstitutions =["allInstitutions"=>DB::table('institution')->get()];
 
-        return view('form_one', compact('allInstitutions', 'user', 'systems','digital_health_interventions','health_system_challenge'));
+        return view('form_one', compact('allInstitutions', 'user', 'systems','digital_health_interventions','health_system_challenge','institutionID','data_approver_availability','data_approver'));
     }
 
     public function form_two_get($id)
@@ -347,6 +355,10 @@ class WebController extends Controller
 
     public function form_two_without_id()
     {
+        $uid = session('user_id');
+
+        $institutionID = DB::table('user')->select('organization_id')->where('id', '=', $uid)->first();
+
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -385,7 +397,7 @@ class WebController extends Controller
         $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
         //dd($health_system_challenge);
 
-        return view('form_two_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge'));
+        return view('form_two_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID'));
     }
 
     public function form_three_new()
@@ -3392,6 +3404,9 @@ class WebController extends Controller
         $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
         $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
         //dd($health_system_challenge);
+         $uid = session('user_id');
+
+        $institutionID = DB::table('user')->select('organization_id')->where('id', '=', $uid)->first();
 
         $curl = curl_init();
 
@@ -3423,7 +3438,7 @@ class WebController extends Controller
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
 
-        return view('form_three_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge'));
+        return view('form_three_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID'));
         // return view('form_three_without_id');
     }
 
@@ -5255,5 +5270,20 @@ class WebController extends Controller
     public function user_guide()
     {
         return view('user_guide');
+    }
+
+    public function moh_approved_forms_docs()
+    {
+        return view('moh_approved_forms_docs');
+    }
+
+    public function SOP_docs()
+    {
+        return view('SOP_docs');
+    }
+
+    public function WHO_classification_docs()
+    {
+        return view('WHO_classification_docs');
     }
 }

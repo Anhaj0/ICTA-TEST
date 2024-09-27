@@ -233,7 +233,7 @@
                             </li>
                             <?php }  ?>
 
-                                <li
+                               <!--  <li
                                 class="nav-item {{ request()->is('user_guide*') ? 'active menu-is-opening menu-open' : '' }}">
                                 <a href="{{ URL::to('/user_guide') }}"
                                     class="nav-link {{ request()->is('user_guide*') ? 'active' : '' }}">
@@ -243,7 +243,55 @@
                                         {{-- <i class="right fas fa-angle-left"></i> --}}
                                     </p>
                                 </a>
+                            </li> -->
+
+                              <li
+                            class="nav-item {{ request()->is('*docs') ? 'active menu-is-opening menu-open' : '' }}">
+                            <a href="#"
+                                class="nav-link {{ request()->is('*docs') ? 'active' : '' }}">
+                                <i class="nav-icon fas  fa-copy"></i>
+                                <p>
+                                    Documents
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                 <li
+                                class="nav-item {{ request()->is('user_guide_docs') ? 'active menu-is-opening menu-open' : '' }}">
+                                <a href="{{ URL::to('/user_guide_docs') }}"
+                                    class="nav-link {{ request()->is('user_guide_docs') ? 'active' : '' }}">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>
+                                        User Guide
+                                    </p>
+                                </a>
                             </li>
+                                <li class="nav-item">
+                                    <a href="{{ URL::to('/moh_approved_forms_docs') }}"
+                                        class="nav-link {{ request()->is('moh_approved_forms_docs*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p> MoH Approved Forms</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ URL::to('/SOP_docs') }}"
+                                        class="nav-link {{ request()->is('SOP_docs*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>SOP</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="https://www.who.int/publications/i/item/WHO-RHR-18.06" target="_blank" 
+                                        class="nav-link {{ request()->is('WHO_classification_docs*') ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>
+WHO classification</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
 
 
                     </ul>
