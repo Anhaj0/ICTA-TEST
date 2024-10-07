@@ -40,6 +40,11 @@
                 </div>
             @endif
 
+         @if ($data_approver_availability == 0)
+                <div class="alert alert-danger container">
+                    <label class="text-center">Before filling out the application, ask a data approver to register for this institution. You won't be able to proceed with the application without a data approver.</label>
+                </div>
+        @endif
 
         {{-- Modal for the add new health system --}}
         <div class="modal fade bd-example-modal-lg" id="myModal" tabindex="-1" role="dialog"
@@ -870,9 +875,13 @@
                         <label class="form-lable col-md-12"><u>Details of the Head of the institution</u></label>
                         <div class="form-group col-md-6 pr-3">
                             <label>Email of the Head of Institution: *</label>
+                             @if($data_approver)
                             <input type="email" class="form-control" value="{{ old('email_of_head') }}"
                                 name="email_of_head" placeholder="Enter Email of the Head of Institution:"
                                 id="email_of_head" onkeyup="check_email(id)" />
+                            @else
+                                <input type="email" readonly class="form-control" value="No Data Approver available">
+                            @endif
                             @if ($errors->has('email_of_head'))
                                 <span class="text-danger">{{ $errors->first('email_of_head') }}</span>
                             @endif

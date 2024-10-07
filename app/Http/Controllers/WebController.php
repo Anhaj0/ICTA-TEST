@@ -390,14 +390,20 @@ class WebController extends Controller
 
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
-
+        $data_approver = DB::table('user')->where('user_category', 'Data Approver')->where('organization_id', $institutionID->organization_id)->first();
+        // dd($data_approver->email);
+         if ($data_approver) {
+            $data_approver_availability = 1;
+        } else {
+            $data_approver_availability = 0;
+        }
 
         //select interventions from database
         $digital_health_interventions = DB::select('SELECT * FROM digital_health_interventions');
         $health_system_challenge = DB::select('SELECT * FROM health_system_challenge');
         //dd($health_system_challenge);
 
-        return view('form_two_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID'));
+        return view('form_two_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID','data_approver_availability','data_approver'));
     }
 
     public function form_three_new()
@@ -3437,8 +3443,15 @@ class WebController extends Controller
         }
         $systems = DB::select('SELECT * FROM health_system WHERE status = 1 ORDER BY system_name ASC');
 
+          $data_approver = DB::table('user')->where('user_category', 'Data Approver')->where('organization_id', $institutionID->organization_id)->first();
+        // dd($data_approver->email);
+         if ($data_approver) {
+            $data_approver_availability = 1;
+        } else {
+            $data_approver_availability = 0;
+        }
 
-        return view('form_three_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID'));
+        return view('form_three_without_id', compact('allInstitutions', 'systems','digital_health_interventions','health_system_challenge','institutionID','data_approver_availability','data_approver'));
         // return view('form_three_without_id');
     }
 
