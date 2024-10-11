@@ -87,6 +87,9 @@
             background-color: rgb(25, 193, 235)!important;
 
         }
+        #csv_file_upload {
+            display: none;
+        }
 
         /*    .unclickable:hover{
         cursor: not-allowed  !important;

@@ -542,7 +542,7 @@
                     </div>
 
                     <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-6 pr-3">
+                        <div class="form-group col-md-6 pr-3" id="implemented_place_div">
                             <label>Place/s implemented</label><br>
 
                             <?php json_encode($allInstitutions); ?>
@@ -603,6 +603,23 @@
                                 console.log(iplaces);
                             }
                         </script>
+                        <label>
+        <input type="checkbox" id="toggleCheckbox" onclick="toggleContent()"> Upload from a CSV file
+    </label>
+                        
+                        <div class="form-group col-md-6 pr-3" id="csv_file_upload">
+                             <label>Place/s implemented : (Please attach a CSV file)</label><br>
+                            <div class="custom-file col-md-12 pr-3">
+                                <!-- <input type="file" id="outcome" name="outcome" class="form-control" /> -->
+                                <input type="file" class="custom-file-input" name="csv_file" id="csv_file">
+                                <label class="custom-file-label" id="csv_file_label" for="csv_file">Choose a CSV file (.csv files
+                                    only, 5MB max file size)</label>
+                            </div>
+                            <div style="padding-top: 10px"><label id="clear_csv_file" class="btn btn-danger">Clear</label></div>
+                            @if ($errors->has('csv_file'))
+                                <span class="text-danger">{{ $errors->first('csv_file') }}</span>
+                            @endif
+                        </div>
 
                     </div>
 
@@ -976,6 +993,13 @@
 
         });
 
+        $('#clear_csv_file').click(function (){
+            $('#csv_file').val('');
+
+            $('#csv_file').next('.custom-file-label').html('Choose a CSV file (.csv files only, 5MB max file size)' );
+
+        });
+
         $('#clear_implemented_details_file').click(function (){
             $('#implemented_details').val('');
 
@@ -1240,6 +1264,33 @@
 </script>
 
 <script>
+    function clearImplementedPlace() {
+        var implement_select = document.getElementById('implemented_place');
+         $('#implemented_place option:selected').remove();
+    }
+
+     function toggleContent() {
+            var checkbox = document.getElementById("toggleCheckbox");
+            var csvUploadDiv = document.getElementById("csv_file_upload");
+            var fileInput = document.getElementById("csv_file");
+            var fileLabel = document.getElementById("csv_file_label");
+            console.log(fileInput.value);
+
+            if (checkbox.checked) {
+                csvUploadDiv.style.display = "block";
+                implemented_places_copy.value = "";
+                clearImplementedPlace();
+                $('#implemented_place').prop('disabled', true);
+                // implemented_place_div.style.display = "none";
+            } else {
+                csvUploadDiv.style.display = "none";
+                $('#implemented_place').prop('disabled', false);
+                implemented_place_div.style.display = "block";
+                fileInput.value = "";
+                fileLabel.innerHTML = "Choose a CSV file (.csv files only, 5MB max file size)";
+            }
+        }
+
     $("#health_system_name").on("input", function() {
         $('#duplicate_system_name').hide();
         var health_system_name_val = $(this).val();

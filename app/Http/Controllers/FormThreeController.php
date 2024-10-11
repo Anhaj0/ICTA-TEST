@@ -123,6 +123,41 @@ class FormThreeController extends Controller
                 //                    ]);
                 //                }
 
+                  if ($request->hasFile('csv_file')) {
+                        // $this->uploadCSV($request);
+
+                     $filePath = $request->file('csv_file')->getRealPath();
+
+                    // Open and read the CSV file
+                    if (($handle = fopen($filePath, 'r')) !== false) {
+                        // Skip the first row (headers)
+                        fgetcsv($handle, 1000, ',');
+
+                        // Loop through the rows
+                        dd($id);
+                        while (($row = fgetcsv($handle, 1000, ',')) !== false) {
+                            // Extract each column from the CSV row
+                            $form_three_id = $id;         // 'form_three_id'
+                            $institution_id = $row[0];        // 'institution_id'
+                            $system_name = $row[1];           // 'system_name'
+                            $status = $row[2];                // 'status'
+                            $implemented_places = $row[3];    // 'implemented_places'
+
+                            // Insert data into MySQL table
+                            DB::table('form_three_implemented_place')->insert([
+                                'form_three_id' => $form_three_id,
+                                'institution_id' => $institution_id,
+                                'status' => $status,
+                                'system_name' => $system_name,
+                                'implemented_places' => $implemented_places,
+                            ]);
+                        }
+
+                        // Close the file after reading
+                        fclose($handle);
+                         }
+                    }
+
                 if ($request->hasFile('outcome')) {
                     $file1 = $request->file('outcome');
                     $path1 = "uploads/outcome/";
@@ -179,6 +214,7 @@ class FormThreeController extends Controller
     {
         //  dd($request->all());
         $implemented_places = $request->implemented_places_copy;
+        // dd($implemented_places);
         $request->validate(
             [
                 'HIN' => 'required',
@@ -251,7 +287,7 @@ class FormThreeController extends Controller
                 'implementation_duration' => $request->implementation_duration,
                 // 'implemented_place'=> json_decode($request->getContent()),
                 //'implemented_place'=> $request->selectValue,
-                'implemented_place' => $request->implemented_places_copy,
+                // 'implemented_place' => $request->implemented_places_copy,
                 'geographic_scope' => $request->geographic_scope,
                 'developer_name' => $request->developer_name,
                 'developer_designation' => $request->developer_designation,
@@ -291,6 +327,41 @@ class FormThreeController extends Controller
                 "implemented_places" => $institution_name,
             ]);
         }
+
+           if ($request->hasFile('csv_file')) {
+                        // $this->uploadCSV($request);
+
+                     $filePath = $request->file('csv_file')->getRealPath();
+
+                    // Open and read the CSV file
+                    if (($handle = fopen($filePath, 'r')) !== false) {
+                        // Skip the first row (headers)
+                        fgetcsv($handle, 1000, ',');
+
+                        // Loop through the rows
+                        
+                        while (($row = fgetcsv($handle, 1000, ',')) !== false) {
+                            // Extract each column from the CSV row
+                            $form_three_id = $id;         // 'form_three_id'
+                            $institution_id = $row[0];        // 'institution_id'
+                            $system_name = $row[1];           // 'system_name'
+                            $status = $row[2];                // 'status'
+                            $implemented_places = $row[3];    // 'implemented_places'
+
+                            // Insert data into MySQL table
+                            DB::table('form_three_implemented_place')->insert([
+                                'form_three_id' => $form_three_id,
+                                'institution_id' => $institution_id,
+                                'status' => $status,
+                                'system_name' => $system_name,
+                                'implemented_places' => $implemented_places,
+                            ]);
+                        }
+
+                        // Close the file after reading
+                        fclose($handle);
+                         }
+                    }
         // foreach ($places as $place) {
         //     DB::table('form_three_implemented_place')->insert([
         //         "form_three_id" => $id,
