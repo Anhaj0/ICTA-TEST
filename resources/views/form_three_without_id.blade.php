@@ -609,6 +609,9 @@
                         
                         <div class="form-group col-md-6 pr-3" id="csv_file_upload">
                              <label>Place/s implemented : (Please attach a CSV file)</label><br>
+                             <div style="padding-bottom:10px">
+                              <a href="{{ url('uploads/form_three_implemented_place.csv') }}" class="btn btn-primary" value="Download"><i class="bi bi-file-earmark-arrow-down-fill" style=""></i> &nbsp;Download Sample CSV Document </a><br>
+                              </div>
                             <div class="custom-file col-md-12 pr-3">
                                 <!-- <input type="file" id="outcome" name="outcome" class="form-control" /> -->
                                 <input type="file" class="custom-file-input" name="csv_file" id="csv_file">
