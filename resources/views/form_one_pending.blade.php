@@ -1523,9 +1523,7 @@
                             <label >Signatures of the Applicant/ Applicants</label>
                             <ul class="list-group">
                                 <li class="list-group-item">
-                                  I hereby attest that all details provided above are true to the best of my knowledge.<br /><br />
-                                    I understand that the Ministry of Health reserves the right, in its sole discretion, to decide on applications for enlisting and/or verification of electronic health information systems. The Ministry of Health shall not be liable for any loss whatsoever to the institution resulting from any such decision made.<br /><br />
-                                    Furthermore, if our institution’s conduct violates any policies, regulations, or procedures of the Ministry of Health, I understand that the enlisting status and/or the verification status of the concerned health information system may be withdrawn at the sole discretion of the Ministry.
+                                    I hereby attest that all details provided above are true to the best of my knowledge.
                                 </li>
                             </ul>
                         </div>
