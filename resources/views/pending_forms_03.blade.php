@@ -186,12 +186,16 @@
                                                     @if ($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 1)
                                                         <label data-status="0" data-value="{{ $form_one_data->id }}"
                                                             data-system="{{ $form_one_data->system_name }}"
+                                                            data-instid="{{ $form_one_data->institution_id }}"
+                                                            data-instname="{{ $form_one_data->institution_name }}"
                                                                data-applicantemail="{{ $form_one_data->applicant_email }}"
                                                                data-headofemail="{{ $form_one_data->email_of_head }}"
                                                             class="btn btn-block btn-primary btn-sm publish">Unpublish</label>
                                                     @elseif($form_one_data->moh_status == 1 && $form_one_data->status == 1 && $form_one_data->publish_status == 0)
                                                         <label data-status="1" data-value="{{ $form_one_data->id }}"
                                                             data-system="{{ $form_one_data->system_name }}"
+                                                            data-instid="{{ $form_one_data->institution_id }}"
+                                                            data-instname="{{ $form_one_data->institution_name }}"
                                                                data-applicantemail="{{ $form_one_data->applicant_email }}"
                                                                data-headofemail="{{ $form_one_data->email_of_head }}"
                                                             class="btn btn-block btn-success btn-sm publish">Publish</label>
@@ -312,6 +316,8 @@
             var $form_three_id = $(this).data('value');
             var $publish_status = $(this).data('status');
             var $system_name = $(this).data('system');
+            var $institution_id = $(this).data('instid');
+            var $institution_name = $(this).data('instname');
             var $applicantemail = $(this).data('applicantemail');
             var $headofemail = $(this).data('headofemail');
             //  alert($form_three_id);
@@ -377,9 +383,11 @@
                                     "' AND system_name = '" + $system_name +
                                     "' AND form_type = '3'");
 
-                                query.where = "form_id = '" + $form_three_id +
+                                query.where = "(form_id = '" + $form_three_id +
                                     "' AND system_name = '" + $system_name +
-                                    "' AND form_type = '3'";
+                                    "' AND form_type = '3') OR (form_three_id = '" +
+                                    $form_three_id + "' AND system_name = '" +
+                                    $system_name + "')";
 
                                 console.log(query.where);
                                 return (layer_.queryFeatures(query));
@@ -395,6 +403,30 @@
                                 // Update the publish_status value of each feature
                                 for (var i = 0; i < features.length; i++) {
                                     features[i].attributes.status = $publish_status;
+                                }
+
+                                if (!features.length && $publish_status == 1) {
+                                    var implementedArray = [];
+                                    var implementedObject = {
+                                        "status": $publish_status,
+                                        "form_type": 3,
+                                        "form_id": $form_three_id,
+                                        "form_three_id": $form_three_id,
+                                        "institution_id": $institution_id,
+                                        "implemented_places": $institution_name,
+                                        "system_name": $system_name
+                                    };
+                                    var arr2 = {
+                                        "attributes": implementedObject
+                                    }
+                                    implementedArray.push(arr2);
+
+                                    const edits = {
+                                        addFeatures: implementedArray
+                                    };
+
+                                    applyEditsToIncidents(edits);
+                                    return;
                                 }
 
                                 const edits = {

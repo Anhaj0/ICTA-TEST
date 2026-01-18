@@ -1441,18 +1441,8 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <ul class="list-group">
-                                <li class="list-group-item">
-                                    I hereby attest that all details provided above are true to the best of my knowledge.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This application is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+                            <label for="user_agree">I hereby attest that all details provided above are true to the best of my knowledge.</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1664,10 +1654,14 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        // $('#Institute_id').on('change', function() {
-
-            var institutionId = $(this).val();
+        function syncInstitutionDetails() {
+            var institutionId = $('#Institute_id').val();
             var systemName = $('#system_name').val();
+            var $selected = $('#Institute_id option:selected');
+
+            if (!institutionId || $selected.is('[disabled]')) {
+                return;
+            }
 
             $.ajax({
                 url: '/check_institution',
@@ -1676,7 +1670,7 @@
                 success: function(response) {
                     if (response.exists) {
                         $('#is_institution_exist').prop('hidden', true);
-                    }else {
+                    } else {
                         $('#is_institution_exist').prop('hidden', false);
                         $('#system_name').val('');
                     }
@@ -1686,13 +1680,10 @@
                 }
             });
 
-            // var institutionId = $(this).val();
             if (institutionId) {
                 $('#system_name').prop('disabled', false);
             }
-            // alert(institutionId);
 
-            var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
             $('#long').val("");
             $('#institution_name').val("");
@@ -1700,12 +1691,12 @@
             $("#institution_location").trigger('change');
             $("#institution_type option[disabled='disabled']").attr("selected", "selected");
             $("#institution_type").trigger('change');
-            var id = $(this).val();
-            var name = $('option:selected', this).data("name");
-            var type = $('option:selected', this).data("type");
-            var x = $('option:selected', this).data("x");
-            var y = $('option:selected', this).data("y");
-            var address = $('option:selected', this).data("address");
+            var id = $selected.val();
+            var name = $selected.data("name");
+            var type = $selected.data("type");
+            var x = $selected.data("x");
+            var y = $selected.data("y");
+            var address = $selected.data("address");
             console.log(id);
             $('#lat').val(y);
             $('#long').val(x);
@@ -1724,15 +1715,18 @@
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
-        // });
 
-        if ($("#Institute_id option[disabled]:selected").val() == null) {
-            $("#institution_name").attr('readonly', true);
-            $("#institution_type").attr('readonly', true);
-            $("#institution_location").attr('readonly', true);
-            $('#lat').prop('readonly', true);
-            $('#long').prop('readonly', true);
-        };
+            if ($("#Institute_id option[disabled]:selected").val() == null) {
+                $("#institution_name").attr('readonly', true);
+                $("#institution_type").attr('readonly', true);
+                $("#institution_location").attr('readonly', true);
+                $('#lat').prop('readonly', true);
+                $('#long').prop('readonly', true);
+            }
+        }
+
+        $('#Institute_id').on('change', syncInstitutionDetails);
+        syncInstitutionDetails();
     });
 
 

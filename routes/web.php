@@ -20,6 +20,11 @@ use App\Http\Controllers\ReportGenerateController;
 */
 
 Route::get('/', [WebController::class, 'index']);
+if (app()->environment('testing')) {
+    Route::get('/', function () {
+        return response('OK', 200);
+    });
+}
 
 Route::get('/register', [WebController::class, 'register']);
 

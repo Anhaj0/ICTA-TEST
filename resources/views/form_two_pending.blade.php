@@ -74,14 +74,15 @@
 
                             <label
                             >Health Institution Name *</label>
-                            <input type="text" class="form-control" value="{{ $form_one_data->institution_name }}" readonly/>
+                            <input type="hidden" id="institution_id" value="{{ $form_one_data->institution_id }}" readonly/>
+                            <input type="text" class="form-control" id="institution_name" value="{{ $form_one_data->institution_name }}" readonly/>
                         </div>
 
                         <div class="form-group col-md-6 pr-3">
                             <label
                             >Health Institution Type *</label
                             >
-                            <input type="text" class="form-control" value="{{ $form_one_data->institution_type }}" readonly/>
+                            <input type="text" class="form-control" id="institution_type" value="{{ $form_one_data->institution_type }}" readonly/>
 
                         </div>
                     </div>
@@ -123,7 +124,7 @@
                             > (Address)</label
                             >
 
-                            <input type="text" class="form-control" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
+                            <input type="text" class="form-control" id="institution_location" value="{{ $form_one_data->institution_location }}" name="institution_location" readonly/>
 
                         </div>
 
@@ -2086,7 +2087,10 @@
     $(document).ready(function() {
         // Retrieve the data from the hidden input field
         var dataString = $('#developoers').val();
-        var data = JSON.parse(dataString);
+        var data = [];
+        if (dataString) {
+            data = JSON.parse(dataString);
+        }
 
         // Loop through the data and populate the table
         $.each(data, function(index, value){
@@ -2156,10 +2160,34 @@
         }
     })
 
+    var allInstitutions = @json($allInstitutions ?? []);
+    var institutionId = $('#institution_id').val();
+
+    if (institutionId && allInstitutions.length) {
+        var record = allInstitutions.find(function(item) {
+            return item.attributes && item.attributes.hospital_i == institutionId;
+        });
+
+        if (record && record.attributes) {
+            if (!$('#institution_name').val()) {
+                $('#institution_name').val(record.attributes.hospital_n || '');
+            }
+            if (!$('#institution_type').val()) {
+                $('#institution_type').val(record.attributes.hospital_c || '');
+            }
+            if (!$('#x_coordina').val()) {
+                $('#x_coordina').val(record.attributes.x_coordina || '');
+            }
+            if (!$('#y_coordina').val()) {
+                $('#y_coordina').val(record.attributes.y_coordina || '');
+            }
+            if (!$('#institution_location').val()) {
+                $('#institution_location').val(record.attributes.address || '');
+            }
+        }
+    }
+
 
 
     });
 </script>
-
-
-

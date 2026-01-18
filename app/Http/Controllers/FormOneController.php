@@ -1161,7 +1161,32 @@ class FormOneController extends Controller
 
 
 
-            return view('form_two', $form_one, compact('ownerCategories','userCategories','deliverables', 'funding_sources'));
+            $allInstitutions = [];
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => "https://gisapps.nsdi.gov.lk/server/rest/services/Projects/Hospital_All/MapServer/0/query?where=1+%3D+1&f=json&outFields=objectid_1%2Chospital_n%2Chospital_i%2Chospital_c%2Chospital_type%2Caddress%2Cx_coordina%2Cy_coordina&returnGeometry=false&orderByFields=hospital_n%20ASC",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_TIMEOUT => 30000,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "GET",
+                CURLOPT_HTTPHEADER => array(
+                    'Content-Type: application/json',
+                ),
+            ));
+            $response = curl_exec($curl);
+            $err = curl_error($curl);
+            curl_close($curl);
+
+            if ($err) {
+                echo "cURL Error #:" . $err;
+            } else {
+                $institutions_list = json_decode($response, true);
+                $allInstitutions = $institutions_list["features"];
+            }
+
+            return view('form_two', $form_one, compact('ownerCategories','userCategories','deliverables', 'funding_sources', 'allInstitutions'));
 
 
     }
@@ -1592,5 +1617,3 @@ class FormOneController extends Controller
 
 
 }
-
-

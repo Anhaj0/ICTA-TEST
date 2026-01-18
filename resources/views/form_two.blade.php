@@ -89,7 +89,7 @@
 
                         <div class="form-group col-md-6 pr-3">
                           <label>Health Institution Type *</label>
-                          <input type="text" class="form-control" name="institution_type" value="{{ $form_one_data->institution_type }}" readonly/>
+                          <input type="text" class="form-control" name="institution_type" id="institution_type" value="{{ $form_one_data->institution_type }}" readonly/>
 
                         </div>
                       </div>
@@ -127,7 +127,7 @@
                             > (Address)</label
                           >
 
-                          <input type="text" class="form-control" name="institution_location" value="{{ $form_one_data->institution_location }}" readonly/>
+                          <input type="text" class="form-control" name="institution_location" id="institution_location" value="{{ $form_one_data->institution_location }}" readonly/>
 
                         </div>
 
@@ -1422,7 +1422,7 @@
 {{--                        </div>--}}
 {{--                      </div>--}}
 
-                      <div class="card-header header-padding">
+                    <div class="card-header header-padding">
                         <h2 class="card-title">
                             &nbsp; Signatures of the Applicant/ Applicants
                         </h2>
@@ -1430,19 +1430,8 @@
 
                     <div class="form-row pl-3 pr-3">
                         <div class="form-group col-md-12 pr-3">
-                            <label>Signatures of the applicant/ applicants</label>
-                            <ul class="list-group">
-                                <li class="list-group-item">
-                                    I hereby attest that all details provided above are true to the best of my knowledge.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="form-row pl-3 pr-3">
-                        <div class="form-group col-md-12 pr-3">
                             <input type="radio" id="user_agree" value="agree" name="user_agree">
-                            <label>This application is filled by {{ session('fname') }} {{ session('lname') }} ( {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+                            <label for="user_agree">I hereby attest that all details provided above are true to the best of my knowledge.</label>
 
                             @if ($errors->has('user_agree'))
                                 <span class="text-danger">You need to accept the agreement</span>
@@ -1846,7 +1835,10 @@ $(document).ready(function () {
 $(document).ready(function() {
     // Retrieve the data from the hidden input field
     var dataString = $('#developoers').val();
-    var data = JSON.parse(dataString);
+    var data = [];
+    if (dataString) {
+        data = JSON.parse(dataString);
+    }
 
     // Loop through the data and populate the table
     $.each(data, function(index, value){
@@ -1875,8 +1867,38 @@ $(document).ready(function() {
 
 });
 
+$(document).ready(function() {
+    var allInstitutions = @json($allInstitutions ?? []);
+    var institutionId = $('#institution_id').val();
+
+    if (!institutionId || !allInstitutions.length) {
+        return;
+    }
+
+    var record = allInstitutions.find(function(item) {
+        return item.attributes && item.attributes.hospital_i == institutionId;
+    });
+
+    if (!record || !record.attributes) {
+        return;
+    }
+
+    if (!$('#institution_name').val()) {
+        $('#institution_name').val(record.attributes.hospital_n || '');
+    }
+    if (!$('#institution_type').val()) {
+        $('#institution_type').val(record.attributes.hospital_c || '');
+    }
+    if (!$('#x_coordina').val()) {
+        $('#x_coordina').val(record.attributes.x_coordina || '');
+    }
+    if (!$('#y_coordina').val()) {
+        $('#y_coordina').val(record.attributes.y_coordina || '');
+    }
+    if (!$('#institution_location').val()) {
+        $('#institution_location').val(record.attributes.address || '');
+    }
+});
+
 
 </script>
-
-
-
