@@ -1067,10 +1067,14 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        // $('#Institute_id').on('change', function() {
-
+        function syncInstitutionDetails() {
             var institutionId = $('#Institute_id').val();
             var systemName = $('#system_name').val();
+            var $selected = $('#Institute_id option:selected');
+
+            if (!institutionId || $selected.is('[disabled]')) {
+                return;
+            }
 
             $.ajax({
                 url: '/check_institution_form_three',
@@ -1092,7 +1096,6 @@
                 }
             });
 
-            var allInstitutions = <?php echo json_encode($allInstitutions); ?>;
             $('#lat').val("");
             $('#long').val("");
             $('#institution_name').val("");
@@ -1101,12 +1104,12 @@
             $("#institution_type option[enabled='enabled']").attr("selected", "selected");
             // $("#institution_type option[disabled='disabled']").attr("selected", "selected");
             $("#institution_type").trigger('change');
-            var id = $(this).val();
-            var name = $('option:selected', this).data("name");
-            var type = $('option:selected', this).data("type");
-            var x = $('option:selected', this).data("x");
-            var y = $('option:selected', this).data("y");
-            var address = $('option:selected', this).data("address");
+            var id = $selected.val();
+            var name = $selected.data("name");
+            var type = $selected.data("type");
+            var x = $selected.data("x");
+            var y = $selected.data("y");
+            var address = $selected.data("address");
             console.log(name);
 
             $('#implemented_place option:selected').remove();
@@ -1133,13 +1136,17 @@
             $("#institution_location").attr('readonly', true);
             $('#lat').prop('readonly', true);
             $('#long').prop('readonly', true);
-        // });
-        if ($("#Institute_id option[disabled]:selected").val() == null) {
-            $("#institution_type").attr('readonly', true);
-            $("#institution_location").attr('readonly', true);
-            $('#lat').prop('readonly', true);
-            $('#long').prop('readonly', true);
-        };
+
+            if ($("#Institute_id option[disabled]:selected").val() == null) {
+                $("#institution_type").attr('readonly', true);
+                $("#institution_location").attr('readonly', true);
+                $('#lat').prop('readonly', true);
+                $('#long').prop('readonly', true);
+            }
+        }
+
+        $('#Institute_id').on('change', syncInstitutionDetails);
+        syncInstitutionDetails();
 
     });
 

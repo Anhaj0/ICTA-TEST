@@ -499,12 +499,7 @@
                         const edits = {
                             addFeatures: implementedArray
                         };
-                        if ($publish_status == 1) {
-                            console.log(edits);
-                            applyEditsToIncidents(edits);
-                        } else if ($publish_status == 0) {
-                            queryFormOne().then(displayResults);
-                        }
+                        queryFormOne().then(displayResults);
                         // console.log(form_id);
                         function queryFormOne() {
                             var query = layer_.createQuery();
@@ -522,10 +517,30 @@
                             console.log("Form_Three_Data", results);
                             var features = results.features;
                             console.log("Features - ", features);
-                            const deletes = {
-                                deleteFeatures: features
-                            };
-                            applyEditsToIncidents(deletes);
+
+                            if ($publish_status == 1) {
+                                if (features.length) {
+                                    for (var i = 0; i < features.length; i++) {
+                                        features[i].attributes.status = $publish_status;
+                                    }
+                                    const updates = {
+                                        updateFeatures: features
+                                    };
+                                    applyEditsToIncidents(updates);
+                                    return;
+                                }
+
+                                console.log(edits);
+                                applyEditsToIncidents(edits);
+                                return;
+                            }
+
+                            if ($publish_status == 0 && features.length) {
+                                const deletes = {
+                                    deleteFeatures: features
+                                };
+                                applyEditsToIncidents(deletes);
+                            }
                         }
                         function applyEditsToIncidents(params) {
                             layer_.applyEdits(params).then(function(editsResult) {

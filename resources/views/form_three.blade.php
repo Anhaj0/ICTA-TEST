@@ -87,7 +87,7 @@
 
                             <div class="form-group col-md-6 pr-3">
                                 <label>Health Institution Type *</label>
-                                <input type="text" class="form-control" name="institution_type"
+                                <input type="text" class="form-control" name="institution_type" id="institution_type"
                                        value="{{ $form_one_data->institution_type }}" readonly />
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                             <div class="form-group col-md-6 pr-3">
                                 <label> (Address)</label>
 
-                                <input type="text" class="form-control" name="institution_location"
+                                <input type="text" class="form-control" name="institution_location" id="institution_location"
                                        value="{{ $form_one_data->institution_location }}" readonly />
                             </div>
 
@@ -550,19 +550,8 @@
 
                         <div class="form-row pl-3 pr-3">
                             <div class="form-group col-md-12 pr-3">
-                                <ul class="list-group">
-                                    <li class="list-group-item">
-                                        I hereby attest that all details provided above are true to the best of my knowledge.
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="form-row pl-3 pr-3">
-                            <div class="form-group col-md-12 pr-3">
                                 <input type="radio" id="user_agree" value="agree" name="user_agree">
-                                <label>This application is filled by {{ session('fname') }} {{ session('lname') }} (
-                                    {{ session('user_category') }} ) of {{ session('institute') }} *</label>
+                                <label for="user_agree">I hereby attest that all details provided above are true to the best of my knowledge.</label>
 
                                 @if ($errors->has('user_agree'))
                                     <span class="text-danger">You need to accept the agreement</span>
@@ -706,6 +695,31 @@
         var iplaces = $("#implemented_place").val();
         $("#implemented_places_copy").val(iplaces);
         console.log(iplaces);
+
+        var allInstitutions = @json($allInstitutions ?? []);
+        if (allInstitutions.length) {
+            var record = allInstitutions.find(function(item) {
+                return item.attributes && item.attributes.hospital_i == institution_id;
+            });
+
+            if (record && record.attributes) {
+                if (!$('#institution_name').val()) {
+                    $('#institution_name').val(record.attributes.hospital_n || '');
+                }
+                if (!$('#institution_type').val()) {
+                    $('#institution_type').val(record.attributes.hospital_c || '');
+                }
+                if (!$('#x_coordina').val()) {
+                    $('#x_coordina').val(record.attributes.x_coordina || '');
+                }
+                if (!$('#y_coordina').val()) {
+                    $('#y_coordina').val(record.attributes.y_coordina || '');
+                }
+                if (!$('#institution_location').val()) {
+                    $('#institution_location').val(record.attributes.address || '');
+                }
+            }
+        }
 
 
         $("#datepicker").datepicker({
@@ -914,6 +928,8 @@
                     "institution_id": implemented[i].institution_id,
                     "status": implemented[i].status,
                     "form_three_id": implemented[i].form_three_id,
+                    "form_id": implemented[i].form_three_id,
+                    "form_type": 3,
                     "system_name": implemented[i].system_name
                 };
 
